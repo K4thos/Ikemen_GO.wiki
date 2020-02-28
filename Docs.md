@@ -4,12 +4,12 @@
 
 Loads the specified data and overrides the data of the execution character. Note that all the data before reading will disappear.
 
->Required parameters:
->savedata = *var_type*
->Specify the data to be read by savedata from var, fvar, or map.
-&nbsp;
->path = *"string"*
->Specify the path of the file to be read in path (relative to the character folder).  An error occurs if you make a mistake in the path.
+>Required parameters:  
+>savedata = *var_type*  
+>Specify the data to be read by savedata from var, fvar, or map.  
+>  
+>path = *"string"*  
+>Specify the path of the file to be read in path (relative to the character folder).  An error occurs if you make a mistake in the path.  
 
 ```ini
 [State Test]
