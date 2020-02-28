@@ -97,7 +97,7 @@ Features documentation
 - [Lifebar features](#lifebar-features)
   * [Changes to existing sections](#changes-to-existing-sections)
     + [[Combo]](#combo)
-      - [Damage/percentage value](#damage-percentage-value)
+      - [Damage/percentage value](#damage\/percentage-value)
     + [[Round]](#round)
       - [Default sound for round start](#default-sound-for-round-start)
       - [Final round element](#final-round-element)
