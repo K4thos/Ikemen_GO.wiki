@@ -48,8 +48,8 @@
   * [HelperCtrl](#helperctrl)
   * [MajorVersion](#majorversion)
   * [Map](#map)
-  * [Max [math]](#max)
-  * [Min [math]](#min)
+  * [Max [math]](#max [math])
+  * [Min (math)](#min (math))
   * [NetworkPlayer](#networkplayer)
   * [P5Name, P6Name, P7Name, P8Name](#p5name--p6name--p7name--p8name)
   * [PauseTime](#pausetime)
@@ -717,7 +717,7 @@ Takes two arguments, and returns the highest-valued number.
 trigger1 = Max(var(3), 10)
 ```
 
-## Min [math]
+## Min (math)
 
 Takes two arguments, and returns the lowest-valued number.
 
