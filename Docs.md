@@ -1,0 +1,1665 @@
+- [New state controllers](#new-state-controllers)
+  * [LoadFile](#loadfile)
+  * [MapAdd](#mapadd)
+  * [MapSet](#mapset)
+  * [MatchRestart](#matchrestart)
+  * [ParentMapAdd](#parentmapadd)
+  * [ParentMapSet](#parentmapset)
+  * [PrintToConsole](#printtoconsole)
+  * [RootMapAdd](#rootmapadd)
+  * [RootMapSet](#rootmapset)
+  * [RoundTimeAdd](#roundtimeadd)
+  * [RoundTimeSet](#roundtimeset)
+  * [SaveFile](#savefile)
+  * [ScoreAdd](#scoreadd)
+  * [TagIn](#tagin)
+  * [TagOut](#tagout)
+  * [TargetScoreAdd](#targetscoreadd)
+- [Changes to state controllers](#changes-to-state-controllers)
+  * [All sctrls](#all-sctrls)
+    + [RedirectID](#redirectid)
+  * [AppendToClipboard, DisplayToClipboard](#appendtoclipboard--displaytoclipboard)
+  * [AssertSpecial parameters](#assertspecial-parameters)
+    + [RoundNotSkip](#roundnotskip)
+  * [Helper parameters](#helper-parameters)
+    + [ExtendsMap](#extendsmap)
+  * [HitDef parameters](#hitdef-parameters)
+    + [Score](#score)
+    + [TeamSide](#teamside)
+  * [Projectile parameters](#projectile-parameters)
+    + [Platform](#platform)
+    + [PlatformWidth](#platformwidth)
+    + [PlatformHeight](#platformheight)
+    + [PlatformAngle](#platformangle)
+    + [PlatformFence](#platformfence)
+    + [ProjAngle](#projangle)
+  * [SelfState parameters](#selfstate-parameters)
+    + [ReadPlayerID](#readplayerid)
+- [New triggers](#new-triggers)
+  * [Cheated](#cheated)
+  * [ComboCount](#combocount)
+  * [ConsecutiveWins](#consecutivewins)
+  * [CounterCount](#countercount)
+  * [DamageLocal](#damagelocal)
+  * [DamageMain](#damagemain)
+  * [FirstAttack](#firstattack)
+  * [GameMode](#gamemode)
+  * [GetPlayerID](#getplayerid)
+  * [HelperCtrl](#helperctrl)
+  * [MajorVersion](#majorversion)
+  * [Map](#map)
+  * [Max (math)](#max--math-)
+  * [Min (math)](#min--math-)
+  * [NetworkPlayer](#networkplayer)
+  * [P5Name, P6Name, P7Name, P8Name](#p5name--p6name--p7name--p8name)
+  * [PauseTime](#pausetime)
+  * [RatioLevel](#ratiolevel)
+  * [ReceivedHits](#receivedhits)
+  * [ReceivedDamage](#receiveddamage)
+  * [Round (math)](#round--math-)
+  * [RoundType](#roundtype)
+  * [ScoreCurrent](#scorecurrent)
+  * [ScoreRound](#scoreround)
+  * [ScoreTotal](#scoretotal)
+  * [SelfStatenoExist](#selfstatenoexist)
+  * [StageBackEdge](#stagebackedge)
+  * [StageFrontEdge](#stagefrontedge)
+  * [TimeLeft](#timeleft)
+  * [TimeRound](#timeround)
+  * [TimeTotal](#timetotal)
+- [Changes to triggers](#changes-to-triggers)
+  * [AiLevelF](#ailevelf)
+  * [GetHitVar(score)](#gethitvar-score-)
+  * [TeamMode = Tag](#teammode---tag)
+  * [Win *(more win types support)*](#win---more-win-types-support--)
+- [Character DEF features](#character-def-features)
+  * [[Files]](#-files-)
+    + [stScore](#stscore)
+    + [stTag](#sttag)
+  * [[Info]](#-info-)
+    + [LifebarName](#lifebarname)
+    + [PortraitScale](#portraitscale)
+  * [[Map]](#-map-)
+- [Stage features](#stage-features)
+  * [Background definition](#background-definition)
+    + [AutoResizeParallax](#autoresizeparallax)
+    + [ZoomScaleDelta](#zoomscaledelta)
+    + [XBottomZoomDelta](#xbottomzoomdelta)
+  * [[Info]](#-info--1)
+    + [AttachedChar](#attachedchar)
+  * [[Music]](#-music-)
+    + [bgmusic.alt](#bgmusicalt)
+    + [bgmusic.life](#bgmusiclife)
+    + [bgmusic.victory](#bgmusicvictory)
+- [Lifebar features](#lifebar-features)
+  * [Changes to existing sections](#changes-to-existing-sections)
+    + [[Combo]](#-combo-)
+      - [Damage/percentage value](#damage-percentage-value)
+    + [[Round]](#-round-)
+      - [Default sound for round start](#default-sound-for-round-start)
+      - [Final round element](#final-round-element)
+      - [Powerbar sound assignment for each player](#powerbar-sound-assignment-for-each-player)
+      - [Win type events](#win-type-events)
+    + [[Lifebar] *(all variants, including new ones for tag and larger teams)*](#-lifebar----all-variants--including-new-ones-for-tag-and-larger-teams--)
+      - [Lifebar changing colour depending on health](#lifebar-changing-colour-depending-on-health)
+    + [[Simul Face]](#-simul-face-)
+      - [Up to 8 faces for simul mode](#up-to-8-faces-for-simul-mode)
+    + [[Simul Name]](#-simul-name-)
+      - [Up to 8 names for simul mode](#up-to-8-names-for-simul-mode)
+  * [New lifebar DEF file sections](#new-lifebar-def-file-sections)
+    + [[AILevel]](#-ailevel-)
+    + [[Challenger]](#-challenger-)
+    + [[Match]](#-match-)
+    + [[Mode]](#-mode-)
+    + [[Ratio]](#-ratio-)
+    + [[Score]](#-score-)
+    + [[Simul_3P Lifebar]](#-simul-3p-lifebar-)
+    + [[Simul_4P Lifebar]](#-simul-4p-lifebar-)
+    + [[Simul Powerbar]](#-simul-powerbar-)
+    + [[Simul_3P Powerbar]](#-simul-3p-powerbar-)
+    + [[Simul_4P Powerbar]](#-simul-4p-powerbar-)
+    + [[Tag Face]](#-tag-face-)
+    + [[Tag Lifebar]](#-tag-lifebar-)
+    + [[Tag_3P Lifebar]](#-tag-3p-lifebar-)
+    + [[Tag_4P Lifebar]](#-tag-4p-lifebar-)
+    + [[Tag Name]](#-tag-name-)
+    + [[Tag Powerbar]](#-tag-powerbar-)
+    + [[Turns Powerbar]](#-turns-powerbar-)
+    + [[Timer]](#-timer-)
+- [Motif features](#motif-features)
+  * [New parameters](#new-parameters)
+  * [Disabling elements, adjusting order](#disabling-elements--adjusting-order)
+  * [Grouping elements, submenus](#grouping-elements--submenus)
+  * [select.def parameters and options](#selectdef-parameters-and-options)
+- [Misc. Info](#misc-info)
+  * [About ZoomDelta on stage](#about-zoomdelta-on-stage)
+  * [About BGctrl SinY and SinX](#about-bgctrl-siny-and-sinx)
+  * [About Explod XAngle and YAngle](#about-explod-xangle-and-yangle)
+  * [Common files](#common-files)
+  * [Game Modes](#game-modes)
+  * [New buttons](#new-buttons)
+  * [Negative states](#negative-states)
+  * [Netplay](#netplay)
+  * [Rank system](#rank-system)
+  * [Ratio Team mode](#ratio-team-mode)
+  * [Reasons for not handling BoundHigh fluctuation processing by ZoomOut](#reasons-for-not-handling-boundhigh-fluctuation-processing-by-zoomout)
+  * [Tag Team mode](#tag-team-mode)
+  * [Save files](#save-files)
+  * [Scoring system](#scoring-system)
+  * [ZSS file format](#zss-file-format)
+
+# New state controllers
+
+## LoadFile
+
+Loads the specified data and overrides the data of the execution character. Note that all the data before reading will disappear.
+
+>Required parameters:  
+>savedata = *var_type*  
+>Specify the data to be read by savedata from var, fvar, or map.  
+>  
+>path = *"string"*  
+>Specify the path of the file to be read in path (relative to the character folder).  An error occurs if you make a mistake in the path.  
+
+```ini
+[State Test]
+type = LoadFile
+trigger1 = time = 10
+savedata = var
+path = "kfm.gob"
+```
+
+## MapAdd
+
+Adds to one of the player's working maps.
+
+>Required parameters:  
+>value = *expr* (int)  
+>*expr* is the value to assign to the map.  
+
+## MapSet
+
+Sets one of the player's working maps. This state controller can be used to change a number that has already been set via character's DEF file or to set a new map.
+
+>Required parameters:  
+>value = *expr* (int)  
+>*expr* is the value to assign to the map.  
+
+## MatchRestart
+
+Reset the round and resume. By default has the same effect as F4 debug key. Optionally allows characters and stage reloading.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>pXdef = *"string"*  
+>Path of the def file (relative to the character folder) to read when reloading player1 to 8 (replace X with player number)  
+>  
+>stagedef = *"string"*  
+>Path of the stage def file (relative to the stage folder) to read when reloading.  
+>  
+>reload = *p1, p2, p3, p4, p5, p6, p7, p8* (int)  
+>This parameter specifies whether to reload particular character. Defaults to 0 (round is reset without characters reloading)  
+
+```ini
+[State Test]
+type = MatchRestart
+trigger1 = time = 10
+p1def = "kfm.def"
+p2def = "kfm.def"
+stagedef = "stage0.def"
+reload = 1, 1
+```
+
+## ParentMapAdd
+
+If the player is a helper, adds to one of the parent's working maps. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
+
+>Required parameters:  
+>value = *expr* (int)  
+>*expr* is the value to add to the map.  
+
+## ParentMapSet
+
+If the player is a helper, sets one of the parent's working maps. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
+
+>Required parameters:  
+>value = *expr* (int)  
+>*expr* is the value to assign to the map.  
+
+## PrintToConsole
+
+This controller is only useful for debugging. PrintToConsole prints a specified message to console (or terminal / command line, depending on operating system).
+
+The syntax is the same as DisplayToClipboard:
+
+>Required parameters:  
+>text = *"format_string"*  
+>*format_string* must be encased in double-quotes. It is a printf format string, so if you know about printf, you can skip this description. The format string contains any text you wish to display. You can also use \n to generate a line break, and \t to generate a tab character (tab width is equivalent to 4 characters). To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string.  
+>  
+>Only signed integer and floating-point format specifiers are accepted: %d, %i, %f, %F, %e, %E, %g, or %G. Format specifiers (e.g., %0.2f) are supported. Recognized escape sequences are \n, \t, \\, and \".  
+>  
+>Optional parameters:  
+>params = *exp_1, exp_2, (...)*  
+>Unlimited amount of numeric arguments can be specified in the format string. These should be listed under the params item, in order. The type of each parameter must match its format specifier. You cannot specify more or less parameters than are called for in the format string.  
+>  
+>If there is a type mismatch between the format specifier and the parameter actually provided, then the actual value of the parameter will be shown in an appropriate form for that type, using default formatting options.  
+
+```ini
+[State Test]
+type = PrintToConsole
+text = "The value of var(17) is %d, which is %f%% of 23.\n\t--Kiwi."
+params = var(17):=1,var(17)/.230
+
+; prints the following to console:
+;The value of var(17) is 1, which is 4.347826% of 23.
+;	--Kiwi.
+```
+
+## RootMapAdd
+
+If the player is a helper, adds to one of the root's working maps. If the player is not a helper, this controller does nothing. Root refers to the main player.
+
+>Required parameters:  
+>value = *expr* (int)  
+>*expr* is the value to add to the map.  
+
+## RootMapSet
+
+If the player is a helper, sets one of the root's working maps. If the player is not a helper, this controller does nothing. Root refers to the main player.
+
+>Required parameters:  
+>value = *expr* (int)  
+>*expr* is the value to assign to the map.  
+
+## RoundTimeAdd
+
+Add specified amount of ticks into round time.
+
+>Required parameters:  
+>value = *add_ticks* (int)  
+>add_ticks specifies the number of ticks that should be added to round time.  
+
+## RoundTimeSet
+
+Set round time to specified amount of ticks.
+
+>Required parameters:  
+>value = *set_ticks* (int)  
+>set_ticks specifies the number of ticks that should be set as a current round time.  
+
+## SaveFile
+
+Put specified data together and save it as binary. It uses gob, which is a serialized format for Go language, as the storage format. All characters specified by the character or helper who executed the function are stored at that time.
+
+>Required parameters:  
+>savedata = *var_type*  
+>Specify the data saved by savedata as var, fvar, or map.  
+>  
+>path = *"string"*  
+>Specify the save destination file path (execution character standard). Can use any extension (.gob is recommended)  
+
+```ini
+[State Test]
+type = SaveFile
+trigger1 = time = 10
+savedata = var
+path = "kfm.gob"
+```
+
+## ScoreAdd
+
+Adds the specified amount of points to P1 current score counter.
+
+>Required parameters:  
+>value = *add_count* (float)  
+>add_count specifies the number of score points to add to the P1 current score counter.  
+
+```ini
+[State Test]
+type = ScoreAdd
+trigger1 = AnimElem = 21
+value = 100
+```
+
+## TagIn
+
+When you call TagIn it removes the Standby State assigned by TagOut sctrl and changes the current statedef to stateno.
+>Required parameters:  
+>stateno = *state* (int)  
+>Determines the state number of the player.  
+>  
+>partnerstateno = *partner_state* (int)  
+>Determines the state number of the player's partner.  
+
+```ini
+[State Test]
+type = TagIn
+trigger1 = AnimTime = 0
+stateno = 0
+partnerstateno = 0
+redirectid = 2 ;optional
+ignorehitpause = 0 ;optional
+```
+
+There are traces of TagIn and TagOut sctrls in mugen executable but they were never finished (crashes Mugen 1.1 when used).
+
+## TagOut
+
+When you call TagOut it put's the character in *Standby State level 1*. 
+
+>Required parameters:  
+>none  
+
+```ini
+[State Test]
+type = TagOut 
+trigger1 = AnimTime = 40
+redirectid = 2 ;optional
+ignorehitpause = 0 ;optional
+```
+
+Standby State Level 1:
+* Disable visibility.
+* CTRL always return 0.
+* It disable collision check on the main char. (Helpers and projectile still work)
+* The char could not be detected by EnemyNear.
+* The enemies do not turn to face the char.
+
+Standby State Level 2: (only usable by debug commands)
+* It stops the animation system.
+* It stops parsing CNS.
+
+So although a character is *tagged out*, if the creator wants, it could still use CNS commands, like create a helper or launch a projectile off screen.
+
+## TargetScoreAdd
+
+Adds the specified amount of points to targets' current score counter.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>add_amt is added toe ach target's current score counter.  
+>  
+>Optional parameters:  
+>ID = *target_id* (int)  
+>Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+
+# Changes to state controllers
+
+## All sctrls
+
+### RedirectID
+
+Can be used for all state controllers. An optional parameter that changes the executor of the statedef to a specified PlayerID character. It is possible to interfere with the target without taking the target. You can easily implement the behaviour of a so-called persistent target.
+
+Example of a poison effect that reduces life, applied without touching the opponent:
+
+```ini
+[State -2, Poison]
+type = LifeAdd
+trigger1 = <Is the enemy posioned? trigger>
+value = -1
+kill = 0
+RedirectID = <Enemy id here>
+```
+
+Example of increasing team leader's (P1 or P2) map, regardless of who is running it, if leader's map is < 10.
+
+```ini
+[State Test]
+type = MapAdd
+trigger1 = PlayerID(GetPlayerID(TeamSide)), Map(someMapName) < 10
+value = 1
+RedirectID = GetPlayerID(TeamSide)
+```
+
+The following SCTLs does not work for RedirectID because they are only active in the frame they are executed:
+
+* PosFreeze
+* Trans
+* Part of AssertSpecial (ScreenBound, PlayerPush, AngleDraw)
+
+## AppendToClipboard, DisplayToClipboard
+
+Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also ikemen supports format specifiers (e.g., %0.2f)
+
+## AssertSpecial parameters
+
+### RoundNotSkip
+
+Parameter specified in the AssertSpecial flag. During execution, you can no longer skip the intro and victory pose by pressing a button.
+
+## Helper parameters
+
+### ExtendsMap
+
+When set to 1, the parent map is inherited by Helper. Defaults to 0.
+
+## HitDef parameters
+
+### Score
+
+```ini
+score = p1score, p2score (float, float)
+```
+
+This optional HitDef parameter determines the score value added to p1 and p2 score count.
+
+### TeamSide
+
+Makes the HitDef be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).
+
+## Projectile parameters
+
+### Platform
+
+TODO: ?
+
+### PlatformWidth
+
+TODO: ?
+
+### PlatformHeight
+
+TODO: ?
+
+### PlatformAngle
+
+TODO: ?
+
+### PlatformFence
+
+TODO: ?
+
+### ProjAngle
+
+Specifies the angle to rotate the Projectile animation.
+
+## SelfState parameters
+
+### ReadPlayerID
+
+Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
+
+# New triggers
+
+## Cheated
+
+Returns 1 if character has been under one of the following debug key effects in the current round: instant K.O. (F1, ctrl+F1); life set to 1 (F2, ctrl+F2); maxed power bars (F3, ctrl+F3); time set to 0 (F5). Otherwise returns 0.
+
+>Format:  
+>Cheated  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !Cheated
+```
+
+## ComboCount
+
+Returns the total number of hits done by the player's side in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too. Returned value always matches current combo counter tracked by lifebar.
+
+>Format:  
+>ComboCount  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = ComboCount > 8
+```
+
+## ConsecutiveWins
+
+Returns number of matches won consecutively by this team side. The counter increases for the winning team at the same time MatchOver trigger starts returning 1. Losing a round resets the counter to 0 and prevents increment for this match.
+
+>Format:  
+>ConsecutiveWins  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = ConsecutiveWins > 0
+```
+
+## CounterCount
+
+Returns the total number of Counter Hits achieved by this character in the current round. A Counter Hit, as the name implies, is the act of countering or interrupting the startup frames of an opponent's attack with a player's own attack.
+
+>Format:  
+>CounterCount  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = CounterCount != 0
+```
+
+## DamageLocal
+
+Returns the total amount of unblocked damage dealt by this character in the current round. Returned value is local to character that dealt it (including helpers).
+
+>Format:  
+>DamageLocal  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = DamageLocal > 500
+```
+
+## DamageMain
+
+>Format:  
+>DamageMain  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = DamageMain > 500
+```
+
+Returns the total amount of unblocked damage dealt by main character in the current round. Helpers increase value of the root (main) character.
+
+## FirstAttack
+
+Returns 1 if this character has landed the first attack (before any of the opponents or team partners) in the current round. Otherwise returns 0.
+
+>Format:  
+>FirstAttack  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = FirstAttack
+```
+
+## GameMode
+
+Returns the current game mode.
+
+>Format:  
+>GameMode [oper] "name"  
+>  
+>Arguments:  
+>[oper]  
+>=, != (other operators not valid)  
+>  
+>"name" (string)  
+>Name to compare against. Must be in double quotes.  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = GameMode = "arcade"
+```
+
+Following game modes are detectable as of today: *arcade*, *versus*, *eamcoop*, *survival*, *survivalcoop*, *storymode*, *timeattack*, *training*, *watch*, *freebattle*, *timechallenge*, *scorechallenge*, *vs100kumite*, *bossrush*, *trials*, *randomtest*, *tournament*, *netplayversus*, *netplayteamcoop*, *netplaysurvivalcoop*, *demo* (and any other game mode added by external modules).
+
+## GetPlayerID
+
+Returns ID of the player with specified number. Returns 0 if the player doesn't exist.
+
+>Format:  
+>GetPlayerID(player_number)  
+>  
+>Arguments:  
+>player_number  
+>Expression evaluating to player number (int) (P1 team members use odd values starting from 1, P2 team members use even values)  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = PlayerID(GetPlayerID(2)), MoveType=A
+```
+
+## HelperCtrl
+
+Returns 1 if helper has `keyctrl` flag set. Otherwise it returns 0.
+
+>Format:  
+>HelperCtrl  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !HelperCtrl
+```
+
+## MajorVersion
+
+Returns 1 if mugenversion in the def file is 1.0 or higher.
+
+>Format:  
+>MajorVersion  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !MajorVersion
+```
+
+## Map
+
+Use the name of the map you want to recognize in parentheses. For example, a character with the below map will return Map(age) as a value set in character DEF file or via various state controllers that can modify character's map. If nothing is set, 0 is returned.
+
+>Format:  
+>Map  
+>  
+>Arguments:  
+>name  
+>Name of the map  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = Map(age) >= 18
+```
+
+## Max (math)
+
+Takes two arguments, and returns the highest-valued number.
+
+>Format:  
+>Max(exp1,exp2)  
+>  
+>Arguments:  
+>exp1  
+>Expression 1  
+>  
+>exp2  
+>Expression 2  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Max(var(3), 10)
+```
+
+## Min (math)
+
+Takes two arguments, and returns the lowest-valued number.
+
+>Format:  
+>Min(exp1,exp2)  
+>  
+>Arguments:  
+>exp1  
+>Expression 1  
+>  
+>exp2  
+>Expression 2  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Min(var(3), 10)
+```
+
+## NetworkPlayer
+
+Returns 1 if the player is host in online match, 2 if the player is client, otherwise it returns 0.
+
+>Format:  
+>NetworkPlayer  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = NetworkPlayer = 1
+  ;triggers only when Player is host
+```
+
+## P5Name, P6Name, P7Name, P8Name
+
+Same as P1Name-P4Name, except that these return the name of other team members, if present. If there is no such opponent, then it returns 0 no matter what name is specified. Similarly, P5Name != "name" will return 1 no matter what name is specified.
+
+>Format:  
+>PXName [oper] "name"  
+>  
+>Arguments:  
+>[oper]  
+>=, != (other operators not valid)  
+>  
+>"name" (string)  
+>Name to compare against. Must be in double quotes.  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = P5Name = "Kumquat"
+```
+
+## PauseTime
+
+Returns the time until the active Pause and/or SuperPause effect expires (whichever lasts longer). The non 0 value is returned only after movetime parameter of these sctrls expires (player can no longer move).
+
+Normally states are not running during Pause and SuperPause, so this trigger will only work when used in a special statedef -4, which ignores these state controllers.
+
+>Format:  
+>PauseTime  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = PauseTime = 0
+  ;triggers when the player's movement is not paused by Pause/SuperPause sctrls.
+```
+
+## RatioLevel
+
+Returns the character's ratio level: from 1 to 4, if the level is set, otherwise it returns 0.
+
+>Format:  
+>RatioLevel  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = RatioLevel > 0
+```
+
+## ReceivedHits
+
+Returns the total number of hits done by the opposite team to this character, in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
+
+>Format:  
+>ReceivedHits  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = ReceivedHits > 10
+```
+
+## ReceivedDamage
+
+Returns the total damage dealt by the opposite team to this character, in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
+
+>Format:  
+>ReceivedDamage  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = ReceivedDamage > (LifeMax / 10)
+```
+
+## Round (math)
+
+Returns the rounded value of `val` to specified `precision` (number of digits after the decimal point). `precision` can also be negative or zero.
+
+>Format:  
+>Round(val,precision)  
+>  
+>Arguments:  
+>val  
+>Expression evaluating to the value to round.  
+>  
+>precision  
+>Expression evaluating to the number of decimal digits to round to. If the precision is positive, the rounding will occur after the decimal point. If the precision is negative, the rounding will occur before the decimal point. If the absolute value of the precision is greater than or equal to the number of digits, the result of the rounding is equal to 0.  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Round(var(3), -2)
+```
+
+## RoundType
+
+Returns 3 during final round (the match will be over regardless of which team win), 2 if the match will be over if the opposite team win, or 1 if the match will be over if it's won by this team. Otherwise it returns 0.
+
+>Format:  
+>RoundType  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = RoundType != 0
+```
+
+## ScoreCurrent
+
+Returns the score points gained in this round by this character.
+
+>Format:  
+>ScoreCurrent  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = ScoreCurrent > 10000
+```
+
+## ScoreRound
+
+Returns the score points gained in this round by all team members.
+
+>Format:  
+>ScoreRound  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = ScoreRound > 10000 + 10000 * NumPartner
+```
+
+## ScoreTotal
+
+Returns the total score points value. Takes into account all team members, previous rounds and previous matches since the start of this game mode.
+
+>Format:  
+>ScoreTotal  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = ScoreTotal > 1000000
+```
+
+## SelfStatenoExist
+
+Returns 1 if there is a statedef with the specified number. Otherwise it returns 0. Use the statedef number you want to recognize in parentheses.
+
+>Format:  
+>SelfStatenoExist(exprn)  
+>  
+>Arguments:  
+>exprn  
+>An expression evaluating to a state number (int).  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !SelfStatenoExist(200)
+  ;Triggers if the player is missing state 200.
+```
+
+## StageBackEdge
+
+Returns the distance to the stage edge behind you.
+
+>Format:  
+>StageBackEdge  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = StageBackEdge < 100
+```
+
+## StageFrontEdge
+
+Returns the distance to the stage edge in front of you.
+
+>Format:  
+>StageFrontEdge  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = StageFrontEdge < 100
+```
+
+## TimeLeft
+
+Returns the amount of clock ticks until time over. (-1 if time is disabled)
+
+>Format:  
+>TimeLeft  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = TimeLeft > 600
+```
+
+## TimeRound
+
+Returns the amount of clock ticks since the battle began. (0 if time is disabled)
+
+>Format:  
+>TimeRound  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = TimeRound > 600
+```
+
+## TimeTotal
+
+Returns the total number of clock ticks that have elapsed so far. Takes into account previous rounds and matches since the start of this game mode.
+
+>Format:  
+>TimeTotal  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = TimeTotal > 5940
+```
+
+# Changes to triggers
+
+## AiLevelF
+
+In Ikemen GO the AI level can be a float value.
+
+``AiLevel`` still returns an integer (For compatibility reasons)
+
+``AiLevelF`` returns the full float32 number.
+
+## GetHitVar(score)
+
+Returns the value of the HitDef score that opponent receives for this hit.
+
+Hint: Can be used for example to prevent default score assignment (coded in CNS/ZSS) when custom score is granted by HitDef.
+
+```ini
+trigger1 = target, GetHitVar(score) = 0
+```
+
+## TeamMode = Tag
+
+Now TeamMode can also return "Tag".
+
+```ini
+trigger1 = TeamMode = Tag
+```
+
+## Win *(more win types support)*
+
+Win sctrl can be now suffixed also with "Normal", "Special", "Hyper", "Cheese", "Throw", "Suicide", or "Teammate" to return true only when the round has been won by a normal / special / hyper attack, while blocking, by normal throw, by committing suicide (e.g. F1/ctrl+F1), or by being defeated by your own team partner, respectively.
+
+# Character DEF features
+
+## [Files]
+
+### stScore
+
+Optional states file (CNS/ZSS) to override global score system (by default the parameter points to CommonScore path specified in config.json)
+
+### stTag
+
+Optional states file (CNS/ZSS) to override global tag team mode system (by default the parameter points to CommonTag path specified in config.json)
+
+## [Info]
+
+### LifebarName
+
+Name of character to display on lifebar (DisplayName is used by default, if LifebarName is not specified)
+
+### PortraitScale
+
+Specify the display magnification of the portrait to be written to Info (Localcoord-compliant display magnification is overwritten)
+
+## [Map]
+
+So-called associative array. A character string and an integer value can be linked and set for each character. In addition to being used as a variable, you can refer to the opponent, so you can set an attribute name and use it as a tag, or use it as a flag for a specific technique. Note that spaces cannot be used in map names.
+
+As an example, a map can be set by adding the following description to the character def file.
+
+```ini
+[Map]
+Ryu = 1
+Streetfighter = 1
+man = 1
+birthyear = 1964
+Japan = 1
+Ansatsuken = 1
+```
+
+Set an integer value with = to the name of the key map (string). If you have this map, from top to bottom
+
+* Is Ryu
+* Is from Street fighter
+* Is a man
+* Was born in 1964
+* Is from Japan
+* Uses Ansatsuken
+* It can be recognized from the other party that it is a character
+
+The map can be recognized by a `map` trigger and its value can be modified or set by `mapset` state controller.
+
+# Stage features
+
+## Background definition
+
+### AutoResizeParallax
+
+BG layer parameter. Specifies whether to automatically correct the parallax size by IKEMEN when zooming out. 1 if omitted.
+By specifying ZoomDelta after setting this to 0, you can reproduce the same behavior as when parallax zoomed out with MUGEN 1.1.
+
+### ZoomScaleDelta
+
+BG layer parameter. ZoomDelta can be reverse-corrected. The main use is to reverse the correction of the image ratio when zooming out.
+It is also possible to read two values, x and y, and omit each and apply reverse correction to only one of them.
+
+### XBottomZoomDelta
+
+BG layer parameter. Specifies the X scale reduction ratio of the bottom of the image when zooming out. 1 if omitted.
+Does not work unless AutoResizeParallax is 1.
+Measures against the phenomenon where the X scale on the bottom becomes abnormally small and freezes when it is severely zoomed out on a stage using 3D parallax.
+Since this phenomenon is a correct operation in the specification, a new parameter has been added to enable countermeasures by description.
+
+## [Info]
+
+### AttachedChar
+
+The character with the specified path appears as the character on the stage side.
+TeamSide hits 3 and the attack hits both the 1P side and the 2P side.
+The main use is to allow stages to realize functions that cannot be implemented with stage def file alone.
+
+## [Music]
+
+### bgmusic.alt
+
+Like bgmusic but refers to track that should trigger after first round.  This feature can be expanded via select.def musicalt character and stage parameters.
+
+Optional adjustments:
+* `bgmtrigger.alt`: 0 = music triggers in any round other then the first one, 1 = music limited to final round
+* `bgmloopstart.alt`
+* `bgmloopend.alt`
+* `bgmvalume.alt`
+
+### bgmusic.life
+
+Like bgmusic but refers to track that should trigger when the character's life reaches certain percentage value. This feature can be expanded via select.def musiclife character and stage parameters.
+
+Optional adjustments:
+* `bgmratio.life`: percentage of life that should trigger bgmusic.life track (30% by default)
+* `bgmtrigger.life`: 0 = music triggers only when character is at risk of being eliminated (there won't be next round when he/she lose), 1 = music triggers in all rounds
+* `bgmloopstart.life`
+* `bgmloopend.life`
+* `bgmvalume.life`
+
+### bgmusic.victory
+
+Like bgmusic but refers to track that should trigger right after the final round K.O. and continue throughout the victory screen. This feature can be expanded via select.def musicvictory character and stage parameters.
+
+Optional adjustments:
+* `bgmloopstart.victory`
+* `bgmloopend.victory`
+* `bgmvalume.victory`
+
+# Lifebar features
+
+## Changes to existing sections
+
+### [Combo]
+
+#### Damage/percentage value
+
+`teamX.text.text` can display following data:
+* `%i`: combo count (already existed in mugen)
+* `%d`: combo damage (integer value returning total combo damage up to this point)
+* `%p`: combo damage percentage in relation to max life
+
+Combo percentage value can be formatted using following new parameters:
+* `format.decimal.places`: how many decimal places should the percentage damage be rounded to (0 means no decimal point will be shown at all)
+* `format.decimal.separator`: what symbol should be used to separate decimal points of the value
+
+### [Round]
+
+#### Default sound for round start
+
+In Mugen `round.default.snd` assignment didn't work at all. In Ikemen GO it will trigger once there are no more valid 'roundX.snd' sound assignments that match the current round number.
+
+#### Final round element
+
+If exists, `round.final.` assignment will trigger in the final round instead of 'roundX.' assignment.
+
+####  Powerbar sound assignment for each player
+
+`levelX.snd` parameter from [Powerbar] section now supports `pX.` prefix in order to optionally differentiate sounds among players (or to disable them for particular player) by assigning dummy sound entry).
+
+####  Win type events
+
+Following win type events are supported:
+* `n`: win by normal attack
+* `s`: win by special attack
+* `h`: win by hyper attack
+* `c`: win by cheese (defeated when blocking)
+* `t`: win by time over
+* `throw`: win by normal throw
+* `suicide`: win by suicide
+* `teammate`: being defeated by your own teammate
+* `perfect`: perfect round
+
+Use p1 or p2 prefix, depending on winning team, followed by win type event name, followed by usual parameters:
+* `pos`
+* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `text`: followed by usual suffixes to control font, displayed string, and layout settings
+* `time`: how many ticks since KO until text/bg should be rendered
+* `displaytime`: how long to render text/bg
+* `snd`: sound to play
+* `sndtime`: how many ticks since KO until snd should play
+
+*Example assignments:*
+
+```ini
+p1.n.bg.offset = 160, 70
+p1.perfect.text.text = Perfect!
+```
+
+### [Lifebar] *(all variants, including new ones for tag and larger teams)*
+
+#### Lifebar changing colour depending on health
+
+`pX.front.spr` / `pX.front.anim` can store additional value in the name e.g. pX.front90.spr, which is used to swap the current front spr / animation to this one, if player's life matches the percentage value. There can be multiple frontX spr/anim assignments (no hard limits).
+
+### [Simul Face]
+
+#### Up to 8 faces for simul mode
+
+Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Face] section.
+
+### [Simul Name]
+
+#### Up to 8 names for simul mode
+
+Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Name] section.
+
+## New lifebar DEF file sections
+
+### [AILevel]
+
+Controls score counter element rendering (used by default in modes like Arcade, Versus, Score Challenge). Supported parameters:
+* `pX.pos`
+* `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.text`: followed by usual suffixes to control font, displayed string, and layout settings
+  `pX.text.text` element that adjusts the displayed string, accepts following variables:
+  `%s` = AI level value (from 1 to 8), `%p`= AI level displayed as percentage of the max value
+
+where `pX` is p1 and/or p2, depending on which side should have AI Level value rendered.
+
+### [Challenger]
+
+"Here Comes A New Challenger"
+
+Controls what should happen when the current arcade match is interrupted by player 2 pressing start button. Supported parameters:
+* `pos`: x, y coordinates
+* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `text`: followed by usual suffixes to control font, displayed string, and layout settings
+* `time`: how many ticks since Challenger element is active until text/bg should be rendered
+* `displaytime`: how long to render text/bg
+* `snd`: sound to play
+* `sndtime`: how many ticks since Challenger element is active until snd should play
+* `over.pause` (ticks to wait before characters and background is paused)
+* `over.time` (ticks to wait before round ends)
+
+### [Match]
+
+Controls match number element rendering (used by default in modes like Survival, VS 100 Kumite, Boss Rush). Supported parameters:
+* `pos`: x, y coordinates
+* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `text`: followed by usual suffixes to control font, displayed string, and layout settings
+`text.text` element that adjusts the displayed string, accepts following variables:
+  `%s` = match number
+
+### [Mode]
+
+Allows to render lifebar element that should be unique for particular game mode. Supported parameters:
+* `modeName.pos`: x, y coordinates
+* `modeName.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `modeName.text`: followed by usual suffixes to control font, displayed string, and layout settings
+
+where `modeName` is a game mode prefix - currently supported prefixes are listed below.
+
+### [Ratio]
+
+Controls ratio mode icons rendering (visible only when ratio team mode is selected). Supported parameters:
+
+* `pX.pos`: x, y coordinates
+* `pX.levelY`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+
+where: `pX` is p1 or p2 and `levelY` refers to ratio level (level1, level2, level3, level4)
+
+### [Score]
+
+Controls score counter element rendering (used by default in modes like Arcade, Versus, Score Challenge). Supported parameters:
+
+* `pX.pos`: x, y coordinates
+* `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.text`: followed by usual suffixes to control font, displayed string, and layout settings
+  `pX.text.text` element that adjusts the displayed string, accepts following variables:
+  `%s` = score value
+
+where `pX` is p1 and/or p2, depending on which side should have their score value rendered.
+
+* `format.integer.pad`: integer left padding (leading zeros)
+* `format.integer.separator`: what symbol should be used as thousands separator (none by default)
+* `format.decimal.places`: to how many decimal places should the score be rounded to (0 means no decimal point will be shown at all, even if score is added with floating point)
+* `format.decimal.separator`: what symbol should be used to separate decimal points of the value
+
+### [Simul_3P Lifebar]
+
+Lifebar layout for simul team mode consisting of 3 players, replacing [Simul Lifebar], if present.
+
+### [Simul_4P Lifebar]
+
+Lifebar layout for simul team mode consisting of 4 players, replacing [Simul Lifebar], if present.
+
+### [Simul Powerbar]
+
+Powerbar layout for simul team mode, replacing [Powerbar], if present.
+
+### [Simul_3P Powerbar]
+
+Powerbar layout for simul team mode consisting of 3 players, replacing [Simul Powerbar], if present.
+
+### [Simul_4P Powerbar]
+
+Powerbar layout for simul team mode consisting of 4 players, replacing [Simul Powerbar], if present.
+
+### [Tag Face]
+
+Face layout for tag team mode, replacing [Face], if present.
+
+### [Tag Lifebar]
+
+Lifebar layout for tag team mode, replacing [Lifebar], if present.
+
+### [Tag_3P Lifebar]
+
+Lifebar layout for tag team mode consisting of 3 players, replacing [Tag Lifebar], if present.
+
+### [Tag_4P Lifebar]
+
+Lifebar layout for tag team mode consisting of 4 players, replacing [Tag Lifebar], if present.
+
+### [Tag Name]
+
+Name layout for tag team mode, replacing [Name], if present.
+
+### [Tag Powerbar]
+
+Powerbar layout for tag team mode, replacing [Powerbar], if present.
+
+### [Turns Powerbar]
+
+Powerbar layout for turns team mode, replacing [Powerbar], if present.
+
+### [Timer]
+
+Controls timer element rendering (used by default in modes like Time Attack and Time Challenge). Supported parameters:
+
+* `pos`: x, y coordinates
+* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `text`: followed by usual suffixes to control font, displayed string, and layout settings
+  `text.text` element that adjusts the displayed string, accepts following variables:
+   `%m` = minutes, `%s` = seconds, `%x` = milliseconds
+
+# Motif features
+
+## New parameters
+
+There are MANY new motif parameters, but these won't be documented until the engine stabilize feature-wise. Until then everything related to these parameter may change without notice.
+
+## Disabling elements, adjusting order
+
+All `itemname` elements that existed in mugen and are also enabled by default in ikemen, can be disabled by adding their respective parameter without value assignment in screenpack DEF file. Order in which menu items are displayed can be changed by adjusting itemname order in the screenpack.
+
+All new game and team modes added by Ikemen GO use empty itemname by default (which means they won't be rendered at all, unless motif creator add their respective itemnames into screenpack DEF file).
+
+## Grouping elements, submenus
+
+Ikemen GO uses flexible submenu grouping system for main menu and option items (backward compatible with mugen screenpacks). General syntax looks as follows:
+``` ini
+menu.itemname.optional_submenus.item = "displayed text"`
+```
+where:
+* `optional_submenus`: combination of 1 or more strings, separated by dots, where each of them refers to additional level of nested menus. For example *menu.itemname.menuextras = "EXTRAS"* means we're displaying EXTRAS option on the screen (in this case right on the main menu) that opens up additional submenu with items using *menuextras* as a prefix, e.g. *menu.itemname.menuextras.freebattle*
+
+* `item`: strings used to start modes, change settings and control menus. Below list contains all item names that are reserved by the engine.
+  
+  **Main Menu**
+  
+  * `arcade`: Arcade Mode
+  * `versus`: Versus Mode
+  * `teamarcade`: Team Arcade
+  * `teamversus`: Team Versus
+  * `teamcoop`: Team Cooperative
+  * `survival`: Survival
+  * `survivalcoop`: Survival Cooperative
+  * `storymode`: Story Mode (reserved, not implemented yet)
+  * `timeattack`: Time Attack
+  * `training`: Training Mode
+  * `watch`: Watch Mode
+  * `options`: Options
+  * `exit`: Exit the game
+  * `back`: Back to previous menu
+  * `freebattle`: Free Battle (Quick Match)
+  * `timechallenge`: Time Challenge (reserved, not implemented yet)
+  * `scorechallenge`: Score Challenge (reserved, not implemented yet)
+  * `vs100kumite`: VS 100 Kumite
+  * `bossrush`: Boss Rush
+  * `trials`: Trials Mode (reserved, not implemented yet)
+  * `records`: Overall score records (reserved, not implemented yet)
+  * `ranking`: Rankings/leaderboards data (reserved, not implemented yet)
+  * `replay`: Replay
+  * `randomtest`: Random AI Battles
+  * `tournament32`: Tournament Mode starting from round of 32 (reserved)
+  * `tournament16`: Tournament Mode starting from round of 16 (reserved)
+  * `tournament8`: Tournament Mode starting from quarterfinals (reserved)
+  * `joinadd`: New IP Address
+  * `serverhost`: Host Game
+  * `serverjoin`: Join Game (reserved submenu)
+  * `connect`: start items appended to serverjoin submenu (with 'ip_' prefix)
+  * `server`: special submenu, opened automatically by serverhost/serverjoin 
+  * `netplayversus`: Online Versus
+  * `netplayteamcoop`: Online Cooperative
+  * `netplaysurvivalcoop`: Online Survival
+  * `bonusgames`: Bonus Games (reserved submenu)
+  * `bonus`: start items appended to bonusgames submenu (with 'bonus_' prefix)
+
+  **Options**
+  
+  * `roundtime`: Time Limit
+  * `roundsnumsingle`: Rounds to Win Single
+  * `roundsnumteam`: Rounds to Win Simul/Tag
+  * `maxdrawgames`: Max Draw Games
+  * `difficulty`: Difficulty Level
+  * `credits`: Credits
+  * `quickcontinue`: Quick Continue
+  * `airamping`: AI Ramping
+  * `aipalette`: AI Palette
+  * `resolution`: Resolution (reserved submenu)
+  * `resolution.WxH`: Resolution is assigned based on values used in itemname suffix (e.g. 320x240)
+  * `resolution.customres`: Allows to set custom resolution by typing in values
+  * `fullscreen`: Fullscreen
+  * `msaa`: MSAA
+  * `shaders`: Shaders (reserved submenu, this list is populated automatically with shaders existing in *external/shaders* directory)
+  * `noshader`: Disables selected shader
+  * `mastervolume`: Master Volume
+  * `bgmvolume`: BGM Volume
+  * `sfxvolume`: SFX Volume
+  * `audioducking`: Audio Ducking
+  * `keyboard`: Key Config
+  * `gamepad`: Joystick Config
+  * `inputdefault`: resets Key/Joystick settings
+  * `lifemul`: Life
+  * `gamespeed`: Game Speed
+  * `autoguard`: Auto-Guard
+  * `team1vs2life`: 1P Vs Team Life
+  * `turnsrecoverybase`: Turns Recovery Base
+  * `turnsrecoverybonus`: Turns Recovery Bonus
+  * `simulloseko`: Simul Player KOed Lose
+  * `tagloseko`: Tag Partner KOed Lose
+  * `teamlifeshare`: Team Life Share
+  * `teampowershare`: Team Power Share
+  * `ratio1life, ratio2life, ratio3life, ratio4life`: Ratio life adjustment
+  * `ratio1attack, ratio2attack, ratio3attack, ratio4attack`: Ratio damage adjustment
+  * `attackpowermul`: Attack.LifeToPowerMul
+  * `gethitpowermul`: GetHit.LifeToPowerMul
+  * `superdefencemul`: Super.TargetDefenceMul
+  * `minturns`: Min Turns Chars
+  * `maxturns`: Max Turns Chars
+  * `minsimul`: Min Simul Chars
+  * `maxsimul`: Max Simul Chars
+  * `mintag`: Min Tag Chars
+  * `maxtag`: Max Tag Chars
+  * `debugkeys`: Debug Keys
+  * `quicklaunch`: Quick Launch
+  * `lifebarfontscale`: Lifebar Font Scale
+  * `helpermax`: HelperMax
+  * `projectilemax`: PlayerProjectileMax
+  * `explodmax`: ExplodMax
+  * `afterimagemax`: AfterImageMax
+  * `zoomactive`: Zoom Active
+  * `maxzoomout`: Default Max Zoom Out
+  * `maxzoomin`: Default Max Zoom In
+  * `zoomspeed`: Default Zoom Speed
+  * `portchange`: Port Change
+  * `default`: Default Values
+  * `empty`: empty line (additional space between options)
+  * `back`: Back to previous menu
+  * `savereturn`: Save and Return
+  * `return`: Return Without Saving
+
+You can mix and move items into different submenus (including nested ones) without any limitations. Order in which menu items will show up on the screen depends on their order in screenpack DEF file. Submenus should be declared before parameters referring to items grouped inside those menus. For Main Menu, if there is only 1 valid option in submenu (*back* item doesn't count) then that option will be triggered, skipping the submenu display. Itemnames added via external modules also work with this system.
+
+Refer to default system.def file distributed with engine for example how to use submenus in your screenpack.
+
+## select.def parameters and options
+
+Refer to default select.def file distributed with engine for details and guides regarding new character and stage parameters, as well as new modes options that can be set via select.def.
+
+# Misc. Info
+
+## About ZoomDelta on stage
+
+Two items of Zoomdelta are not read by MUGEN1.1, but here they are processed as Zoomdelta in the Y direction.
+If omitted, the same value as 1 item is entered and the same processing as MUGEN1.1 is performed.
+
+## About BGctrl SinY and SinX
+
+MUGEN1.1 has a bug that BGctrl's SinY and SinX ignore the looptime of BGCtrlDef.
+Therefore, in IKEMEN GO, the movement of SinY and SinX on the stage assuming MUGEN 1.1 may be strange.
+This can be dealt with by combining the BGCtrlDef looptime and the SinY or SinX Value 2 items (cycle).
+
+## About Explod XAngle and YAngle
+
+In MUGEN1.1, if this is used, the viewing angle works slightly, so the image is arbitrarily distorted depending on the position,
+but IKEMEN GO does not have this distortion because it is drawn in orthographic projection.
+At the moment, we can't confirm the character that makes the effect strange by eliminating this distortion,
+and I think that it is better to use this specification because I think it is easier for the producer to make it without distortion.
+
+## Common files
+
+Ikemen GO uses following common files, that works globally and are loaded from data directory:
+
+* `common1.cns`: common states (already existed in mugen, but in Ikemen GO, thanks to the negative states appending feature, can have global code assign that will be used by all characters that reference this file)
+
+* `common1.cns.zss`: the same functionality as common1.cns, but written in a ZSS language, unique to Ikemen GO (will be used by default if common1.cns is missing in data directory)
+
+* `common.snd`: common sounds (already existed in mugen, path is assigned via lifebar DEF file)
+
+* `common.cmd`: common commands (path is adjustable via config.json)
+
+* `common.air`: common animations using local sprites (path is adjustable via config.json)
+
+* `fightfx.sff` and `fightfx.air`: common animations using common sprites (already existed in mugen, but in Ikemen GO `f` animation prefix* also works with Statedef, path is assigned via lifebar DEF file)
+
+  \* Letter `f` in front of animation number informs engine to find the resource in the fight.fx file
+
+## Game Modes
+
+TODO: describe all the new game modes available by default with the engine.
+
+## New buttons
+
+Ikemen GO supports 2 more button assignments: `d` and `w`. By default they're declared in common.cmd file and are used by common tag  code (tag.zss) to switch tag team players.
+
+## Negative states
+
+In MUGEN each character has three special states, numbered -1, -2, and -3, constantly monitored without the character having to be in them. Once declared in one file they can't be assigned again in different file.
+
+State -1 generally contains state controllers that determine state transition rules based on user input (commands). State -2 contains other state controllers that need to be checked every tick. State -3 contains state controllers which are checked every tick unless the player is temporarily using another player's state data (for instance, when the player is being thrown). If the character is a "helper" character, i.e., spawned by the Helper state controller, that character will not have the special states -3 and -2. The helper character will not have the special state -1 either, unless it has keyctrl parameter enabled.
+
+Ikemen GO works similarly but doesn't restrict negative statedef assignment just to one file - if statedef declaration is found in multiple files, extra states will be appended on top of existing ones (this allows for example to use common1.cns file for global code that affects all characters that reference this file). Ikemen GO also offers additional -4 statedef that works like -1, but is not halted by Pause/SuperPause and can be used by helpers without any limitations.
+
+States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal states`
+
+## Netplay
+
+TODO: write guide how to play online.
+
+## Rank system
+
+TODO: write documentation once rank implementation in score.zss and lifebar.go is finalized.
+
+## Ratio Team mode
+
+New team mode option that works exactly the same as Ratio Battle team mode in Capcom VS SNK 2:
+
+>Ratio mode allows each team to select up to 3 characters and distribute 4 "ratio levels" amongst them, which affects character's life and damage (percentages adjustable in options). On Team selection screen, when Ratio mode is highlighted, you can hit Left or Right to switch between all the possible ratio configurations. Life regeneration between rounds uses values set for Turns and Survival modes (adjustable in options).  
+>  
+>Default values:  
+>Ratio 1: Health: -20% Damage: -18%  
+>Ratio 2: Health:  +0% Damage:  +0%  
+>Ratio 3: Health: +17% Damage: +17%  
+>Ratio 4: Health: +40% Damage: +30%  
+>  
+>Like in CVS2, arcade ratio mode works differently then standard arcade, supporting uneven team counts between fights. Refer to select.def distributed with the engine for more info.  
+
+*TeamMode* trigger recognizes this mode as "Turns". *RatioLevel* trigger can be used to return the character's ratio level (from 1 to 4, if the ratio level is set, otherwise it returns 0).
+
+To enable Ratio Mode option add following line to screenpack DEF file, under [Select Info]:
+`teammenu.itemname.ratio = Ratio` or other name that you want to display in team selection screen
+
+You will also need to assign icon elements for all possible ratio combinations to be displayed in the team selection screen (refer to default system.def file distributed with the engine for a reference)
+
+If you want to display ratio level during match you will have to update the lifebar (as explained in lifebar [Ratio] section documentation)
+
+## Reasons for not handling BoundHigh fluctuation processing by ZoomOut
+
+In MUGEN 1.1, BoundRight and BoundLeft fluctuate depending on the value of ZoomOut, so IkemenGO also has a corresponding process.
+
+Similarly, the BoundHigh also changes depending on the ZoomOut value. However, in the case of the BoundHigh, the correction process is not performed because the value to be corrected is not constant depending on the stage. The reason why this value to be corrected is not constant is because the ZoomDelta of the background layer that determines the BoundHigh of the stage differs depending on the stage.
+
+In BoundRight and BoundLeft, there is almost always a background layer with a reference ZoomDelta of 1,
+so the value that shifts due to the ZoomOut is constant regardless of the stage. On the other hand, BoundHigh has a ZoomDelta of the layer corresponding to the upper limit of the background that determines it 0.2 if it does not scroll so much, or 1 in the case of a single picture stage.
+
+In this case, the correction value is smaller in the stage where the ZoomDelta is 0.2 than in the stage where the ZoomDelta is 1. And just read def to determine which layer determines the BoundHigh (ZoomDelta is not necessarily the smallest layer). Therefore, the BoundHigh gap cannot be corrected automatically.
+This is not a problem in MUGEN 1.1 because there is a bug that will not reach the stage display limit unless zoomed out maximum. And since BoundHigh may be set according to this, the value to be corrected by the stage is not constant.
+
+There are also a number of producers who ignore the 1.1 zoom-out bug and set BoundHigh.
+In this case, no correction is performed as intended by the author.
+
+## Tag Team mode
+
+New team mode option meant to be used with CNS/ZSS code that implements Tag system. By default the engine is distributed with tag.zss file, which contains global code that works for all characters without patching (character may ignore this file or use custom tag system by assigning stTag parameter).
+
+*TeamMode* trigger recognizes this team mode as "Tag". There are 2 sctrls that are useful in tag mode: *TagIn*, *TagOut*. Unlike Simul mode, AI of the characters controlled by the player side is disabled.
+
+To enable Tag Mode option add following line to screenpack DEF file, under [Select Info]:
+`teammenu.itemname.tag = Tag` ;or other name that you want to display in team selection screen
+
+## Save files
+
+Configuration, game stats and replays are stored in save directory.
+
+## Scoring system
+
+Ikemen GO has in-engine support for scores that is flexible enough to allow creating both Capcom vs SNK 2 style GP System (float values, same move affecting both attacker's and opponent's score) as well as traditional Street Fighter style scores. Values can be assigned directly in HitDef sctrl, scores are remembered between matches, lifebar def file has now [Score] section, where you can adjust how it will be rendered in-game.
+
+By default the engine is also distributed with score.zss file, which contains global code that works for all characters without patching, implementing default score rewards (HitDef score assignment prevents default score reward for damage dealt, character may also ignore this file or use custom default score system instead by assigning stScore parameter).
+
+The default score reward system is easy to edit (score.zss has self-explanatory code, thanks to the extensive use of dedicated triggers and named maps), follows score rewards known from classic Capcom fighting games (designed after Street Fighter Alpha 3, tracks everything that game gave score rewards for, using roughly the same values), and is tied to damage in order to give comparable results to all mugen characters.
+
+## ZSS file format
+
+ZSS (Zantei State Script), added in IKEMEN GO, is a state description format that can be used instead of CNS. The basic structure is the same as CNS, but the syntax is significantly different.
+
+Almost all CNS descriptions can be replaced with ZSS, and local variables and functions can be used as features that are not available in CNS. ZSS could be useful for the people who:
+* Feel that the CNS format is redundant.
+* Want to compress or reuse code.
+* Don't like to describe complicated processes many times.
+* Have programming experience.
+
+For a reference check out default score.zss, tag.zss (containing beginners friendly code), and common1.cns.zss distributed with the engine, located in data directory.
+
+Full ZSS documentation is available here: https://github.com/Windblade-GR01/Ikemen_GO/wiki/ZSS
