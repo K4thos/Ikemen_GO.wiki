@@ -1,6 +1,6 @@
 IKEMEN Go is a remake of the IKEMEN (open source fighting games engine that supports M.U.G.E.N resources) in Google’s Programming Language “Go”.
 
-Features documentation:
+Features documentation
 - [New state controllers](#new-state-controllers)
   * [LoadFile](#loadfile)
   * [MapAdd](#mapadd)
@@ -73,8 +73,8 @@ Features documentation:
 - [Changes to triggers](#changes-to-triggers)
   * [AiLevelF](#ailevelf)
   * [GetHitVar(score)](#gethitvar-score)
-  * [TeamMode = Tag](#teammode--tag)
-  * [Win *(more win types support)*](#win--more-win-types-support)
+  * [TeamMode = Tag](#teammode-tag)
+  * [Win *(more win types support)*](#win-more-win-types-support)
 - [Character DEF features](#character-def-features)
   * [[Files]](#files)
     + [stScore](#stscore)
@@ -103,7 +103,7 @@ Features documentation:
       - [Final round element](#final-round-element)
       - [Powerbar sound assignment for each player](#powerbar-sound-assignment-for-each-player)
       - [Win type events](#win-type-events)
-    + [[Lifebar] *(all variants, including new ones for tag and larger teams)*](#lifebar--all-variants-including-new-ones-for-tag-and-larger-teams)
+    + [[Lifebar] *(all variants, including new ones for tag and larger teams)*](#lifebar-all-variants-including-new-ones-for-tag-and-larger-teams)
       - [Lifebar changing colour depending on health](#lifebar-changing-colour-depending-on-health)
     + [[Simul Face]](#simul-face)
       - [Up to 8 faces for simul mode](#up-to-8-faces-for-simul-mode)
