@@ -18,7 +18,7 @@
 - [Changes to state controllers](#changes-to-state-controllers)
   * [All sctrls](#all-sctrls)
     + [RedirectID](#redirectid)
-  * [AppendToClipboard, DisplayToClipboard](#appendtoclipboard%2C_-displaytoclipboard)
+  * [AppendToClipboard, DisplayToClipboard](#appendtoclipboard-displaytoclipboard)
   * [AssertSpecial parameters](#assertspecial-parameters)
     + [RoundNotSkip](#roundnotskip)
   * [Helper parameters](#helper-parameters)
