@@ -2,7 +2,7 @@ IKEMEN Go is a remake of the IKEMEN (open source fighting games engine that supp
 
 Features documentation:
 
-- [New state controllers](#new-state-controllers)
+- [New state controllers](https://github.com/K4thos/Ikemen_GO/wiki/New-state-controllers)
   * [LoadFile](#loadfile)
   * [MapAdd](#mapadd)
   * [MapSet](#mapset)
