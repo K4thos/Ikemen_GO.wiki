@@ -73,7 +73,7 @@ Features documentation
 - [Changes to triggers](#changes-to-triggers)
   * [AiLevelF](#ailevelf)
   * [GetHitVar(score)](#gethitvar-score)
-  * [TeamMode = Tag](#teammode-tag)
+  * [TeamMode = Tag](#teammode--tag)
   * [Win *(more win types support)*](#win-more-win-types-support)
 - [Character DEF features](#character-def-features)
   * [[Files]](#files)
@@ -97,7 +97,7 @@ Features documentation
 - [Lifebar features](#lifebar-features)
   * [Changes to existing sections](#changes-to-existing-sections)
     + [[Combo]](#combo)
-      - [Damage/percentage value](#damage\/percentage-value)
+      - [Damage and percentage value](#damage-and-percentage-value)
     + [[Round]](#round)
       - [Default sound for round start](#default-sound-for-round-start)
       - [Final round element](#final-round-element)
@@ -1193,7 +1193,7 @@ Optional adjustments:
 
 ### [Combo]
 
-#### Damage/percentage value
+#### Damage and percentage value
 
 `teamX.text.text` can display following data:
 * `%i`: combo count (already existed in mugen)
