@@ -365,9 +365,9 @@ ignorehitpause = 0 ;optional
 
 Standby State Level 1:
 * Disable visibility.
-* CTRL always return 0.
-* It disable collision check on the main char. (Helpers and projectile still work)
-* The char could not be detected by EnemyNear.
+* Ctrl trigger always return 0.
+* It disables collision check on the main char. (Helpers and projectile still work)
+* The char can't be detected by EnemyNear.
 * The enemies do not turn to face the char.
 
 Standby State Level 2: (only usable by debug commands)
