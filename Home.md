@@ -330,11 +330,11 @@ value = 100
 
 When you call TagIn it removes the Standby State assigned by TagOut sctrl and changes the current statedef to stateno.
 >Required parameters:  
->stateno = *state* (int)  
->Determines the state number of the player.  
+>stateno = *state_no* (int)  
+>state_no is the number of the state to change to.  
 >  
->partnerstateno = *partner_state* (int)  
->Determines the state number of the player's partner.  
+>partnerstateno = *state_no* (int)  
+>state_no is the number of the state to change the partner to.  
 
 ```ini
 [State Test]
