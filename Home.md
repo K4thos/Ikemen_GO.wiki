@@ -332,7 +332,7 @@ value = 100
 
 ## TagIn
 
-When you call TagIn it removes the Standby State assigned by TagOut sctrl and optionally changes the current statedef of player and partner to stateno.
+When you call TagIn it removes the Standby State assigned by TagOut sctrl and optionally changes the current statedef of player and player's partner.
 
 >Required parameters:  
 >none  
