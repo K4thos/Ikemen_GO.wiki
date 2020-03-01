@@ -1068,12 +1068,12 @@ Hint: New constant variables can be used to make your code easier to read by rep
 type = ChangeAnim
 trigger1 = Anim != Const(AnimTaunt)
 value = Const(AnimTaunt)
-  #where *AnimTaunt* returns 195 - constant set via common.const
+  ;where AnimTaunt returns 195 - constant set via common.const
 ```
 
 ```ini
 trigger1 = Ishelper(Const(MyNamedHelper))
-  #where *MyNamedHelper* returns whatever value you set under [Constants] section
+  ;where MyNamedHelper returns whatever value you set under [Constants] section
 ```
 
 ## GetHitVar(score)
