@@ -332,8 +332,12 @@ value = 100
 
 ## TagIn
 
-When you call TagIn it removes the Standby State assigned by TagOut sctrl and changes the current statedef to stateno.
+When you call TagIn it removes the Standby State assigned by TagOut sctrl and optionally changes the current statedef of player and partner to stateno.
+
 >Required parameters:  
+>none  
+>  
+Optional parameters:  
 >stateno = *state_no* (int)  
 >state_no is the number of the state to change to.  
 >  
@@ -344,8 +348,8 @@ When you call TagIn it removes the Standby State assigned by TagOut sctrl and ch
 [State Test]
 type = TagIn
 trigger1 = AnimTime = 0
-stateno = 0
-partnerstateno = 0
+stateno = 0 ;optional
+partnerstateno = 0 ;optional
 redirectid = 2 ;optional
 ignorehitpause = 0 ;optional
 ```
@@ -1104,7 +1108,7 @@ Win sctrl can be now suffixed also with "Normal", "Special", "Hyper", "Cheese", 
 
 ### [Constants]
 
-Ikemen GO allows to set unlimited amount of new constant variables that are detectable by `Const` trigger. They can be declared in CNS file, under optional [Constants] section. Character's constant variables overwrite default constant variables assigned via `data/common.const` file. Constant variable names should not have spaces.
+Ikemen GO allows to set unlimited amount of new constant variables that are detectable by `Const` trigger. They can be declared in CNS file, under optional [Constants] section. Character's constant variables overwrite default constant variables assigned via `data/common.const` file. Constant variable names should not have spaces and brackets.
 
 ```ini
 [Constants]
