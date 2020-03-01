@@ -72,10 +72,12 @@ Features documentation
   * [TimeTotal](#timetotal)
 - [Changes to triggers](#changes-to-triggers)
   * [AiLevelF](#ailevelf)
+  * [Const(constants)](#const-constants)
   * [GetHitVar(score)](#gethitvar-score)
-  * [TeamMode = Tag](#teammode--tag)
+  * [TeamMode = Tag](#teammode-tag)
   * [Win *(more win types support)*](#win-more-win-types-support)
-- [Character DEF features](#character-def-features)
+- [Character features](#character-def-features)
+  * [[Constants]](#constants)
   * [[Files]](#files)
     + [stScore](#stscore)
     + [stTag](#sttag)
@@ -1054,6 +1056,24 @@ In Ikemen GO the AI level can be a float value.
 
 ``AiLevelF`` returns the full float32 number.
 
+## Const(constants)
+
+Returns the value of one of the player's constants. Additional player constant variables can be set under character's CNS [Constants] section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters. Add constants to your characters rather than this common file, unless you're working on a full game.
+
+Hint: New constant variables can be used to make your code easier to read by replacing confusing numbers (like helper ID, selfstates etc.) with Const trigger.
+
+```ini
+type = ChangeAnim
+trigger1 = Anim != Const(AnimTaunt)
+value = Const(AnimTaunt)
+  #where AnimTaunt returns 195 - constant set via common.const
+```
+
+```ini
+trigger1 = Ishelper(Const(MyAwesomeHelper))
+  #where MyAwesomeHelper returns whatever value you set under [Constants] section
+```
+
 ## GetHitVar(score)
 
 Returns the value of the HitDef score that opponent receives for this hit.
@@ -1076,29 +1096,45 @@ trigger1 = TeamMode = Tag
 
 Win sctrl can be now suffixed also with "Normal", "Special", "Hyper", "Cheese", "Throw", "Suicide", or "Teammate" to return true only when the round has been won by a normal / special / hyper attack, while blocking, by normal throw, by committing suicide (e.g. F1/ctrl+F1), or by being defeated by your own team partner, respectively.
 
-# Character DEF features
+# Character features
 
-## [Files]
+## Character CNS file
 
-### stScore
+Ikemen GO allows to set unlimited amount of new constant variables that are detectable by `Const` trigger. They can be declared in CNS file, under optional [Constants] section. Character's constant variables overwrite default constant variables assigned via `data/common.const` file. Constant variable names should not have spaces.
+
+```ini
+[Constants]
+AnimStanding = 0
+AnimStandTurning = 5
+AnimCrouchTurning = 6
+AnimStandToCrouch = 10
+AnimCrouching = 11
+AnimCrouchToStand = 12
+```
+
+## Character DEF file
+
+### [Files]
+
+#### stScore
 
 Optional states file (CNS/ZSS) to override global score system (by default the parameter points to CommonScore path specified in config.json)
 
-### stTag
+#### stTag
 
 Optional states file (CNS/ZSS) to override global tag team mode system (by default the parameter points to CommonTag path specified in config.json)
 
-## [Info]
+### [Info]
 
-### LifebarName
+#### LifebarName
 
 Name of character to display on lifebar (DisplayName is used by default, if LifebarName is not specified)
 
-### PortraitScale
+#### PortraitScale
 
 Specify the display magnification of the portrait to be written to Info (Localcoord-compliant display magnification is overwritten)
 
-## [Map]
+### [Map]
 
 So-called associative array. A character string and an integer value can be linked and set for each character. In addition to being used as a variable, you can refer to the opponent, so you can set an attribute name and use it as a tag, or use it as a flag for a specific technique. Note that spaces cannot be used in map names.
 
@@ -1124,7 +1160,7 @@ Set an integer value with = to the name of the key map (string). If you have thi
 * Uses Ansatsuken
 * It can be recognized from the other party that it is a character
 
-The map can be recognized by a `map` trigger and its value can be modified or set by `mapset` state controller.
+The map can be recognized by a `Map` trigger and its value can be modified or set by `MapSet` and `MapAdd` state controllers.
 
 # Stage features
 
@@ -1557,6 +1593,8 @@ Ikemen GO uses following common files, that works globally and are loaded from d
 * `common1.cns`: common states (already existed in mugen, but in Ikemen GO, thanks to the negative states appending feature, can have global code assign that will be used by all characters that reference this file)
 
 * `common1.cns.zss`: the same functionality as common1.cns, but written in a ZSS language, unique to Ikemen GO (will be used by default if common1.cns is missing in data directory)
+
+* `common.const`: common constant variable declaration (constant variables assigned via character's CNS file have priority over values assigned in this file)
 
 * `common.snd`: common sounds (already existed in mugen, path is assigned via lifebar DEF file)
 
