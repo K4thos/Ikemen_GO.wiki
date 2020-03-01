@@ -1108,11 +1108,6 @@ Ikemen GO allows to set unlimited amount of new constant variables that are dete
 
 ```ini
 [Constants]
-AnimStanding = 0
-AnimStandTurning = 5
-AnimCrouchTurning = 6
-AnimStandToCrouch = 10
-AnimCrouching = 11
 AnimCrouchToStand = 12
 ```
 
