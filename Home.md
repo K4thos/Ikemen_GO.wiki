@@ -72,19 +72,21 @@ Features documentation
   * [TimeTotal](#timetotal)
 - [Changes to triggers](#changes-to-triggers)
   * [AiLevelF](#ailevelf)
-  * [Const(constants)](#const-constants)
-  * [GetHitVar(score)](#gethitvar-score)
+  * [Const(constants)](#constconstants)
+  * [GetHitVar(score)](#gethitvarscore)
   * [TeamMode = Tag](#teammode-tag)
   * [Win *(more win types support)*](#win-more-win-types-support)
-- [Character features](#character-def-features)
-  * [[Constants]](#constants)
-  * [[Files]](#files)
-    + [stScore](#stscore)
-    + [stTag](#sttag)
-  * [[Info]](#info)
-    + [LifebarName](#lifebarname)
-    + [PortraitScale](#portraitscale)
-  * [[Map]](#map)
+- [Character features](#character-features)
+  * [Character CNS](#character-cns)
+    + [[Constants]](#constants)
+  * [Character DEF](#character-def)
+    + [[Files]](#files)
+      - [stScore](#stscore)
+      - [stTag](#sttag)
+    + [[Info]](#info)
+      - [LifebarName](#lifebarname)
+      - [PortraitScale](#portraitscale)
+    + [[Map]](#map)
 - [Stage features](#stage-features)
   * [Background definition](#background-definition)
     + [AutoResizeParallax](#autoresizeparallax)
@@ -1058,7 +1060,7 @@ In Ikemen GO the AI level can be a float value.
 
 ## Const(constants)
 
-Returns the value of one of the player's constants. Additional player constant variables can be set under character's CNS [Constants] section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters. Add constants to your characters rather than this common file, unless you're working on a full game.
+Returns the value of one of the player's constants. Additional constant variables can be set under character's CNS [Constants] section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters (add constants to your characters rather than this common file, unless you're working on a full game)
 
 Hint: New constant variables can be used to make your code easier to read by replacing confusing numbers (like helper ID, selfstates etc.) with Const trigger.
 
@@ -1066,12 +1068,12 @@ Hint: New constant variables can be used to make your code easier to read by rep
 type = ChangeAnim
 trigger1 = Anim != Const(AnimTaunt)
 value = Const(AnimTaunt)
-  #where AnimTaunt returns 195 - constant set via common.const
+  #where *AnimTaunt* returns 195 - constant set via common.const
 ```
 
 ```ini
-trigger1 = Ishelper(Const(MyAwesomeHelper))
-  #where MyAwesomeHelper returns whatever value you set under [Constants] section
+trigger1 = Ishelper(Const(MyNamedHelper))
+  #where *MyNamedHelper* returns whatever value you set under [Constants] section
 ```
 
 ## GetHitVar(score)
@@ -1098,7 +1100,9 @@ Win sctrl can be now suffixed also with "Normal", "Special", "Hyper", "Cheese", 
 
 # Character features
 
-## Character CNS file
+## Character CNS
+
+### [Constants]
 
 Ikemen GO allows to set unlimited amount of new constant variables that are detectable by `Const` trigger. They can be declared in CNS file, under optional [Constants] section. Character's constant variables overwrite default constant variables assigned via `data/common.const` file. Constant variable names should not have spaces.
 
@@ -1112,7 +1116,7 @@ AnimCrouching = 11
 AnimCrouchToStand = 12
 ```
 
-## Character DEF file
+## Character DEF
 
 ### [Files]
 
