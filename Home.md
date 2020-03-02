@@ -1667,9 +1667,9 @@ In this case, no correction is performed as intended by the author.
 
 ## Tag Team mode
 
-New team mode option meant to be used with CNS/ZSS code that implements Tag system. By default the engine is distributed with tag.zss file, which contains global code that works for all characters without patching (character may ignore this file or use custom tag system by assigning stTag parameter).
+New team mode option meant to be used with CNS/ZSS code that implements Tag system. By default the engine is distributed with tag.zss file, which contains global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's CNS. It's also possible to completely replace the default system with local one by assigning stTag parameter.
 
-*TeamMode* trigger recognizes this team mode as "Tag". There are 2 sctrls that are useful in tag mode: *TagIn*, *TagOut*. Unlike Simul mode, AI of the characters controlled by the player side is disabled.
+*TeamMode* trigger recognizes this team mode as "Tag". Unlike Simul mode, AI of the characters controlled by the player side is disabled.
 
 To enable Tag Mode option add following line to screenpack DEF file, under [Select Info]:
 `teammenu.itemname.tag = Tag` ;or other name that you want to display in team selection screen
