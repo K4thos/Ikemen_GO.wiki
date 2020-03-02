@@ -1517,13 +1517,13 @@ where:
   * `lifemul`: Life
   * `gamespeed`: Game Speed
   * `autoguard`: Auto-Guard
-  * `team1vs2life`: 1P Vs Team Life
-  * `turnsrecoverybase`: Turns Recovery Base
-  * `turnsrecoverybonus`: Turns Recovery Bonus
-  * `simulloseko`: Simul Player KOed Lose
-  * `tagloseko`: Tag Partner KOed Lose
+  * `singlevsteamlife`: Single VS Team Life
   * `teamlifeadjustment`: Team Life Adjustment
   * `teampowershare`: Team Power Share
+  * `simulloseko`: Simul Player KOed Lose
+  * `tagloseko`: Tag Partner KOed Lose
+  * `turnsrecoverybase`: Turns Recovery Base
+  * `turnsrecoverybonus`: Turns Recovery Bonus
   * `ratio1life, ratio2life, ratio3life, ratio4life`: Ratio life adjustment
   * `ratio1attack, ratio2attack, ratio3attack, ratio4attack`: Ratio damage adjustment
   * `attackpowermul`: Attack.LifeToPowerMul
