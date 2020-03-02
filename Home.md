@@ -1066,7 +1066,7 @@ In Ikemen GO the AI level can be a float value.
 
 Returns the value of one of the player's constants. Additional constant variables can be set under character's CNS [Constants] section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters.
 
-Hint: New constant variables can be used to make your code easier to read by replacing confusing numbers (like helper ID, state numbers etc.) with Const trigger.
+Hint: New constant variables can be used to make your code easier to read by replacing confusing numbers (like helper ID, states etc.) with Const trigger.
 
 ```ini
 trigger1 = Ishelper(Const(MyNamedHelper))
@@ -1522,7 +1522,7 @@ where:
   * `turnsrecoverybonus`: Turns Recovery Bonus
   * `simulloseko`: Simul Player KOed Lose
   * `tagloseko`: Tag Partner KOed Lose
-  * `teamlifeshare`: Team Life Share
+  * `teamlifeadjustment`: Team Life Adjustment
   * `teampowershare`: Team Power Share
   * `ratio1life, ratio2life, ratio3life, ratio4life`: Ratio life adjustment
   * `ratio1attack, ratio2attack, ratio3attack, ratio4attack`: Ratio damage adjustment
