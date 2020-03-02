@@ -1064,20 +1064,12 @@ In Ikemen GO the AI level can be a float value.
 
 ## Const(constants)
 
-Returns the value of one of the player's constants. Additional constant variables can be set under character's CNS [Constants] section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters (add constants to your characters rather than this common file, unless you're working on a full game)
+Returns the value of one of the player's constants. Additional constant variables can be set under character's CNS [Constants] section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters.
 
-Hint: New constant variables can be used to make your code easier to read by replacing confusing numbers (like helper ID, selfstates etc.) with Const trigger.
-
-```ini
-type = ChangeAnim
-trigger1 = Anim != Const(AnimTaunt)
-value = Const(AnimTaunt)
-  ;where AnimTaunt returns 195 - constant set via common.const
-```
+Hint: New constant variables can be used to make your code easier to read by replacing confusing numbers (like helper ID, state numbers etc.) with Const trigger.
 
 ```ini
 trigger1 = Ishelper(Const(MyNamedHelper))
-  ;where MyNamedHelper returns whatever value you set under [Constants] section
 ```
 
 ## GetHitVar(score)
