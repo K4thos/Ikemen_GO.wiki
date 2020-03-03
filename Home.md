@@ -728,6 +728,23 @@ Takes two arguments, and returns the highest-valued number.
 trigger1 = Max(var(3), 10)
 ```
 
+## MemberNo
+
+Returns character's team member position. Team leader is 0, partners recieve succesive numbers.
+
+>Format:  
+>MemberNo  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = MemberNo = 0
+```
+
 ## Min (math)
 
 Takes two arguments, and returns the lowest-valued number.
@@ -999,6 +1016,23 @@ Returns the distance to the stage edge in front of you.
 
 ```ini
 trigger1 = StageFrontEdge < 100
+```
+
+## Standby
+
+Returns 1 if character is under standby effect (assigned by TagOut sctrl).
+
+>Format:  
+>Standby  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !Standby
 ```
 
 ## TimeLeft
