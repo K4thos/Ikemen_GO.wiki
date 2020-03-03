@@ -70,6 +70,7 @@ Features documentation
   * [StageBackEdge](#stagebackedge)
   * [StageFrontEdge](#stagefrontedge)
   * [Standby](#standby)
+  * [TeamLeader](#teamleader)
   * [TimeLeft](#timeleft)
   * [TimeRound](#timeround)
   * [TimeTotal](#timetotal)
@@ -1055,12 +1056,12 @@ Returns 1 if character is under standby effect (assigned by TagOut sctrl).
 trigger1 = !Standby
 ```
 
-## TeamLeaderNo
+## TeamLeader
 
 Returns player number of the character that is considered to be a team leader. In Simul mode it will be alive team member with the lowest player number. For Tag mode team leader is the first team member found without standby flag (assigned by TagOut state controller). For Turns and Ratio modes team leader is the currently fighting player number.
 
 >Format:  
->TeamLeaderNo  
+>TeamLeader  
 >  
 >Arguments:  
 >none  
