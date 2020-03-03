@@ -57,6 +57,7 @@ Features documentation
   * [NetworkPlayer](#networkplayer)
   * [P5Name, P6Name, P7Name, P8Name](#p5name-p6name-p7name-p8name)
   * [PauseTime](#pausetime)
+  * [PlayerNo](#playerno)
   * [RatioLevel](#ratiolevel)
   * [ReceivedHits](#receivedhits)
   * [ReceivedDamage](#receiveddamage)
@@ -827,6 +828,23 @@ trigger1 = PauseTime = 0
   ;triggers when the player's movement is not paused by Pause/SuperPause sctrls.
 ```
 
+## PlayerNo
+
+Returns character's player number. Player 1 side uses odd numbers (1, 3, 5 (...)), player 2 side even numbers.
+
+>Format:  
+>PlayerNo  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = PlayerNo < 3
+```
+
 ## RatioLevel
 
 Returns the character's ratio level: from 1 to 4, if the level is set, otherwise it returns 0.
@@ -1036,6 +1054,24 @@ Returns 1 if character is under standby effect (assigned by TagOut sctrl).
 ```ini
 trigger1 = !Standby
 ```
+
+## TeamLeaderNo
+
+Returns player number of the character that is considered to be a team leader. In Simul mode it will be alive team member with the lowest player number. For Tag mode team leader is the first team member found without standby flag (assigned by TagOut state controller). For Turns and Ratio modes team leader is the currently fighting player number.
+
+>Format:  
+>TeamLeaderNo  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = TeamLeaderNo = PlayerNo
+```
+
 
 ## TimeLeft
 
