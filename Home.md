@@ -18,6 +18,8 @@ Features documentation
   * [TagIn](#tagin)
   * [TagOut](#tagout)
   * [TargetScoreAdd](#targetscoreadd)
+  * [TeamMapAdd](#teammapadd)
+  * [TeamMapSet](#teammapset)
 - [Changes to state controllers](#changes-to-state-controllers)
   * [All sctrls](#all-sctrls)
     + [RedirectID](#redirectid)
@@ -181,7 +183,7 @@ path = "kfm.gob"
 
 ## MapAdd
 
-Adds to one of the player's working maps.
+Adds value to player's map.
 
 >Required parameters:  
 >value = *expr* (int)  
@@ -189,7 +191,7 @@ Adds to one of the player's working maps.
 
 ## MapSet
 
-Sets one of the player's working maps. This state controller can be used to change a number that has already been set via character's DEF file or to set a new map.
+Sets value to player's map. This state controller can be used to change a number that has already been set via character's DEF file or to set a new map.
 
 >Required parameters:  
 >value = *expr* (int)  
@@ -224,7 +226,7 @@ reload = 1, 1
 
 ## ParentMapAdd
 
-If the player is a helper, adds to one of the parent's working maps. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
+If the player is a helper, adds value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
 
 >Required parameters:  
 >value = *expr* (int)  
@@ -232,7 +234,7 @@ If the player is a helper, adds to one of the parent's working maps. If the play
 
 ## ParentMapSet
 
-If the player is a helper, sets one of the parent's working maps. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
+If the player is a helper, sets value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
 
 >Required parameters:  
 >value = *expr* (int)  
@@ -269,7 +271,7 @@ params = var(17):=1,var(17)/.230
 
 ## RootMapAdd
 
-If the player is a helper, adds to one of the root's working maps. If the player is not a helper, this controller does nothing. Root refers to the main player.
+If the player is a helper, adds value to root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
 >Required parameters:  
 >value = *expr* (int)  
@@ -277,7 +279,7 @@ If the player is a helper, adds to one of the root's working maps. If the player
 
 ## RootMapSet
 
-If the player is a helper, sets one of the root's working maps. If the player is not a helper, this controller does nothing. Root refers to the main player.
+If the player is a helper, sets value root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
 >Required parameters:  
 >value = *expr* (int)  
@@ -398,6 +400,21 @@ Adds the specified amount of points to targets' current score counter.
 >Optional parameters:  
 >ID = *target_id* (int)  
 >Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+
+## TeamMapAdd
+
+Adds value to all team members maps.
+
+>Required parameters:  
+>value = *expr* (int)  
+>*expr* is the value to add to the map.  
+
+## TeamMapSet
+Sets value to all team members maps.
+
+>Required parameters:  
+>value = *expr* (int)  
+>*expr* is the value to assign to the map.  
 
 # Changes to state controllers
 
