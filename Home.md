@@ -1058,7 +1058,7 @@ trigger1 = !Standby
 
 ## TeamLeaderNo
 
-Returns player number of the character that is considered to be a team leader. In Simul mode it will be alive team member with the lowest player number. For Tag mode, in the first round, leader is the first member without TagOut standby flag. In following rounds, tag winner keeps the leader status, until member is defeated or switched. For Turns and Ratio modes, team leader is the currently fighting player number.
+Returns player number of the character that is considered to be a team leader. In Simul and Co-op modes it will be alive team member with the lowest player number. For Tag mode, in the first round, leader is the first member without TagOut standby flag. In following rounds, tag winner keeps the leader status, until member is defeated or switched. For Single, Turns and Ratio modes, team leader is the currently fighting player number.
 
 >Format:  
 >TeamLeaderNo  
