@@ -50,7 +50,6 @@ Features documentation
   * [FirstAttack](#firstattack)
   * [GameMode](#gamemode)
   * [GetPlayerID](#getplayerid)
-  * [HelperCtrl](#helperctrl)
   * [MajorVersion](#majorversion)
   * [Map](#map)
   * [Max (math)](#max-math)
@@ -673,23 +672,6 @@ Returns ID of the player with specified number. Returns 0 if the player doesn't 
 
 ```ini
 trigger1 = PlayerID(GetPlayerID(2)), MoveType=A
-```
-
-## HelperCtrl
-
-Returns 1 if helper has `keyctrl` flag set. Otherwise it returns 0.
-
->Format:  
->HelperCtrl  
->  
->Arguments:  
->none  
->  
->Return type:  
->boolean int (1 or 0)  
-
-```ini
-trigger1 = !HelperCtrl
 ```
 
 ## MajorVersion
