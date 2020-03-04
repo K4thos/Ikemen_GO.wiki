@@ -339,12 +339,10 @@ value = 100
 When you call TagIn it removes the Standby State assigned by TagOut sctrl and optionally changes the current statedef of player and player's partner.
 
 >Required parameters:  
->none  
->  
->Optional parameters:  
 >stateno = *state_no* (int)  
 >state_no is the number of the state to change to.  
 >  
+>Optional parameters:  
 >partnerstateno = *state_no* (int)  
 >state_no is the number of the state to change the partner to.  
 
@@ -352,7 +350,7 @@ When you call TagIn it removes the Standby State assigned by TagOut sctrl and op
 [State Test]
 type = TagIn
 trigger1 = AnimTime = 0
-stateno = 0 ;optional
+stateno = 0
 partnerstateno = 0 ;optional
 redirectid = 2 ;optional
 ignorehitpause = 0 ;optional
