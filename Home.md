@@ -45,8 +45,7 @@ Features documentation
   * [ComboCount](#combocount)
   * [ConsecutiveWins](#consecutivewins)
   * [CounterCount](#countercount)
-  * [DamageLocal](#damagelocal)
-  * [DamageMain](#damagemain)
+  * [DamageCount](#damagecount)
   * [FirstAttack](#firstattack)
   * [GameMode](#gamemode)
   * [GetPlayerID](#getplayerid)
@@ -577,12 +576,12 @@ Returns the total number of Counter Hits achieved by this character in the curre
 trigger1 = CounterCount != 0
 ```
 
-## DamageLocal
+## DamageCount
 
-Returns the total amount of unblocked damage dealt by this character in the current round. Returned value is local to character that dealt it (including helpers).
+Returns the total amount of unblocked damage dealt by this character in the current round.
 
 >Format:  
->DamageLocal  
+>DamageCount  
 >  
 >Arguments:  
 >none  
@@ -591,24 +590,7 @@ Returns the total amount of unblocked damage dealt by this character in the curr
 >int  
 
 ```ini
-trigger1 = DamageLocal > 500
-```
-
-## DamageMain
-
-Returns the total amount of unblocked damage dealt by main character in the current round. Helpers increase value of the root (main) character.
-
->Format:  
->DamageMain  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = DamageMain > 500
+trigger1 = DamageCount > 500
 ```
 
 ## FirstAttack
