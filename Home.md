@@ -727,7 +727,7 @@ trigger1 = Max(var(3), 10)
 
 ## MemberNo
 
-Returns character's team member position. Team leader is 0, partners recieve succesive numbers.
+Returns character's team member position. Team leader is 1, partners recieve succesive numbers.
 
 >Format:  
 >MemberNo  
