@@ -373,15 +373,15 @@ redirectid = 2 ;optional
 ignorehitpause = 0 ;optional
 ```
 
-The characters in standBy = 1:
-* The camera ignores them regardless if ScreenBound is active or not.
+Characters with Standby flag = 1:
+* Are ignored by camera, regardless if ScreenBound is active or not.
 * Are always invisible.
 * Do not create a shadow.
 * Hitboxes does not work for them.
 * Pushboxes are also disabled. 
-* Also they can not count for EnemyNear or Target.
+* They cannot count for EnemyNear or Target.
 
-standby = 2 (Only accessible via debug commands) disables the character completely. They are perma-paused with all the restriction above and freezes animation. (The equivalent of disabling a character in MUGEN via debug keys)
+Standby = 2 (only accessible via debug commands) disables the character completely. They are perma-paused with all the restriction above and frozen animation. (The equivalent of disabling a character in MUGEN via debug keys)
 
 ## TargetScoreAdd
 
