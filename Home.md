@@ -360,7 +360,7 @@ There are traces of TagIn and TagOut sctrls in mugen executable but they were ne
 
 ## TagOut
 
-When you call TagOut it put's the character in *Standby State level 1*. 
+This state controller assigns *Standby* flag to character. 
 
 >Required parameters:  
 >none  
@@ -373,18 +373,15 @@ redirectid = 2 ;optional
 ignorehitpause = 0 ;optional
 ```
 
-Standby State Level 1:
-* Disable visibility.
-* Ctrl trigger always return 0.
-* It disables collision check on the main char. (Helpers and projectile still work)
-* The char can't be detected by EnemyNear.
-* The enemies do not turn to face the char.
+The characters in standBy = 1:
+* The camera ignores them regardless if ScreenBound is active or not.
+* Are always invisible.
+* Do not create a shadow.
+* Hitboxes does not work for them.
+* Pushboxes are also disabled. 
+* Also they can not count for EnemyNear or Target.
 
-Standby State Level 2: (only usable by debug commands)
-* It stops the animation system.
-* It stops parsing CNS.
-
-So although a character is *tagged out*, if the creator wants, it could still use CNS commands, like create a helper or launch a projectile off screen.
+standby = 2 (Only accessible via debug commands) disables the character completely. They are perma-paused with all the restriction above and freezes animation. (The equivalent of disabling a character in MUGEN via debug keys)
 
 ## TargetScoreAdd
 
