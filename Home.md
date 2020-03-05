@@ -599,6 +599,8 @@ trigger1 = DamageLocal > 500
 
 ## DamageMain
 
+Returns the total amount of unblocked damage dealt by main character in the current round. Helpers increase value of the root (main) character.
+
 >Format:  
 >DamageMain  
 >  
@@ -611,8 +613,6 @@ trigger1 = DamageLocal > 500
 ```ini
 trigger1 = DamageMain > 500
 ```
-
-Returns the total amount of unblocked damage dealt by main character in the current round. Helpers increase value of the root (main) character.
 
 ## FirstAttack
 
