@@ -335,52 +335,11 @@ value = 100
 
 ## TagIn
 
-When you call TagIn it removes the Standby State assigned by TagOut sctrl and optionally changes the current statedef of player and player's partner.
-
->Required parameters:  
->stateno = *state_no* (int)  
->state_no is the number of the state to change to.  
->  
->Optional parameters:  
->partnerstateno = *state_no* (int)  
->state_no is the number of the state to change the partner to.  
-
-```ini
-[State Test]
-type = TagIn
-trigger1 = AnimTime = 0
-stateno = 0
-partnerstateno = 0 ;optional
-redirectid = 2 ;optional
-ignorehitpause = 0 ;optional
-```
-
-There are traces of TagIn and TagOut sctrls in mugen executable but they were never finished (crashes Mugen 1.1 when used).
+TODO: outdated description
 
 ## TagOut
 
-This state controller assigns *Standby* flag to character. 
-
->Required parameters:  
->none  
-
-```ini
-[State Test]
-type = TagOut 
-trigger1 = AnimTime = 40
-redirectid = 2 ;optional
-ignorehitpause = 0 ;optional
-```
-
-Characters with Standby flag = 1:
-* Are ignored by camera, regardless if ScreenBound is active or not.
-* Are always invisible.
-* Do not create a shadow.
-* Hitboxes does not work for them.
-* Pushboxes are also disabled. 
-* They cannot count for EnemyNear or Target.
-
-Standby = 2 (only accessible via debug commands) disables the character completely. They are perma-paused with all the restriction above and frozen animation. (The equivalent of disabling a character in MUGEN via debug keys)
+TODO: outdated description
 
 ## TargetScoreAdd
 
