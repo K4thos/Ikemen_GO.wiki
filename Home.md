@@ -1296,7 +1296,7 @@ p1.perfect.text.text = Perfect!
 
 `front<life_percentage>`
 
-spr / anim added like this replaces default *front* element, if life percentage is higher or equals the <life_percentage>. e.g. *pX.front90.spr* means that lifebar will use sprite assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple frontX spr/anim assignments (no hard limits).
+spr / anim added like this replaces default *front* element, if life percentage is higher or equals the *<life_percentage>*. e.g. *pX.front90.spr* means that lifebar will use sprite assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
 ### [Powerbar] *(all variants)*
 
@@ -1306,7 +1306,7 @@ spr / anim added like this replaces default *front* element, if life percentage 
 
 `front<power_value>`
 
-spr / anim added like this replaces default *front* element, if power value is higher or equals the <power_value>. e.g. *pX.front3000.spr* means that powerbar will use sprite assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.front* element is used. There can be multiple frontX spr/anim assignments (no hard limits).
+spr / anim added like this replaces default *front* element, if power value is higher or equals the *<power_value>*. e.g. *pX.front3000.spr* means that powerbar will use sprite assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
 ### [Simul Face]
 
