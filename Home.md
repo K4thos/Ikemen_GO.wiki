@@ -47,6 +47,7 @@ Features documentation
   * [CounterCount](#countercount)
   * [DamageCount](#damagecount)
   * [FirstAttack](#firstattack)
+  * [Float (float)](#float-math)
   * [GameMode](#gamemode)
   * [GetPlayerID](#getplayerid)
   * [MajorVersion](#majorversion)
@@ -184,7 +185,7 @@ path = "kfm.gob"
 Adds value to player's map.
 
 >Required parameters:  
->value = *expr* (int)  
+>value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 
 ## MapSet
@@ -192,7 +193,7 @@ Adds value to player's map.
 Sets value to player's map. This state controller can be used to change a number that has already been set via character's DEF file or to set a new map.
 
 >Required parameters:  
->value = *expr* (int)  
+>value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 
 ## MatchRestart
@@ -227,7 +228,7 @@ reload = 1, 1
 If the player is a helper, adds value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
 
 >Required parameters:  
->value = *expr* (int)  
+>value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
 
 ## ParentMapSet
@@ -235,7 +236,7 @@ If the player is a helper, adds value to parent's map. If the player is not a he
 If the player is a helper, sets value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
 
 >Required parameters:  
->value = *expr* (int)  
+>value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 
 ## PrintToConsole
@@ -272,7 +273,7 @@ params = var(17):=1,var(17)/.230
 If the player is a helper, adds value to root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
 >Required parameters:  
->value = *expr* (int)  
+>value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
 
 ## RootMapSet
@@ -280,7 +281,7 @@ If the player is a helper, adds value to root's map. If the player is not a help
 If the player is a helper, sets value root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
 >Required parameters:  
->value = *expr* (int)  
+>value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 
 ## RoundTimeAdd
@@ -358,14 +359,14 @@ Adds the specified amount of points to targets' current score counter.
 Adds value to all team members maps.
 
 >Required parameters:  
->value = *expr* (int)  
+>value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
 
 ## TeamMapSet
 Sets value to all team members maps.
 
 >Required parameters:  
->value = *expr* (int)  
+>value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 
 # Changes to state controllers
@@ -569,6 +570,24 @@ Returns 1 if this character has landed the first attack (before any of the oppon
 trigger1 = FirstAttack
 ```
 
+## Float (math)
+
+Converts int type argument into float type.
+
+>Format:  
+>Float(exp)  
+>  
+>Arguments:  
+>exp  
+>Expression evaluating to int or float  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Max(var(3), 10)
+```
+
 ## GameMode
 
 Returns the current game mode.
@@ -639,7 +658,7 @@ Use the name of the map you want to recognize in parentheses. For example, a cha
 >Name of the map  
 >  
 >Return type:  
->int  
+>float  
 
 ```ini
 trigger1 = Map(age) >= 18
@@ -1053,7 +1072,7 @@ In Ikemen GO the AI level can be a float value.
 
 ## Const(constants)
 
-Returns the value of one of the player's constants. Additional constant variables can be set under character's CNS [Constants] section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters.
+Returns the value of one of the player's constants. Additional float type constant variables can be set under character's CNS [Constants] section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters.
 
 Hint: New constant variables can be used to make your code easier to read by replacing confusing numbers (like helper ID, states etc.) with Const trigger.
 
