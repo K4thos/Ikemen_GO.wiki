@@ -1298,6 +1298,8 @@ p1.perfect.text.text = Perfect!
 
 spr / anim added like this replaces default *front* element, if life percentage is higher or equals the <life_percentage>. e.g. *pX.front90.spr* means that lifebar will use sprite assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple frontX spr/anim assignments (no hard limits).
 
+### [Powerbar] *(all variants)*
+
 #### Powerbar changing colors
 
 *front* element can store additional value in its name, using following format:
