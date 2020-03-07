@@ -47,7 +47,7 @@ Features documentation
   * [CounterCount](#countercount)
   * [DamageCount](#damagecount)
   * [FirstAttack](#firstattack)
-  * [Float (float)](#float-math)
+  * [Float (math)](#float-math)
   * [GameMode](#gamemode)
   * [GetPlayerID](#getplayerid)
   * [MajorVersion](#majorversion)
@@ -324,8 +324,8 @@ path = "kfm.gob"
 Adds the specified amount of points to P1 current score counter.
 
 >Required parameters:  
->value = *add_count* (float)  
->add_count specifies the number of score points to add to the P1 current score counter.  
+>value = *expr* (float)  
+>*expr* is the the number of score points to add to the P1 current score counter.  
 
 ```ini
 [State Test]
@@ -347,8 +347,8 @@ TODO: outdated description
 Adds the specified amount of points to targets' current score counter.
 
 >Required parameters:  
->value = *add_amt* (int)  
->add_amt is added toe ach target's current score counter.  
+>value = *expr* (float)  
+>*expr* is the the number of score points to add to the target's current score counter.  
 >  
 >Optional parameters:  
 >ID = *target_id* (int)  
@@ -572,20 +572,20 @@ trigger1 = FirstAttack
 
 ## Float (math)
 
-Converts int type argument into float type.
+Converts argument evaluating to int type into float type.
 
 >Format:  
 >Float(exp)  
 >  
 >Arguments:  
 >exp  
->Expression evaluating to int or float  
+>Expression  
 >  
 >Return type:  
 >float  
 
 ```ini
-trigger1 = Max(var(3), 10)
+fvar(10) = Float(Life) / LifeMax
 ```
 
 ## GameMode
