@@ -111,8 +111,10 @@ Features documentation
       - [Final round element](#final-round-element)
       - [Powerbar sound assignment for each player](#powerbar-sound-assignment-for-each-player)
       - [Win type events](#win-type-events)
-    + [[Lifebar] *(all variants, including new ones for tag and larger teams)*](#lifebar-all-variants-including-new-ones-for-tag-and-larger-teams)
-      - [Lifebar changing colour depending on health](#lifebar-changing-colour-depending-on-health)
+    + [[Lifebar] *(all variants)
+      - [Lifebar changing colors](#lifebar-changing-colors)
+    + [[Powerbar] *(all variants)
+      - [Powerbar changing colors](#powerbar-changing-colors)
     + [[Simul Face]](#simul-face)
       - [Up to 8 faces for simul mode](#up-to-8-faces-for-simul-mode)
     + [[Simul Name]](#simul-name)
@@ -1286,11 +1288,23 @@ p1.n.bg.offset = 160, 70
 p1.perfect.text.text = Perfect!
 ```
 
-### [Lifebar] *(all variants, including new ones for tag and larger teams)*
+### [Lifebar] *(all variants)*
 
-#### Lifebar changing colour depending on health
+#### Lifebar changing colors
 
-`pX.front.spr` / `pX.front.anim` can store additional value in the name e.g. pX.front90.spr, which is used to swap the current front spr / animation to this one, if player's life matches the percentage value. There can be multiple frontX spr/anim assignments (no hard limits).
+*front* element can store additional value in its name, using following format:
+
+`front<life_percentage>`
+
+spr / anim added like this replaces default *front* element, if life percentage is higher or equals the <life_percentage>. e.g. *pX.front90.spr* means that lifebar will use sprite assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple frontX spr/anim assignments (no hard limits).
+
+#### Powerbar changing colors
+
+*front* element can store additional value in its name, using following format:
+
+`front<power_value>`
+
+spr / anim added like this replaces default *front* element, if power value is higher or equals the <power_value>. e.g. *pX.front3000.spr* means that powerbar will use sprite assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.front* element is used. There can be multiple frontX spr/anim assignments (no hard limits).
 
 ### [Simul Face]
 
