@@ -1560,16 +1560,14 @@ where:
   * `mintag`: Min Tag Chars
   * `maxtag`: Max Tag Chars
   * `debugkeys`: Debug Keys
-  * `quicklaunch`: Quick Launch
-  * `lifebarfontscale`: Lifebar Font Scale
   * `helpermax`: HelperMax
   * `projectilemax`: PlayerProjectileMax
   * `explodmax`: ExplodMax
   * `afterimagemax`: AfterImageMax
-  * `zoomactive`: Zoom Active
-  * `maxzoomout`: Default Max Zoom Out
-  * `maxzoomin`: Default Max Zoom In
-  * `zoomspeed`: Default Zoom Speed
+  * `preloadingsmall`: Small portraits preloading
+  * `preloadingbig`: Select portraits preloading
+  * `preloadingversus`: Versus portraits preloading
+  * `preloadingstage`: Stage portraits preloading
   * `portchange`: Port Change
   * `default`: Default Values
   * `empty`: empty line (additional space between options)
