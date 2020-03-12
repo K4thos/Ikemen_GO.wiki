@@ -1619,9 +1619,7 @@ Ikemen GO uses following common files, that works globally and are loaded from d
 
 * `common.air`: common animations using local sprites (path is adjustable via config.json)
 
-* `fightfx.sff` and `fightfx.air`: common animations using common sprites (already existed in mugen, but in Ikemen GO `f` animation prefix* also works with Statedef, path is assigned via lifebar DEF file)
-
-  \* Letter `f` in front of animation number informs engine to find the resource in the fight.fx file
+* `fightfx.sff` and `fightfx.air`: common animations using common sprites (already existed in mugen)
 
 ## Game Modes
 
