@@ -126,17 +126,27 @@ Features documentation
     + [[Mode]](#mode)
     + [[Ratio]](#ratio)
     + [[Score]](#score)
-    + [[Simul_3P Lifebar]](#simul3p-lifebar)
-    + [[Simul_4P Lifebar]](#simul4p-lifebar)
+    + [[Simul_3P Face]](#simul-3p-face)
+    + [[Simul_4P Face]](#simul-4p-face)
+    + [[Simul_3P Lifebar]](#simul-3p-lifebar)
+    + [[Simul_4P Lifebar]](#simul-4p-lifebar)
+    + [[Simul_3P Name]](#simul-3p-name)
+    + [[Simul_4P Name]](#simul-4p-name)
     + [[Simul Powerbar]](#simul-powerbar)
-    + [[Simul_3P Powerbar]](#simul3p-powerbar)
-    + [[Simul_4P Powerbar]](#simul4p-powerbar)
+    + [[Simul_3P Powerbar]](#simul-3p-powerbar)
+    + [[Simul_4P Powerbar]](#simul-4p-powerbar)
     + [[Tag Face]](#tag-face)
+    + [[Tag_3P Face]](#tag-3p-face)
+    + [[Tag_4P Face]](#tag-4p-face)
     + [[Tag Lifebar]](#tag-lifebar)
-    + [[Tag_3P Lifebar]](#tag3p-lifebar)
-    + [[Tag_4P Lifebar]](#tag4p-lifebar)
+    + [[Tag_3P Lifebar]](#tag-3p-lifebar)
+    + [[Tag_4P Lifebar]](#tag-4p-lifebar)
     + [[Tag Name]](#tag-name)
+    + [[Tag_3P Name]](#tag-3p-name)
+    + [[Tag_4P Name]](#tag-4p-name)
     + [[Tag Powerbar]](#tag-powerbar)
+    + [[Tag_3P Powerbar]](#tag-3p-powerbar)
+    + [[Tag_4P Powerbar]](#tag-4p-powerbar)
     + [[Turns Powerbar]](#turns-powerbar)
     + [[Timer]](#timer)
 - [Motif features](#motif-features)
@@ -1391,6 +1401,13 @@ where `pX` is p1 and/or p2, depending on which side should have their score valu
 * `format.integer.separator`: what symbol should be used as thousands separator (none by default)
 * `format.decimal.places`: to how many decimal places should the score be rounded to (0 means no decimal point will be shown at all, even if score is added with floating point)
 * `format.decimal.separator`: what symbol should be used to separate decimal points of the value
+### [Simul_3P Face]
+
+Face layout for simul team mode consisting of 3 players, replacing [Simul Face], if present.
+
+### [Simul_4P Face]
+
+Face layout for simul team mode consisting of at least 4 players, replacing [Simul Face], if present.
 
 ### [Simul_3P Lifebar]
 
@@ -1398,7 +1415,15 @@ Lifebar layout for simul team mode consisting of 3 players, replacing [Simul Lif
 
 ### [Simul_4P Lifebar]
 
-Lifebar layout for simul team mode consisting of 4 players, replacing [Simul Lifebar], if present.
+Lifebar layout for simul team mode consisting of at least 4 players, replacing [Simul Lifebar], if present.
+
+### [Simul_3P Name]
+
+Name layout for simul team mode consisting of 3 players, replacing [Simul Name], if present.
+
+### [Simul_4P Name]
+
+Name layout for simul team mode consisting of at least 4 players, replacing [Simul Name], if present.
 
 ### [Simul Powerbar]
 
@@ -1410,15 +1435,23 @@ Powerbar layout for simul team mode consisting of 3 players, replacing [Simul Po
 
 ### [Simul_4P Powerbar]
 
-Powerbar layout for simul team mode consisting of 4 players, replacing [Simul Powerbar], if present.
+Powerbar layout for simul team mode consisting of at least 4 players, replacing [Simul Powerbar], if present.
 
 ### [Tag Face]
 
-Face layout for tag team mode, replacing [Face], if present.
+Face layout for tag team mode, replacing [Simul Face], if present.
+
+### [Tag_3P Face]
+
+Face layout for tag team mode consisting of 3 players, replacing [Simul Face], if present.
+
+### [Tag_4P Face]
+
+Face layout for tag team mode consisting of at least 4 players, replacing [Simul Face], if present.
 
 ### [Tag Lifebar]
 
-Lifebar layout for tag team mode, replacing [Lifebar], if present.
+Lifebar layout for tag team mode, replacing [Simul Lifebar], if present.
 
 ### [Tag_3P Lifebar]
 
@@ -1426,15 +1459,31 @@ Lifebar layout for tag team mode consisting of 3 players, replacing [Tag Lifebar
 
 ### [Tag_4P Lifebar]
 
-Lifebar layout for tag team mode consisting of 4 players, replacing [Tag Lifebar], if present.
+Lifebar layout for tag team mode consisting of at least 4 players, replacing [Tag Lifebar], if present.
 
 ### [Tag Name]
 
-Name layout for tag team mode, replacing [Name], if present.
+Name layout for tag team mode, replacing [Simul Name], if present.
+
+### [Tag_3P Name]
+
+Name layout for tag team mode consisting of 3 players, replacing [Tag Name], if present.
+
+### [Tag_4P Name]
+
+Name layout for tag team mode consisting of at least 4 players, replacing [Tag Name], if present.
 
 ### [Tag Powerbar]
 
 Powerbar layout for tag team mode, replacing [Powerbar], if present.
+
+### [Tag_3P Powerbar]
+
+Powerbar layout for tag team mode consisting of 3 players, replacing [Tag Powerbar], if present.
+
+### [Tag_4P Powerbar]
+
+Powerbar layout for tag team mode consisting of at least 4 players, replacing [Tag Powerbar], if present.
 
 ### [Turns Powerbar]
 
