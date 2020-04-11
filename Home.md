@@ -1515,7 +1515,7 @@ All new game and team modes added by Ikemen GO use empty itemname by default (wh
 
 Ikemen GO uses flexible submenu grouping system for main menu and option items (backward compatible with mugen screenpacks). General syntax looks as follows:
 ``` ini
-menu.itemname.optional_submenus.item = "displayed text"`
+menu.itemname.optional_submenus.item = "displayed text"
 ```
 where:
 * `optional_submenus`: combination of 1 or more strings, separated by dots, where each of them refers to additional level of nested menus. For example *menu.itemname.menuextras = "EXTRAS"* means we're displaying EXTRAS option on the screen (in this case right on the main menu) that opens up additional submenu with items using *menuextras* as a prefix, e.g. *menu.itemname.menuextras.freebattle*
