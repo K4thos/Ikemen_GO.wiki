@@ -106,15 +106,17 @@ Features documentation
   * [Changes to existing sections](#changes-to-existing-sections)
     + [[Combo]](#combo)
       - [Damage and percentage value](#damage-and-percentage-value)
+    + [[Face] *(all variants)*](#face-all-variants)
+      - [KO overlay](#ko-overlay)
+    + [[Lifebar] *(all variants)*](#lifebar-all-variants)
+      - [Lifebar changing colors](#lifebar-changing-colors)
+    + [[Powerbar] *(all variants)*](#powerbar-all-variants)
+      - [Powerbar changing colors](#powerbar-changing-colors)
     + [[Round]](#round)
       - [Default sound for round start](#default-sound-for-round-start)
       - [Final round element](#final-round-element)
       - [Powerbar sound assignment for each player](#powerbar-sound-assignment-for-each-player)
       - [Win type events](#win-type-events)
-    + [[Lifebar] *(all variants)*](#lifebar-all-variants)
-      - [Lifebar changing colors](#lifebar-changing-colors)
-    + [[Powerbar] *(all variants)*](#powerbar-all-variants)
-      - [Powerbar changing colors](#powerbar-changing-colors)
     + [[Simul Face]](#simul-face)
       - [Up to 8 faces for simul mode](#up-to-8-faces-for-simul-mode)
     + [[Simul Name]](#simul-name)
@@ -1255,6 +1257,33 @@ Combo percentage value can be formatted using following new parameters:
 * `format.decimal.places`: how many decimal places should the percentage damage be rounded to (0 means no decimal point will be shown at all)
 * `format.decimal.separator`: what symbol should be used to separate decimal points of the value
 
+### [Face] *(all variants)*
+
+#### KO overlay
+`pX.ko`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+
+Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated party member)
+
+### [Lifebar] *(all variants)*
+
+#### Lifebar changing colors
+
+*front* element can store additional value in its name, using following format:
+
+`front<life_percentage>`
+
+spr / anim added like this replaces default *front* element, if life percentage is higher or equals the *<life_percentage>*. For example *pX.front90.spr* means that lifebar will use sprite/animation assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+
+### [Powerbar] *(all variants)*
+
+#### Powerbar changing colors
+
+*front* element can store additional value in its name, using following format:
+
+`front<power_value>`
+
+spr / anim added like this replaces default *front* element, if power value is higher or equals the *<power_value>*. For example *pX.front3000.spr* means that powerbar will use sprite/animation assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+
 ### [Round]
 
 #### Default sound for round start
@@ -1297,26 +1326,6 @@ Use p1 or p2 prefix, depending on winning team, followed by win type event name,
 p1.n.bg.offset = 160, 70
 p1.perfect.text.text = Perfect!
 ```
-
-### [Lifebar] *(all variants)*
-
-#### Lifebar changing colors
-
-*front* element can store additional value in its name, using following format:
-
-`front<life_percentage>`
-
-spr / anim added like this replaces default *front* element, if life percentage is higher or equals the *<life_percentage>*. For example *pX.front90.spr* means that lifebar will use sprite/animation assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
-
-### [Powerbar] *(all variants)*
-
-#### Powerbar changing colors
-
-*front* element can store additional value in its name, using following format:
-
-`front<power_value>`
-
-spr / anim added like this replaces default *front* element, if power value is higher or equals the *<power_value>*. For example *pX.front3000.spr* means that powerbar will use sprite/animation assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
 ### [Simul Face]
 
