@@ -1850,7 +1850,7 @@ When this feature is enabled in options, receiving damage will cause character's
 
 Dizzy functionality can be adjusted via `data/rules.zss` file, where states related to these mechanics are coded.
 
-Exact Stun Power drain value can be assigned directly in HitDef, via optional `stunpower` parameter. If omitted, it defaults to hit_damage (from HitDef `damage` parameter) multiplied by the value of `Default.LifeToStunPowerMul` specified in `data/common.const` (by default set to 0 since all auto damage to Stun Power calculations are done from within `data/rules.zss` file by default, taking into more factors)
+Exact Stun Power drain value can be assigned directly in HitDef, via optional `stunpower` parameter. If omitted, it defaults to hit_damage (from HitDef `damage` parameter) multiplied by the value of `Default.LifeToStunPowerMul` specified in `data/common.const` (0 in stock file since all auto damage to Stun Power calculations are done from within `data/rules.zss` file by default, taking more factors into account)
 
 If character menages to avoid pressure (blocking and receiving damage) for a while the Stun Power will quickly recover.
 
