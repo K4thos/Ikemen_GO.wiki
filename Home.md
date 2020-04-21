@@ -174,8 +174,9 @@ Features documentation
   * [About BGctrl SinY and SinX](#about-bgctrl-siny-and-sinx)
   * [About Explod XAngle and YAngle](#about-explod-xangle-and-yangle)
   * [Common files](#common-files)
+  * [Dizzy mechanics](#dizzy-mechanics)
   * [Game Modes](#game-modes)
-  * [Guard Power and Guard Break mechanics](#guard-power-and-guard-break-mechanics)
+  * [Guard Break mechanics](#guard-break-mechanics)
   * [New buttons](#new-buttons)
   * [Negative states](#negative-states)
   * [Netplay](#netplay)
@@ -185,7 +186,6 @@ Features documentation
   * [Tag Team mode](#tag-team-mode)
   * [Save files](#save-files)
   * [Scoring system](#scoring-system)
-  * [Stun Power and Dizzy mechanics](#stun-power-and-dizzy-mechanics)
   * [ZSS file format](#zss-file-format)
 
 # New state controllers
@@ -1842,11 +1842,27 @@ Ikemen GO uses following common files, that works globally and are loaded from d
 
 * `fightfx.sff` and `fightfx.air`: common animations using common sprites (already existed in mugen)
 
+## Dizzy mechanics
+
+Ikemen GO offers common solution for Stun Power and Dizzy mechanics, often found in commercial games.
+
+When this feature is enabled in options, receiving damage will cause character's Stun Power to drain. Once the Stun Power reaches 0, character goes into Dizzy state (short stun period in which they are vulnerable).
+
+Dizzy functionality can be adjusted via `data/rules.zss` file, where states related to these mechanics are coded.
+
+Exact Stun Power drain value can be assigned directly in HitDef, via optional `stunpower` parameter. If omitted, it defaults to hit_damage (from HitDef `damage` parameter) multiplied by the value of `Default.LifeToStunPowerMul` specified in `data/common.const` (by default set to 0 since all auto damage to Stun Power calculations are done from within `data/rules.zss` file by default, taking into more factors)
+
+If character menages to avoid pressure (blocking and receiving damage) for a while the Stun Power will quickly recover.
+
+Amount of Stun Power to start with can be set via `stunpower` parameter under character's cns [Data] section. If omitted, it defaults to Life parameter.
+
+Stun Power can be optionally visualized by meter, via lifebar [StunBar] section. Being strucked increases the meter (full stun meter means that the character has no Stun Power left and is forced to Dizzy state)
+
 ## Game Modes
 
 TODO: describe all the new game modes available by default with the engine.
 
-## Guard Power and Guard Break mechanics
+## Guard Break mechanics
 
 Ikemen GO offers common solution for Guard Power and Guard Break (Guard Crash) mechanics, often found in commercial games.
 
@@ -1942,22 +1958,6 @@ Ikemen GO has in-engine support for scores that is flexible enough to allow crea
 By default the engine is also distributed with score.zss file, which contains global code that works for all characters without patching, implementing default score rewards (HitDef score assignment prevents default score reward for damage dealt, character may also ignore this file or use custom default score system instead by assigning stScore parameter).
 
 The default score reward system is easy to edit (score.zss has self-explanatory code, thanks to the extensive use of dedicated triggers and named maps), follows score rewards known from classic Capcom fighting games (designed after Street Fighter Alpha 3, tracks everything that game gave score rewards for, using roughly the same values), and is tied to damage in order to give comparable results to all mugen characters.
-
-## Stun Power and Dizzy mechanics
-
-Ikemen GO offers common solution for Stun Power and Dizzy mechanics, often found in commercial games.
-
-When this feature is enabled in options, receiving damage will cause character's Stun Power to drain. Once the Stun Power reaches 0, character goes into Dizzy state (short stun period in which they are vulnerable).
-
-Dizzy functionality can be adjusted via `data/rules.zss` file, where states related to these mechanics are coded.
-
-Exact Stun Power drain value can be assigned directly in HitDef, via optional `stunpower` parameter. If omitted, it defaults to hit_damage (from HitDef `damage` parameter) multiplied by the value of `Default.LifeToStunPowerMul` specified in `data/common.const` (by default set to 0 since all auto damage to Stun Power calculations are done from within `data/rules.zss` file by default, taking into more factors)
-
-If character menages to avoid pressure (blocking and receiving damage) for a while the Stun Power will quickly recover.
-
-Amount of Stun Power to start with can be set via `stunpower` parameter under character's cns [Data] section. If omitted, it defaults to Life parameter.
-
-Stun Power can be optionally visualized by meter, via lifebar [StunBar] section. Being strucked increases the meter (full stun meter means that the character has no Stun Power left and is forced to Dizzy state)
 
 ## ZSS file format
 
