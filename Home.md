@@ -48,7 +48,8 @@ Features documentation
   * [ConsecutiveWins](#consecutivewins)
   * [CounterCount](#countercount)
   * [DamageCount](#damagecount)
-  * [GuardBroken](#guardbroken)
+  * [Dizzy](#dizzy)
+  * [GuardBrake](#guardbrake)
   * [GuardPower](#guardpower)
   * [GuardPowerMax](#guardpowermax)
   * [FirstAttack](#firstattack)
@@ -75,7 +76,6 @@ Features documentation
   * [SelfStatenoExist](#selfstatenoexist)
   * [StageBackEdge](#stagebackedge)
   * [StageFrontEdge](#stagefrontedge)
-  * [Stunned](#stunned)
   * [StunPower](#stunpower)
   * [StunPowerMax](#stunpowermax)
   * [Standby](#standby)
@@ -660,12 +660,12 @@ Returns ID of the player with specified number. Returns 0 if the player doesn't 
 trigger1 = PlayerID(GetPlayerID(2)), MoveType=A
 ```
 
-## GuardBroken
+## GuardBrake
 
 Returns 1 if character is under guard break effect (assigned by GuardBrakeSet sctrl).
 
 >Format:  
->GuardBroken  
+>GuardBrake  
 >  
 >Arguments:  
 >none  
@@ -674,7 +674,7 @@ Returns 1 if character is under guard break effect (assigned by GuardBrakeSet sc
 >boolean int (1 or 0)  
 
 ```ini
-trigger1 = !GuardBroken
+trigger1 = !GuardBrake
 ```
 
 ## GuardPower
@@ -1091,12 +1091,12 @@ Returns 1 if character is under standby effect (assigned by TagOut sctrl).
 trigger1 = !Standby
 ```
 
-## Stunned
+## Dizzy
 
-Returns 1 if character is under dizzy effect (assigned by StunSet sctrl).
+Returns 1 if character is under dizzy effect (assigned by DizzySet sctrl).
 
 >Format:  
->Stunned  
+>Dizzy  
 >  
 >Arguments:  
 >none  
@@ -1105,7 +1105,7 @@ Returns 1 if character is under dizzy effect (assigned by StunSet sctrl).
 >boolean int (1 or 0)  
 
 ```ini
-trigger1 = !Stunned
+trigger1 = !Dizzy
 ```
 
 ## StunPower
