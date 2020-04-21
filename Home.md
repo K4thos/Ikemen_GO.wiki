@@ -46,6 +46,9 @@ Features documentation
   * [ConsecutiveWins](#consecutivewins)
   * [CounterCount](#countercount)
   * [DamageCount](#damagecount)
+  * [GuardBroken](#guardbroken)
+  * [GuardPower](#guardpower)
+  * [GuardPowerMax](#guardpowermax)
   * [FirstAttack](#firstattack)
   * [Float (math)](#float-math)
   * [GameMode](#gamemode)
@@ -70,6 +73,9 @@ Features documentation
   * [SelfStatenoExist](#selfstatenoexist)
   * [StageBackEdge](#stagebackedge)
   * [StageFrontEdge](#stagefrontedge)
+  * [Stunned](#stunned)
+  * [StunPower](#stunpower)
+  * [StunPowerMax](#stunpowermax)
   * [Standby](#standby)
   * [TimeLeft](#timeleft)
   * [TimeRound](#timeround)
@@ -648,6 +654,57 @@ Returns ID of the player with specified number. Returns 0 if the player doesn't 
 trigger1 = PlayerID(GetPlayerID(2)), MoveType=A
 ```
 
+## GuardBroken
+
+Returns 1 if character is under guard break effect (assigned by GuardBrakeSet sctrl).
+
+>Format:  
+>GuardBroken  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !GuardBroken
+```
+
+## GuardPower
+
+Returns the amount of guard power the player has.
+
+>Format:  
+>GuardPower  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = GuardPower = 0
+```
+
+## GuardPowerMax
+
+Returns the maximum amount of guard power the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
+
+>Format:  
+>GuardPower  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = GuardPower < GuardPowerMax / 2
+```
+
 ## MajorVersion
 
 Returns 1 if mugenversion in the def file is 1.0 or higher.
@@ -1026,6 +1083,57 @@ Returns 1 if character is under standby effect (assigned by TagOut sctrl).
 
 ```ini
 trigger1 = !Standby
+```
+
+## Stunned
+
+Returns 1 if character is under dizzy effect (assigned by StunSet sctrl).
+
+>Format:  
+>Stunned  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !Stunned
+```
+
+## StunPower
+
+Returns the amount of stun power the player has.
+
+>Format:  
+>StunPower  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = StunPower = 0
+```
+
+## StunPowerMax
+
+Returns the maximum amount of stun power the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
+
+>Format:  
+>StunPower  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = StunPower < StunPowerMax / 2
 ```
 
 ## TimeLeft
