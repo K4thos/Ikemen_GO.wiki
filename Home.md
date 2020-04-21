@@ -1761,6 +1761,8 @@ where:
   * `lifemul`: Life
   * `gamespeed`: Game Speed
   * `autoguard`: Auto-Guard
+  * `guardgauge`: Guard Gauge
+  * `stungauge`: Stun Gauge
   * `singlevsteamlife`: Single VS Team Life
   * `teamlifeadjustment`: Team Life Adjustment
   * `teampowershare`: Team Power Share
@@ -1768,17 +1770,14 @@ where:
   * `tagloseko`: Tag Partner KOed Lose
   * `turnsrecoverybase`: Turns Recovery Base
   * `turnsrecoverybonus`: Turns Recovery Bonus
-  * `ratio1life, ratio2life, ratio3life, ratio4life`: Ratio life adjustment
-  * `ratio1attack, ratio2attack, ratio3attack, ratio4attack`: Ratio damage adjustment
-  * `attackpowermul`: Attack.LifeToPowerMul
-  * `gethitpowermul`: GetHit.LifeToPowerMul
-  * `superdefencemul`: Super.TargetDefenceMul
   * `minturns`: Min Turns Chars
   * `maxturns`: Max Turns Chars
   * `minsimul`: Min Simul Chars
   * `maxsimul`: Max Simul Chars
   * `mintag`: Min Tag Chars
   * `maxtag`: Max Tag Chars
+  * `ratio1life, ratio2life, ratio3life, ratio4life`: Ratio life adjustment
+  * `ratio1attack, ratio2attack, ratio3attack, ratio4attack`: Ratio damage adjustment
   * `debugkeys`: Debug Keys
   * `helpermax`: HelperMax
   * `projectilemax`: PlayerProjectileMax
