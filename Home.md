@@ -455,9 +455,7 @@ Specifies the amount of guard power to give P2 if this HitDef is guarded. If omi
 
 ### Score
 
-```ini
-score = p1score, p2score (float, float)
-```
+Specifies the score value added to p1 and p2 score count.
 
 ### StunPower
 
