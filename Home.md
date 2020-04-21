@@ -1438,6 +1438,13 @@ Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated
 
 spr / anim added like this replaces default *front* element, if life percentage is higher or equals the *<life_percentage>*. For example *pX.front90.spr* means that lifebar will use sprite/animation assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
+#### Life value
+
+`pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+
+This element displays life value text, where:
+ `%d` = life value, `%p`= percentage life value
+
 ### [Powerbar] *(all variants)*
 
 #### Powerbar changing colors
@@ -1447,6 +1454,13 @@ spr / anim added like this replaces default *front* element, if life percentage 
 `front<power_value>`
 
 spr / anim added like this replaces default *front* element, if power value is higher or equals the *<power_value>*. For example *pX.front3000.spr* means that powerbar will use sprite/animation assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+
+#### Power value
+
+`pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+
+This element displays power value text, where:
+ `%d` = power value, `%p`= percentage power value
 
 ### [Round]
 
