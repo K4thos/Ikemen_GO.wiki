@@ -82,7 +82,7 @@ Features documentation
     + [guardpower](#guardpower)
     + [score](#score)
     + [stunpower](#stunpower)
-  * [RoundState = -1](#roundstate-1)
+  * [RoundState = -1](#roundstate-\-1)
   * [TeamMode = Tag](#teammode-tag)
   * [Win *(more win types support)*](#win-more-win-types-support)
 - [Character features](#character-features)
