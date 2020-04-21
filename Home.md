@@ -139,6 +139,7 @@ Features documentation
   * [New lifebar DEF file sections](#new-lifebar-def-file-sections)
     + [[AILevel]](#ailevel)
     + [[Challenger]](#challenger)
+    + [[Guardbar]](#guardbar)
     + [[Match]](#match)
     + [[Mode]](#mode)
     + [[Ratio]](#ratio)
@@ -152,6 +153,13 @@ Features documentation
     + [[Simul Powerbar]](#simul-powerbar)
     + [[Simul_3P Powerbar]](#simul\_3p-powerbar)
     + [[Simul_4P Powerbar]](#simul\_4p-powerbar)
+    + [[Simul Guardbar]](#simul-guardbar)
+    + [[Simul_3P Guardbar]](#simul\_3p-guardbar)
+    + [[Simul_4P Guardbar]](#simul\_4p-guardbar)
+    + [[Simul Stunbar]](#simul-stunbar)
+    + [[Simul_3P Stunbar]](#simul\_3p-stunbar)
+    + [[Simul_4P Stunbar]](#simul\_4p-stunbar)
+    + [[Stunbar]](#stunbar)
     + [[Tag Face]](#tag-face)
     + [[Tag_3P Face]](#tag\_3p-face)
     + [[Tag_4P Face]](#tag\_4p-face)
@@ -164,7 +172,15 @@ Features documentation
     + [[Tag Powerbar]](#tag-powerbar)
     + [[Tag_3P Powerbar]](#tag\_3p-powerbar)
     + [[Tag_4P Powerbar]](#tag\_4p-powerbar)
+    + [[Tag Guardbar]](#tag-guardbar)
+    + [[Tag_3P Guardbar]](#tag\_3p-guardbar)
+    + [[Tag_4P Guardbar]](#tag\_4p-guardbar)
+    + [[Tag Stunbar]](#tag-stunbar)
+    + [[Tag_3P Stunbar]](#tag\_3p-stunbar)
+    + [[Tag_4P Stunbar]](#tag\_4p-stunbar)
     + [[Turns Powerbar]](#turns-powerbar)
+    + [[Turns Guardbar]](#turns-guardbar)
+    + [[Turns Stunbar]](#turns-stunbar)
     + [[Timer]](#timer)
 - [Motif features](#motif-features)
   * [New parameters](#new-parameters)
@@ -1443,9 +1459,8 @@ spr / anim added like this replaces default *front* element, if life percentage 
 #### Life value
 
 `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
-
-This element displays life value text, where:
- `%d` = life value, `%p`= percentage life value
+`pX.value.text` element that adjusts the displayed string, accepts following variables:
+`%d` = life value, `%p` = percentage life value
 
 ### [Powerbar] *(all variants)*
 
@@ -1460,9 +1475,8 @@ spr / anim added like this replaces default *front* element, if power value is h
 #### Power value
 
 `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
-
-This element displays power value text, where:
- `%d` = power value, `%p`= percentage power value
+`pX.value.text` element that adjusts the displayed string, accepts following variables:
+`%d` = power value, `%p` = percentage power value
 
 ### [Round]
 
@@ -1558,8 +1572,8 @@ Controls guard bar rendering (needs to be enabled in options to show up). Suppor
 spr / anim added like this replaces default *front* element, if guard power percentage is higher or equals the *<guardpower_percentage>*
 * `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
   `pX.value.text` element that adjusts the displayed string, accepts following variables:
-   `%d` = guard power, `%p` = guard power percantage
-* pX.range.x: range values
+   `%d` = guard power value, `%p` = percantage guard power
+* `pX.range.x`: range values
 
 ### [Match]
 
@@ -1640,6 +1654,44 @@ Powerbar layout for simul team mode consisting of 3 players, replacing [Simul Po
 
 Powerbar layout for simul team mode consisting of at least 4 players, replacing [Simul Powerbar], if present.
 
+### [Simul Guardbar]
+
+Guardbar layout for simul team mode, replacing [Guardbar], if present.
+
+### [Simul_3P Guardbar]
+
+Guardbar layout for simul team mode consisting of 3 players, replacing [Simul Guardbar], if present.
+
+### [Simul_4P Guardbar]
+
+Guardbar layout for simul team mode consisting of at least 4 players, replacing [Simul Guardbar], if present.
+
+### [Simul Stunbar]
+
+Stunbar layout for simul team mode, replacing [Stunbar], if present.
+
+### [Simul_3P Stunbar]
+
+Stunbar layout for simul team mode consisting of 3 players, replacing [Simul Stunbar], if present.
+
+### [Simul_4P Stunbar]
+
+Stunbar layout for simul team mode consisting of at least 4 players, replacing [Simul Stunbar], if present.
+
+### [Stunbar]
+
+Controls stun bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
+
+* `pX.pos`: x, y coordinates
+* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+  *front* element can store additional value in its name, using following format: 
+  `front<stunpower_percentage>`
+spr / anim added like this replaces default *front* element, if stun power percentage is higher or equals the *<stunpower_percentage>*
+* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+  `pX.value.text` element that adjusts the displayed string, accepts following variables:
+   `%d` = stun power value, `%p` = percantage stun power
+* `pX.range.x`: range values
+
 ### [Tag Face]
 
 Face layout for tag team mode, replacing [Simul Face], if present.
@@ -1688,9 +1740,41 @@ Powerbar layout for tag team mode consisting of 3 players, replacing [Tag Powerb
 
 Powerbar layout for tag team mode consisting of at least 4 players, replacing [Tag Powerbar], if present.
 
+### [Tag Guardbar]
+
+Guardbar layout for tag team mode, replacing [Guardbar], if present.
+
+### [Tag_3P Guardbar]
+
+Guardbar layout for tag team mode consisting of 3 players, replacing [Tag Guardbar], if present.
+
+### [Tag_4P Guardbar]
+
+Guardbar layout for tag team mode consisting of at least 4 players, replacing [Tag Guardbar], if present.
+
+### [Tag Stunbar]
+
+Stunbar layout for tag team mode, replacing [Stunbar], if present.
+
+### [Tag_3P Stunbar]
+
+Stunbar layout for tag team mode consisting of 3 players, replacing [Tag Stunbar], if present.
+
+### [Tag_4P Stunbar]
+
+Stunbar layout for tag team mode consisting of at least 4 players, replacing [Tag Stunbar], if present.
+
 ### [Turns Powerbar]
 
 Powerbar layout for turns team mode, replacing [Powerbar], if present.
+
+### [Turns Guardbar]
+
+Guardbar layout for turns team mode, replacing [Guardbar], if present.
+
+### [Turns Stunbar]
+
+Stunbar layout for turns team mode, replacing [Stunbar], if present.
 
 ### [Timer]
 
