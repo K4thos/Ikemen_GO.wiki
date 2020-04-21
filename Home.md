@@ -29,7 +29,9 @@ Features documentation
   * [Helper parameters](#helper-parameters)
     + [ExtendsMap](#extendsmap)
   * [HitDef parameters](#hitdef-parameters)
+    + [GuardPower](#guardpower)
     + [Score](#score)
+    + [StunPower](#stunpower)
     + [TeamSide](#teamside)
   * [Projectile parameters](#projectile-parameters)
     + [Platform](#platform)
@@ -447,13 +449,19 @@ When set to 1, the parent map is inherited by Helper. Defaults to 0.
 
 ## HitDef parameters
 
+### GuardPower
+
+Specifies the amount of guard power to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of Default.LifeToGuardPowerMul specified in data/common.const.
+
 ### Score
 
 ```ini
 score = p1score, p2score (float, float)
 ```
 
-This optional HitDef parameter determines the score value added to p1 and p2 score count.
+### StunPower
+
+Specifies the amount of stun power to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of Default.LifeToStunPowerMul specified in data/common.const (0 by default).
 
 ### TeamSide
 
