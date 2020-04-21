@@ -455,7 +455,7 @@ Specifies the amount of guard power to give P2 if this HitDef is guarded. If omi
 
 ### Score
 
-Specifies the score value added to p1 and p2 score count.
+Specifies the score value added to P1 and P2 score count.
 
 ### StunPower
 
