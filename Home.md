@@ -77,7 +77,12 @@ Features documentation
 - [Changes to triggers](#changes-to-triggers)
   * [AiLevelF](#ailevelf)
   * [Const(constants)](#constconstants)
-  * [GetHitVar(score)](#gethitvarscore)
+  * [GetHitVar](#gethitvar)
+    + [attr](#attr)
+    + [guardpower](#guardpower)
+    + [score](#score)
+    + [stunpower](#stunpower)
+  * [RoundState = -1](#roundstate--1)
   * [TeamMode = Tag](#teammode-tag)
   * [Win *(more win types support)*](#win-more-win-types-support)
 - [Character features](#character-features)
@@ -1094,15 +1099,58 @@ Hint: New constant variables can be used to make your code easier to read by rep
 trigger1 = Ishelper(Const(MyNamedHelper))
 ```
 
-## GetHitVar(score)
+## GetHitVar
 
-Returns the value of the HitDef score that opponent receives for this hit.
+### attr
 
-Hint: Can be used for example to prevent default score assignment (coded in CNS/ZSS) when custom score is granted by HitDef.
+Returns numerical representation of the last HitDef `attr` assignment. (int)
 
-```ini
-trigger1 = target, GetHitVar(score) = 0
-```
+Possible values:
+* Standing Normal Attack = 65
+* Crouching Normal Attack = 66
+* Aerial Normal Attack = 68
+* Standing Normal Throw = 129
+* Crouching Normal Throw = 130
+* Aerial Normal Throw = 132
+* Standing Normal Projectile = 257
+* Crouching Normal Projectile = 258
+* Aerial Normal Projectile = 260
+* Standing Superl Attack = 513
+* Crouching Superl Attack = 514
+* Aerial Superl Attack = 516
+* Standing Superl Throw = 1025
+* Crouching Superl Throw = 1026
+* Aerial Superl Throw = 1028
+* Standing Superl Projectile = 2049
+* Crouching Superl Projectile = 2050
+* Aerial Superl Projectile = 2052
+* Standing Hyper Attack = 4097
+* Crouching Hyper Attack = 4098
+* Aerial Hyper Attack = 4100
+* Standing Hyper Throw = 8193
+* Crouching Hyper Throw = 8194
+* Aerial Hyper Throw = 8196
+* Standing Hyper Projectile = 16385
+* Crouching Hyper Projectile = 16386
+* Aerial Hyper Projectile = 16388
+
+Hint: All of these values are present in `data/common.const` as constant varaiables that can be used with Const trigger.
+
+### guardpower
+
+Returns last HitDef `guardpower` value. (int)
+
+### score
+
+Returns last HitDef `score` value. (float)
+
+### stunpower
+
+Returns last HitDef `stunpower` value. (int)
+
+## RoundState = -1
+
+RoundState returns -1 during victory and continue screens.
 
 ## TeamMode = Tag
 
