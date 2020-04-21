@@ -1946,6 +1946,8 @@ Ikemen GO uses following common files, that works globally and are loaded from d
 
 * `common1.cns.zss`: the same functionality as common1.cns, but written in a ZSS language, unique to Ikemen GO (will be used by default if common1.cns is missing in data directory)
 
+* `rules.zss`, `score.zss`, `tag.zss`: global implementation of guard break, dizzy, score and tag systems
+
 * `common.const`: common constant variable declaration (constant variables assigned via character's CNS file have priority over values assigned in this file)
 
 * `common.snd`: common sounds (already existed in mugen, path is assigned via lifebar DEF file)
