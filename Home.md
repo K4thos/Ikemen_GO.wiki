@@ -1547,6 +1547,20 @@ Controls what should happen when the current arcade match is interrupted by play
 * `over.pause` (ticks to wait before characters and background is paused)
 * `over.time` (ticks to wait before round ends)
 
+### [Guardbar]
+
+Controls guard bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
+
+* `pX.pos`: x, y coordinates
+* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+  *front* element can store additional value in its name, using following format: 
+  `front<guardpower_percentage>`
+spr / anim added like this replaces default *front* element, if guard power percentage is higher or equals the *<guardpower_percentage>*
+* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+  `pX.value.text` element that adjusts the displayed string, accepts following variables:
+   `%d` = guard power, `%p` = guard power percantage
+* pX.range.x: range values
+
 ### [Match]
 
 Controls match number element rendering (used by default in modes like Survival, VS 100 Kumite, Boss Rush). Supported parameters:
