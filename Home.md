@@ -1,227 +1,227 @@
 IKEMEN Go is a remake of the IKEMEN (open source fighting games engine that supports M.U.G.E.N resources) in Google’s Programming Language “Go”.
 
 Features documentation
-- [New state controllers](#newSctrl)
-  * [GuardBreakSet](#newSctrl_GuardBreakSet)
-  * [GuardPointsAdd](#newSctrl_GuardPointsAdd)
-  * [GuardPointsSet](#newSctrl_GuardPointsSet)
-  * [LoadFile](#newSctrl_LoadFile)
-  * [MapAdd](#newSctrl_MapAdd)
-  * [MapSet](#newSctrl_MapSet)
-  * [MatchRestart](#newSctrl_MatchRestart)
-  * [ParentMapAdd](#newSctrl_ParentMapAdd)
-  * [ParentMapSet](#newSctrl_ParentMapSet)
-  * [PrintToConsole](#newSctrl_PrintToConsole)
-  * [RootMapAdd](#newSctrl_RootMapAdd)
-  * [RootMapSet](#newSctrl_RootMapSet)
-  * [RootVarAdd](#newSctrl_RootVarAdd)
-  * [RootVarSet](#newSctrl_RootVarSet)
-  * [RoundTimeAdd](#newSctrl_RoundTimeAdd)
-  * [RoundTimeSet](#newSctrl_RoundTimeSet)
-  * [SaveFile](#newSctrl_SaveFile)
-  * [ScoreAdd](#newSctrl_ScoreAdd)
-  * [DizzyPointsAdd](#newSctrl_DizzyPointsAdd)
-  * [DizzyPointsSet](#newSctrl_DizzyPointsSet)
-  * [DizzySet](#newSctrl_DizzySet)
-  * [TagIn](#newSctrl_TagIn)
-  * [TagOut](#newSctrl_TagOut)
-  * [TargetGuardPointsAdd](#newSctrl_TargetGuardPointsAdd)
-  * [TargetScoreAdd](#newSctrl_TargetScoreAdd)
-  * [TargetDizzyPointsAdd](#newSctrl_TargetDizzyPointsAdd)
-  * [TeamMapAdd](#newSctrl_TeamMapAdd)
-  * [TeamMapSet](#newSctrl_TeamMapSet)
-- [Changes to state controllers](#changedSctrl)
-  * [All sctrls](#changedSctrl_all)
-    + [RedirectID](#changedSctrl_all_redirectid)
-  * [AppendToClipboard, DisplayToClipboard](#changedSctrl_Clipboard)
-  * [AssertSpecial parameters](#changedSctrl_AssertSpecial)
-    + [RoundNotSkip](#changedSctrl_AssertSpecial_RoundNotSkip)
-  * [Helper parameters](#changedSctrl_Helper)
-    + [ExtendsMap](#changedSctrl_Helper_ExtendsMap)
-  * [HitDef parameters](#changedSctrl_HitDef)
-    + [GuardPoints](#changedSctrl_HitDef_GuardPoints)
-    + [Score](#changedSctrl_HitDef_Score)
-    + [DizzyPoints](#changedSctrl_HitDef_DizzyPoints)
-    + [TeamSide](#changedSctrl_HitDef_TeamSide)
-  * [Projectile parameters](#changedSctrl_Projectile)
-    + [Platform](#changedSctrl_Projectile_Platform)
-    + [PlatformWidth](#changedSctrl_Projectile_PlatformWidth)
-    + [PlatformHeight](#changedSctrl_Projectile_PlatformHeight)
-    + [PlatformAngle](#changedSctrl_Projectile_PlatformAngle)
-    + [PlatformFence](#changedSctrl_Projectile_PlatformFence)
-    + [ProjAngle](#changedSctrl_Projectile_ProjAngle)
-  * [SelfState parameters](#changedSctrl_SelfState)
-    + [ReadPlayerID](#changedSctrl_SelfState_ReadPlayerID)
-- [New triggers](#newTriggers)
-  * [Cheated](#newTriggers_Cheated)
-  * [ComboCount](#newTriggers_ComboCount)
-  * [ConsecutiveWins](#newTriggers_ConsecutiveWins)
-  * [CounterCount](#newTriggers_CounterCount)
-  * [DamageCount](#newTriggers_DamageCount)
-  * [Dizzy](#newTriggers_Dizzy)
-  * [DizzyPoints](#newTriggers_DizzyPoints)
-  * [DizzyPointsMax](#newTriggers_DizzyPointsMax)
-  * [GuardBreak](#newTriggers_GuardBreak)
-  * [GuardPoints](#newTriggers_GuardPoints)
-  * [GuardPointsMax](#newTriggers_GuardPointsMax)
-  * [FirstAttack](#newTriggers_FirstAttack)
-  * [Float (math)](#newTriggers_Float)
-  * [GameMode](#newTriggers_GameMode)
-  * [GetPlayerID](#newTriggers_GetPlayerID)
-  * [MajorVersion](#newTriggers_MajorVersion)
-  * [Map](#newTriggers_Map)
-  * [Max (math)](#newTriggers_Max)
-  * [MemberNo](#newTriggers_MemberNo)
-  * [Min (math)](#newTriggers_Min)
-  * [NetworkPlayer](#newTriggers_NetworkPlayer)
-  * [P5Name, P6Name, P7Name, P8Name](#newTriggers_PxName)
-  * [PauseTime](#newTriggers_PauseTime)
-  * [PlayerNo](#newTriggers_PlayerNo)
-  * [RatioLevel](#newTriggers_RatioLevel)
-  * [ReceivedHits](#newTriggers_ReceivedHits)
-  * [ReceivedDamage](#newTriggers_ReceivedDamage)
-  * [Round (math)](#newTriggers_Round)
-  * [RoundType](#newTriggers_RoundType)
-  * [ScoreCurrent](#newTriggers_ScoreCurrent)
-  * [ScoreRound](#newTriggers_ScoreRound)
-  * [ScoreTotal](#newTriggers_ScoreTotal)
-  * [SelfStatenoExist](#newTriggers_SelfStatenoExist)
-  * [StageBackEdge](#newTriggers_StageBackEdge)
-  * [StageFrontEdge](#newTriggers_StageFrontEdge)
-  * [Standby](newTriggers_Standby)
-  * [TimeLeft](#newTriggers_TimeLeft)
-  * [TimeRound](#newTriggers_TimeRound)
-  * [TimeTotal](#newTriggers_TimeTotal)
-- [Changes to triggers](#changedTriggers)
-  * [AiLevelF](#changedTriggers_AiLevelF)
-  * [Const(constants)](#changedTriggers_Const)
-  * [GetHitVar](#changedTriggers_GetHitVar)
-    + [attr](#changedTriggers_GetHitVar_attr)
-    + [dizzypoints](#changedTriggers_GetHitVar_dizzypoints)
-    + [guardpoints](#changedTriggers_GetHitVar_guardpoints)
-    + [score](#changedTriggers_GetHitVar_score)
-  * [RoundState = -1](#changedTriggers_RoundState)
-  * [TeamMode = Tag](#changedTriggers_TeamMode)
-  * [Win *(more win types support)*](#changedTriggers_Win)
-- [Character features](#character-features)
-  * [Character CNS](#character-cns)
-    + [[Constants]](#constants)
-    + [[Data]](#data)
-      - [dizzypoints]()
-      - [guardpoints]()
-  * [Character DEF](#character-def)
-    + [[Files]](#files)
-      - [stScore](#stscore)
-      - [stTag](#sttag)
-    + [[Info]](#info)
-      - [LifebarName](#lifebarname)
-      - [PortraitScale](#portraitscale)
-    + [[Map]](#map)
-- [Stage features](#stage-features)
-  * [Background definition](#background-definition)
-    + [AutoResizeParallax](#autoresizeparallax)
-    + [ZoomScaleDelta](#zoomscaledelta)
-    + [XBottomZoomDelta](#xbottomzoomdelta)
-  * [[Info]](#info-1)
-    + [AttachedChar](#attachedchar)
-  * [[Music]](#music)
-    + [bgmusic.alt](#bgmusicalt)
-    + [bgmusic.life](#bgmusiclife)
-    + [bgmusic.victory](#bgmusicvictory)
-- [Lifebar features](#lifebar-features)
-  * [Changes to existing sections](#changes-to-existing-sections)
-    + [[Combo]](#combo)
-      - [Damage and percentage value](#damage-and-percentage-value)
-    + [[Face] *(all variants)*](#face-all-variants)
-      - [KO overlay](#ko-overlay)
-    + [[Lifebar] *(all variants)*](#lifebar-all-variants)
-      - [Lifebar changing colors](#lifebar-changing-colors)
-      - [Life value](#life-value)
-    + [[Powerbar] *(all variants)*](#powerbar-all-variants)
-      - [Powerbar changing colors](#powerbar-changing-colors)
-      - [Power value](#power-value)
-    + [[Round]](#round)
-      - [Default sound for round start](#default-sound-for-round-start)
-      - [Final round element](#final-round-element)
-      - [Powerbar sound assignment for each player](#powerbar-sound-assignment-for-each-player)
-      - [Win type events](#win-type-events)
-    + [[Simul Face]](#simul-face)
-      - [Up to 8 faces for simul mode](#up-to-8-faces-for-simul-mode)
-    + [[Simul Name]](#simul-name)
-      - [Up to 8 names for simul mode](#up-to-8-names-for-simul-mode)
-  * [New lifebar DEF file sections](#new-lifebar-def-file-sections)
-    + [[AILevel]](#ailevel)
-    + [[Challenger]](#challenger)
-    + [[Guardbar]](#guardbar)
-    + [[Match]](#match)
-    + [[Mode]](#mode)
-    + [[Ratio]](#ratio)
-    + [[Score]](#score)
-    + [[Simul_3P Face]](#simul\_3p-face)
-    + [[Simul_4P Face]](#simul\_4p-face)
-    + [[Simul_3P Lifebar]](#simul\_3p-lifebar)
-    + [[Simul_4P Lifebar]](#simul\_4p-lifebar)
-    + [[Simul_3P Name]](#simul\_3p-name)
-    + [[Simul_4P Name]](#simul\_4p-name)
-    + [[Simul Powerbar]](#simul-powerbar)
-    + [[Simul_3P Powerbar]](#simul\_3p-powerbar)
-    + [[Simul_4P Powerbar]](#simul\_4p-powerbar)
-    + [[Simul Guardbar]](#simul-guardbar)
-    + [[Simul_3P Guardbar]](#simul\_3p-guardbar)
-    + [[Simul_4P Guardbar]](#simul\_4p-guardbar)
-    + [[Simul Stunbar]](#simul-stunbar)
-    + [[Simul_3P Stunbar]](#simul\_3p-stunbar)
-    + [[Simul_4P Stunbar]](#simul\_4p-stunbar)
-    + [[Stunbar]](#stunbar)
-    + [[Tag Face]](#tag-face)
-    + [[Tag_3P Face]](#tag\_3p-face)
-    + [[Tag_4P Face]](#tag\_4p-face)
-    + [[Tag Lifebar]](#tag-lifebar)
-    + [[Tag_3P Lifebar]](#tag\_3p-lifebar)
-    + [[Tag_4P Lifebar]](#tag\_4p-lifebar)
-    + [[Tag Name]](#tag-name)
-    + [[Tag_3P Name]](#tag\_3p-name)
-    + [[Tag_4P Name]](#tag\_4p-name)
-    + [[Tag Powerbar]](#tag-powerbar)
-    + [[Tag_3P Powerbar]](#tag\_3p-powerbar)
-    + [[Tag_4P Powerbar]](#tag\_4p-powerbar)
-    + [[Tag Guardbar]](#tag-guardbar)
-    + [[Tag_3P Guardbar]](#tag\_3p-guardbar)
-    + [[Tag_4P Guardbar]](#tag\_4p-guardbar)
-    + [[Tag Stunbar]](#tag-stunbar)
-    + [[Tag_3P Stunbar]](#tag\_3p-stunbar)
-    + [[Tag_4P Stunbar]](#tag\_4p-stunbar)
-    + [[Turns Powerbar]](#turns-powerbar)
-    + [[Turns Guardbar]](#turns-guardbar)
-    + [[Turns Stunbar]](#turns-stunbar)
-    + [[Timer]](#timer)
-- [Motif features](#motif-features)
-  * [New parameters](#new-parameters)
-  * [Disabling elements, adjusting order](#disabling-elements-adjusting-order)
-  * [Grouping elements, submenus](#grouping-elements-submenus)
-  * [select.def parameters and options](#selectdef-parameters-and-options)
-- [Misc. Info](#misc-info)
-  * [About ZoomDelta on stage](#about-zoomdelta-on-stage)
-  * [About BGctrl SinY and SinX](#about-bgctrl-siny-and-sinx)
-  * [About Explod XAngle and YAngle](#about-explod-xangle-and-yangle)
-  * [Common files](#common-files)
-  * [Dizzy mechanics](#dizzy-mechanics)
-  * [Game Modes](#game-modes)
-  * [Guard Break mechanics](#guard-break-mechanics)
-  * [New buttons](#new-buttons)
-  * [Negative states](#negative-states)
-  * [Netplay](#netplay)
-  * [Rank system](#rank-system)
-  * [Ratio Team mode](#ratio-team-mode)
-  * [Reasons for not handling BoundHigh fluctuation processing by ZoomOut](#reasons-for-not-handling-boundhigh-fluctuation-processing-by-zoomout)
-  * [Tag Team mode](#tag-team-mode)
-  * [Save files](#save-files)
-  * [Scoring system](#scoring-system)
-  * [ZSS file format](#zss-file-format)
+- [New state controllers](#sctrlnew)
+  * [GuardBreakSet](#sctrlnew_guardbreakset)
+  * [GuardPointsAdd](#sctrlnew_guardpointsadd)
+  * [GuardPointsSet](#sctrlnew_guardpointsset)
+  * [LoadFile](#sctrlnew_loadfile)
+  * [MapAdd](#sctrlnew_mapadd)
+  * [MapSet](#sctrlnew_mapset)
+  * [MatchRestart](#sctrlnew_matchrestart)
+  * [ParentMapAdd](#sctrlnew_parentmapadd)
+  * [ParentMapSet](#sctrlnew_parentmapset)
+  * [PrintToConsole](#sctrlnew_printtoconsole)
+  * [RootMapAdd](#sctrlnew_rootmapadd)
+  * [RootMapSet](#sctrlnew_rootmapset)
+  * [RootVarAdd](#sctrlnew_rootvaradd)
+  * [RootVarSet](#sctrlnew_rootvarset)
+  * [RoundTimeAdd](#sctrlnew_roundtimeadd)
+  * [RoundTimeSet](#sctrlnew_roundtimeset)
+  * [SaveFile](#sctrlnew_savefile)
+  * [ScoreAdd](#sctrlnew_scoreadd)
+  * [DizzyPointsAdd](#sctrlnew_dizzypointsadd)
+  * [DizzyPointsSet](#sctrlnew_dizzypointsset)
+  * [DizzySet](#sctrlnew_dizzyset)
+  * [TagIn](#sctrlnew_tagin)
+  * [TagOut](#sctrlnew_tagout)
+  * [TargetGuardPointsAdd](#sctrlnew_targetguardpointsadd)
+  * [TargetScoreAdd](#sctrlnew_targetscoreadd)
+  * [TargetDizzyPointsAdd](#sctrlnew_targetdizzypointsadd)
+  * [TeamMapAdd](#sctrlnew_teammapadd)
+  * [TeamMapSet](#sctrlnew_teammapset)
+- [Changes to state controllers](#sctrlchanged)
+  * [All sctrls](#sctrlchanged_all)
+    + [RedirectID](#sctrlchanged_all_redirectid)
+  * [AppendToClipboard, DisplayToClipboard](#sctrlchanged_clipboard)
+  * [AssertSpecial parameters](#sctrlchanged_assertspecial)
+    + [RoundNotSkip](#sctrlchanged_assertspecial_roundnotskip)
+  * [Helper parameters](#sctrlchanged_helper)
+    + [ExtendsMap](#sctrlchanged_helper_extendsmap)
+  * [HitDef parameters](#sctrlchanged_hitdef)
+    + [GuardPoints](#sctrlchanged_hitdef_guardpoints)
+    + [Score](#sctrlchanged_hitdef_score)
+    + [DizzyPoints](#sctrlchanged_hitdef_dizzypoints)
+    + [TeamSide](#sctrlchanged_hitdef_teamside)
+  * [Projectile parameters](#sctrlchanged_projectile)
+    + [Platform](#sctrlchanged_projectile_platform)
+    + [PlatformWidth](#sctrlchanged_projectile_platformwidth)
+    + [PlatformHeight](#sctrlchanged_projectile_platformheight)
+    + [PlatformAngle](#sctrlchanged_projectile_platformangle)
+    + [PlatformFence](#sctrlchanged_projectile_platformfence)
+    + [ProjAngle](#sctrlchanged_projectile_projangle)
+  * [SelfState parameters](#sctrlchanged_selfstate)
+    + [ReadPlayerID](#sctrlchanged_selfstate_readplayerid)
+- [New triggers](#triggernew)
+  * [Cheated](#triggernew_cheated)
+  * [ComboCount](#triggernew_combocount)
+  * [ConsecutiveWins](#triggernew_consecutivewins)
+  * [CounterCount](#triggernew_countercount)
+  * [DamageCount](#triggernew_damagecount)
+  * [Dizzy](#triggernew_dizzy)
+  * [DizzyPoints](#triggernew_dizzypoints)
+  * [DizzyPointsMax](#triggernew_dizzypointsmax)
+  * [GuardBreak](#triggernew_guardbreak)
+  * [GuardPoints](#triggernew_guardpoints)
+  * [GuardPointsMax](#triggernew_guardpointsmax)
+  * [FirstAttack](#triggernew_firstattack)
+  * [Float (math)](#triggernew_float)
+  * [GameMode](#triggernew_gamemode)
+  * [GetPlayerID](#triggernew_getplayerid)
+  * [MajorVersion](#triggernew_majorversion)
+  * [Map](#triggernew_map)
+  * [Max (math)](#triggernew_max)
+  * [MemberNo](#triggernew_memberno)
+  * [Min (math)](#triggernew_min)
+  * [NetworkPlayer](#triggernew_networkplayer)
+  * [P5Name, P6Name, P7Name, P8Name](#triggernew_pxname)
+  * [PauseTime](#triggernew_pausetime)
+  * [PlayerNo](#triggernew_playerno)
+  * [RatioLevel](#triggernew_ratiolevel)
+  * [ReceivedHits](#triggernew_receivedhits)
+  * [ReceivedDamage](#triggernew_receiveddamage)
+  * [Round (math)](#triggernew_round)
+  * [RoundType](#triggernew_roundtype)
+  * [ScoreCurrent](#triggernew_scorecurrent)
+  * [ScoreRound](#triggernew_scoreround)
+  * [ScoreTotal](#triggernew_scoretotal)
+  * [SelfStatenoExist](#triggernew_selfstatenoexist)
+  * [StageBackEdge](#triggernew_stagebackedge)
+  * [StageFrontEdge](#triggernew_stagefrontedge)
+  * [Standby](#triggernew_standby)
+  * [TimeLeft](#triggernew_timeleft)
+  * [TimeRound](#triggernew_timeround)
+  * [TimeTotal](#triggernew_timetotal)
+- [Changes to triggers](#triggerchanged)
+  * [AiLevelF](#triggerchanged_ailevelf)
+  * [Const(constants)](#triggerchanged_const)
+  * [GetHitVar](#triggerchanged_gethitvar)
+    + [attr](#triggerchanged_gethitvar_attr)
+    + [dizzypoints](#triggerchanged_gethitvar_dizzypoints)
+    + [guardpoints](#triggerchanged_gethitvar_guardpoints)
+    + [score](#triggerchanged_gethitvar_score)
+  * [RoundState = -1](#triggerchanged_roundstate)
+  * [TeamMode = Tag](#triggerchanged_teammode)
+  * [Win *(more win types support)*](#triggerchanged_win)
+- [Character features](#char)
+  * [Character CNS](#char_cns)
+    + [[Constants]](#char_cns_constants)
+    + [[Data]](#char_cns_data)
+      - [dizzypoints](#char_cns_data_dizzypoints)
+      - [guardpoints](#char_cns_data_guardpoints)
+  * [Character DEF](#char_def)
+    + [[Files]](#char_def_files)
+      - [stScore](#char_def_files_stscore)
+      - [stTag](#char_def_files_sttag)
+    + [[Info]](#char_def_info)
+      - [LifebarName](#char_def_info_lifebarname)
+      - [PortraitScale](#char_def_info_portraitscale)
+    + [[Map]](#char_def_map)
+- [Stage features](#stage)
+  * [Background definition](#stage_background)
+    + [AutoResizeParallax](#stage_background_autoresizeparallax)
+    + [ZoomScaleDelta](#stage_background_zoomscaledelta)
+    + [XBottomZoomDelta](#stage_background_xbottomzoomdelta)
+  * [[Info]](#stage_info)
+    + [AttachedChar](#stage_info_attachedchar)
+  * [[Music]](#stage_music)
+    + [bgmusic.alt](#stage_music_bgmusicalt)
+    + [bgmusic.life](#stage_music_bgmusiclife)
+    + [bgmusic.victory](#stage_music_bgmusicvictory)
+- [Lifebar features](#lifebar)
+  * [Changes to existing sections](#lifebar_existing)
+    + [[Combo]](#lifebar_existing_combo)
+      - [Damage and percentage value](#lifebar_existing_combo_value)
+    + [[Face] *(all variants)*](#lifebar_existing_face)
+      - [KO overlay](#lifebar_existing_face_ko)
+    + [[Lifebar] *(all variants)*](#lifebar_existing_lifebar)
+      - [Lifebar changing colors](#lifebar_existing_lifebar_colors)
+      - [Life value](#lifebar_existing_lifebar_value)
+    + [[Powerbar] *(all variants)*](#lifebar_existing_powerbar)
+      - [Powerbar changing colors](#lifebar_existing_powerbar_colors)
+      - [Power value](#lifebar_existing_powerbar_value)
+    + [[Round]](#lifebar_existing_round)
+      - [Default sound for round start](#lifebar_existing_round_defaultsound)
+      - [Final round element](#lifebar_existing_round_final)
+      - [Powerbar sound assignment for each player](#lifebar_existing_round_powerbarsound)
+      - [Win type events](#lifebar_existing_round_wintype)
+    + [[Simul Face]](#lifebar_existing_simulface)
+      - [Up to 8 faces for simul mode](#lifebar_existing_simulface_8)
+    + [[Simul Name]](#lifebar_existing_simulname)
+      - [Up to 8 names for simul mode](#lifebar_existing_simulname_8)
+  * [New lifebar DEF file sections](#lifebar_new)
+    + [[AILevel]](#lifebar_new_ailevel)
+    + [[Challenger]](#lifebar_new_challenger)
+    + [[Guardbar]](#lifebar_new_guardbar)
+    + [[Match]](#lifebar_new_match)
+    + [[Mode]](#lifebar_new_mode)
+    + [[Ratio]](#lifebar_new_ratio)
+    + [[Score]](#lifebar_new_score)
+    + [[Simul_3P Face]](#lifebar_new_simul3pface)
+    + [[Simul_4P Face]](#lifebar_new_simul4pface)
+    + [[Simul_3P Lifebar]](#lifebar_new_simul3plifebar)
+    + [[Simul_4P Lifebar]](#lifebar_new_simul4plifebar)
+    + [[Simul_3P Name]](#lifebar_new_simul3pname)
+    + [[Simul_4P Name]](#lifebar_new_simul4pname)
+    + [[Simul Powerbar]](#lifebar_new_simulpowerbar)
+    + [[Simul_3P Powerbar]](#lifebar_new_simul3ppowerbar)
+    + [[Simul_4P Powerbar]](#lifebar_new_simul4ppowerbar)
+    + [[Simul Guardbar]](#lifebar_new_simulguardbar)
+    + [[Simul_3P Guardbar]](#lifebar_new_simul3pguardbar)
+    + [[Simul_4P Guardbar]](#lifebar_new_simul4pguardbar)
+    + [[Simul Stunbar]](#lifebar_new_simulstunbar)
+    + [[Simul_3P Stunbar]](#lifebar_new_simul3pstunbar)
+    + [[Simul_4P Stunbar]](#lifebar_new_simul4pstunbar)
+    + [[Stunbar]](#lifebar_new_stunbar)
+    + [[Tag Face]](#lifebar_new_tagface)
+    + [[Tag_3P Face]](#lifebar_new_tag3pface)
+    + [[Tag_4P Face]](#lifebar_new_tag4pface)
+    + [[Tag Lifebar]](#lifebar_new_taglifebar)
+    + [[Tag_3P Lifebar]](#lifebar_new_tag3plifebar)
+    + [[Tag_4P Lifebar]](#lifebar_new_tag4plifebar)
+    + [[Tag Name]](#lifebar_new_tagname)
+    + [[Tag_3P Name]](#lifebar_new_tag3pname)
+    + [[Tag_4P Name]](#lifebar_new_tag4pname)
+    + [[Tag Powerbar]](#lifebar_new_tagpowerbar)
+    + [[Tag_3P Powerbar]](#lifebar_new_tag3ppowerbar)
+    + [[Tag_4P Powerbar]](#lifebar_new_tag4ppowerbar)
+    + [[Tag Guardbar]](#lifebar_new_tagguardbar)
+    + [[Tag_3P Guardbar]](#lifebar_new_tag3pguardbar)
+    + [[Tag_4P Guardbar]](#lifebar_new_tag4pguardbar)
+    + [[Tag Stunbar]](#lifebar_new_tagstunbar)
+    + [[Tag_3P Stunbar]](#lifebar_new_tag3pstunbar)
+    + [[Tag_4P Stunbar]](#lifebar_new_tag4pstunbar)
+    + [[Turns Powerbar]](#lifebar_new_turnspowerbar)
+    + [[Turns Guardbar]](#lifebar_new_turnsguardbar)
+    + [[Turns Stunbar]](#lifebar_new_turnsstunbar)
+    + [[Timer]](#lifebar_new_timer)
+- [Motif features](#motif)
+  * [New parameters](#motif_parameters)
+  * [Disabling elements, adjusting order](#motif_order)
+  * [Grouping elements, submenus](#motif_submenus)
+  * [select.def parameters and options](#motif_select)
+- [Misc. Info](#misc)
+  * [About ZoomDelta on stage](#misc_zoomdelta)
+  * [About BGctrl SinY and SinX](#misc_sin)
+  * [About Explod XAngle and YAngle](#misc_angle)
+  * [Common files](#misc_common)
+  * [Dizzy mechanics](#misc_dizzy)
+  * [Game Modes](#misc_modes)
+  * [Guard Break mechanics](#misc_guardbreak)
+  * [New buttons](#misc_buttons)
+  * [Negative states](#misc_states)
+  * [Netplay](#misc_netplay)
+  * [Rank system](#misc_rank)
+  * [Ratio Team mode](#misc_ratio)
+  * [Reasons for not handling BoundHigh fluctuation processing by ZoomOut](#misc_boundhigh)
+  * [Tag Team mode](#misc_tag)
+  * [Save files](#misc_save)
+  * [Score system](#misc_score)
+  * [ZSS file format](#misc_zss)
 
-# <a name="newSctrl">New state controllers</a>
+# <a name="sctrlnew">New state controllers</a>
 
-## <a name="newSctrl_GuardBreakSet">GuardBreakSet</a>
+## <a name="sctrlnew_guardbreakset">GuardBreakSet</a>
 
 Sets the player's Guard Break flag.
 
@@ -229,7 +229,7 @@ Sets the player's Guard Break flag.
 >value = *break_flag* (int)  
 >Set to nonzero to add Guard Break flag, or 0 to remove it.  
 
-## <a name="newSctrl_GuardPointsAdd">GuardPointsAdd</a>
+## <a name="sctrlnew_guardpointsadd">GuardPointsAdd</a>
 
 Adds the specified amount to the player's guard points.
 
@@ -237,7 +237,7 @@ Adds the specified amount to the player's guard points.
 >value = *add_amt* (int)  
 >*add_amt* is the number to add to the player's guard points.  
 
-## <a name="newSctrl_GuardPointsSet">GuardPointsSet</a>
+## <a name="sctrlnew_guardpointsset">GuardPointsSet</a>
 
 Sets the amount of guard points that the player has.
 
@@ -245,7 +245,7 @@ Sets the amount of guard points that the player has.
 >value = *pow_amt* (int)  
 >*pow_amt* is the new value to set the player's guard points to.  
 
-## <a name="newSctrl_LoadFile">LoadFile</a>
+## <a name="sctrlnew_loadfile">LoadFile</a>
 
 Loads the specified data and overrides the data of the execution character. Note that all the data before reading will disappear.
 
@@ -264,7 +264,7 @@ savedata = var
 path = "kfm.gob"
 ```
 
-## <a name="newSctrl_MapAdd">MapAdd</a>
+## <a name="sctrlnew_mapadd">MapAdd</a>
 
 Adds value to player's map.
 
@@ -272,7 +272,7 @@ Adds value to player's map.
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 
-## <a name="newSctrl_MapSet">MapSet</a>
+## <a name="sctrlnew_mapset">MapSet</a>
 
 Sets value to player's map. This state controller can be used to change a number that has already been set via character's DEF file or to set a new map.
 
@@ -280,7 +280,7 @@ Sets value to player's map. This state controller can be used to change a number
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 
-## <a name="newSctrl_MatchRestart">MatchRestart</a>
+## <a name="sctrlnew_matchrestart">MatchRestart</a>
 
 Reset the round and resume. By default has the same effect as F4 debug key. Optionally allows characters and stage reloading.
 
@@ -307,7 +307,7 @@ stagedef = "stage0.def"
 reload = 1, 1
 ```
 
-## <a name="newSctrl_ParentMapAdd">ParentMapAdd</a>
+## <a name="sctrlnew_parentmapadd">ParentMapAdd</a>
 
 If the player is a helper, adds value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
 
@@ -315,7 +315,7 @@ If the player is a helper, adds value to parent's map. If the player is not a he
 >value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
 
-## <a name="newSctrl_ParentMapSet">ParentMapSet</a>
+## <a name="sctrlnew_parentmapset">ParentMapSet</a>
 
 If the player is a helper, sets value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
 
@@ -323,7 +323,7 @@ If the player is a helper, sets value to parent's map. If the player is not a he
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 
-## <a name="newSctrl_PrintToConsole">PrintToConsole</a>
+## <a name="sctrlnew_printtoconsole">PrintToConsole</a>
 
 This controller is only useful for debugging. PrintToConsole prints a specified message to console (or terminal / command line, depending on operating system).
 
@@ -352,7 +352,7 @@ params = var(17):=1,var(17)/.230
 ;	--Kiwi.
 ```
 
-## <a name="newSctrl_RootMapAdd">RootMapAdd</a>
+## <a name="sctrlnew_rootmapadd">RootMapAdd</a>
 
 If the player is a helper, adds value to root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
@@ -360,7 +360,7 @@ If the player is a helper, adds value to root's map. If the player is not a help
 >value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
 
-## <a name="newSctrl_RootMapSet">RootMapSet</a>
+## <a name="sctrlnew_rootmapset">RootMapSet</a>
 
 If the player is a helper, sets value root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
@@ -368,7 +368,7 @@ If the player is a helper, sets value root's map. If the player is not a helper,
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 
-## <a name="newSctrl_RootVarAdd">RootVarAdd</a>
+## <a name="sctrlnew_rootvaradd">RootVarAdd</a>
 
 If the player is a helper, adds value to root's working variables. Either a float variable or an int variable can be added by this controller. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
@@ -388,7 +388,7 @@ If the player is a helper, adds value to root's working variables. Either a floa
 >var(var_no) = *int_expr* (int version)  
 >fvar(var_no) = *float_expr* (float version)  
 
-## <a name="newSctrl_RootVarSet">RootVarSet</a>
+## <a name="sctrlnew_rootvarset">RootVarSet</a>
 
 If the player is a helper, sets value root's working variables. Either a float variable or an int variable can be set by this controller. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
@@ -408,7 +408,7 @@ If the player is a helper, sets value root's working variables. Either a float v
 >var(var_no) = *int_expr* (int version)  
 >fvar(var_no) = *float_expr* (float version)  
 
-## <a name="newSctrl_RoundTimeAdd">RoundTimeAdd</a>
+## <a name="sctrlnew_roundtimeadd">RoundTimeAdd</a>
 
 Add specified amount of ticks into round time.
 
@@ -416,7 +416,7 @@ Add specified amount of ticks into round time.
 >value = *add_ticks* (int)  
 >add_ticks specifies the number of ticks that should be added to round time.  
 
-## <a name="newSctrl_RoundTimeSet">RoundTimeSet</a>
+## <a name="sctrlnew_roundtimeset">RoundTimeSet</a>
 
 Set round time to specified amount of ticks.
 
@@ -424,7 +424,7 @@ Set round time to specified amount of ticks.
 >value = *set_ticks* (int)  
 >set_ticks specifies the number of ticks that should be set as a current round time.  
 
-## <a name="newSctrl_SaveFile">SaveFile</a>
+## <a name="sctrlnew_savefile">SaveFile</a>
 
 Put specified data together and save it as binary. It uses gob, which is a serialized format for Go language, as the storage format. All characters specified by the character or helper who executed the function are stored at that time.
 
@@ -443,7 +443,7 @@ savedata = var
 path = "kfm.gob"
 ```
 
-## <a name="newSctrl_ScoreAdd">ScoreAdd</a>
+## <a name="sctrlnew_scoreadd">ScoreAdd</a>
 
 Adds the specified amount of points to P1 current score counter.
 
@@ -458,7 +458,7 @@ trigger1 = AnimElem = 21
 value = 100
 ```
 
-## <a name="newSctrl_DizzyPointsAdd">DizzyPointsAdd</a>
+## <a name="sctrlnew_dizzypointsadd">DizzyPointsAdd</a>
 
 Adds the specified amount to the player's stun power.
 
@@ -466,7 +466,7 @@ Adds the specified amount to the player's stun power.
 >value = *add_amt* (int)  
 >*add_amt* is the number to add to the player's stun power.  
 
-## <a name="newSctrl_DizzyPointsSet">DizzyPointsSet</a>
+## <a name="sctrlnew_dizzypointsset">DizzyPointsSet</a>
 
 Sets the amount of stun power that the player has.
 
@@ -474,7 +474,7 @@ Sets the amount of stun power that the player has.
 >value = *pow_amt* (int)  
 >*pow_amt* is the new value to set the player's stun power to.  
 
-## <a name="newSctrl_DizzySet">DizzySet</a>
+## <a name="sctrlnew_dizzyset">DizzySet</a>
 
 Sets the player's Dizzy flag. For the duration that this flag is set, combo hit counter does not reset and the combo count lifebar text will stay on screen. 
 
@@ -482,15 +482,15 @@ Sets the player's Dizzy flag. For the duration that this flag is set, combo hit 
 >value = *dizzy_flag* (int)  
 >Set to nonzero to add Dizzy flag, or 0 to remove it.  
 
-## <a name="newSctrl_TagIn">TagIn</a>
+## <a name="sctrlnew_tagin">TagIn</a>
 
 TODO: outdated description
 
-## <a name="newSctrl_TagOut">TagOut</a>
+## <a name="sctrlnew_tagout">TagOut</a>
 
 TODO: outdated description
 
-## <a name="newSctrl_TargetGuardPointsAdd">TargetGuardPointsAdd</a>
+## <a name="sctrlnew_targetguardpointsadd">TargetGuardPointsAdd</a>
 
 Adds the specified amount to all targets' guard points.
 
@@ -502,7 +502,7 @@ Adds the specified amount to all targets' guard points.
 >ID = *target_id* (int)  
 >Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
 
-## <a name="newSctrl_TargetScoreAdd">TargetScoreAdd</a>
+## <a name="sctrlnew_targetscoreadd">TargetScoreAdd</a>
 
 Adds the specified amount of points to targets' current score counter.
 
@@ -514,7 +514,7 @@ Adds the specified amount of points to targets' current score counter.
 >ID = *target_id* (int)  
 >Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
 
-## <a name="newSctrl_TargetDizzyPointsAdd">TargetDizzyPointsAdd</a>
+## <a name="sctrlnew_targetdizzypointsadd">TargetDizzyPointsAdd</a>
 
 Adds the specified amount to all targets' stun power.
 
@@ -526,7 +526,7 @@ Adds the specified amount to all targets' stun power.
 >ID = *target_id* (int)  
 >Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
 
-## <a name="newSctrl_TeamMapAdd">TeamMapAdd</a>
+## <a name="sctrlnew_teammapadd">TeamMapAdd</a>
 
 Adds value to all team members maps.
 
@@ -534,18 +534,18 @@ Adds value to all team members maps.
 >value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
 
-## <a name="newSctrl_TeamMapSet">TeamMapSet</a>
+## <a name="sctrlnew_teammapset">TeamMapSet</a>
 Sets value to all team members maps.
 
 >Required parameters:  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 
-# <a name="changedSctrl">Changes to state controllers</a>
+# <a name="sctrlchanged">Changes to state controllers</a>
 
-## <a name="changedSctrl_all">All sctrls</a>
+## <a name="sctrlchanged_all">All sctrls</a>
 
-### <a name="changedSctrl_all_redirectid">RedirectID</a>
+### <a name="sctrlchanged_all_redirectid">RedirectID</a>
 
 Can be used for all state controllers. An optional parameter that changes the executor of the statedef to a specified PlayerID character. It is possible to interfere with the target without taking the target. You can easily implement the behaviour of a so-called persistent target.
 
@@ -576,75 +576,75 @@ The following SCTLs does not work for RedirectID because they are only active in
 * Trans
 * Part of AssertSpecial (ScreenBound, PlayerPush, AngleDraw)
 
-## <a name="changedSctrl_Clipboard">AppendToClipboard, DisplayToClipboard</a>
+## <a name="sctrlchanged_clipboard">AppendToClipboard, DisplayToClipboard</a>
 
 Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also ikemen supports format specifiers (e.g., %0.2f)
 
-## <a name="changedSctrl_AssertSpecial">AssertSpecial parameters</a>
+## <a name="sctrlchanged_assertspecial">AssertSpecial parameters</a>
 
-### <a name="changedSctrl_AssertSpecial_RoundNotSkip">RoundNotSkip</a>
+### <a name="sctrlchanged_assertspecial_roundnotskip">RoundNotSkip</a>
 
 Parameter specified in the AssertSpecial flag. During execution, you can no longer skip the intro and victory pose by pressing a button.
 
-## <a name="changedSctrl_Helper">Helper parameters</a>
+## <a name="sctrlchanged_helper">Helper parameters</a>
 
-### <a name="changedSctrl_Helper_ExtendsMap">ExtendsMap</a>
+### <a name="sctrlchanged_helper_extendsmap">ExtendsMap</a>
 
 When set to 1, the parent map is inherited by Helper. Defaults to 0.
 
-## <a name="changedSctrl_HitDef">HitDef parameters</a>
+## <a name="sctrlchanged_hitdef">HitDef parameters</a>
 
-### <a name="changedSctrl_HitDef_GuardPoints">GuardPoints</a>
+### <a name="sctrlchanged_hitdef_guardpoints">GuardPoints</a>
 
 Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of Default.LifeToGuardPointsMul specified in data/common.const.
 
-### <a name="changedSctrl_HitDef_Score">Score</a>
+### <a name="sctrlchanged_hitdef_score">Score</a>
 
 Specifies the score value added to P1 and P2 score count.
 
-### <a name="changedSctrl_HitDef_DizzyPoints">DizzyPoints</a>
+### <a name="sctrlchanged_hitdef_dizzypoints">DizzyPoints</a>
 
 Specifies the amount of stun power to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of Default.LifeToDizzyPointsMul specified in data/common.const (0 by default).
 
-### <a name="changedSctrl_HitDef_TeamSide">TeamSide</a>
+### <a name="sctrlchanged_hitdef_teamside">TeamSide</a>
 
 Makes the HitDef be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).
 
-## <a name="changedSctrl_Projectile">Projectile parameters</a>
+## <a name="sctrlchanged_projectile">Projectile parameters</a>
 
-### <a name="changedSctrl_Projectile_Platform">Platform</a>
-
-TODO: ?
-
-### <a name="changedSctrl_Projectile_PlatformWidth">PlatformWidth</a>
+### <a name="sctrlchanged_projectile_platform">Platform</a>
 
 TODO: ?
 
-### <a name="changedSctrl_Projectile_PlatformHeight">PlatformHeight</a>
+### <a name="sctrlchanged_projectile_platformwidth">PlatformWidth</a>
 
 TODO: ?
 
-### <a name="changedSctrl_Projectile_PlatformAngle">PlatformAngle</a>
+### <a name="sctrlchanged_projectile_platformheight">PlatformHeight</a>
 
 TODO: ?
 
-### <a name="changedSctrl_Projectile_PlatformFence">PlatformFence</a>
+### <a name="sctrlchanged_projectile_platformangle">PlatformAngle</a>
 
 TODO: ?
 
-### <a name="changedSctrl_Projectile_ProjAngle">ProjAngle</a>
+### <a name="sctrlchanged_projectile_platformfence">PlatformFence</a>
+
+TODO: ?
+
+### <a name="sctrlchanged_projectile_projangle">ProjAngle</a>
 
 Specifies the angle to rotate the Projectile animation.
 
-## <a name="changedSctrl_SelfState">SelfState parameters</a>
+## <a name="sctrlchanged_selfstate">SelfState parameters</a>
 
-### <a name="changedSctrl_SelfState_ReadPlayerID">ReadPlayerID</a>
+### <a name="sctrlchanged_selfstate_readplayerid">ReadPlayerID</a>
 
 Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
 
-# <a name="newTriggers">New triggers</a>
+# <a name="triggernew">New triggers</a>
 
-## <a name="newTriggers_Cheated">Cheated</a>
+## <a name="triggernew_cheated">Cheated</a>
 
 Returns 1 if character has been under one of the following debug key effects in the current round: instant K.O. (F1, ctrl+F1); life set to 1 (F2, ctrl+F2); maxed power bars (F3, ctrl+F3); time set to 0 (F5). Otherwise returns 0.
 
@@ -661,7 +661,7 @@ Returns 1 if character has been under one of the following debug key effects in 
 trigger1 = !Cheated
 ```
 
-## <a name="newTriggers_ComboCount">ComboCount</a>
+## <a name="triggernew_combocount">ComboCount</a>
 
 Returns the total number of hits done by the player's side in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too. Returned value always matches current combo counter tracked by lifebar.
 
@@ -678,7 +678,7 @@ Returns the total number of hits done by the player's side in the currently ongo
 trigger1 = ComboCount > 8
 ```
 
-## <a name="newTriggers_ConsecutiveWins">ConsecutiveWins</a>
+## <a name="triggernew_consecutivewins">ConsecutiveWins</a>
 
 Returns number of matches won consecutively by this team side. The counter increases for the winning team at the same time MatchOver trigger starts returning 1. Losing a round resets the counter to 0 and prevents increment for this match.
 
@@ -695,7 +695,7 @@ Returns number of matches won consecutively by this team side. The counter incre
 trigger1 = ConsecutiveWins > 0
 ```
 
-## <a name="newTriggers_CounterCount">CounterCount</a>
+## <a name="triggernew_countercount">CounterCount</a>
 
 Returns the total number of Counter Hits achieved by this character in the current round. A Counter Hit, as the name implies, is the act of countering or interrupting the startup frames of an opponent's attack with a player's own attack.
 
@@ -712,7 +712,7 @@ Returns the total number of Counter Hits achieved by this character in the curre
 trigger1 = CounterCount != 0
 ```
 
-## <a name="newTriggers_DamageCount">DamageCount</a>
+## <a name="triggernew_damagecount">DamageCount</a>
 
 Returns the total amount of unblocked damage dealt by this character in the current round.
 
@@ -729,7 +729,7 @@ Returns the total amount of unblocked damage dealt by this character in the curr
 trigger1 = DamageCount > 500
 ```
 
-## <a name="newTriggers_Dizzy">Dizzy</a>
+## <a name="triggernew_dizzy">Dizzy</a>
 
 Returns 1 if character is under dizzy effect (assigned by DizzySet sctrl).
 
@@ -746,7 +746,7 @@ Returns 1 if character is under dizzy effect (assigned by DizzySet sctrl).
 trigger1 = !Dizzy
 ```
 
-## <a name="newTriggers_DizzyPoints">DizzyPoints</a>
+## <a name="triggernew_dizzypoints">DizzyPoints</a>
 
 Returns the amount of stun power the player has.
 
@@ -763,7 +763,7 @@ Returns the amount of stun power the player has.
 trigger1 = DizzyPoints = 0
 ```
 
-## <a name="newTriggers_DizzyPointsMax">DizzyPointsMax</a>
+## <a name="triggernew_dizzypointsmax">DizzyPointsMax</a>
 
 Returns the maximum amount of stun power the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
 
@@ -780,7 +780,7 @@ Returns the maximum amount of stun power the player can have. This is normally t
 trigger1 = DizzyPoints < DizzyPointsMax / 2
 ```
 
-## <a name="newTriggers_FirstAttack">FirstAttack</a>
+## <a name="triggernew_firstattack">FirstAttack</a>
 
 Returns 1 if this character has landed the first attack (before any of the opponents or team partners) in the current round. Otherwise returns 0.
 
@@ -797,7 +797,7 @@ Returns 1 if this character has landed the first attack (before any of the oppon
 trigger1 = FirstAttack
 ```
 
-## <a name="newTriggers_Float">Float (math)</a>
+## <a name="triggernew_float">Float (math)</a>
 
 Converts argument evaluating to int type into float type.
 
@@ -815,7 +815,7 @@ Converts argument evaluating to int type into float type.
 fvar(10) = Float(Life) / LifeMax
 ```
 
-## <a name="newTriggers_GameMode">GameMode</a>
+## <a name="triggernew_gamemode">GameMode</a>
 
 Returns the current game mode.
 
@@ -838,7 +838,7 @@ trigger1 = GameMode = "arcade"
 
 Following game modes are detectable as of today: *arcade*, *versus*, *eamcoop*, *survival*, *survivalcoop*, *storymode*, *timeattack*, *training*, *watch*, *freebattle*, *timechallenge*, *scorechallenge*, *vs100kumite*, *bossrush*, *trials*, *randomtest*, *tournament*, *netplayversus*, *netplayteamcoop*, *netplaysurvivalcoop*, *demo* (and any other game mode added by external modules).
 
-## <a name="newTriggers_GetPlayerID">GetPlayerID</a>
+## <a name="triggernew_getplayerid">GetPlayerID</a>
 
 Returns ID of the player with specified number. Returns 0 if the player doesn't exist.
 
@@ -856,7 +856,7 @@ Returns ID of the player with specified number. Returns 0 if the player doesn't 
 trigger1 = PlayerID(GetPlayerID(2)), MoveType=A
 ```
 
-## <a name="newTriggers_GuardBreak">GuardBreak</a>
+## <a name="triggernew_guardbreak">GuardBreak</a>
 
 Returns 1 if character is under guard break effect (assigned by GuardBreakSet sctrl).
 
@@ -873,7 +873,7 @@ Returns 1 if character is under guard break effect (assigned by GuardBreakSet sc
 trigger1 = !GuardBreak
 ```
 
-## <a name="newTriggers_GuardPoints">GuardPoints</a>
+## <a name="triggernew_guardpoints">GuardPoints</a>
 
 Returns the amount of guard points the player has.
 
@@ -890,7 +890,7 @@ Returns the amount of guard points the player has.
 trigger1 = GuardPoints = 0
 ```
 
-## <a name="newTriggers_GuardPointsMax">GuardPointsMax</a>
+## <a name="triggernew_guardpointsmax">GuardPointsMax</a>
 
 Returns the maximum amount of guard points the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
 
@@ -907,7 +907,7 @@ Returns the maximum amount of guard points the player can have. This is normally
 trigger1 = GuardPoints < GuardPointsMax / 2
 ```
 
-## <a name="newTriggers_MajorVersion">MajorVersion</a>
+## <a name="triggernew_majorversion">MajorVersion</a>
 
 Returns 1 if mugenversion in the def file is 1.0 or higher.
 
@@ -924,7 +924,7 @@ Returns 1 if mugenversion in the def file is 1.0 or higher.
 trigger1 = !MajorVersion
 ```
 
-## <a name="newTriggers_Map">Map</a>
+## <a name="triggernew_map">Map</a>
 
 Use the name of the map you want to recognize in parentheses. For example, a character with the below map will return Map(age) as a value set in character DEF file or via various state controllers that can modify character's map. If nothing is set, 0 is returned.
 
@@ -942,7 +942,7 @@ Use the name of the map you want to recognize in parentheses. For example, a cha
 trigger1 = Map(age) >= 18
 ```
 
-## <a name="newTriggers_Max">Max (math)</a>
+## <a name="triggernew_max">Max (math)</a>
 
 Takes two arguments, and returns the highest-valued number.
 
@@ -963,7 +963,7 @@ Takes two arguments, and returns the highest-valued number.
 trigger1 = Max(var(3), 10)
 ```
 
-## <a name="newTriggers_MemberNo">MemberNo</a>
+## <a name="triggernew_memberno">MemberNo</a>
 
 Returns character's team member position. Team leader is 1, partners recieve succesive numbers.
 
@@ -980,7 +980,7 @@ Returns character's team member position. Team leader is 1, partners recieve suc
 trigger1 = MemberNo = 0
 ```
 
-## <a name="newTriggers_Min">Min (math)</a>
+## <a name="triggernew_min">Min (math)</a>
 
 Takes two arguments, and returns the lowest-valued number.
 
@@ -1001,7 +1001,7 @@ Takes two arguments, and returns the lowest-valued number.
 trigger1 = Min(var(3), 10)
 ```
 
-## <a name="newTriggers_NetworkPlayer">NetworkPlayer</a>
+## <a name="triggernew_networkplayer">NetworkPlayer</a>
 
 Returns 1 if the player is host in online match, 2 if the player is client, otherwise it returns 0.
 
@@ -1019,7 +1019,7 @@ trigger1 = NetworkPlayer = 1
   ;triggers only when Player is host
 ```
 
-## <a name="newTriggers_PxName">P5Name, P6Name, P7Name, P8Name</a>
+## <a name="triggernew_pxname">P5Name, P6Name, P7Name, P8Name</a>
 
 Same as P1Name-P4Name, except that these return the name of other team members, if present. If there is no such opponent, then it returns 0 no matter what name is specified. Similarly, P5Name != "name" will return 1 no matter what name is specified.
 
@@ -1040,7 +1040,7 @@ Same as P1Name-P4Name, except that these return the name of other team members, 
 trigger1 = P5Name = "Kumquat"
 ```
 
-## <a name="newTriggers_PauseTime">PauseTime</a>
+## <a name="triggernew_pausetime">PauseTime</a>
 
 Returns the time until the active Pause and/or SuperPause effect expires (whichever lasts longer). The non 0 value is returned only after movetime parameter of these sctrls expires (player can no longer move).
 
@@ -1060,7 +1060,7 @@ trigger1 = PauseTime = 0
   ;triggers when the player's movement is not paused by Pause/SuperPause sctrls.
 ```
 
-## <a name="newTriggers_PlayerNo">PlayerNo</a>
+## <a name="triggernew_playerno">PlayerNo</a>
 
 Returns character's player number. Player 1 side uses odd numbers (1, 3, 5 (...)), player 2 side even numbers.
 
@@ -1077,7 +1077,7 @@ Returns character's player number. Player 1 side uses odd numbers (1, 3, 5 (...)
 trigger1 = PlayerNo < 3
 ```
 
-## <a name="newTriggers_RatioLevel">RatioLevel</a>
+## <a name="triggernew_ratiolevel">RatioLevel</a>
 
 Returns the character's ratio level: from 1 to 4, if the level is set, otherwise it returns 0.
 
@@ -1094,7 +1094,7 @@ Returns the character's ratio level: from 1 to 4, if the level is set, otherwise
 trigger1 = RatioLevel > 0
 ```
 
-## <a name="newTriggers_ReceivedHits">ReceivedHits</a>
+## <a name="triggernew_receivedhits">ReceivedHits</a>
 
 Returns the total number of hits done by the opposite team to this character, in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
 
@@ -1111,7 +1111,7 @@ Returns the total number of hits done by the opposite team to this character, in
 trigger1 = ReceivedHits > 10
 ```
 
-## <a name="newTriggers_ReceivedDamage">ReceivedDamage</a>
+## <a name="triggernew_receiveddamage">ReceivedDamage</a>
 
 Returns the total damage dealt by the opposite team to this character, in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
 
@@ -1128,7 +1128,7 @@ Returns the total damage dealt by the opposite team to this character, in the cu
 trigger1 = ReceivedDamage > (LifeMax / 10)
 ```
 
-## <a name="newTriggers_Round">Round (math)</a>
+## <a name="triggernew_round">Round (math)</a>
 
 Returns the rounded value of `val` to specified `precision` (number of digits after the decimal point). `precision` can also be negative or zero.
 
@@ -1149,7 +1149,7 @@ Returns the rounded value of `val` to specified `precision` (number of digits af
 trigger1 = Round(var(3), -2)
 ```
 
-## <a name="newTriggers_RoundType">RoundType</a>
+## <a name="triggernew_roundtype">RoundType</a>
 
 Returns 3 during final round (the match will be over regardless of which team win), 2 if the match will be over if the opposite team win, or 1 if the match will be over if it's won by this team. Otherwise it returns 0.
 
@@ -1166,7 +1166,7 @@ Returns 3 during final round (the match will be over regardless of which team wi
 trigger1 = RoundType != 0
 ```
 
-## <a name="newTriggers_ScoreCurrent">ScoreCurrent</a>
+## <a name="triggernew_scorecurrent">ScoreCurrent</a>
 
 Returns the score points gained in this round by this character.
 
@@ -1183,7 +1183,7 @@ Returns the score points gained in this round by this character.
 trigger1 = ScoreCurrent > 10000
 ```
 
-## <a name="newTriggers_ScoreRound">ScoreRound</a>
+## <a name="triggernew_scoreround">ScoreRound</a>
 
 Returns the score points gained in this round by all team members.
 
@@ -1200,7 +1200,7 @@ Returns the score points gained in this round by all team members.
 trigger1 = ScoreRound > 10000 + 10000 * NumPartner
 ```
 
-## <a name="newTriggers_ScoreTotal">ScoreTotal</a>
+## <a name="triggernew_scoretotal">ScoreTotal</a>
 
 Returns the total score points value. Takes into account all team members, previous rounds and previous matches since the start of this game mode.
 
@@ -1217,7 +1217,7 @@ Returns the total score points value. Takes into account all team members, previ
 trigger1 = ScoreTotal > 1000000
 ```
 
-## <a name="newTriggers_SelfStatenoExist">SelfStatenoExist</a>
+## <a name="triggernew_selfstatenoexist">SelfStatenoExist</a>
 
 Returns 1 if there is a statedef with the specified number. Otherwise it returns 0. Use the statedef number you want to recognize in parentheses.
 
@@ -1236,7 +1236,7 @@ trigger1 = !SelfStatenoExist(200)
   ;Triggers if the player is missing state 200.
 ```
 
-## <a name="newTriggers_StageBackEdge">StageBackEdge</a>
+## <a name="triggernew_stagebackedge">StageBackEdge</a>
 
 Returns the distance to the stage edge behind you.
 
@@ -1253,7 +1253,7 @@ Returns the distance to the stage edge behind you.
 trigger1 = StageBackEdge < 100
 ```
 
-## <a name="newTriggers_StageFrontEdge">StageFrontEdge</a>
+## <a name="triggernew_stagefrontedge">StageFrontEdge</a>
 
 Returns the distance to the stage edge in front of you.
 
@@ -1270,7 +1270,7 @@ Returns the distance to the stage edge in front of you.
 trigger1 = StageFrontEdge < 100
 ```
 
-## <a name="newTriggers_Standby">Standby</a>
+## <a name="triggernew_standby">Standby</a>
 
 Returns 1 if character is under standby effect (assigned by TagOut sctrl).
 
@@ -1287,7 +1287,7 @@ Returns 1 if character is under standby effect (assigned by TagOut sctrl).
 trigger1 = !Standby
 ```
 
-## <a name="newTriggers_TimeLeft">TimeLeft</a>
+## <a name="triggernew_timeleft">TimeLeft</a>
 
 Returns the amount of clock ticks until time over. (-1 if time is disabled)
 
@@ -1304,7 +1304,7 @@ Returns the amount of clock ticks until time over. (-1 if time is disabled)
 trigger1 = TimeLeft > 600
 ```
 
-## <a name="newTriggers_TimeRound">TimeRound</a>
+## <a name="triggernew_timeround">TimeRound</a>
 
 Returns the amount of clock ticks since the battle began. (0 if time is disabled)
 
@@ -1321,7 +1321,7 @@ Returns the amount of clock ticks since the battle began. (0 if time is disabled
 trigger1 = TimeRound > 600
 ```
 
-## <a name="newTriggers_TimeTotal">TimeTotal</a>
+## <a name="triggernew_timetotal">TimeTotal</a>
 
 Returns the total number of clock ticks that have elapsed so far. Takes into account previous rounds and matches since the start of this game mode.
 
@@ -1338,9 +1338,9 @@ Returns the total number of clock ticks that have elapsed so far. Takes into acc
 trigger1 = TimeTotal > 5940
 ```
 
-# <a name="changedTriggers">Changes to triggers</a>
+# <a name="triggerchanged">Changes to triggers</a>
 
-## <a name="changedTriggers_AiLevelF">AiLevelF</a>
+## <a name="triggerchanged_ailevelf">AiLevelF</a>
 
 In Ikemen GO the AI level can be a float value.
 
@@ -1348,7 +1348,7 @@ In Ikemen GO the AI level can be a float value.
 
 ``AiLevelF`` returns the full float32 number.
 
-## <a name="changedTriggers_Const">Const(constants)</a>
+## <a name="triggerchanged_const">Const(constants)</a>
 
 Returns the value of one of the player's constants. Additional float type constant variables can be set under character's CNS [Constants] section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters.
 
@@ -1358,9 +1358,9 @@ Hint: New constant variables can be used to make your code easier to read by rep
 trigger1 = Ishelper(Const(MyNamedHelper))
 ```
 
-## <a name="changedTriggers_GetHitVar">GetHitVar</a>
+## <a name="triggerchanged_gethitvar">GetHitVar</a>
 
-### <a name="changedTriggers_GetHitVar_attr">attr</a>
+### <a name="triggerchanged_gethitvar_attr">attr</a>
 
 Returns numerical representation of the last HitDef `attr` assignment. (int)
 
@@ -1395,23 +1395,23 @@ Possible values:
 
 Hint: All of these values are present in `data/common.const` as constant varaiables that can be used with Const trigger.
 
-### <a name="changedTriggers_GetHitVar_dizzypoints">dizzypoints</a>
+### <a name="triggerchanged_gethitvar_dizzypoints">dizzypoints</a>
 
 Returns last HitDef `dizzypoints` value. (int)
 
-### <a name="changedTriggers_GetHitVar_guardpoints">guardpoints</a>
+### <a name="triggerchanged_gethitvar_guardpoints">guardpoints</a>
 
 Returns last HitDef `guardpoints` value. (int)
 
-### <a name="changedTriggers_GetHitVar_score">score</a>
+### <a name="triggerchanged_gethitvar_score">score</a>
 
 Returns last HitDef `score` value. (float)
 
-## <a name="changedTriggers_RoundState">RoundState = -1</a>
+## <a name="triggerchanged_roundstate">RoundState = -1</a>
 
 RoundState returns -1 during victory and continue screens.
 
-## <a name="changedTriggers_TeamMode">TeamMode = Tag</a>
+## <a name="triggerchanged_teammode">TeamMode = Tag</a>
 
 Now TeamMode can also return "Tag".
 
@@ -1419,15 +1419,15 @@ Now TeamMode can also return "Tag".
 trigger1 = TeamMode = Tag
 ```
 
-## <a name="changedTriggers_Win">Win *(more win types support)*</a>
+## <a name="triggerchanged_win">Win *(more win types support)*</a>
 
 Win sctrl can be now suffixed also with "Normal", "Special", "Hyper", "Cheese", "Throw", "Suicide", or "Teammate" to return true only when the round has been won by a normal / special / hyper attack, while blocking, by normal throw, by committing suicide (e.g. F1/ctrl+F1), or by being defeated by your own team partner, respectively.
 
-# <a name="">Character features</a>
+# <a name="char">Character features</a>
 
-## <a name="">Character CNS</a>
+## <a name="char_cns">Character CNS</a>
 
-### <a name="">[Constants]</a>
+### <a name="char_cns_constants">[Constants]</a>
 
 Ikemen GO allows to set unlimited amount of new constant variables that are detectable by `Const` trigger. They can be declared in character's CNS (file referenced as `cns` in character's DEF file), under optional [Constants] section. Character's constant variables overwrite default constant variables assigned via `data/common.const` file. Constant variable names should not have spaces and brackets.
 
@@ -1436,39 +1436,39 @@ Ikemen GO allows to set unlimited amount of new constant variables that are dete
 AnimCrouchToStand = 12
 ```
 
-### <a name="">[Data]</a>
+### <a name="char_cns_data">[Data]</a>
 
-#### <a name="">dizzypoints</a>
+#### <a name="char_cns_data_dizzypoints">dizzypoints</a>
 
 Amount of Dizzy Points to start with (defaults to Life)
 
-#### <a name="">guardpoints</a>
+#### <a name="char_cns_data_guardpoints">guardpoints</a>
 
 Amount of Guard Points to start with (defaults to Life)
 
-## <a name="">Character DEF</a>
+## <a name="char_def">Character DEF</a>
 
-### <a name="">[Files]</a>
+### <a name="char_def_files">[Files]</a>
 
-#### <a name="">stScore</a>
+#### <a name="char_def_files_stscore">stScore</a>
 
 Optional states file (CNS/ZSS) to override global score system (by default the parameter points to CommonScore path specified in config.json)
 
-#### <a name="">stTag</a>
+#### <a name="char_def_files_sttag">stTag</a>
 
 Optional states file (CNS/ZSS) to override global tag team mode system (by default the parameter points to CommonTag path specified in config.json)
 
-### <a name="">[Info]</a>
+### <a name="char_def_info">[Info]</a>
 
-#### <a name="">LifebarName</a>
+#### <a name="char_def_info_lifebarname">LifebarName</a>
 
 Name of character to display on lifebar (DisplayName is used by default, if LifebarName is not specified)
 
-#### <a name="">PortraitScale</a>
+#### <a name="char_def_info_portraitscale">PortraitScale</a>
 
 Specify the display magnification of the portrait to be written to Info (Localcoord-compliant display magnification is overwritten)
 
-### <a name="">[Map]</a>
+### <a name="char_def_map">[Map]</a>
 
 So-called associative array. A character string and an integer value can be linked and set for each character. In addition to being used as a variable, you can refer to the opponent, so you can set an attribute name and use it as a tag, or use it as a flag for a specific technique. Note that spaces cannot be used in map names.
 
@@ -1496,38 +1496,38 @@ Set an integer value with = to the name of the key map (string). If you have thi
 
 The map can be recognized by a `Map` trigger and its value can be modified or set by `MapSet` and `MapAdd` state controllers.
 
-# <a name="">Stage features</a>
+# <a name="stage">Stage features</a>
 
-## <a name="">Background definition</a>
+## <a name="stage_background">Background definition</a>
 
-### <a name="">AutoResizeParallax</a>
+### <a name="stage_background_autoresizeparallax">AutoResizeParallax</a>
 
 BG layer parameter. Specifies whether to automatically correct the parallax size by IKEMEN when zooming out. 1 if omitted.
 By specifying ZoomDelta after setting this to 0, you can reproduce the same behavior as when parallax zoomed out with MUGEN 1.1.
 
-### <a name="">ZoomScaleDelta</a>
+### <a name="stage_background_zoomscaledelta">ZoomScaleDelta</a>
 
 BG layer parameter. ZoomDelta can be reverse-corrected. The main use is to reverse the correction of the image ratio when zooming out.
 It is also possible to read two values, x and y, and omit each and apply reverse correction to only one of them.
 
-### <a name="">XBottomZoomDelta</a>
+### <a name="stage_background_xbottomzoomdelta">XBottomZoomDelta</a>
 
 BG layer parameter. Specifies the X scale reduction ratio of the bottom of the image when zooming out. 1 if omitted.
 Does not work unless AutoResizeParallax is 1.
 Measures against the phenomenon where the X scale on the bottom becomes abnormally small and freezes when it is severely zoomed out on a stage using 3D parallax.
 Since this phenomenon is a correct operation in the specification, a new parameter has been added to enable countermeasures by description.
 
-## <a name="">[Info]</a>
+## <a name="stage_info">[Info]</a>
 
-### <a name="">AttachedChar</a>
+### <a name="stage_info_attachedchar">AttachedChar</a>
 
 The character with the specified path appears as the character on the stage side.
 TeamSide hits 3 and the attack hits both the 1P side and the 2P side.
 The main use is to allow stages to realize functions that cannot be implemented with stage def file alone.
 
-## <a name="">[Music]</a>
+## <a name="stage_music">[Music]</a>
 
-### <a name="">bgmusic.alt</a>
+### <a name="stage_music_bgmusicalt">bgmusic.alt</a>
 
 Like bgmusic but refers to track that should trigger after first round.  This feature can be expanded via select.def musicalt character and stage parameters.
 
@@ -1537,7 +1537,7 @@ Optional adjustments:
 * `bgmloopend.alt`
 * `bgmvalume.alt`
 
-### <a name="">bgmusic.life</a>
+### <a name="stage_music_bgmusiclife">bgmusic.life</a>
 
 Like bgmusic but refers to track that should trigger when the character's life reaches certain percentage value. This feature can be expanded via select.def musiclife character and stage parameters.
 
@@ -1548,7 +1548,7 @@ Optional adjustments:
 * `bgmloopend.life`
 * `bgmvalume.life`
 
-### <a name="">bgmusic.victory</a>
+### <a name="stage_music_bgmusicvictory">bgmusic.victory</a>
 
 Like bgmusic but refers to track that should trigger right after the final round K.O. and continue throughout the victory screen. This feature can be expanded via select.def musicvictory character and stage parameters.
 
@@ -1557,13 +1557,13 @@ Optional adjustments:
 * `bgmloopend.victory`
 * `bgmvalume.victory`
 
-# <a name="">Lifebar features</a>
+# <a name="lifebar">Lifebar features</a>
 
-## <a name="">Changes to existing sections</a>
+## <a name="lifebar_existing">Changes to existing sections</a>
 
-### <a name="">[Combo]</a>
+### <a name="lifebar_existing_combo">[Combo]</a>
 
-#### <a name="">Damage and percentage value</a>
+#### <a name="lifebar_existing_combo_value">Damage and percentage value</a>
 
 `teamX.text.text` can display following data:
 * `%i`: combo count (already existed in mugen)
@@ -1574,16 +1574,16 @@ Combo percentage value can be formatted using following new parameters:
 * `format.decimal.places`: how many decimal places should the percentage damage be rounded to (0 means no decimal point will be shown at all)
 * `format.decimal.separator`: what symbol should be used to separate decimal points of the value
 
-### <a name="">[Face] *(all variants)*</a>
+### <a name="lifebar_existing_face">[Face] *(all variants)*</a>
 
-#### <a name="">KO overlay</a>
+#### <a name="lifebar_existing_face_ko">KO overlay</a>
 `pX.ko`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
 
 Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated party member)
 
-### <a name="">[Lifebar] *(all variants)*</a>
+### <a name="lifebar_existing_lifebar">[Lifebar] *(all variants)*</a>
 
-#### <a name="">Lifebar changing colors</a>
+#### <a name="lifebar_existing_lifebar_colors">Lifebar changing colors</a>
 
 *front* element can store additional value in its name, using following format:
 
@@ -1591,15 +1591,15 @@ Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated
 
 spr / anim added like this replaces default *front* element, if life percentage is higher or equals the *<life_percentage>*. For example *pX.front90.spr* means that lifebar will use sprite/animation assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
-#### <a name="">Life value</a>
+#### <a name="lifebar_existing_lifebar_value">Life value</a>
 
 `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
 `pX.value.text` element that adjusts the displayed string, accepts following variables:
 `%d` = life value, `%p` = percentage life value
 
-### <a name="">[Powerbar] *(all variants)*</a>
+### <a name="lifebar_existing_powerbar">[Powerbar] *(all variants)*</a>
 
-#### <a name="">Powerbar changing colors</a>
+#### <a name="lifebar_existing_powerbar_colors">Powerbar changing colors</a>
 
 *front* element can store additional value in its name, using following format:
 
@@ -1607,27 +1607,27 @@ spr / anim added like this replaces default *front* element, if life percentage 
 
 spr / anim added like this replaces default *front* element, if power value is higher or equals the *<power_value>*. For example *pX.front3000.spr* means that powerbar will use sprite/animation assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
-#### <a name="">Power value</a>
+#### <a name="lifebar_existing_powerbar_value">Power value</a>
 
 `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
 `pX.value.text` element that adjusts the displayed string, accepts following variables:
 `%d` = power value, `%p` = percentage power value
 
-### <a name="">[Round]</a>
+### <a name="lifebar_existing_round">[Round]</a>
 
-#### <a name="">Default sound for round start</a>
+#### <a name="lifebar_existing_round_defaultsound">Default sound for round start</a>
 
 In Mugen `round.default.snd` assignment didn't work at all. In Ikemen GO it will trigger once there are no more valid 'roundX.snd' sound assignments that match the current round number.
 
-#### <a name="">Final round element</a>
+#### <a name="lifebar_existing_round_final">Final round element</a>
 
 If exists, `round.final.` assignment will trigger in the final round instead of 'roundX.' assignment.
 
-#### <a name=""> Powerbar sound assignment for each player</a>
+#### <a name="lifebar_existing_round_powerbarsound"> Powerbar sound assignment for each player</a>
 
 `levelX.snd` parameter from [Powerbar] section now supports `pX.` prefix in order to optionally differentiate sounds among players (or to disable them for particular player) by assigning dummy sound entry).
 
-#### <a name=""> Win type events</a>
+#### <a name="lifebar_existing_round_wintype"> Win type events</a>
 
 Following win type events are supported:
 * `n`: win by normal attack
@@ -1656,21 +1656,21 @@ p1.n.bg.offset = 160, 70
 p1.perfect.text.text = Perfect!
 ```
 
-### <a name="">[Simul Face]</a>
+### <a name="lifebar_existing_simulface">[Simul Face]</a>
 
-#### <a name="">Up to 8 faces for simul mode</a>
+#### <a name="lifebar_existing_simulface_8">Up to 8 faces for simul mode</a>
 
 Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Face] section.
 
-### <a name="">[Simul Name]</a>
+### <a name="lifebar_existing_simulname">[Simul Name]</a>
 
-#### <a name="">Up to 8 names for simul mode</a>
+#### <a name="lifebar_existing_simulname_8">Up to 8 names for simul mode</a>
 
 Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Name] section.
 
-## <a name="">New lifebar DEF file sections</a>
+## <a name="lifebar_new">New lifebar DEF file sections</a>
 
-### <a name="">[AILevel]</a>
+### <a name="lifebar_new_ailevel">[AILevel]</a>
 
 Controls score counter element rendering (used by default in modes like Arcade, Versus, Score Challenge). Supported parameters:
 * `pX.pos`
@@ -1681,7 +1681,7 @@ Controls score counter element rendering (used by default in modes like Arcade, 
 
 where `pX` is p1 and/or p2, depending on which side should have AI Level value rendered.
 
-### <a name="">[Challenger]</a>
+### <a name="lifebar_new_challenger">[Challenger]</a>
 
 "Here Comes A New Challenger"
 
@@ -1696,7 +1696,7 @@ Controls what should happen when the current arcade match is interrupted by play
 * `over.pause` (ticks to wait before characters and background is paused)
 * `over.time` (ticks to wait before round ends)
 
-### <a name="">[Guardbar]</a>
+### <a name="lifebar_new_guardbar">[Guardbar]</a>
 
 Controls guard bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
 
@@ -1710,7 +1710,7 @@ spr / anim added like this replaces default *front* element, if guard points per
    `%d` = guard points value, `%p` = percantage guard points
 * `pX.range.x`: range values
 
-### <a name="">[Match]</a>
+### <a name="lifebar_new_match">[Match]</a>
 
 Controls match number element rendering (used by default in modes like Survival, VS 100 Kumite, Boss Rush). Supported parameters:
 * `pos`: x, y coordinates
@@ -1719,7 +1719,7 @@ Controls match number element rendering (used by default in modes like Survival,
 `text.text` element that adjusts the displayed string, accepts following variables:
   `%s` = match number
 
-### <a name="">[Mode]</a>
+### <a name="lifebar_new_mode">[Mode]</a>
 
 Allows to render lifebar element that should be unique for particular game mode. Supported parameters:
 * `modeName.pos`: x, y coordinates
@@ -1728,7 +1728,7 @@ Allows to render lifebar element that should be unique for particular game mode.
 
 where `modeName` is a game mode prefix - currently supported prefixes are listed below.
 
-### <a name="">[Ratio]</a>
+### <a name="lifebar_new_ratio">[Ratio]</a>
 
 Controls ratio mode icons rendering (visible only when ratio team mode is selected). Supported parameters:
 
@@ -1737,7 +1737,7 @@ Controls ratio mode icons rendering (visible only when ratio team mode is select
 
 where: `pX` is p1 or p2 and `levelY` refers to ratio level (level1, level2, level3, level4)
 
-### <a name="">[Score]</a>
+### <a name="lifebar_new_score">[Score]</a>
 
 Controls score counter element rendering (used by default in modes like Arcade, Versus, Score Challenge). Supported parameters:
 
@@ -1753,67 +1753,67 @@ where `pX` is p1 and/or p2, depending on which side should have their score valu
 * `format.integer.separator`: what symbol should be used as thousands separator (none by default)
 * `format.decimal.places`: to how many decimal places should the score be rounded to (0 means no decimal point will be shown at all, even if score is added with floating point)
 * `format.decimal.separator`: what symbol should be used to separate decimal points of the value
-### <a name="">[Simul_3P Face]</a>
+### <a name="lifebar_new_simul3pface">[Simul_3P Face]</a>
 
 Face layout for simul team mode consisting of 3 players, replacing [Simul Face], if present.
 
-### <a name="">[Simul_4P Face]</a>
+### <a name="lifebar_new_simul4pface">[Simul_4P Face]</a>
 
 Face layout for simul team mode consisting of at least 4 players, replacing [Simul Face], if present.
 
-### <a name="">[Simul_3P Lifebar]</a>
+### <a name="lifebar_new_simul3plifebar">[Simul_3P Lifebar]</a>
 
 Lifebar layout for simul team mode consisting of 3 players, replacing [Simul Lifebar], if present.
 
-### <a name="">[Simul_4P Lifebar]</a>
+### <a name="lifebar_new_simul4plifebar">[Simul_4P Lifebar]</a>
 
 Lifebar layout for simul team mode consisting of at least 4 players, replacing [Simul Lifebar], if present.
 
-### <a name="">[Simul_3P Name]</a>
+### <a name="lifebar_new_simul3pname">[Simul_3P Name]</a>
 
 Name layout for simul team mode consisting of 3 players, replacing [Simul Name], if present.
 
-### <a name="">[Simul_4P Name]</a>
+### <a name="lifebar_new_simul4pname">[Simul_4P Name]</a>
 
 Name layout for simul team mode consisting of at least 4 players, replacing [Simul Name], if present.
 
-### <a name="">[Simul Powerbar]</a>
+### <a name="lifebar_new_simulpowerbar">[Simul Powerbar]</a>
 
 Powerbar layout for simul team mode, replacing [Powerbar], if present.
 
-### <a name="">[Simul_3P Powerbar]</a>
+### <a name="lifebar_new_simul3ppowerbar">[Simul_3P Powerbar]</a>
 
 Powerbar layout for simul team mode consisting of 3 players, replacing [Simul Powerbar], if present.
 
-### <a name="">[Simul_4P Powerbar]</a>
+### <a name="lifebar_new_simul4ppowerbar">[Simul_4P Powerbar]</a>
 
 Powerbar layout for simul team mode consisting of at least 4 players, replacing [Simul Powerbar], if present.
 
-### <a name="">[Simul Guardbar]</a>
+### <a name="lifebar_new_simulguardbar">[Simul Guardbar]</a>
 
 Guardbar layout for simul team mode, replacing [Guardbar], if present.
 
-### <a name="">[Simul_3P Guardbar]</a>
+### <a name="lifebar_new_simul3pguardbar">[Simul_3P Guardbar]</a>
 
 Guardbar layout for simul team mode consisting of 3 players, replacing [Simul Guardbar], if present.
 
-### <a name="">[Simul_4P Guardbar]</a>
+### <a name="lifebar_new_simul4pguardbar">[Simul_4P Guardbar]</a>
 
 Guardbar layout for simul team mode consisting of at least 4 players, replacing [Simul Guardbar], if present.
 
-### <a name="">[Simul Stunbar]</a>
+### <a name="lifebar_new_simulstunbar">[Simul Stunbar]</a>
 
 Stunbar layout for simul team mode, replacing [Stunbar], if present.
 
-### <a name="">[Simul_3P Stunbar]</a>
+### <a name="lifebar_new_simul3pstunbar">[Simul_3P Stunbar]</a>
 
 Stunbar layout for simul team mode consisting of 3 players, replacing [Simul Stunbar], if present.
 
-### <a name="">[Simul_4P Stunbar]</a>
+### <a name="lifebar_new_simul4pstunbar">[Simul_4P Stunbar]</a>
 
 Stunbar layout for simul team mode consisting of at least 4 players, replacing [Simul Stunbar], if present.
 
-### <a name="">[Stunbar]</a>
+### <a name="lifebar_new_stunbar">[Stunbar]</a>
 
 Controls stun bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
 
@@ -1827,91 +1827,91 @@ spr / anim added like this replaces default *front* element, if stun power perce
    `%d` = stun power value, `%p` = percantage stun power
 * `pX.range.x`: range values
 
-### <a name="">[Tag Face]</a>
+### <a name="lifebar_new_tagface">[Tag Face]</a>
 
 Face layout for tag team mode, replacing [Simul Face], if present.
 
-### <a name="">[Tag_3P Face]</a>
+### <a name="lifebar_new_tag3pface">[Tag_3P Face]</a>
 
 Face layout for tag team mode consisting of 3 players, replacing [Simul Face], if present.
 
-### <a name="">[Tag_4P Face]</a>
+### <a name="lifebar_new_tag4pface">[Tag_4P Face]</a>
 
 Face layout for tag team mode consisting of at least 4 players, replacing [Simul Face], if present.
 
-### <a name="">[Tag Lifebar]</a>
+### <a name="lifebar_new_taglifebar">[Tag Lifebar]</a>
 
 Lifebar layout for tag team mode, replacing [Simul Lifebar], if present.
 
-### <a name="">[Tag_3P Lifebar]</a>
+### <a name="lifebar_new_tag3plifebar">[Tag_3P Lifebar]</a>
 
 Lifebar layout for tag team mode consisting of 3 players, replacing [Tag Lifebar], if present.
 
-### <a name="">[Tag_4P Lifebar]</a>
+### <a name="lifebar_new_tag4plifebar">[Tag_4P Lifebar]</a>
 
 Lifebar layout for tag team mode consisting of at least 4 players, replacing [Tag Lifebar], if present.
 
-### <a name="">[Tag Name]</a>
+### <a name="lifebar_new_tagname">[Tag Name]</a>
 
 Name layout for tag team mode, replacing [Simul Name], if present.
 
-### <a name="">[Tag_3P Name]</a>
+### <a name="lifebar_new_tag3pname">[Tag_3P Name]</a>
 
 Name layout for tag team mode consisting of 3 players, replacing [Tag Name], if present.
 
-### <a name="">[Tag_4P Name]</a>
+### <a name="lifebar_new_tag4pname">[Tag_4P Name]</a>
 
 Name layout for tag team mode consisting of at least 4 players, replacing [Tag Name], if present.
 
-### <a name="">[Tag Powerbar]</a>
+### <a name="lifebar_new_tagpowerbar">[Tag Powerbar]</a>
 
 Powerbar layout for tag team mode, replacing [Powerbar], if present.
 
-### <a name="">[Tag_3P Powerbar]</a>
+### <a name="lifebar_new_tag3ppowerbar">[Tag_3P Powerbar]</a>
 
 Powerbar layout for tag team mode consisting of 3 players, replacing [Tag Powerbar], if present.
 
-### <a name="">[Tag_4P Powerbar]</a>
+### <a name="lifebar_new_tag4ppowerbar">[Tag_4P Powerbar]</a>
 
 Powerbar layout for tag team mode consisting of at least 4 players, replacing [Tag Powerbar], if present.
 
-### <a name="">[Tag Guardbar]</a>
+### <a name="lifebar_new_tagguardbar">[Tag Guardbar]</a>
 
 Guardbar layout for tag team mode, replacing [Guardbar], if present.
 
-### <a name="">[Tag_3P Guardbar]</a>
+### <a name="lifebar_new_tag3pguardbar">[Tag_3P Guardbar]</a>
 
 Guardbar layout for tag team mode consisting of 3 players, replacing [Tag Guardbar], if present.
 
-### <a name="">[Tag_4P Guardbar]</a>
+### <a name="lifebar_new_tag4pguardbar">[Tag_4P Guardbar]</a>
 
 Guardbar layout for tag team mode consisting of at least 4 players, replacing [Tag Guardbar], if present.
 
-### <a name="">[Tag Stunbar]</a>
+### <a name="lifebar_new_tagstunbar">[Tag Stunbar]</a>
 
 Stunbar layout for tag team mode, replacing [Stunbar], if present.
 
-### <a name="">[Tag_3P Stunbar]</a>
+### <a name="lifebar_new_tag3pstunbar">[Tag_3P Stunbar]</a>
 
 Stunbar layout for tag team mode consisting of 3 players, replacing [Tag Stunbar], if present.
 
-### <a name="">[Tag_4P Stunbar]</a>
+### <a name="lifebar_new_tag4pstunbar">[Tag_4P Stunbar]</a>
 
 Stunbar layout for tag team mode consisting of at least 4 players, replacing [Tag Stunbar], if present.
 
-### <a name="">[Turns Powerbar]</a>
+### <a name="lifebar_new_turnspowerbar">[Turns Powerbar]</a>
 
 Powerbar layout for turns team mode, replacing [Powerbar], if present.
 
-### <a name="">[Turns Guardbar]</a>
+### <a name="lifebar_new_turnsguardbar">[Turns Guardbar]</a>
 
 Guardbar layout for turns team mode, replacing [Guardbar], if present.
 
-### <a name="">[Turns Stunbar]</a>
+### <a name="lifebar_new_turnsstunbar">[Turns Stunbar]</a>
 
 Stunbar layout for turns team mode, replacing [Stunbar], if present.
 
-### <a name="">[Timer]</a>
+### <a name="lifebar_new_timer">[Timer]</a>
 
 Controls timer element rendering (used by default in modes like Time Attack and Time Challenge). Supported parameters:
 
@@ -1921,19 +1921,19 @@ Controls timer element rendering (used by default in modes like Time Attack and 
   `text.text` element that adjusts the displayed string, accepts following variables:
    `%m` = minutes, `%s` = seconds, `%x` = milliseconds
 
-# <a name="">Motif features</a>
+# <a name="motif">Motif features</a>
 
-## <a name="">New parameters</a>
+## <a name="motif_parameters">New parameters</a>
 
 There are MANY new motif parameters, but these won't be documented until the engine stabilize feature-wise. Until then everything related to these parameter may change without notice.
 
-## <a name="">Disabling elements, adjusting order</a>
+## <a name="motif_order">Disabling elements, adjusting order</a>
 
 All `itemname` elements that existed in mugen and are also enabled by default in ikemen, can be disabled by adding their respective parameter without value assignment in screenpack DEF file. Order in which menu items are displayed can be changed by adjusting itemname order in the screenpack.
 
 All new game and team modes added by Ikemen GO use empty itemname by default (which means they won't be rendered at all, unless motif creator add their respective itemnames into screenpack DEF file).
 
-## <a name="">Grouping elements, submenus</a>
+## <a name="motif_submenus">Grouping elements, submenus</a>
 
 Ikemen GO uses flexible submenu grouping system for main menu and option items (backward compatible with mugen screenpacks). General syntax looks as follows:
 ``` ini
@@ -2049,31 +2049,31 @@ You can mix and move items into different submenus (including nested ones) witho
 
 Refer to default system.def file distributed with engine for example how to use submenus in your screenpack.
 
-## <a name="">select.def parameters and options</a>
+## <a name="motif_select">select.def parameters and options</a>
 
 Refer to default select.def file distributed with engine for details and guides regarding new character and stage parameters, as well as new modes options that can be set via select.def.
 
-# <a name="">Misc. Info</a>
+# <a name="misc">Misc. Info</a>
 
-## <a name="">About ZoomDelta on stage</a>
+## <a name="misc_zoomdelta">About ZoomDelta on stage</a>
 
 Two items of Zoomdelta are not read by MUGEN1.1, but here they are processed as Zoomdelta in the Y direction.
 If omitted, the same value as 1 item is entered and the same processing as MUGEN1.1 is performed.
 
-## <a name="">About BGctrl SinY and SinX</a>
+## <a name="misc_sin">About BGctrl SinY and SinX</a>
 
 MUGEN1.1 has a bug that BGctrl's SinY and SinX ignore the looptime of BGCtrlDef.
 Therefore, in IKEMEN GO, the movement of SinY and SinX on the stage assuming MUGEN 1.1 may be strange.
 This can be dealt with by combining the BGCtrlDef looptime and the SinY or SinX Value 2 items (cycle).
 
-## <a name="">About Explod XAngle and YAngle</a>
+## <a name="misc_angle">About Explod XAngle and YAngle</a>
 
 In MUGEN1.1, if this is used, the viewing angle works slightly, so the image is arbitrarily distorted depending on the position,
 but IKEMEN GO does not have this distortion because it is drawn in orthographic projection.
 At the moment, we can't confirm the character that makes the effect strange by eliminating this distortion,
 and I think that it is better to use this specification because I think it is easier for the producer to make it without distortion.
 
-## <a name="">Common files</a>
+## <a name="misc_common">Common files</a>
 
 Ikemen GO uses following common files, that works globally and are loaded from data directory:
 
@@ -2093,7 +2093,7 @@ Ikemen GO uses following common files, that works globally and are loaded from d
 
 * `rules.zss`, `score.zss`, `tag.zss`: global implementation of guard break, dizzy, score and tag systems
 
-## <a name="">Dizzy mechanics</a>
+## <a name="misc_dizzy">Dizzy mechanics</a>
 
 Ikemen GO offers common solution for Dizzy mechanics, often found in commercial games.
 
@@ -2109,11 +2109,11 @@ Amount of Dizzy Points to start with can be set via `dizzypoints` parameter unde
 
 Dizzy Points can be optionally visualized by meter, via lifebar [StunBar] section. Being strucked increases the meter (full stun meter means that the character has no Dizzy Points left and is forced to Dizzy state)
 
-## <a name="">Game Modes</a>
+## <a name="misc_modes">Game Modes</a>
 
 TODO: describe all the new game modes available by default with the engine.
 
-## <a name="">Guard Break mechanics</a>
+## <a name="misc_guardbreak">Guard Break mechanics</a>
 
 Ikemen GO offers common solution for Guard Break (Guard Crush) mechanics, often found in commercial games.
 
@@ -2129,11 +2129,11 @@ Amount of Guard Points to start with can be set via `guardpoints` parameter unde
 
 Guard Points can be optionally visualized by meter, via lifebar [GuardBar] section. Blocking attacks decreases the meter (empty guard meter means that the character has no Guard Points left and is forced to Guard Break state)
 
-## <a name="">New buttons</a>
+## <a name="misc_buttons">New buttons</a>
 
 Ikemen GO supports 2 more button assignments: `d` and `w`. By default they're declared in common.cmd file and are used by common tag  code (tag.zss) to switch tag team players.
 
-## <a name="">Negative states</a>
+## <a name="misc_states">Negative states</a>
 
 In MUGEN each character has three special states, numbered -1, -2, and -3, constantly monitored without the character having to be in them. Once declared in one file they can't be assigned again in different file.
 
@@ -2143,15 +2143,15 @@ Ikemen GO works similarly but doesn't restrict negative statedef assignment just
 
 States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal states`
 
-## <a name="">Netplay</a>
+## <a name="misc_netplay">Netplay</a>
 
 TODO: write guide how to play online.
 
-## <a name="">Rank system</a>
+## <a name="misc_rank">Rank system</a>
 
 TODO: write documentation once rank implementation in score.zss and lifebar.go is finalized.
 
-## <a name="">Ratio Team mode</a>
+## <a name="misc_ratio">Ratio Team mode</a>
 
 New team mode option that works exactly the same as Ratio Battle team mode in Capcom VS SNK 2:
 
@@ -2174,7 +2174,7 @@ You will also need to assign icon elements for all possible ratio combinations t
 
 If you want to display ratio level during match you will have to update the lifebar (as explained in lifebar [Ratio] section documentation)
 
-## <a name="">Reasons for not handling BoundHigh fluctuation processing by ZoomOut</a>
+## <a name="misc_boundhigh">Reasons for not handling BoundHigh fluctuation processing by ZoomOut</a>
 
 In MUGEN 1.1, BoundRight and BoundLeft fluctuate depending on the value of ZoomOut, so IkemenGO also has a corresponding process.
 
@@ -2189,7 +2189,7 @@ This is not a problem in MUGEN 1.1 because there is a bug that will not reach th
 There are also a number of producers who ignore the 1.1 zoom-out bug and set BoundHigh.
 In this case, no correction is performed as intended by the author.
 
-## <a name="">Tag Team mode</a>
+## <a name="misc_tag">Tag Team mode</a>
 
 New team mode option meant to be used with CNS/ZSS code that implements Tag system. By default the engine is distributed with tag.zss file, which contains global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's CNS. It's also possible to completely replace the default system with local one by assigning stTag parameter.
 
@@ -2198,11 +2198,11 @@ New team mode option meant to be used with CNS/ZSS code that implements Tag syst
 To enable Tag Mode option add following line to screenpack DEF file, under [Select Info]:
 `teammenu.itemname.tag = Tag` ;or other name that you want to display in team selection screen
 
-## <a name="">Save files</a>
+## <a name="misc_save">Save files</a>
 
 Configuration, game stats and replays are stored in save directory.
 
-## <a name="">Scoring system</a>
+## <a name="misc_score">Score system</a>
 
 Ikemen GO has in-engine support for scores that is flexible enough to allow creating both Capcom vs SNK 2 style GP System (float values, same move affecting both attacker's and opponent's score) as well as traditional Street Fighter style scores. Values can be assigned directly in HitDef sctrl, scores are remembered between matches, lifebar def file has now [Score] section, where you can adjust how it will be rendered in-game.
 
@@ -2210,7 +2210,7 @@ By default the engine is also distributed with score.zss file, which contains gl
 
 The default score reward system is easy to edit (score.zss has self-explanatory code, thanks to the extensive use of dedicated triggers and named maps), follows score rewards known from classic Capcom fighting games (designed after Street Fighter Alpha 3, tracks everything that game gave score rewards for, using roughly the same values), and is tied to damage in order to give comparable results to all mugen characters.
 
-## <a name="">ZSS file format</a>
+## <a name="misc_zss">ZSS file format</a>
 
 ZSS (Zantei State Script), added in IKEMEN GO, is a state description format that can be used instead of CNS. The basic structure is the same as CNS, but the syntax is significantly different.
 
