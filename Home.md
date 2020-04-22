@@ -362,7 +362,7 @@ If the player is a helper, adds value to root's working variables. Either a floa
 >Required parameters (float version):  
 >fv = *var_no* (int)  
 >*var_no* should evaluate to an integer between 0 and 39.  
->value = *float_expr* (int)  
+>value = *float_expr* (float)  
 >*float_expr* is the value to add to the float variable indicated by var_no.  
 >  
 >Alternate syntax:  
@@ -382,7 +382,7 @@ If the player is a helper, sets value root's working variables. Either a float v
 >Required parameters (float version):  
 >fv = *var_no* (int)  
 >*var_no* should evaluate to an integer between 0 and 39.  
->value = *float_expr* (int)  
+>value = *float_expr* (float)  
 >*float_expr* is the value to assign to the float variable indicated by var_no.  
 >  
 >Alternate syntax:  
