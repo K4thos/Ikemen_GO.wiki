@@ -2,7 +2,7 @@ IKEMEN Go is a remake of the IKEMEN (open source fighting games engine that supp
 
 Features documentation
 - [New state controllers](#new-state-controllers)
-  * [DizzySet](#dizzyset)
+  * [DizzySet](#newSctrl_DizzySet)
   * [GuardBrakeSet](#guardbrakeset)
   * [GuardPowerAdd](#guardpoweradd)
   * [GuardPowerSet](#guardpowerset)
@@ -221,7 +221,7 @@ Features documentation
 
 # New state controllers
 
-## DizzySet
+## <a name="newSctrl_DizzySet">DizzySet</a>
 
 Sets the player's Dizzy flag. For the duration that this flag is set, combo hit counter does not reset and the combo count lifebar text will stay on screen. 
 
