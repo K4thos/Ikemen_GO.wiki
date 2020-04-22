@@ -220,7 +220,19 @@ Features documentation
 
 ## DizzySet
 
+Sets the player's Dizzy flag. For the duration that this flag is set, combo hit counter does not reset and the combo count lifebar text will stay on screen. 
+
+>Required parameters:  
+>value = *dizzy_flag* (int)  
+>Set to nonzero to add Dizzy flag, or 0 to remove it.  
+
 ## GuardBrakeSet
+
+Sets the player's Guard Break flag.
+
+>Required parameters:  
+>value = *break_flag* (int)  
+>Set to nonzero to add Guard Break flag, or 0 to remove it.  
 
 ## GuardPowerAdd
 
