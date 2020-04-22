@@ -351,7 +351,7 @@ If the player is a helper, sets value root's map. If the player is not a helper,
 
 ## RootVarAdd
 
-If the player is a helper, adds value to root's working variables. Either a float variable or an int variable can be added to by this controller. If the player is not a helper, this controller does nothing. Root refers to the main player.
+If the player is a helper, adds value to root's working variables. Either a float variable or an int variable can be added by this controller. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
 >Required parameters (int version):  
 >v = *var_no* (int)  
