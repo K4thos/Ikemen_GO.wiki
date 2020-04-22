@@ -236,7 +236,19 @@ Sets the player's Guard Break flag.
 
 ## GuardPowerAdd
 
+Adds the specified amount to the player's guard power.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is the number to add to the player's guard power.  
+
 ## GuardPowerSet
+
+Sets the amount of guard power that the player has.
+
+>Required parameters:  
+>value = *pow_amt* (int)  
+>*pow_amt* is the new value to set the player's guard power to.  
 
 ## LoadFile
 
@@ -453,7 +465,19 @@ value = 100
 
 ## StunPowerAdd
 
+Adds the specified amount to the player's stun power.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is the number to add to the player's stun power.  
+
 ## StunPowerSet
+
+Sets the amount of stun power that the player has.
+
+>Required parameters:  
+>value = *pow_amt* (int)  
+>*pow_amt* is the new value to set the player's stun power to.  
 
 ## TagIn
 
@@ -464,6 +488,16 @@ TODO: outdated description
 TODO: outdated description
 
 ## TargetGuardPowerAdd
+
+Adds the specified amount to all targets' guard power.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is added to each target's guard power.  
+>  
+>Optional parameters:  
+>ID = *target_id* (int)  
+>Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
 
 ## TargetScoreAdd
 
@@ -478,6 +512,16 @@ Adds the specified amount of points to targets' current score counter.
 >Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
 
 ## TargetStunPowerAdd
+
+Adds the specified amount to all targets' stun power.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is added to each target's stun power.  
+>  
+>Optional parameters:  
+>ID = *target_id* (int)  
+>Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
 
 ## TeamMapAdd
 
