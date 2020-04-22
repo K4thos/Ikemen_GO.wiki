@@ -2,6 +2,9 @@ IKEMEN Go is a remake of the IKEMEN (open source fighting games engine that supp
 
 Features documentation
 - [New state controllers](#sctrlnew)
+  * [DizzySet](#sctrlnew_dizzyset)
+  * [DizzyPointsAdd](#sctrlnew_dizzypointsadd)
+  * [DizzyPointsSet](#sctrlnew_dizzypointsset)
   * [GuardBreakSet](#sctrlnew_guardbreakset)
   * [GuardPointsAdd](#sctrlnew_guardpointsadd)
   * [GuardPointsSet](#sctrlnew_guardpointsset)
@@ -20,14 +23,11 @@ Features documentation
   * [RoundTimeSet](#sctrlnew_roundtimeset)
   * [SaveFile](#sctrlnew_savefile)
   * [ScoreAdd](#sctrlnew_scoreadd)
-  * [DizzyPointsAdd](#sctrlnew_dizzypointsadd)
-  * [DizzyPointsSet](#sctrlnew_dizzypointsset)
-  * [DizzySet](#sctrlnew_dizzyset)
   * [TagIn](#sctrlnew_tagin)
   * [TagOut](#sctrlnew_tagout)
+  * [TargetDizzyPointsAdd](#sctrlnew_targetdizzypointsadd)
   * [TargetGuardPointsAdd](#sctrlnew_targetguardpointsadd)
   * [TargetScoreAdd](#sctrlnew_targetscoreadd)
-  * [TargetDizzyPointsAdd](#sctrlnew_targetdizzypointsadd)
   * [TeamMapAdd](#sctrlnew_teammapadd)
   * [TeamMapSet](#sctrlnew_teammapset)
 - [Changes to state controllers](#sctrlchanged)
@@ -39,9 +39,9 @@ Features documentation
   * [Helper parameters](#sctrlchanged_helper)
     + [ExtendsMap](#sctrlchanged_helper_extendsmap)
   * [HitDef parameters](#sctrlchanged_hitdef)
+    + [DizzyPoints](#sctrlchanged_hitdef_dizzypoints)
     + [GuardPoints](#sctrlchanged_hitdef_guardpoints)
     + [Score](#sctrlchanged_hitdef_score)
-    + [DizzyPoints](#sctrlchanged_hitdef_dizzypoints)
     + [TeamSide](#sctrlchanged_hitdef_teamside)
   * [Projectile parameters](#sctrlchanged_projectile)
     + [Platform](#sctrlchanged_projectile_platform)
@@ -220,6 +220,30 @@ Features documentation
   * [ZSS file format](#misc_zss)
 
 # <a name="sctrlnew">New state controllers</a>
+
+## <a name="sctrlnew_dizzyset">DizzySet</a>
+
+Sets the player's Dizzy flag. For the duration that this flag is set, combo hit counter does not reset and the combo count lifebar text will stay on screen. 
+
+>Required parameters:  
+>value = *dizzy_flag* (int)  
+>Set to nonzero to add Dizzy flag, or 0 to remove it.  
+
+## <a name="sctrlnew_dizzypointsadd">DizzyPointsAdd</a>
+
+Adds the specified amount to the player's stun power.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is the number to add to the player's stun power.  
+
+## <a name="sctrlnew_dizzypointsset">DizzyPointsSet</a>
+
+Sets the amount of stun power that the player has.
+
+>Required parameters:  
+>value = *pow_amt* (int)  
+>*pow_amt* is the new value to set the player's stun power to.  
 
 ## <a name="sctrlnew_guardbreakset">GuardBreakSet</a>
 
@@ -458,30 +482,6 @@ trigger1 = AnimElem = 21
 value = 100
 ```
 
-## <a name="sctrlnew_dizzypointsadd">DizzyPointsAdd</a>
-
-Adds the specified amount to the player's stun power.
-
->Required parameters:  
->value = *add_amt* (int)  
->*add_amt* is the number to add to the player's stun power.  
-
-## <a name="sctrlnew_dizzypointsset">DizzyPointsSet</a>
-
-Sets the amount of stun power that the player has.
-
->Required parameters:  
->value = *pow_amt* (int)  
->*pow_amt* is the new value to set the player's stun power to.  
-
-## <a name="sctrlnew_dizzyset">DizzySet</a>
-
-Sets the player's Dizzy flag. For the duration that this flag is set, combo hit counter does not reset and the combo count lifebar text will stay on screen. 
-
->Required parameters:  
->value = *dizzy_flag* (int)  
->Set to nonzero to add Dizzy flag, or 0 to remove it.  
-
 ## <a name="sctrlnew_tagin">TagIn</a>
 
 TODO: outdated description
@@ -489,6 +489,18 @@ TODO: outdated description
 ## <a name="sctrlnew_tagout">TagOut</a>
 
 TODO: outdated description
+
+## <a name="sctrlnew_targetdizzypointsadd">TargetDizzyPointsAdd</a>
+
+Adds the specified amount to all targets' stun power.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is added to each target's stun power.  
+>  
+>Optional parameters:  
+>ID = *target_id* (int)  
+>Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
 
 ## <a name="sctrlnew_targetguardpointsadd">TargetGuardPointsAdd</a>
 
@@ -509,18 +521,6 @@ Adds the specified amount of points to targets' current score counter.
 >Required parameters:  
 >value = *expr* (float)  
 >*expr* is the the number of score points to add to the target's current score counter.  
->  
->Optional parameters:  
->ID = *target_id* (int)  
->Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
-
-## <a name="sctrlnew_targetdizzypointsadd">TargetDizzyPointsAdd</a>
-
-Adds the specified amount to all targets' stun power.
-
->Required parameters:  
->value = *add_amt* (int)  
->*add_amt* is added to each target's stun power.  
 >  
 >Optional parameters:  
 >ID = *target_id* (int)  
@@ -594,6 +594,10 @@ When set to 1, the parent map is inherited by Helper. Defaults to 0.
 
 ## <a name="sctrlchanged_hitdef">HitDef parameters</a>
 
+### <a name="sctrlchanged_hitdef_dizzypoints">DizzyPoints</a>
+
+Specifies the amount of stun power to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of Default.LifeToDizzyPointsMul specified in data/common.const (0 by default).
+
 ### <a name="sctrlchanged_hitdef_guardpoints">GuardPoints</a>
 
 Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of Default.LifeToGuardPointsMul specified in data/common.const.
@@ -601,10 +605,6 @@ Specifies the amount of guard points to give P2 if this HitDef is guarded. If om
 ### <a name="sctrlchanged_hitdef_score">Score</a>
 
 Specifies the score value added to P1 and P2 score count.
-
-### <a name="sctrlchanged_hitdef_dizzypoints">DizzyPoints</a>
-
-Specifies the amount of stun power to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of Default.LifeToDizzyPointsMul specified in data/common.const (0 by default).
 
 ### <a name="sctrlchanged_hitdef_teamside">TeamSide</a>
 
