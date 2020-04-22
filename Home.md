@@ -2115,7 +2115,7 @@ TODO: describe all the new game modes available by default with the engine.
 
 ## <a name="">Guard Break mechanics</a>
 
-Ikemen GO offers common solution for Guard Break (Guard Crash) mechanics, often found in commercial games.
+Ikemen GO offers common solution for Guard Break (Guard Crush) mechanics, often found in commercial games.
 
 When this feature is enabled in options, character looses Guard Points by blocking attacks. Once there are no Guard Points left, character goes into Guard Break state (short stun period in which they are vulnerable).
 
