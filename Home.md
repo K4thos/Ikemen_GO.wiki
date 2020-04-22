@@ -2,6 +2,10 @@ IKEMEN Go is a remake of the IKEMEN (open source fighting games engine that supp
 
 Features documentation
 - [New state controllers](#new-state-controllers)
+  * [DizzySet](#dizzyset)
+  * [GuardBrakeSet](#guardbrakeset)
+  * [GuardPowerAdd](#guardpoweradd)
+  * [GuardPowerSet](#guardpowerset)
   * [LoadFile](#loadfile)
   * [MapAdd](#mapadd)
   * [MapSet](#mapset)
@@ -11,13 +15,19 @@ Features documentation
   * [PrintToConsole](#printtoconsole)
   * [RootMapAdd](#rootmapadd)
   * [RootMapSet](#rootmapset)
+  * [RootVarAdd](#rootvaradd)
+  * [RootVarSet](#rootvarset)
   * [RoundTimeAdd](#roundtimeadd)
   * [RoundTimeSet](#roundtimeset)
   * [SaveFile](#savefile)
   * [ScoreAdd](#scoreadd)
+  * [StunPowerAdd](#stunpoweradd)
+  * [StunPowerSet](#stunpowerset)
   * [TagIn](#tagin)
   * [TagOut](#tagout)
+  * [TargetGuardPowerAdd](#targetguardpoweradd)
   * [TargetScoreAdd](#targetscoreadd)
+  * [TargetStunPowerAdd](#targetstunpoweradd)
   * [TeamMapAdd](#teammapadd)
   * [TeamMapSet](#teammapset)
 - [Changes to state controllers](#changes-to-state-controllers)
@@ -208,6 +218,14 @@ Features documentation
 
 # New state controllers
 
+## DizzySet
+
+## GuardBrakeSet
+
+## GuardPowerAdd
+
+## GuardPowerSet
+
 ## LoadFile
 
 Loads the specified data and overrides the data of the execution character. Note that all the data before reading will disappear.
@@ -331,6 +349,46 @@ If the player is a helper, sets value root's map. If the player is not a helper,
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 
+## RootVarAdd
+
+If the player is a helper, adds value to root's working variables. Either a float variable or an int variable can be added to by this controller. If the player is not a helper, this controller does nothing. Root refers to the main player.
+
+>Required parameters (int version):  
+>v = *var_no* (int)  
+>*var_no* should evaluate to an integer between 0 and 59.  
+>value = *int_expr* (int)  
+>*int_expr* is the value to add to the int variable indicated by var_no.  
+>  
+>Required parameters (float version):  
+>fv = *var_no* (int)  
+>*var_no* should evaluate to an integer between 0 and 39.  
+>value = *float_expr* (int)  
+>*float_expr* is the value to add to the float variable indicated by var_no.  
+>  
+>Alternate syntax:  
+>var(var_no) = *int_expr* (int version)  
+>fvar(var_no) = *float_expr* (float version)  
+
+## RootVarSet
+
+If the player is a helper, sets value root's working variables. Either a float variable or an int variable can be set by this controller. If the player is not a helper, this controller does nothing. Root refers to the main player.
+
+>Required parameters (int version):  
+>v = *var_no* (int)  
+>*var_no* should evaluate to an integer between 0 and 59.  
+>value = *int_expr* (int)  
+>*int_expr* is the value to assign to the int variable indicated by var_no.  
+>  
+>Required parameters (float version):  
+>fv = *var_no* (int)  
+>*var_no* should evaluate to an integer between 0 and 39.  
+>value = *float_expr* (int)  
+>*float_expr* is the value to assign to the float variable indicated by var_no.  
+>  
+>Alternate syntax:  
+>var(var_no) = *int_expr* (int version)  
+>fvar(var_no) = *float_expr* (float version)  
+
 ## RoundTimeAdd
 
 Add specified amount of ticks into round time.
@@ -381,6 +439,10 @@ trigger1 = AnimElem = 21
 value = 100
 ```
 
+## StunPowerAdd
+
+## StunPowerSet
+
 ## TagIn
 
 TODO: outdated description
@@ -388,6 +450,8 @@ TODO: outdated description
 ## TagOut
 
 TODO: outdated description
+
+## TargetGuardPowerAdd
 
 ## TargetScoreAdd
 
@@ -400,6 +464,8 @@ Adds the specified amount of points to targets' current score counter.
 >Optional parameters:  
 >ID = *target_id* (int)  
 >Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+
+## TargetStunPowerAdd
 
 ## TeamMapAdd
 
