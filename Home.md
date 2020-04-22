@@ -106,6 +106,9 @@ Features documentation
 - [Character features](#character-features)
   * [Character CNS](#character-cns)
     + [[Constants]](#constants)
+    + [[Data]](#data)
+      - [guardpower]()
+      - [stunpower]()
   * [Character DEF](#character-def)
     + [[Files]](#files)
       - [stScore](#stscore)
@@ -1432,6 +1435,16 @@ Ikemen GO allows to set unlimited amount of new constant variables that are dete
 [Constants]
 AnimCrouchToStand = 12
 ```
+
+### [Data]
+
+#### guardpower
+
+Amount of Guard Power to start with (defaults to Life)
+
+#### stunpower
+
+Amount of Stun Power to start with (defaults to Life)
 
 ## Character DEF
 
