@@ -77,6 +77,7 @@ Features documentation
   * [P5Name, P6Name, P7Name, P8Name](#triggernew_pxname)
   * [PauseTime](#triggernew_pausetime)
   * [PlayerNo](#triggernew_playerno)
+  * [Rand (math)](#triggernew_rand)
   * [RatioLevel](#triggernew_ratiolevel)
   * [ReceivedHits](#triggernew_receivedhits)
   * [ReceivedDamage](#triggernew_receiveddamage)
@@ -1075,6 +1076,27 @@ Returns character's player number. Player 1 side uses odd numbers (1, 3, 5 (...)
 
 ```ini
 trigger1 = PlayerNo < 3
+```
+
+## <a name="triggernew_rand">Rand (math)</a>
+
+Generates pseudo-random numbers uniformly distributed between lower and upper range.
+
+>Format:  
+>Rand(lower,upper)  
+>  
+>Arguments:  
+>lower  
+>Expression evaluating to lower range  
+>  
+>upper  
+>Expression evaluating to upper range  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = Rand(var(3), 666)
 ```
 
 ## <a name="triggernew_ratiolevel">RatioLevel</a>
