@@ -1080,17 +1080,17 @@ trigger1 = PlayerNo < 3
 
 ## <a name="triggernew_rand">Rand (math)</a>
 
-Generates pseudo-random numbers uniformly distributed between lower and upper range.
+Generates pseudo-random numbers uniformly distributed between given range.
 
 >Format:  
 >Rand(lower,upper)  
 >  
 >Arguments:  
 >lower  
->Expression evaluating to lower range  
+>Lower range (inclusive)  
 >  
 >upper  
->Expression evaluating to upper range  
+>Upper range (inclusive)  
 >  
 >Return type:  
 >int  
