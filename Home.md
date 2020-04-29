@@ -57,6 +57,7 @@ Features documentation
   * [ComboCount](#triggernew_combocount)
   * [ConsecutiveWins](#triggernew_consecutivewins)
   * [CounterCount](#triggernew_countercount)
+  * [CustomState](#triggernew_customstate)
   * [DamageCount](#triggernew_damagecount)
   * [Dizzy](#triggernew_dizzy)
   * [DizzyPoints](#triggernew_dizzypoints)
@@ -711,6 +712,23 @@ Returns the total number of Counter Hits achieved by this character in the curre
 
 ```ini
 trigger1 = CounterCount != 0
+```
+
+## <a name="triggernew_customstate">CustomState</a>
+
+Returns 1 if character is in custom state (character currently using his opponent's statedef).
+
+>Format:  
+>CustomState  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = CustomState
 ```
 
 ## <a name="triggernew_damagecount">DamageCount</a>
