@@ -15,6 +15,8 @@ Features documentation
   * [ParentMapAdd](#sctrlnew_parentmapadd)
   * [ParentMapSet](#sctrlnew_parentmapset)
   * [PrintToConsole](#sctrlnew_printtoconsole)
+  * [RedLifeAdd](#sctrlnew_redlifeadd)
+  * [RedLifeSet](#sctrlnew_redlifeset)
   * [RootMapAdd](#sctrlnew_rootmapadd)
   * [RootMapSet](#sctrlnew_rootmapset)
   * [RootVarAdd](#sctrlnew_rootvaradd)
@@ -27,6 +29,7 @@ Features documentation
   * [TagOut](#sctrlnew_tagout)
   * [TargetDizzyPointsAdd](#sctrlnew_targetdizzypointsadd)
   * [TargetGuardPointsAdd](#sctrlnew_targetguardpointsadd)
+  * [TargetRedLifeAdd](#sctrlnew_targetredlifeadd)
   * [TargetScoreAdd](#sctrlnew_targetscoreadd)
   * [TeamMapAdd](#sctrlnew_teammapadd)
   * [TeamMapSet](#sctrlnew_teammapset)
@@ -41,6 +44,7 @@ Features documentation
   * [HitDef parameters](#sctrlchanged_hitdef)
     + [DizzyPoints](#sctrlchanged_hitdef_dizzypoints)
     + [GuardPoints](#sctrlchanged_hitdef_guardpoints)
+    + [RedLife](#sctrlchanged_hitdef_redlife)
     + [Score](#sctrlchanged_hitdef_score)
     + [TeamSide](#sctrlchanged_hitdef_teamside)
   * [Projectile parameters](#sctrlchanged_projectile)
@@ -82,6 +86,7 @@ Features documentation
   * [RatioLevel](#triggernew_ratiolevel)
   * [ReceivedHits](#triggernew_receivedhits)
   * [ReceivedDamage](#triggernew_receiveddamage)
+  * [RedLife](#triggernew_redlife)
   * [Round (math)](#triggernew_round)
   * [RoundType](#triggernew_roundtype)
   * [ScoreCurrent](#triggernew_scorecurrent)
@@ -101,6 +106,7 @@ Features documentation
     + [attr](#triggerchanged_gethitvar_attr)
     + [dizzypoints](#triggerchanged_gethitvar_dizzypoints)
     + [guardpoints](#triggerchanged_gethitvar_guardpoints)
+    + [redlife](#triggerchanged_gethitvar_redlife)
     + [score](#triggerchanged_gethitvar_score)
   * [RoundState = -1](#triggerchanged_roundstate)
   * [TeamMode = Tag](#triggerchanged_teammode)
@@ -135,12 +141,19 @@ Features documentation
     + [[Combo]](#lifebar_existing_combo)
       - [Damage and percentage value](#lifebar_existing_combo_value)
     + [[Face] *(all variants)*](#lifebar_existing_face)
+      - [Draw order](#lifebar_existing_face_draworder)
       - [KO overlay](#lifebar_existing_face_ko)
     + [[Lifebar] *(all variants)*](#lifebar_existing_lifebar)
-      - [Lifebar changing colors](#lifebar_existing_lifebar_colors)
+      - [Changing colors](#lifebar_existing_lifebar_colors)
+      - [Draw order](#lifebar_existing_lifebar_draworder)
       - [Life value](#lifebar_existing_lifebar_value)
+      - [Red Life](#lifebar_existing_lifebar_redlife)
+      - [Unhardcoded Life depleting behavior](#lifebar_existing_lifebar_depleting)
+    + [[Name] *(all variants)*](#lifebar_existing_name)
+      - [Draw order](#lifebar_existing_name_draworder)
     + [[Powerbar] *(all variants)*](#lifebar_existing_powerbar)
-      - [Powerbar changing colors](#lifebar_existing_powerbar_colors)
+      - [Changing colors](#lifebar_existing_powerbar_colors)
+      - [Draw order](#lifebar_existing_powerbar_draworder)
       - [Power value](#lifebar_existing_powerbar_value)
     + [[Round]](#lifebar_existing_round)
       - [Default sound for round start](#lifebar_existing_round_defaultsound)
@@ -233,19 +246,19 @@ Sets the player's Dizzy flag. For the duration that this flag is set, combo hit 
 
 ## <a name="sctrlnew_dizzypointsadd">DizzyPointsAdd</a>
 
-Adds the specified amount to the player's stun power.
+Adds the specified amount to the player's dizzy points.
 
 >Required parameters:  
 >value = *add_amt* (int)  
->*add_amt* is the number to add to the player's stun power.  
+>*add_amt* is the number to add to the player's dizzy points.  
 
 ## <a name="sctrlnew_dizzypointsset">DizzyPointsSet</a>
 
-Sets the amount of stun power that the player has.
+Sets the amount of dizzy points that the player has.
 
 >Required parameters:  
->value = *pow_amt* (int)  
->*pow_amt* is the new value to set the player's stun power to.  
+>value = *set_amt* (int)  
+>*set_amt* is the new value to set the player's dizzy points to.  
 
 ## <a name="sctrlnew_guardbreakset">GuardBreakSet</a>
 
@@ -268,8 +281,8 @@ Adds the specified amount to the player's guard points.
 Sets the amount of guard points that the player has.
 
 >Required parameters:  
->value = *pow_amt* (int)  
->*pow_amt* is the new value to set the player's guard points to.  
+>value = *set_amt* (int)  
+>*set_amt* is the new value to set the player's guard points to.  
 
 ## <a name="sctrlnew_loadfile">LoadFile</a>
 
@@ -377,6 +390,26 @@ params = var(17):=1,var(17)/.230
 ;The value of var(17) is 1, which is 4.347826% of 23.
 ;	--Kiwi.
 ```
+
+## <a name="sctrlnew_redlifeadd">RedLifeAdd</a>
+
+Adds the specified amount to the player's red life, scaled by the player's defense multiplier if necessary.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is the number to add to the player's red life.  
+>  
+>Optional parameters:  
+>absolute = *abs_flag* (boolean)  
+>If *abs_flag* is 1, then *add_amt* will not be scaled (i.e. attack and defense multipliers will be ignored). Defaults to 0.  
+
+## <a name="sctrlnew_redlifeset">RedLifeSet</a>
+
+Sets the amount of red life that the player has.
+
+>Required parameters:  
+>value = *set_amt* (int)  
+>*set_amt* is the new value to set the player's red life to.  
 
 ## <a name="sctrlnew_rootmapadd">RootMapAdd</a>
 
@@ -494,11 +527,11 @@ TODO: outdated description
 
 ## <a name="sctrlnew_targetdizzypointsadd">TargetDizzyPointsAdd</a>
 
-Adds the specified amount to all targets' stun power.
+Adds the specified amount to all targets' dizzy points.
 
 >Required parameters:  
 >value = *add_amt* (int)  
->*add_amt* is added to each target's stun power.  
+>*add_amt* is added to each target's dizzy points.  
 >  
 >Optional parameters:  
 >ID = *target_id* (int)  
@@ -515,6 +548,22 @@ Adds the specified amount to all targets' guard points.
 >Optional parameters:  
 >ID = *target_id* (int)  
 >Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+
+## <a name="sctrlnew_targetredlifeadd">TargetRedLifeAdd</a>
+
+Adds the specified amount to all targets' red life, scaled by the targets' defense multipliers if necessary.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is added to each target's red life.  
+>  
+>Optional parameters:  
+>ID = *target_id* (int)  
+>Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+>  
+>absolute = *abs_flag* (boolean)  
+>If *abs_flag* is 1, then *add_amt* will not be scaled (i.e. attack and defense multipliers will be ignored). Defaults to 0.  
+
 
 ## <a name="sctrlnew_targetscoreadd">TargetScoreAdd</a>
 
@@ -598,11 +647,15 @@ When set to 1, the parent map is inherited by Helper. Defaults to 0.
 
 ### <a name="sctrlchanged_hitdef_dizzypoints">DizzyPoints</a>
 
-Specifies the amount of stun power to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of Default.LifeToDizzyPointsMul specified in data/common.const (0 by default).
+Specifies the amount of dizzy points to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` specified in data/common.const (0 by default), scaled by the targets' defense multipliers if necessary.
 
 ### <a name="sctrlchanged_hitdef_guardpoints">GuardPoints</a>
 
-Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of Default.LifeToGuardPointsMul specified in data/common.const.
+Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToGuardPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
+
+### <a name="sctrlchanged_hitdef_redlife">RedLife</a>
+
+Specifies the amount of red life to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToRedLifeMul` specified in data/common.const (0 by default), scaled by the targets' defense multipliers if necessary.
 
 ### <a name="sctrlchanged_hitdef_score">Score</a>
 
@@ -767,7 +820,7 @@ trigger1 = !Dizzy
 
 ## <a name="triggernew_dizzypoints">DizzyPoints</a>
 
-Returns the amount of stun power the player has.
+Returns the amount of dizzy points the player has.
 
 >Format:  
 >DizzyPoints  
@@ -784,7 +837,7 @@ trigger1 = DizzyPoints = 0
 
 ## <a name="triggernew_dizzypointsmax">DizzyPointsMax</a>
 
-Returns the maximum amount of stun power the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
+Returns the maximum amount of dizzy points the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
 
 >Format:  
 >DizzyPoints  
@@ -1168,6 +1221,23 @@ Returns the total damage dealt by the opposite team to this character, in the cu
 trigger1 = ReceivedDamage > (LifeMax / 10)
 ```
 
+## <a name="triggernew_redlife">RedLife</a>
+
+Returns the amount of red life the player has.
+
+>Format:  
+>RedLife  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = RedLife = 0
+```
+
 ## <a name="triggernew_round">Round (math)</a>
 
 Returns the rounded value of `val` to specified `precision` (number of digits after the decimal point). `precision` can also be negative or zero.
@@ -1443,6 +1513,10 @@ Returns last HitDef `dizzypoints` value. (int)
 
 Returns last HitDef `guardpoints` value. (int)
 
+### <a name="triggerchanged_gethitvar_redlife">redlife</a>
+
+Returns last HitDef `redlife` value. (int)
+
 ### <a name="triggerchanged_gethitvar_score">score</a>
 
 Returns last HitDef `score` value. (float)
@@ -1616,14 +1690,23 @@ Combo percentage value can be formatted using following new parameters:
 
 ### <a name="lifebar_existing_face">[Face] *(all variants)*</a>
 
+#### <a name="lifebar_existing_face_draworder">Draw order</a>
+
+`pX.draworder`: order in which pX elements are rendered (1-8)
+
 #### <a name="lifebar_existing_face_ko">KO overlay</a>
+
 `pX.ko`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
 
 Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated party member)
 
 ### <a name="lifebar_existing_lifebar">[Lifebar] *(all variants)*</a>
 
-#### <a name="lifebar_existing_lifebar_colors">Lifebar changing colors</a>
+#### <a name="lifebar_existing_lifebar_draworder">Draw order</a>
+
+`pX.draworder`: order in which pX elements are rendered (1-8)
+
+#### <a name="lifebar_existing_lifebar_colors">Changing colors</a>
 
 *front* element can store additional value in its name, using following format:
 
@@ -1637,15 +1720,38 @@ spr / anim added like this replaces default *front* element, if life percentage 
 `pX.value.text` element that adjusts the displayed string, accepts following variables:
 `%d` = life value, `%p` = percentage life value
 
+#### <a name="lifebar_existing_lifebar_redlife">Red Life</a>
+
+`pX.red`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+
+Controls Red Life bar visuals. If enabled, the bar is rendered at the bottom (below `mid` and `front` elements)
+
+#### <a name="lifebar_existing_lifebar_depleting">Unhardcoded Life depleting behavior</a>
+
+`mid.freeze`: 0 disables mid element wait during gethit/combo (default: 1)
+`mid.delay` frames before mid element starts decreasing (default: 30)
+`mid.mult` moving moving relation between mid value and life (default: 1.0)
+`mid.steps` mid value decreasing steps (default: 8)
+
+### <a name="lifebar_existing_name">[Name] *(all variants)*</a>
+
+#### <a name="lifebar_existing_name_draworder">Draw order</a>
+
+`pX.draworder`: order in which pX elements are rendered (1-8)
+
 ### <a name="lifebar_existing_powerbar">[Powerbar] *(all variants)*</a>
 
-#### <a name="lifebar_existing_powerbar_colors">Powerbar changing colors</a>
+#### <a name="lifebar_existing_powerbar_colors">Changing colors</a>
 
 *front* element can store additional value in its name, using following format:
 
 `front<power_value>`
 
 spr / anim added like this replaces default *front* element, if power value is higher or equals the *<power_value>*. For example *pX.front3000.spr* means that powerbar will use sprite/animation assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+
+#### <a name="lifebar_existing_powerbar_draworder">Draw order</a>
+
+`pX.draworder`: order in which pX elements are rendered (1-8)
 
 #### <a name="lifebar_existing_powerbar_value">Power value</a>
 
@@ -1740,6 +1846,7 @@ Controls what should happen when the current arcade match is interrupted by play
 
 Controls guard bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
 
+* `pX.draworder`: order in which pX elements are rendered (1-8)
 * `pX.pos`: x, y coordinates
 * `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
   *front* element can store additional value in its name, using following format: 
@@ -1857,14 +1964,15 @@ Stunbar layout for simul team mode consisting of at least 4 players, replacing [
 
 Controls stun bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
 
+* `pX.draworder`: order in which pX elements are rendered (1-8)
 * `pX.pos`: x, y coordinates
 * `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
   *front* element can store additional value in its name, using following format: 
   `front<dizzypoints_percentage>`
-spr / anim added like this replaces default *front* element, if stun power percentage is higher or equals the *<dizzypoints_percentage>*
+spr / anim added like this replaces default *front* element, if dizzy points percentage is higher or equals the *<dizzypoints_percentage>*
 * `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
   `pX.value.text` element that adjusts the displayed string, accepts following variables:
-   `%d` = stun power value, `%p` = percantage stun power
+   `%d` = dizzy points value, `%p` = percantage dizzy points
 * `pX.range.x`: range values
 
 ### <a name="lifebar_new_tagface">[Tag Face]</a>
@@ -2052,8 +2160,9 @@ where:
   * `lifemul`: Life
   * `gamespeed`: Game Speed
   * `autoguard`: Auto-Guard
-  * `guardgauge`: Guard Gauge
-  * `stungauge`: Stun Gauge
+  * `guardbar`: Guard Break
+  * `stunbar`: Dizzy
+  * `redlifebar`: Red Life
   * `singlevsteamlife`: Single VS Team Life
   * `teamlifeadjustment`: Team Life Adjustment
   * `teampowershare`: Team Power Share
@@ -2131,7 +2240,7 @@ Ikemen GO uses following common files, that works globally and are loaded from d
 
 * `fightfx.sff` and `fightfx.air`: common animations using common sprites (already existed in mugen)
 
-* `rules.zss`, `score.zss`, `tag.zss`: global implementation of guard break, dizzy, score and tag systems
+* `rules.zss`, `score.zss`, `tag.zss`: global implementation of guard break, dizzy, red life, score and tag systems
 
 ## <a name="misc_dizzy">Dizzy mechanics</a>
 
