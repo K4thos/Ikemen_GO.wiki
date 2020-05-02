@@ -1696,11 +1696,11 @@ Combo percentage value can be formatted using following new parameters:
 
 #### <a name="lifebar_existing_face_draworder">Draw order</a>
 
-`pX.draworder`: order in which pX elements are rendered (1-8)
+* `pX.draworder`: order in which pX elements are rendered (1-8)
 
 #### <a name="lifebar_existing_face_ko">KO overlay</a>
 
-`pX.ko`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.ko`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
 
 Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated party member)
 
@@ -1708,7 +1708,7 @@ Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated
 
 #### <a name="lifebar_existing_lifebar_draworder">Draw order</a>
 
-`pX.draworder`: order in which pX elements are rendered (1-8)
+* `pX.draworder`: order in which pX elements are rendered (1-8)
 
 #### <a name="lifebar_existing_lifebar_colors">Changing colors</a>
 
@@ -1720,28 +1720,28 @@ spr / anim added like this replaces default *front* element, if life percentage 
 
 #### <a name="lifebar_existing_lifebar_value">Life value</a>
 
-`pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
-`pX.value.text` element that adjusts the displayed string, accepts following variables:
+* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+* `pX.value.text` element that adjusts the displayed string, accepts following variables:
 `%d` = life value, `%p` = percentage life value
 
 #### <a name="lifebar_existing_lifebar_redlife">Red Life</a>
 
-`pX.red`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.red`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
 
 Controls Red Life bar visuals. If enabled, the bar is rendered at the bottom (below `mid` and `front` elements)
 
 #### <a name="lifebar_existing_lifebar_depleting">Unhardcoded Life depleting behavior</a>
 
-`mid.freeze`: 0 disables mid element wait during gethit/combo [default: 1]
-`mid.delay` frames before mid element starts decreasing [default: 30]
-`mid.mult` moving moving relation between mid value and life [default: 1.0]
-`mid.steps` mid value decreasing steps [default: 8]
+* `mid.freeze`: 0 disables mid element wait during gethit/combo (default: 1)
+* `mid.delay` frames before mid element starts decreasing (default: 30)
+* `mid.mult` moving moving relation between mid value and life (default: 1.0)
+* `mid.steps` mid value decreasing steps (default: 8)
 
 ### <a name="lifebar_existing_name">[Name] *(all variants)*</a>
 
 #### <a name="lifebar_existing_name_draworder">Draw order</a>
 
-`pX.draworder`: order in which pX elements are rendered (1-8)
+* `pX.draworder`: order in which pX elements are rendered (1-8)
 
 ### <a name="lifebar_existing_powerbar">[Powerbar] *(all variants)*</a>
 
@@ -1755,12 +1755,12 @@ spr / anim added like this replaces default *front* element, if power value is h
 
 #### <a name="lifebar_existing_powerbar_draworder">Draw order</a>
 
-`pX.draworder`: order in which pX elements are rendered (1-8)
+* `pX.draworder`: order in which pX elements are rendered (1-8)
 
 #### <a name="lifebar_existing_powerbar_value">Power value</a>
 
-`pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
-`pX.value.text` element that adjusts the displayed string, accepts following variables:
+* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+* `pX.value.text` element that adjusts the displayed string, accepts following variables:
 `%d` = power value, `%p` = percentage power value
 
 ### <a name="lifebar_existing_round">[Round]</a>
