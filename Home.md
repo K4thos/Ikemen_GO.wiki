@@ -2355,7 +2355,7 @@ Exact Red Life value can be assigned directly in HitDef, via optional `redlife` 
 
 Red Life will start to recover, if character is tagged out (has `Standby` flag assigned by `TagOut` sctrl). Character's normal Life is recovered alongside Red Life.
 
-Red Life can be optionally visualized, under [LifeBar] section via pX.red element. Since life recovery happens (by default) only when character is tagged out, visualizing Red Life only makes sense for [Tag LifeBar] section and its variants.
+Red Life can be optionally visualized under [LifeBar] section, via `pX.red` element. Since life recovery happens (by default) only when character is tagged out, visualizing Red Life only makes sense for [Tag LifeBar] section and its variants.
 
 ## <a name="misc_tag">Tag Team mode</a>
 
