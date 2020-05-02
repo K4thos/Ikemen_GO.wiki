@@ -1735,7 +1735,7 @@ Controls Red Life bar visuals. If enabled, the bar is rendered at the bottom (be
 
 * `mid.freeze`: 0 disables mid element wait during gethit/combo (default: 1)
 * `mid.delay` frames before mid element starts decreasing (default: 30)
-* `mid.mult` moving moving relation between mid value and life (default: 1.0)
+* `mid.mult` moving relation between mid value and life (default: 1.0)
 * `mid.steps` mid value decreasing steps (default: 8)
 
 ### <a name="lifebar_existing_name">[Name] *(all variants)*</a>
