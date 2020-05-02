@@ -61,7 +61,6 @@ Features documentation
   * [ComboCount](#triggernew_combocount)
   * [ConsecutiveWins](#triggernew_consecutivewins)
   * [CounterCount](#triggernew_countercount)
-  * [CustomState](#triggernew_customstate)
   * [DamageCount](#triggernew_damagecount)
   * [Dizzy](#triggernew_dizzy)
   * [DizzyPoints](#triggernew_dizzypoints)
@@ -73,6 +72,7 @@ Features documentation
   * [Float (math)](#triggernew_float)
   * [GameMode](#triggernew_gamemode)
   * [GetPlayerID](#triggernew_getplayerid)
+  * [InCustomState](#triggernew_incustomstate)
   * [MajorVersion](#triggernew_majorversion)
   * [Map](#triggernew_map)
   * [Max (math)](#triggernew_max)
@@ -772,23 +772,6 @@ Returns the total number of Counter Hits achieved by this character in the curre
 trigger1 = CounterCount != 0
 ```
 
-## <a name="triggernew_customstate">CustomState</a>
-
-Returns 1 if character is in custom state (character forced into his opponent's statedef).
-
->Format:  
->CustomState  
->  
->Arguments:  
->none  
->  
->Return type:  
->boolean int (1 or 0)  
-
-```ini
-trigger1 = CustomState
-```
-
 ## <a name="triggernew_damagecount">DamageCount</a>
 
 Returns the total amount of unblocked damage dealt by this character in the current round.
@@ -982,6 +965,23 @@ Returns the maximum amount of guard points the player can have. This is normally
 
 ```ini
 trigger1 = GuardPoints < GuardPointsMax / 2
+```
+
+## <a name="triggernew_incustomstate">InCustomState</a>
+
+Returns 1 if character is in custom state (character forced into his opponent's statedef).
+
+>Format:  
+>InCustomState  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = InCustomState
 ```
 
 ## <a name="triggernew_majorversion">MajorVersion</a>
