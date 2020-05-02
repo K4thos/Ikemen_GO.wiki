@@ -229,6 +229,7 @@ Features documentation
   * [Rank system](#misc_rank)
   * [Ratio Team mode](#misc_ratio)
   * [Reasons for not handling BoundHigh fluctuation processing by ZoomOut](#misc_boundhigh)
+  * [Red Life mechanics](#misc_redlife)
   * [Tag Team mode](#misc_tag)
   * [Save files](#misc_save)
   * [Score system](#misc_score)
@@ -2341,6 +2342,20 @@ This is not a problem in MUGEN 1.1 because there is a bug that will not reach th
 
 There are also a number of producers who ignore the 1.1 zoom-out bug and set BoundHigh.
 In this case, no correction is performed as intended by the author.
+
+## <a name="misc_redlife">Red Life mechanics</a>
+
+Ikemen GO offers common solution for Red Life mechanics, often found in commercial games with Tag mode.
+
+When this feature is enabled in options, percentage of the amount of damage character receives from a hit adds into Red Life value.
+
+Red Life functionality can be adjusted via data/rules.zss file, where damage to Red Life conversion as well as Red Life regeneration is coded.
+
+Exact Red Life value can be assigned directly in HitDef, via optional redlife parameter. If omitted, it defaults to hit_damage (from HitDef damage parameter) multiplied by the value of Default.LifeToRedLifeMul specified in data/common.const (0 in stock file since all auto damage to Red Life calculations are done from within data/rules.zss file by default)
+
+Red Life will start to recover, if character is tagged out (has Standby flag assigned by TagOut sctrl).
+
+Red Life can be optionally visualized, under [LifeBar] section via pX.red element. Since life recovery happens (by default) only when character is tagged out, visualizing Red Life only makes sense for [Tag LifeBar] section and its variants.
 
 ## <a name="misc_tag">Tag Team mode</a>
 
