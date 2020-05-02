@@ -230,9 +230,9 @@ Features documentation
   * [Ratio Team mode](#misc_ratio)
   * [Reasons for not handling BoundHigh fluctuation processing by ZoomOut](#misc_boundhigh)
   * [Red Life mechanics](#misc_redlife)
-  * [Tag Team mode](#misc_tag)
   * [Save files](#misc_save)
   * [Score system](#misc_score)
+  * [Tag Team mode](#misc_tag)
   * [ZSS file format](#misc_zss)
 
 # <a name="sctrlnew">New state controllers</a>
@@ -2357,15 +2357,6 @@ Red Life will start to recover, if character is tagged out (has `Standby` flag a
 
 Red Life can be optionally visualized under [LifeBar] section, via `pX.red` element. Since life recovery happens (by default) only when character is tagged out, visualizing Red Life only makes sense for [Tag LifeBar] section and its variants.
 
-## <a name="misc_tag">Tag Team mode</a>
-
-New team mode option meant to be used with CNS/ZSS code that implements Tag system. By default the engine is distributed with tag.zss file, which contains global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's CNS. It's also possible to completely replace the default system with local one by assigning stTag parameter.
-
-*TeamMode* trigger recognizes this team mode as "Tag". Unlike Simul mode, AI of the characters controlled by the player side is disabled.
-
-To enable Tag Mode option add following line to screenpack DEF file, under [Select Info]:
-`teammenu.itemname.tag = Tag` ;or other name that you want to display in team selection screen
-
 ## <a name="misc_save">Save files</a>
 
 Configuration, game stats and replays are stored in save directory.
@@ -2377,6 +2368,15 @@ Ikemen GO has in-engine support for scores that is flexible enough to allow crea
 By default the engine is also distributed with score.zss file, which contains global code that works for all characters without patching, implementing default score rewards (HitDef score assignment prevents default score reward for damage dealt, character may also ignore this file or use custom default score system instead by assigning stScore parameter).
 
 The default score reward system is easy to edit (score.zss has self-explanatory code, thanks to the extensive use of dedicated triggers and named maps), follows score rewards known from classic Capcom fighting games (designed after Street Fighter Alpha 3, tracks everything that game gave score rewards for, using roughly the same values), and is tied to damage in order to give comparable results to all mugen characters.
+
+## <a name="misc_tag">Tag Team mode</a>
+
+New team mode option meant to be used with CNS/ZSS code that implements Tag system. By default the engine is distributed with tag.zss file, which contains global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's CNS. It's also possible to completely replace the default system with local one by assigning stTag parameter.
+
+*TeamMode* trigger recognizes this team mode as "Tag". Unlike Simul mode, AI of the characters controlled by the player side is disabled.
+
+To enable Tag Mode option add following line to screenpack DEF file, under [Select Info]:
+`teammenu.itemname.tag = Tag` ;or other name that you want to display in team selection screen
 
 ## <a name="misc_zss">ZSS file format</a>
 
