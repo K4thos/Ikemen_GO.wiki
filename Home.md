@@ -416,7 +416,7 @@ Sets the amount of red life that the player has.
 
 ## <a name="sctrlnew_remapsprite">RemapSprite</a>
 
-Remaps one sprite with another (or does this for a multiple sprites at once, based on character's CNS `RemapPreset` data)
+Remaps one sprite with another (or does this for multiple sprites at once, based on character's CNS `RemapPreset` data)
 
 >Required parameters:  
 >none  
@@ -1599,7 +1599,7 @@ Amount of Guard Points to start with (defaults to Life)
 
 Ikemen GO allows remapping player's sprites via `RemapSprite` state controller. *[RemapPreset X]* sections, declared in character's CNS (file referenced as `cns` in character's DEF file), can be used to prepare multiple sprite remaps beforehand and use them all at once. There can be multiple *[RemapPreset X]* sections in cns file, `X` is the name of the preset.
 
-Remap declaration uses follwoing syntax: `src_spr_grp,src_spr_item = dst_spr_grp,dst_spr_item`
+Remap declaration uses the following syntax: `src_spr_grp,src_spr_item = dst_spr_grp,dst_spr_item`
 
 ```ini
 [RemapPreset Claw]
