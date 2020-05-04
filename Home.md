@@ -1600,7 +1600,6 @@ Amount of Guard Points to start with (defaults to Life)
 Ikemen GO allows remapping player's sprites via `RemapSprite` state controller. *[RemapPreset X]* sections, declared in character's CNS (file referenced as `cns` in character's DEF file), can be used to prepare multiple sprite remaps beforehand and use them all at once (in order to make whole character transformation or accessories pickup via single `RemapSprite` sctrl call). There can be multiple *[RemapPreset X]* sections in cns file, `X` is the name of the preset.
 
 Remap declaration use follwoing syntax: `src_spr_grp,src_spr_item = dst_spr_grp, dst_spr_item`
-Whitespace between *src_spr_grp* and *src_spr_item* is not allowed.
 
 ```ini
 [RemapPreset Claw]
