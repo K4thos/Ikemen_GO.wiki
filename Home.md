@@ -432,7 +432,7 @@ Remaps one sprite with another (or does this for multiple sprites at once, based
 >See below.  
 >  
 >dest = *dst_spr_grp, dst_spr_item* (int, int)  
->Player's source sprite will be drawn using the dest sprite instead. Note that the dest sprite group number and item refers to an unmapped sprite numbers.  
+>Animation will be drawn using the dest sprite instead of source sprite. Note that the dest sprite group number and item refers to an unmapped sprite numbers.  
 
 ```ini
 [State Test]
