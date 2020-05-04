@@ -17,6 +17,7 @@ Features documentation
   * [PrintToConsole](#sctrlnew_printtoconsole)
   * [RedLifeAdd](#sctrlnew_redlifeadd)
   * [RedLifeSet](#sctrlnew_redlifeset)
+  * [RemapSprite](#sctrlnew_remapsprite)
   * [RootMapAdd](#sctrlnew_rootmapadd)
   * [RootMapSet](#sctrlnew_rootmapset)
   * [RootVarAdd](#sctrlnew_rootvaradd)
@@ -117,6 +118,7 @@ Features documentation
     + [[Data]](#char_cns_data)
       - [dizzypoints](#char_cns_data_dizzypoints)
       - [guardpoints](#char_cns_data_guardpoints)
+    + [[RemapPreset]](#char_cns_remappreset)
   * [Character DEF](#char_def)
     + [[Files]](#char_def_files)
       - [stScore](#char_def_files_stscore)
@@ -411,6 +413,34 @@ Sets the amount of red life that the player has.
 >Required parameters:  
 >value = *set_amt* (int)  
 >*set_amt* is the new value to set the player's red life to.  
+
+## <a name="sctrlnew_remapsprite">RemapSprite</a>
+
+Remaps one sprite with another (or does this for a multiple sprites at once, based on character's CNS `RemapPreset` data)
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>reset = *boolean* (int)  
+>Set to 1 to reset all existing sprite remaps. Defaults to 0.  
+>  
+>preset = *"string"*  
+>Name of the character's CNS `RemapPreset` data.  
+>  
+>source = *src_spr_grp, src_spr_item* (int, int)  
+>See below.  
+>  
+>dest = *dst_spr_grp, dst_spr_item* (int, int)  
+>Player's source sprite will be drawn using the dest sprite instead. Note that the dest sprite group number and item refers to an unmapped sprite numbers.  
+
+```ini
+[State Test]
+type = RemapSprite
+trigger1 = var(10)=1
+preset = "MyTransformation"
+reset = 1
+```
 
 ## <a name="sctrlnew_rootmapadd">RootMapAdd</a>
 
@@ -1564,6 +1594,26 @@ Amount of Dizzy Points to start with (defaults to Life)
 #### <a name="char_cns_data_guardpoints">guardpoints</a>
 
 Amount of Guard Points to start with (defaults to Life)
+
+### <a name="char_cns_remappreset">[RemapPreset X]</a>
+
+Ikemen GO allows to remap  player's sprites via RemapSprite state controller. `[RemapPreset X]` sections, declared in character's CNS (file referenced as `cns` in character's DEF file), can be used to prepare multiple sprite remaps, so that whole character transformation or accesories pickup is done via single RemapSprite sctrl call.
+
+Remap declarion follows this syntax: `src_spr_grp,src_spr_item = dst_spr_grp, dst_spr_item`
+
+Whitespace between *src_spr_grp* and *src_spr_item* is not allowed.
+
+```ini
+[RemapPreset Claw]
+5000,0 = 5000,100
+5071,10 = 5071,110
+5071,20 = 5071,120
+
+[RemapPreset ClawAndMask]
+5000,0 = 5000,200
+5071,10 = 5071,210
+5071,20 = 5071,220
+```
 
 ## <a name="char_def">Character DEF</a>
 
