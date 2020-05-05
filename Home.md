@@ -755,7 +755,7 @@ trigger1 = Time = AnimElemLength
 
 ## <a name="triggernew_animlength">AnimLength</a>
 
-Returns total length of the P1 animation.
+Returns total length of the P1 current animation.
 
 >Format:  
 >AnimLength  
