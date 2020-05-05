@@ -58,10 +58,11 @@ Features documentation
   * [SelfState parameters](#sctrlchanged_selfstate)
     + [ReadPlayerID](#sctrlchanged_selfstate_readplayerid)
 - [New triggers](#triggernew)
+  * [AnimElemLength](#triggernew_animelemlength)
+  * [AnimLength](#triggernew_animlength)
   * [Cheated](#triggernew_cheated)
   * [ComboCount](#triggernew_combocount)
   * [ConsecutiveWins](#triggernew_consecutivewins)
-  * [CounterCount](#triggernew_countercount)
   * [DamageCount](#triggernew_damagecount)
   * [Dizzy](#triggernew_dizzy)
   * [DizzyPoints](#triggernew_dizzypoints)
@@ -79,6 +80,7 @@ Features documentation
   * [Max (math)](#triggernew_max)
   * [MemberNo](#triggernew_memberno)
   * [Min (math)](#triggernew_min)
+  * [MoveCountered](#triggernew_movecountered)
   * [NetworkPlayer](#triggernew_networkplayer)
   * [P5Name, P6Name, P7Name, P8Name](#triggernew_pxname)
   * [PauseTime](#triggernew_pausetime)
@@ -734,6 +736,41 @@ Change to the state of the character with the specified Player ID. If successful
 
 # <a name="triggernew">New triggers</a>
 
+## <a name="triggernew_animelemlength">AnimElemLength</a>
+
+Returns total length of the P1 current animation element.
+
+>Format:  
+>AnimElemLength  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = Time = AnimElemLength
+```
+
+## <a name="triggernew_animlength">AnimLength</a>
+
+Returns total length of the P1 animation.
+
+>Format:  
+>AnimLength  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = Time = AnimTime - AnimLength
+trigger1 = Time = GetHitVar(hittime) - AnimLength
+```
+
 ## <a name="triggernew_cheated">Cheated</a>
 
 Returns 1 if character has been under one of the following debug key effects in the current round: instant K.O. (F1, ctrl+F1); life set to 1 (F2, ctrl+F2); maxed power bars (F3, ctrl+F3); time set to 0 (F5). Otherwise returns 0.
@@ -783,23 +820,6 @@ Returns number of matches won consecutively by this team side. The counter incre
 
 ```ini
 trigger1 = ConsecutiveWins > 0
-```
-
-## <a name="triggernew_countercount">CounterCount</a>
-
-Returns the total number of Counter Hits achieved by this character in the current round. A Counter Hit, as the name implies, is the act of countering or interrupting the startup frames of an opponent's attack with a player's own attack.
-
->Format:  
->CounterCount  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = CounterCount != 0
 ```
 
 ## <a name="triggernew_damagecount">DamageCount</a>
@@ -1106,6 +1126,23 @@ Takes two arguments, and returns the lowest-valued number.
 
 ```ini
 trigger1 = Min(var(3), 10)
+```
+
+## <a name="triggernew_movecountered">MoveCountered</a>
+
+This trigger is valid only when the player is in an attack state. MoveCountered returns 1 on attack contact (true for 1 frame even if P2 also countered P1 attack). After contact, MoveCountered's return value will increase by 1 for each game tick that P1 is not paused. It gives 0 otherwise. See Details section of vanilla MoveContact trigger for more information.
+
+>Format:  
+>CounterCount  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = MoveCountered = 1
 ```
 
 ## <a name="triggernew_networkplayer">NetworkPlayer</a>
