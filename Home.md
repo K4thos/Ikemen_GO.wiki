@@ -2200,8 +2200,8 @@ where:
   * `exit`: Exit the game
   * `back`: Back to previous menu
   * `freebattle`: Free Battle (Quick Match)
-  * `timechallenge`: Time Challenge (reserved, not implemented yet)
-  * `scorechallenge`: Score Challenge (reserved, not implemented yet)
+  * `timechallenge`: Time Challenge
+  * `scorechallenge`: Score Challenge
   * `vs100kumite`: VS 100 Kumite
   * `bossrush`: Boss Rush
   * `trials`: Trials Mode (reserved, not implemented yet)
