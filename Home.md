@@ -946,7 +946,7 @@ Returns the current game mode.
 trigger1 = GameMode = "arcade"
 ```
 
-Following game modes are detectable as of today: *arcade*, *versus*, *eamcoop*, *survival*, *survivalcoop*, *storymode*, *timeattack*, *training*, *watch*, *freebattle*, *timechallenge*, *scorechallenge*, *vs100kumite*, *bossrush*, *trials*, *randomtest*, *tournament*, *netplayversus*, *netplayteamcoop*, *netplaysurvivalcoop*, *demo* (and any other game mode added by external modules).
+Following game modes are detectable as of today: *arcade*, *versus*, *teamcoop*, *survival*, *survivalcoop*, *storymode*, *timeattack*, *training*, *watch*, *freebattle*, *timechallenge*, *scorechallenge*, *vs100kumite*, *bossrush*, *trials*, *randomtest*, *tournament*, *netplayversus*, *netplayteamcoop*, *netplaysurvivalcoop*, *demo* (and any other game mode added by external modules).
 
 ## <a name="triggernew_getplayerid">GetPlayerID</a>
 
