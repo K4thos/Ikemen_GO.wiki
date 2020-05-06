@@ -140,6 +140,8 @@ Features documentation
     + [bgmusic.alt](#stage_music_bgmusicalt)
     + [bgmusic.life](#stage_music_bgmusiclife)
     + [bgmusic.victory](#stage_music_bgmusicvictory)
+  * [[Stage Info]](#stage_stageinfo)
+    + [PortraitScale](#stage_stageinfo_portraitscale)
 - [Lifebar features](#lifebar)
   * [Changes to existing sections](#lifebar_existing)
     + [[Combo]](#lifebar_existing_combo)
@@ -1671,7 +1673,7 @@ Name of character to display on lifebar (DisplayName is used by default, if Life
 
 #### <a name="char_def_info_portraitscale">PortraitScale</a>
 
-Specify the display magnification of the portrait to be written to Info (Localcoord-compliant display magnification is overwritten)
+Specify the display magnification of the portrait for screenpack rendering (localcoord-compliant display magnification is overwritten)
 
 ### <a name="char_def_map">[Map]</a>
 
@@ -1761,6 +1763,12 @@ Optional adjustments:
 * `bgmloopstart.victory`
 * `bgmloopend.victory`
 * `bgmvalume.victory`
+
+## <a name="stage_stageinfo">[Stage Info]</a>
+
+### <a name="stage_stageinfo_portraitscale">PortraitScale</a>
+
+Specify the display magnification of the portrait for screenpack rendering (localcoord-compliant display magnification is overwritten)
 
 # <a name="lifebar">Lifebar features</a>
 
