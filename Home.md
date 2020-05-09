@@ -1040,19 +1040,19 @@ trigger1 = InCustomState
 
 ## <a name="triggernew_jugglepoints">JugglePoints</a>
 
-Returns the amount of juggle points the player has.
+Returns the amount of air juggle points left against specified player ID.
 
 >Format:  
->JugglePoints  
+>JugglePoints(id)  
 >  
 >Arguments:  
->none  
+>id  
 >  
 >Return type:  
 >int  
 
 ```ini
-trigger1 = JugglePoints = 0
+trigger1 = JugglePoints(EnemyNear,ID)
 ```
 
 ## <a name="triggernew_majorversion">MajorVersion</a>
