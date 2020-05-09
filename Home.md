@@ -75,6 +75,7 @@ Features documentation
   * [GameMode](#triggernew_gamemode)
   * [GetPlayerID](#triggernew_getplayerid)
   * [InCustomState](#triggernew_incustomstate)
+  * [JugglePoints](#triggernew_jugglepoints)
   * [MajorVersion](#triggernew_majorversion)
   * [Map](#triggernew_map)
   * [Max (math)](#triggernew_max)
@@ -84,6 +85,7 @@ Features documentation
   * [NetworkPlayer](#triggernew_networkplayer)
   * [P5Name, P6Name, P7Name, P8Name](#triggernew_pxname)
   * [PauseTime](#triggernew_pausetime)
+  * [Physics](#triggernew_physics)
   * [PlayerNo](#triggernew_playerno)
   * [Rand (math)](#triggernew_rand)
   * [RatioLevel](#triggernew_ratiolevel)
@@ -1036,6 +1038,23 @@ Returns 1 if character is in custom state (character forced into his opponent's 
 trigger1 = InCustomState
 ```
 
+## <a name="triggernew_jugglepoints">JugglePoints</a>
+
+Returns the amount of juggle points the player has.
+
+>Format:  
+>JugglePoints  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = JugglePoints = 0
+```
+
 ## <a name="triggernew_majorversion">MajorVersion</a>
 
 Returns 1 if mugenversion in the def file is 1.0 or higher.
@@ -1204,6 +1223,27 @@ Normally states are not running during Pause and SuperPause, so this trigger wil
 ```ini
 trigger1 = PauseTime = 0
   ;triggers when the player's movement is not paused by Pause/SuperPause sctrls.
+```
+
+## <a name="triggernew_physics">Physics</a>
+
+Returns the player's physics-type. Refer to the section on StateDef in the CNS documentation for more details on physics.
+
+>Format:  
+>Physics [oper] physics_type  
+>  
+>Arguments:  
+>[oper]  
+>=, != (other operators not valid)  
+>  
+>physics_type (string)  
+>S, C, A, N *(stand, crouch, air, none)*  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = Physics != A
 ```
 
 ## <a name="triggernew_playerno">PlayerNo</a>
