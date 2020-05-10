@@ -972,7 +972,7 @@ trigger1 = PlayerID(GetPlayerID(2)), MoveType=A
 
 ## <a name="triggernew_groundangle">GroundAngle</a>
 
-TODO: ? Related to undocumented PlatformAngle(#sctrlchanged_projectile_platformangle) projectile parameter.
+TODO: ? Related to undocumented [PlatformAngle](#sctrlchanged_projectile_platformangle) projectile parameter.
 
 >Format:  
 >GroundAngle  
