@@ -67,6 +67,7 @@ Features documentation
   * [Dizzy](#triggernew_dizzy)
   * [DizzyPoints](#triggernew_dizzypoints)
   * [DizzyPointsMax](#triggernew_dizzypointsmax)
+  * [GroundAngle](#triggernew_groundangle)
   * [GuardBreak](#triggernew_guardbreak)
   * [GuardPoints](#triggernew_guardpoints)
   * [GuardPointsMax](#triggernew_guardpointsmax)
@@ -967,6 +968,23 @@ Returns ID of the player with specified number. Returns 0 if the player doesn't 
 
 ```ini
 trigger1 = PlayerID(GetPlayerID(2)), MoveType=A
+```
+
+## <a name="triggernew_groundangle">GroundAngle</a>
+
+TODO: ? Related to undocumented PlatformAngle(#sctrlchanged_projectile_platformangle) projectile parameter.
+
+>Format:  
+>GroundAngle  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = GroundAngle != 0
 ```
 
 ## <a name="triggernew_guardbreak">GuardBreak</a>
