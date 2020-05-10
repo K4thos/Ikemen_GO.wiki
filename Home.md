@@ -75,7 +75,6 @@ Features documentation
   * [GameMode](#triggernew_gamemode)
   * [GetPlayerID](#triggernew_getplayerid)
   * [InCustomState](#triggernew_incustomstate)
-  * [JugglePoints](#triggernew_jugglepoints)
   * [MajorVersion](#triggernew_majorversion)
   * [Map](#triggernew_map)
   * [Max (math)](#triggernew_max)
@@ -1036,23 +1035,6 @@ Returns 1 if character is in custom state (character forced into his opponent's 
 
 ```ini
 trigger1 = InCustomState
-```
-
-## <a name="triggernew_jugglepoints">JugglePoints</a>
-
-Returns the amount of air juggle points left against specified player ID.
-
->Format:  
->JugglePoints(id)  
->  
->Arguments:  
->id  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = JugglePoints(EnemyNear,ID)
 ```
 
 ## <a name="triggernew_majorversion">MajorVersion</a>
