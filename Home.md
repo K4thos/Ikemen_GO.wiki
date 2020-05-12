@@ -2292,6 +2292,7 @@ where:
   * `resolution.customres`: Allows to set custom resolution by typing in values
   * `fullscreen`: Fullscreen
   * `msaa`: MSAA
+  * `vretrace`: VSync
   * `shaders`: Shaders (reserved submenu, this list is populated automatically with shaders existing in *external/shaders* directory)
   * `noshader`: Disables selected shader
   * `mastervolume`: Master Volume
