@@ -687,7 +687,7 @@ When set to 1, the parent map is inherited by Helper. Defaults to 0.
 
 ### <a name="sctrlchanged_helper_sharedtargets">SharedTargets</a>
 
-If set to 1, helper's attacks also update parent's target list and add to the parent's juggle points.
+If set to 1, helper's attacks also update parent's target list and add to the parent's juggle points. Defaults to 0.
 
 ## <a name="sctrlchanged_hitdef">HitDef parameters</a>
 
