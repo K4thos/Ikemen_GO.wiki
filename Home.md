@@ -2291,8 +2291,8 @@ where:
   * `resolution.WxH`: Resolution is assigned based on values used in itemname suffix (e.g. 320x240)
   * `resolution.customres`: Allows to set custom resolution by typing in values
   * `fullscreen`: Fullscreen
-  * `msaa`: MSAA
   * `vretrace`: VSync
+  * `msaa`: MSAA
   * `shaders`: Shaders (reserved submenu, this list is populated automatically with shaders existing in *external/shaders* directory)
   * `noshader`: Disables selected shader
   * `mastervolume`: Master Volume
