@@ -125,9 +125,6 @@ Features documentation
       - [guardpoints](#char_cns_data_guardpoints)
     + [[RemapPreset]](#char_cns_remappreset)
   * [Character DEF](#char_def)
-    + [[Files]](#char_def_files)
-      - [stScore](#char_def_files_stscore)
-      - [stTag](#char_def_files_sttag)
     + [[Info]](#char_def_info)
       - [LifebarName](#char_def_info_lifebarname)
       - [PortraitScale](#char_def_info_portraitscale)
@@ -1700,16 +1697,6 @@ Notice the lack of whitespace between *src_spr_grp* and *src_spr_item*.
 
 ## <a name="char_def">Character DEF</a>
 
-### <a name="char_def_files">[Files]</a>
-
-#### <a name="char_def_files_stscore">stScore</a>
-
-Optional states file (CNS/ZSS) to override global score system (by default the parameter points to CommonScore path specified in config.json)
-
-#### <a name="char_def_files_sttag">stTag</a>
-
-Optional states file (CNS/ZSS) to override global tag team mode system (by default the parameter points to CommonTag path specified in config.json)
-
 ### <a name="char_def_info">[Info]</a>
 
 #### <a name="char_def_info_lifebarname">LifebarName</a>
@@ -2505,13 +2492,13 @@ Configuration, game stats and replays are stored in save directory.
 
 Ikemen GO has in-engine support for scores that is flexible enough to allow creating both Capcom vs SNK 2 style GP System (float values, same move affecting both attacker's and opponent's score) as well as traditional Street Fighter style scores. Values can be assigned directly in HitDef sctrl, scores are remembered between matches, lifebar def file has now [Score] section, where you can adjust how it will be rendered in-game.
 
-By default the engine is also distributed with score.zss file, which contains global code that works for all characters without patching, implementing default score rewards (HitDef score assignment prevents default score reward for damage dealt, character may also ignore this file or use custom default score system instead by assigning stScore parameter).
+By default the engine is also distributed with score.zss file, which contains global code that works for all characters without patching, implementing default score rewards (HitDef score assignment prevents default score reward for damage dealt).
 
 The default score reward system is easy to edit (score.zss has self-explanatory code, thanks to the extensive use of dedicated triggers and named maps), follows score rewards known from classic Capcom fighting games (designed after Street Fighter Alpha 3, tracks everything that game gave score rewards for, using roughly the same values), and is tied to damage in order to give comparable results to all mugen characters.
 
 ## <a name="misc_tag">Tag Team mode</a>
 
-New team mode option meant to be used with CNS/ZSS code that implements Tag system. By default the engine is distributed with tag.zss file, which contains global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's CNS. It's also possible to completely replace the default system with local one by assigning stTag parameter.
+New team mode option meant to be used with CNS/ZSS code that implements Tag system. By default the engine is distributed with tag.zss file, which contains global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's CNS.
 
 *TeamMode* trigger recognizes this team mode as "Tag". Unlike Simul mode, AI of the characters controlled by the player side is disabled.
 
