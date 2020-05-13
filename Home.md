@@ -42,7 +42,8 @@ Features documentation
     + [RoundNotSkip](#sctrlchanged_assertspecial_roundnotskip)
   * [Helper parameters](#sctrlchanged_helper)
     + [ExtendsMap](#sctrlchanged_helper_extendsmap)
-    + [SharedTargets](#sctrlchanged_helper_sharedtargets)
+    + [InheritParent](#sctrlchanged_helper_inheritparent)
+    + [InheritRoot](#sctrlchanged_helper_inheritroot)
   * [HitDef parameters](#sctrlchanged_hitdef)
     + [DizzyPoints](#sctrlchanged_hitdef_dizzypoints)
     + [GuardPoints](#sctrlchanged_hitdef_guardpoints)
@@ -682,9 +683,13 @@ Parameter specified in the AssertSpecial flag. During execution, you can no long
 
 When set to 1, the parent map is inherited by Helper. Defaults to 0.
 
-### <a name="sctrlchanged_helper_sharedtargets">SharedTargets</a>
+### <a name="sctrlchanged_helper_inheritparent">InheritParent</a>
 
 If set to 1, helper's attacks also update parent's target list and add to the parent's juggle points. Also, the helper will inherit its parent's juggle points against attacked enemy. Defaults to 0.
+
+### <a name="sctrlchanged_helper_inheritroot">InheritRoot</a>
+
+If set to 1, helper's attacks also update root's target list and add to the root's juggle points. Also, the helper will inherit its root's juggle points against attacked enemy. Defaults to 0.
 
 ## <a name="sctrlchanged_hitdef">HitDef parameters</a>
 
