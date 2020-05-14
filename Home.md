@@ -42,6 +42,7 @@ Features documentation
     + [RoundNotSkip](#sctrlchanged_assertspecial_roundnotskip)
   * [Helper parameters](#sctrlchanged_helper)
     + [ExtendsMap](#sctrlchanged_helper_extendsmap)
+    + [keyctrl](#sctrlchanged_helper_keyctrl)
     + [InheritJuggle](#sctrlchanged_helper_inheritjuggle)
   * [HitDef parameters](#sctrlchanged_hitdef)
     + [DizzyPoints](#sctrlchanged_hitdef_dizzypoints)
@@ -681,6 +682,14 @@ Parameter specified in the AssertSpecial flag. During execution, you can no long
 ### <a name="sctrlchanged_helper_extendsmap">ExtendsMap</a>
 
 When set to 1, the parent map is inherited by Helper. Defaults to 0.
+
+### <a name="sctrlchanged_helper_keyctrl">keyctrl</a>
+
+In mugen this parameter accepts a single bollean int value that makes the helper being able to read command input and inherit its root's State -1. In Ikemen GO, on top of this functionality, the parameter optionally accepts more values that enable additional root's negative state inheritage (2 means that helper inherit its root's State -2 and so forth). 
+
+```ini
+keyctrl = 1, 3
+```
 
 ### <a name="sctrlchanged_helper_inheritjuggle">InheritJuggle</a>
 
@@ -2420,7 +2429,7 @@ In MUGEN each character has three special states, numbered -1, -2, and -3, const
 
 State -1 generally contains state controllers that determine state transition rules based on user input (commands). State -2 contains other state controllers that need to be checked every tick. State -3 contains state controllers which are checked every tick unless the player is temporarily using another player's state data (for instance, when the player is being thrown). If the character is a "helper" character, i.e., spawned by the Helper state controller, that character will not have the special states -3 and -2. The helper character will not have the special state -1 either, unless it has keyctrl parameter enabled.
 
-Ikemen GO works similarly but doesn't restrict negative statedef assignment just to one file - if statedef declaration is found in multiple files, extra states will be appended on top of existing ones (this allows for example to use common1.cns file for global code that affects all characters that reference this file). Ikemen GO also offers additional -4 statedef that works like -1, but is not halted by Pause/SuperPause and can be used by helpers without any limitations.
+Ikemen GO works similarly but doesn't restrict negative statedef assignment just to one file - if statedef declaration is found in multiple files, extra states will be appended on top of existing ones (this allows for example to use common1.cns file for global code that affects all characters that reference this file). Ikemen GO also offers additional -4 statedef that works like -1, but is not halted by Pause/SuperPause and can be used by helpers without any limitations (even if keyctrl is set to 0). [keyctrl](#sctrlchanged_helper_keyctrl) parameter can be used to enable helper to inherit other root's negative states.
 
 States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal states`
 
