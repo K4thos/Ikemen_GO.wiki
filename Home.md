@@ -2381,7 +2381,7 @@ Ikemen GO uses following common files, that works globally and are loaded from d
 
 * `fightfx.sff` and `fightfx.air`: common animations using common sprites (already existed in mugen)
 
-* `rules.zss`, `score.zss`, `tag.zss`: global implementation of guard break, dizzy, red life, score and tag systems
+* `dizzy.zss`, `guardbreak.zss`, `score.zss`, `tag.zss`: global implementation of dizzy, guard break, score and tag systems
 
 ## <a name="misc_dizzy">Dizzy mechanics</a>
 
@@ -2389,9 +2389,9 @@ Ikemen GO offers common solution for Dizzy mechanics, often found in commercial 
 
 When this feature is enabled in options, character looses Dizzy Points by receiving damage. Once there are no Dizzy Points left, character goes into Dizzy state (short stun period in which they are vulnerable).
 
-Dizzy functionality can be adjusted via `data/rules.zss` file, where states related to these mechanics are coded.
+Dizzy functionality can be adjusted via `data/dizzy.zss` file, where states related to this mechanic are coded. Normal states listed there can be overwritten by character's own code, and the negative states can be toggled on/off by setting `Default.Enable.Dizzy` to 0 in character's `cns` file, under [Constants] section.
 
-Exact Dizzy Points damage value can be assigned directly in HitDef, via optional `dizzypoints` parameter. If omitted, it defaults to hit_damage (from HitDef `damage` parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` specified in `data/common.const` (0 in stock file since all auto damage to Dizzy Points calculations are done from within `data/rules.zss` file by default, taking more factors into account)
+Exact Dizzy Points damage value can be assigned directly in HitDef, via optional `dizzypoints` parameter. If omitted, it defaults to hit_damage (from HitDef `damage` parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` specified in `data/common.const` (0 in stock file since all auto damage to Dizzy Points calculations are done from within `data/dizzy.zss` file by default, taking more factors into account)
 
 Dizzy Points will start to recover, if character menages to avoid pressure (blocking and receiving damage) for a while.
 
@@ -2409,7 +2409,7 @@ Ikemen GO offers common solution for Guard Break (Guard Crush) mechanics, often 
 
 When this feature is enabled in options, character looses Guard Points by blocking attacks. Once there are no Guard Points left, character goes into Guard Break state (short stun period in which they are vulnerable).
 
-Guard Break functionality can be adjusted via `data/rules.zss` file, where states related to these mechanics are coded.
+Guard Break functionality can be adjusted via `data/guardbreak.zss` file, where states related to this mechanic are coded. Normal states listed there can be overwritten by character's own code, and the negative states can be toggled on/off by setting `Default.Enable.GuardBreak` to 0 in character's `cns` file, under [Constants] section.
 
 Exact Guard Points damage value can be assigned directly in HitDef, via optional `guardpoints` parameter. If omitted, it defaults to hit_damage (from HitDef `damage` parameter) multiplied by the value of `Default.LifeToGuardPointsMul` specified in `data/common.const`.
 
@@ -2485,11 +2485,9 @@ Ikemen GO offers common solution for Red Life mechanics, often found in commerci
 
 When this feature is enabled in options, percentage of the amount of damage character receives from a hit adds into Red Life value.
 
-Red Life functionality can be adjusted via `data/rules.zss` file, where damage to Red Life conversion, as well as Red Life regeneration is coded.
-
 Exact Red Life value can be assigned directly in HitDef, via optional `redlife` parameter. If omitted, it defaults to hit_damage (from HitDef damage parameter) multiplied by the value of `Default.LifeToRedLifeMul` specified in `data/common.const`. TargetLifeAdd damage also adds into Red Life and is multiplied by this constant.
 
-Red Life will start to recover, if character is tagged out (has `Standby` flag assigned by `TagOut` sctrl). Character's normal Life is recovered alongside Red Life. Life regeneration implementation can be adjusted via `data/rules.zss` file.
+Red Life will start to recover, if character is tagged out (has `Standby` flag assigned by `TagOut` sctrl). Character's normal Life is recovered alongside Red Life. Life regeneration implementation can be adjusted via `data/tag.zss` file.
 
 Red Life can be optionally visualized under [LifeBar] section, via `pX.red` element. Since life recovery happens (by default) only when character is tagged out, visualizing Red Life only makes sense for [Tag LifeBar] section and its variants.
 
