@@ -380,7 +380,7 @@ The syntax is the same as DisplayToClipboard:
 >text = *"format_string"*  
 >*format_string* must be encased in double-quotes. It is a printf format string, so if you know about printf, you can skip this description. The format string contains any text you wish to display. You can also use \n to generate a line break, and \t to generate a tab character (tab width is equivalent to 4 characters). To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string.  
 >  
->Only signed integer and floating-point format specifiers are accepted: %d, %i, %f, %F, %e, %E, %g, or %G. Format specifiers (e.g., %0.2f) are supported. Recognized escape sequences are \n, \t, \\, and \".  
+>Only signed integer and floating-point format specifiers are accepted: %d, %i, %f, %F, %e, %E, %g, or %G. Format specifiers (e.g., %0.2f, %v) are supported. Recognized escape sequences are \n, \t, \\, and \".  
 >  
 >Optional parameters:  
 >params = *exp_1, exp_2, (...)*  
@@ -669,7 +669,7 @@ The following SCTLs does not work for RedirectID because they are only active in
 
 ## <a name="sctrlchanged_clipboard">AppendToClipboard, DisplayToClipboard</a>
 
-Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also ikemen supports format specifiers (e.g., %0.2f)
+Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it supports format specifiers, e.g. %0.2f (prints float value truncated to 2 digits), %v (prints the value in a default format and optimal formatting, regardless if it's int, float or string).
 
 ## <a name="sctrlchanged_assertspecial">AssertSpecial parameters</a>
 
