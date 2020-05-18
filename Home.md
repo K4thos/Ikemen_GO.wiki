@@ -2389,7 +2389,7 @@ Ikemen GO offers common solution for Dizzy mechanics, often found in commercial 
 
 When this feature is enabled in options, character looses Dizzy Points by receiving damage. Once there are no Dizzy Points left, character goes into Dizzy state (short stun period in which they are vulnerable).
 
-Dizzy functionality can be adjusted via `data/dizzy.zss` file. Individual states listed there can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Dizzy` to 0 in character's `cns` file under [Constants] section.
+Dizzy functionality can be adjusted via `data/dizzy.zss` file. Individual states listed there can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Dizzy` to 0 in character's `cns` file under [[Constants]](#char_cns_constants) section.
 
 Exact Dizzy Points damage value can be assigned directly in HitDef, via optional `dizzypoints` parameter. If omitted, it defaults to hit_damage (from HitDef `damage` parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` specified in `data/common.const` (0 in stock file since all auto damage to Dizzy Points calculations are done from within `data/dizzy.zss` file by default, taking more factors into account)
 
@@ -2409,7 +2409,7 @@ Ikemen GO offers common solution for Guard Break (Guard Crush) mechanics, often 
 
 When this feature is enabled in options, character looses Guard Points by blocking attacks. Once there are no Guard Points left, character goes into Guard Break state (short stun period in which they are vulnerable).
 
-Guard Break functionality can be adjusted via `data/guardbreak.zss` file. Individual states listed there can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.GuardBreak` to 0 in character's `cns` file under [Constants] section.
+Guard Break functionality can be adjusted via `data/guardbreak.zss` file. Individual states listed there can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.GuardBreak` to 0 in character's `cns` file under [[Constants]](#char_cns_constants) section.
 
 Exact Guard Points damage value can be assigned directly in HitDef, via optional `guardpoints` parameter. If omitted, it defaults to hit_damage (from HitDef `damage` parameter) multiplied by the value of `Default.LifeToGuardPointsMul` specified in `data/common.const`.
 
@@ -2505,7 +2505,7 @@ The default score reward system is easy to edit (score.zss has self-explanatory 
 
 ## <a name="misc_tag">Tag Team mode</a>
 
-New team mode option meant to be used with CNS/ZSS code that implements Tag system. By default the engine is distributed with `data/tag.zss` file, which contains global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Tag` to 0 in character's `cns` file under [Constants] section.
+New team mode option meant to be used with CNS/ZSS code that implements Tag system. By default the engine is distributed with `data/tag.zss` file, which contains global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Tag` to 0 in character's `cns` file under [[Constants]](#char_cns_constants) section.
 
 *TeamMode* trigger recognizes this team mode as "Tag". Unlike Simul mode, AI of the characters controlled by the player side is disabled.
 
