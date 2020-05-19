@@ -36,7 +36,7 @@ Features documentation
   * [TeamMapSet](#sctrlnew_teammapset)
 - [Changes to state controllers](#sctrlchanged)
   * [All](#sctrlchanged_all)
-    + [fightfx F prefix](#sctrlchanged_all_fightfx)
+    + [loading actions from fightfx](#sctrlchanged_all_fightfx)
     + [RedirectID](#sctrlchanged_all_redirectid)
   * [AppendToClipboard, DisplayToClipboard](#sctrlchanged_clipboard)
   * [AssertSpecial parameters](#sctrlchanged_assertspecial)
@@ -637,9 +637,9 @@ Sets value to all team members maps.
 
 ## <a name="sctrlchanged_all">All</a>
 
-### <a name="sctrlchanged_all_fightfx">fightfx F prefix</a>
+### <a name="sctrlchanged_all_fightfx">loading actions from fightfx</a>
 
-All anim CNS parameters that previously worked only with character's actions ([Statedef], ChangeState, SelfState, ChangeAnim, ChangeAnim2) now also support loading animations from fightfx.air via `f` prefix (same implementation as Explod anim parameter).
+All anim CNS parameters that previously worked only with character's actions (*[Statedef]*, *ChangeState*, *SelfState*, *ChangeAnim*, *ChangeAnim2*) now also support loading animations from fightfx.air via `f` prefix (same implementation as *Explod* anim parameter).
 
 ### <a name="sctrlchanged_all_redirectid">RedirectID</a>
 
