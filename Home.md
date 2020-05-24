@@ -2312,8 +2312,8 @@ where:
   * `singlevsteamlife`: Single VS Team Life
   * `teamlifeadjustment`: Team Life Adjustment
   * `teampowershare`: Team Power Share
-  * `simulloseko`: Simul Player KOed Lose
-  * `tagloseko`: Tag Partner KOed Lose
+  * `losekosimul`: Simul Player KOed Lose
+  * `losekotag`: Tag Partner KOed Lose
   * `turnsrecoverybase`: Turns Recovery Base
   * `turnsrecoverybonus`: Turns Recovery Bonus
   * `minturns`: Min Turns Chars
