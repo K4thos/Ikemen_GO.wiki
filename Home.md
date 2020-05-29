@@ -1873,7 +1873,7 @@ spr / anim added like this replaces default *front* element, if life percentage 
 
 Controls Red Life bar visuals. If enabled, the bar is rendered at the bottom (below `mid` and `front` elements)
 
-*red* element can store additional value in its name in order to implement different spr/anim variants based on red life percentage, using the same format [as *front* element](#lifebar_existing_lifebar_colors)
+*red* element can store additional value in its name in order to implement different spr/anim variants based on red life percentage, using the same format [as *front* element](#lifebar_existing_lifebar_colors).
 
 #### <a name="lifebar_existing_lifebar_depleting">Unhardcoded Life depleting behavior</a>
 
