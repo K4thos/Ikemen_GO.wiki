@@ -298,11 +298,11 @@ Sets the amount of guard points that the player has.
 Loads the specified data and overrides the data of the execution character. Note that all the data before reading will disappear.
 
 >Required parameters:  
->savedata = *var_type*  
->Specify the data to be read by savedata from var, fvar, or map.  
+>savedata = *var_type* (string)  
+>Specifies the data type to be read (var, fvar, or map).  
 >  
->path = *"string"*  
->Specify the path of the file to be read in path (relative to the character folder).  An error occurs if you make a mistake in the path.  
+>path = "*save_path*" (string)  
+>Specifies a path of the file to be read (relative to the character folder). An error occurs if you make a mistake in the path.  
 
 ```ini
 [State Test]
@@ -317,8 +317,8 @@ path = "kfm.gob"
 Adds value to player's map.
 
 >Required parameters:  
->Map = *name* (string)  
->*name* is the the name of the map that we add value to.  
+>Map = "*name_string*" (string)  
+>Specifies a name of the map that we add value to.  
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
@@ -328,8 +328,8 @@ Adds value to player's map.
 Sets value to player's map. This state controller can be used to change a number that has already been set via character's DEF file or to set a new map.
 
 >Required parameters:  
->Map = *name* (string)  
->*name* is the the name of the map that we assign value to.  
+>Map = "*name_string*" (string)  
+>Specifies a name of the map that we assign value to.  
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
@@ -342,10 +342,10 @@ Reset the round and resume. By default has the same effect as F4 debug key. Opti
 >none  
 >  
 >Optional parameters:  
->pXdef = *"string"*  
->Path of the def file (relative to the character folder) to read when reloading player1 to 8 (replace X with player number)  
+>pXdef = "*char_path*" (string)  
+>Path of the def file (relative to the character folder) to read when reloading player 1-8 (replace X with player number)  
 >  
->stagedef = *"string"*  
+>stagedef = "*stage_path*" (string)  
 >Path of the stage def file (relative to the stage folder) to read when reloading.  
 >  
 >reload = *p1, p2, p3, p4, p5, p6, p7, p8* (int)  
@@ -366,8 +366,8 @@ reload = 1, 1
 If the player is a helper, adds value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
 
 >Required parameters:  
->Map = *name* (string)  
->*name* is the the name of the map that we add value to.  
+>Map = "*name_string*" (string)  
+>Specifies a name of the map that we add value to.  
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
@@ -377,8 +377,8 @@ If the player is a helper, adds value to parent's map. If the player is not a he
 If the player is a helper, sets value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
 
 >Required parameters:  
->Map = *name* (string)  
->*name* is the the name of the map that we assign value to.  
+>Map = "*name_string*" (string)  
+>Specifies a name of the map that we assign value to.  
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
@@ -443,7 +443,7 @@ Remaps one sprite with another (or does this for multiple sprites at once, based
 >reset = *boolean* (int)  
 >Set to 1 to reset all existing sprite remaps. Defaults to 0.  
 >  
->preset = *"string"*  
+>preset = "*preset_name*" (string)  
 >Name of the character's CNS `RemapPreset` data.  
 >  
 >source = *src_spr_grp, src_spr_item* (int, int)  
@@ -465,8 +465,8 @@ reset = 1
 If the player is a helper, adds value to root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
 >Required parameters:  
->Map = *name* (string)  
->*name* is the the name of the map that we add value to.  
+>Map = "*name_string*" (string)  
+>Specifies a name of the map that we add value to.  
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
@@ -476,8 +476,8 @@ If the player is a helper, adds value to root's map. If the player is not a help
 If the player is a helper, sets value root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
 >Required parameters:  
->Map = *name* (string)  
->*name* is the the name of the map that we assign value to.  
+>Map = "*name_string*" (string)  
+>Specifies a name of the map that we assign value to.  
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
@@ -548,10 +548,10 @@ Put specified data together and save it as binary. It uses gob, which is a seria
 
 >Required parameters:  
 >savedata = *var_type*  
->Specify the data saved by savedata as var, fvar, or map.  
+>Specifies a data type saved by savedata (var, fvar, or map).  
 >  
->path = *"string"*  
->Specify the save destination file path (execution character standard). Can use any extension (.gob is recommended)  
+>path = "*save_path*" (string)  
+>Specifies a save destination file path (relative to the character folder). Can use any extension (.gob is recommended)  
 
 ```ini
 [State Test]
@@ -641,8 +641,8 @@ Adds the specified amount of points to targets' current score counter.
 Adds value to all team members maps.
 
 >Required parameters:  
->Map = *name* (string)  
->*name* is the the name of the map that we add value to.  
+>Map = "*name_string*" (string)  
+>Specifies a name of the map that we add value to.  
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to add to the map.  
@@ -651,8 +651,8 @@ Adds value to all team members maps.
 Sets value to all team members maps.
 
 >Required parameters:  
->Map = *name* (string)  
->*name* is the the name of the map that we assign value to.  
+>Map = "*name_string*" (string)  
+>Specifies a name of the map that we assign value to.  
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
