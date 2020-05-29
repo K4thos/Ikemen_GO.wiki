@@ -327,7 +327,7 @@ Adds value to player's map.
 Sets value to player's map. This state controller can be used to change a number that has already been set via character's DEF file or to set a new map.
 
 >Required parameters:  
->Map = *Name_Of_Map*(string)  
+>Map = *Name_Of_Map* (string)  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 >*Name_Of_Map* is the the value used to find the map to set the value.  
