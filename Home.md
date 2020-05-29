@@ -317,7 +317,7 @@ path = "kfm.gob"
 Adds value to player's map.
 
 >Required parameters:  
->Map = *Name_Of_Map* (string)
+>Map = *Name_Of_Map* (string)  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 >*Name_Of_Map* is the the value used to find the map to set the value.
@@ -327,7 +327,7 @@ Adds value to player's map.
 Sets value to player's map. This state controller can be used to change a number that has already been set via character's DEF file or to set a new map.
 
 >Required parameters:  
->Map = *Name_Of_Map*(string)
+>Map = *Name_Of_Map*(string)   
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 >*Name_Of_Map* is the the value used to find the map to set the value.
@@ -364,7 +364,7 @@ reload = 1, 1
 If the player is a helper, adds value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
 
 >Required parameters:  
->Map = *Name_Of_Map* (string)
+>Map = *Name_Of_Map* (string)   
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 >*Name_Of_Map* is the the value used to find the map to set the value.
@@ -374,7 +374,7 @@ If the player is a helper, adds value to parent's map. If the player is not a he
 If the player is a helper, sets value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
 
 >Required parameters:  
->Map = *Name_Of_Map* (string)
+>Map = *Name_Of_Map* (string)   
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 >*Name_Of_Map* is the the value used to find the map to set the value.
@@ -461,7 +461,7 @@ reset = 1
 If the player is a helper, adds value to root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
 >Required parameters:  
->Map = *Name_Of_Map* (string)
+>Map = *Name_Of_Map* (string)   
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 >*Name_Of_Map* is the the value used to find the map to set the value.
@@ -470,7 +470,7 @@ If the player is a helper, adds value to root's map. If the player is not a help
 If the player is a helper, sets value root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
 
 >Required parameters:  
->Map = *Name_Of_Map* (string)
+>Map = *Name_Of_Map* (string)   
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 >*Name_Of_Map* is the the value used to find the map to set the value.
@@ -634,7 +634,7 @@ Adds the specified amount of points to targets' current score counter.
 Adds value to all team members maps.
 
 >Required parameters:  
->Map = *Name_Of_Map* (string)
+>Map = *Name_Of_Map* (string)   
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 >*Name_Of_Map* is the the value used to find the map to set the value. 
@@ -643,7 +643,7 @@ Adds value to all team members maps.
 Sets value to all team members maps.
 
 >Required parameters:  
->Map = *Name_Of_Map* (string)
+>Map = *Name_Of_Map* (string)  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
 >*Name_Of_Map* is the the value used to find the map to set the value.
