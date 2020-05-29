@@ -421,7 +421,7 @@ Adds the specified amount to the player's red life, scaled by the player's defen
 >*add_amt* is the number to add to the player's red life.  
 >  
 >Optional parameters:  
->absolute = *abs_flag* (boolean)  
+>absolute = *abs_flag* (int)  
 >If *abs_flag* is 1, then *add_amt* will not be scaled (i.e. attack and defense multipliers will be ignored). Defaults to 0.  
 
 ## <a name="sctrlnew_redlifeset">RedLifeSet</a>
@@ -440,7 +440,7 @@ Remaps one sprite with another (or does this for multiple sprites at once, based
 >none  
 >  
 >Optional parameters:  
->reset = *boolean* (int)  
+>reset = *reset_flag* (int)  
 >Set to 1 to reset all existing sprite remaps. Defaults to 0.  
 >  
 >preset = "*preset_name*" (string)  
@@ -620,7 +620,7 @@ Adds the specified amount to all targets' red life, scaled by the targets' defen
 >ID = *target_id* (int)  
 >Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
 >  
->absolute = *abs_flag* (boolean)  
+>absolute = *abs_flag* (int)  
 >If *abs_flag* is 1, then *add_amt* will not be scaled (i.e. attack and defense multipliers will be ignored). Defaults to 0.  
 
 
