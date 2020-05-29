@@ -302,7 +302,7 @@ Loads the specified data and overrides the data of the execution character. Note
 >Specifies the data type to be read (var, fvar, or map).  
 >  
 >path = "*save_path*" (string)  
->Specifies a path of the file to be read (relative to the character folder). An error occurs if you make a mistake in the path.  
+>Specifies the path of the file to be read (relative to the character folder). An error occurs if you make a mistake in the path.  
 
 ```ini
 [State Test]
@@ -548,10 +548,10 @@ Put specified data together and save it as binary. It uses gob, which is a seria
 
 >Required parameters:  
 >savedata = *var_type*  
->Specifies a data type saved by savedata (var, fvar, or map).  
+>Specifies the data type saved by savedata (var, fvar, or map).  
 >  
 >path = "*save_path*" (string)  
->Specifies a save destination file path (relative to the character folder). Can use any extension (.gob is recommended)  
+>Specifies the save destination file path (relative to the character folder). Can use any extension (.gob is recommended)  
 
 ```ini
 [State Test]
