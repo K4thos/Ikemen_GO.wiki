@@ -1774,9 +1774,11 @@ Since this phenomenon is a correct operation in the specification, a new paramet
 
 ### <a name="stage_info_attachedchar">AttachedChar</a>
 
-The character with the specified path appears as the character on the stage side.
-TeamSide hits 3 and the attack hits both the 1P side and the 2P side.
-The main use is to allow stages to realize functions that cannot be implemented with stage def file alone.
+The character with the specified path appears as the character on the stage side. The main use is to allow stages to realize functions that cannot be implemented with stage DEF file alone.
+
+This extra character is not taken into account for anything match related (not rendering lifebar, doesn't have to be beaten to finish the round, is not killable, is not part of P1 or P2 team). `TeamSide` trigger returns 3 for this character.
+
+Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisible and/or make it not affecting the camera/pushboxes.
 
 ## <a name="stage_music">[Music]</a>
 
