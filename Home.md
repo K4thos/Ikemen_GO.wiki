@@ -385,7 +385,7 @@ If the player is a helper, sets value to parent's map. If the player is not a he
 
 ## <a name="sctrlnew_printtoconsole">PrintToConsole</a>
 
-This controller is only useful for debugging. PrintToConsole prints a specified message to console (or terminal / command line, depending on operating system).
+This controller is only useful for debugging. PrintToConsole prints a specified message to debug mode console, as well as terminal / command line window, if it's opened.
 
 The syntax is the same as DisplayToClipboard:
 
