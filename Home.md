@@ -923,7 +923,7 @@ trigger1 = DizzyPoints = 0
 Returns the maximum amount of dizzy points the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
 
 >Format:  
->DizzyPoints  
+>DizzyPointsMax  
 >  
 >Arguments:  
 >none  
@@ -1067,7 +1067,7 @@ trigger1 = GuardPoints = 0
 Returns the maximum amount of guard points the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
 
 >Format:  
->GuardPoints  
+>GuardPointsMax  
 >  
 >Arguments:  
 >none  
