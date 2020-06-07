@@ -223,6 +223,7 @@ Features documentation
   * [Disabling elements, adjusting order](#motif_order)
   * [Grouping elements, submenus](#motif_submenus)
   * [select.def parameters and options](#motif_select)
+  * [Font parameters](#font_par)
 - [Misc. Info](#misc)
   * [About ZoomDelta on stage](#misc_zoomdelta)
   * [About BGctrl SinY and SinX](#misc_sin)
@@ -2370,6 +2371,14 @@ where:
 You can mix and move items into different submenus (including nested ones) without any limitations. Order in which menu items will show up on the screen depends on their order in screenpack DEF file. Submenus should be declared before parameters referring to items grouped inside those menus. For Main Menu, if there is only 1 valid option in submenu (*back* item doesn't count) then that option will be triggered, skipping the submenu display. Itemnames added via external modules also work with this system.
 
 Refer to default system.def file distributed with engine for example how to use submenus in your screenpack.
+##<a name="font_par">Font Parameters</a>
+
+You can now scale fonts on story boards using:
+```
+layerx.font.scale=x,y
+```
+Note: the font.scale parameter is not supported anywhere else at this time.
+
 
 ## <a name="motif_select">select.def parameters and options</a>
 
