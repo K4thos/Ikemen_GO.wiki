@@ -2477,11 +2477,11 @@ States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal st
 
 ## <a name="misc_netplay">Netplay</a>
 
-Ikemen's netcode is your typical delay-based netcode. Because of how peer-to-peer netplay works, both people playing ikemen go essentially need the same game and configuration (at least those options that can affect the gameplay, for example speed, gameplay settings etc.)
+Ikemen's netcode is your typical delay-based netcode. Because of how peer-to-peer netplay works (the engine only sends inputs and waits to the other player to receive them), both people playing ikemen go essentially need the same game and configuration (at least those options that can affect the gameplay, e.g. speed, gameplay settings etc.)
 
 ### <a name="misc_netplay_hamachi">Hamachi LAN</a>
 
-You can setup a Hamachi LAN which allows people in your Hamachi network to connect to your LAN server via Hamachi connection.
+You can setup a [Hamachi LAN](https://www.vpn.net) which allows people in your Hamachi network to connect to your LAN server via Hamachi connection.
 
 **Setup**
 1. Get your friends to join your Hamachi network. (Network>Join an existing network...)
