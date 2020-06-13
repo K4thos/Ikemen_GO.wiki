@@ -2487,7 +2487,7 @@ You can setup a [Hamachi LAN](https://www.vpn.net) which allows people in your H
 1. Get your friends to join your Hamachi network. (Network>Join an existing network...)
 
 **Host**
-1. Set the Hamachi options and open the LAN network
+1. Set the Hamachi options and open the LAN network.
 2. Distribute the virtual IPv4 (IP) address in the 25.x.x.x range to the other players; this can be done over Hamachi's chat window or another chat method.
 3. Start IKEMEN and go to "Network".
 4. Press "Host Game" and wait for your opponent to join.
@@ -2496,7 +2496,8 @@ You can setup a [Hamachi LAN](https://www.vpn.net) which allows people in your H
 1. Start IKEMEN and go to "Network".
 2. Press "Join Game" and "New Address" (if it's the first time you're connecting to this opponent)
 3. Enter the opponent name into IKEMEN. Press Enter.
-4. Type in virtual IPv4 (IP) address that you've received from your oppoent; this can be done over Hamachi's chat window or another chat method. Press Enter. You are now done adding in your opponent to your list of names to connect to.
+4. Type in virtual IPv4 (IP) address that you've received from your oppoent. Press Enter. You are now done adding in your opponent to your list of names to connect to.
+5. The network game will start after selecting the player's name that is currently hosting a game.
 
 ## <a name="misc_rank">Rank system</a>
 
