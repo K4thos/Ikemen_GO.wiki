@@ -435,7 +435,7 @@ Sets the amount of red life that the player has.
 
 ## <a name="sctrlnew_remapsprite">RemapSprite</a>
 
-Remaps one sprite with another (or does this for multiple sprites at once, based on character's CNS `RemapPreset` data)
+Remaps one sprite with another (or does this for multiple sprites at once, based on character's CNS [[RemapPreset]](#char_cns_remappreset) data)
 
 >Required parameters:  
 >none  
