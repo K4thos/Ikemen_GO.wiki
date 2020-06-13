@@ -2477,7 +2477,7 @@ States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal st
 
 ## <a name="misc_netplay">Netplay</a>
 
-Ikemen's netcode is your typical delay-based netcode. Because of how peer-to-peer netplay works (the engine only sends inputs and waits to the other player to receive them), both people playing ikemen go essentially need the same game and configuration (at least those options that can affect the gameplay, e.g. speed, gameplay settings etc.)
+Ikemen's netcode is your typical delay-based netcode. Because of how peer-to-peer netplay works (the engine only sends inputs and waits to the other player to receive them), both people playing ikemen go essentially need the same game and configuration (at least those options that can affect the gameplay, e.g. speed, life, time, gameplay settings etc.)
 
 ### <a name="misc_netplay_hamachi">Hamachi LAN</a>
 
