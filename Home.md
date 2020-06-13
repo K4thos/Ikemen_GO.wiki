@@ -2476,7 +2476,25 @@ States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal st
 
 ## <a name="misc_netplay">Netplay</a>
 
-TODO: write guide how to play online.
+Ikemen's netcode is your typical delay-based netcode. Because of how peer-to-peer netplay works, both people playing ikemen go essentially need the same game and configuration (at least those options that can affect the gameplay, for example speed, gameplay settings etc.)
+
+### Hamachi LAN
+You can setup a Hamachi LAN which allows people in your Hamachi network to connect to your LAN server via Hamachi connection.
+
+**Setup**
+Get your friends to join your Hamachi network. (Network>Join an existing network...)
+
+**Host**
+1. Set the Hamachi options and open the LAN network
+2. Distribute the virtual IPv4 (IP) address in the 25.x.x.x range to the other players; this can be done over Hamachi's chat window or another chat method.
+3. Start IKEMEN and go to "Network".
+4. Press "Host Game" and wait for your opponent to join.
+
+**Other Players**
+1. Start IKEMEN and go to "Network".
+2. Press "Join Game" and "New Address" (if it's the first time you're connecting to this opponent)
+3. Enter the opponent name into IKEMEN. Press Enter.
+4. Type in virtual IPv4 (IP) address that you've received from your oppoent; this can be done over Hamachi's chat window or another chat method. Press Enter. You are now done adding in your opponent to your list of names to connect to.
 
 ## <a name="misc_rank">Rank system</a>
 
