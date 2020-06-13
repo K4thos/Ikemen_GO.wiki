@@ -235,7 +235,7 @@ Features documentation
   * [New buttons](#misc_buttons)
   * [Negative states](#misc_states)
   * [Netplay](#misc_netplay)
-    + [[Hamachi LAN]](#misc_netplay_hamachi)
+    + [Hamachi LAN](#misc_netplay_hamachi)
   * [Rank system](#misc_rank)
   * [Ratio Team mode](#misc_ratio)
   * [Reasons for not handling BoundHigh fluctuation processing by ZoomOut](#misc_boundhigh)
