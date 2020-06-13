@@ -235,6 +235,7 @@ Features documentation
   * [New buttons](#misc_buttons)
   * [Negative states](#misc_states)
   * [Netplay](#misc_netplay)
+    + [[Hamachi LAN]](#misc_netplay_hamachi)
   * [Rank system](#misc_rank)
   * [Ratio Team mode](#misc_ratio)
   * [Reasons for not handling BoundHigh fluctuation processing by ZoomOut](#misc_boundhigh)
@@ -2478,11 +2479,12 @@ States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal st
 
 Ikemen's netcode is your typical delay-based netcode. Because of how peer-to-peer netplay works, both people playing ikemen go essentially need the same game and configuration (at least those options that can affect the gameplay, for example speed, gameplay settings etc.)
 
-### Hamachi LAN
+### <a name="misc_netplay_hamachi">Hamachi LAN</a>
+
 You can setup a Hamachi LAN which allows people in your Hamachi network to connect to your LAN server via Hamachi connection.
 
 **Setup**
-Get your friends to join your Hamachi network. (Network>Join an existing network...)
+1. Get your friends to join your Hamachi network. (Network>Join an existing network...)
 
 **Host**
 1. Set the Hamachi options and open the LAN network
