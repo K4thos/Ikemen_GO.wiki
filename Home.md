@@ -345,10 +345,10 @@ Reset the round and resume. By default has the same effect as F4 debug key. Opti
 >  
 >Optional parameters:  
 >pXdef = "*char_path*" (string)  
->Path of the def file (relative to the character folder) to read when reloading player 1-8 (replace X with player number)  
+>Path of the def file to read when reloading player 1-8 (replace X with player number). *char_path* is relative to the folder of character that triggered MatchRestart.  
 >  
 >stagedef = "*stage_path*" (string)  
->Path of the stage def file (relative to the stage folder) to read when reloading.  
+>Path of the stage def file to read when reloading. *stage_path* is relative to the folder of character that triggered MatchRestart.  
 >  
 >reload = *p1, p2, p3, p4, p5, p6, p7, p8* (int)  
 >This parameter specifies whether to reload particular character. Defaults to 0 (round is reset without characters reloading)  
@@ -358,8 +358,8 @@ Reset the round and resume. By default has the same effect as F4 debug key. Opti
 type = MatchRestart
 trigger1 = time = 10
 p1def = "kfm.def"
-p2def = "kfm.def"
-stagedef = "stage0.def"
+p2def = "../suavedude/suavedude.def"
+stagedef = "../../stages/stage0.def"
 reload = 1, 1
 ```
 
