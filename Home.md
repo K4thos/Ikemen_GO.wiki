@@ -338,7 +338,7 @@ Sets value to player's map. This state controller can be used to change a number
 
 ## <a name="sctrlnew_matchrestart">MatchRestart</a>
 
-Reset the round and resume. By default has the same effect as F4 debug key. Optionally allows characters and stage reloading.
+Reset the round or match and resume. By default (when no optional parameters are set) has the same effect as F4 debug key (round restart). Optionally allows characters and stage reloading, which also changes the state controller functionality to work like shift+F4 debug key (match restart).
 
 >Required parameters:  
 >none  
