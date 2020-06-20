@@ -2374,11 +2374,13 @@ You can mix and move items into different submenus (including nested ones) witho
 Refer to default system.def file distributed with engine for example how to use submenus in your screenpack.
 ##<a name="font_par">Font Parameters</a>
 
-You can now scale fonts on story boards using:
+You can now scale fonts using:
 ```
-layerx.font.scale=x,y
+layerx.font.scale=x,y  
+team1.counter.scale=x,y
+team1.text.scale=x,y
 ```
-Note: the font.scale parameter is not supported anywhere else at this time.
+Note: the font.scale parameter may not work in all areas where fonts are used.
 
 
 ## <a name="motif_select">select.def parameters and options</a>
