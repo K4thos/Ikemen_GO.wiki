@@ -1324,7 +1324,7 @@ Generates pseudo-random numbers uniformly distributed between given range.
 >int  
 
 ```ini
-trigger1 = Rand(var(3), 666)
+trigger1 = Rand(var(3), 666) > 100
 ```
 
 ## <a name="triggernew_ratiolevel">RatioLevel</a>
