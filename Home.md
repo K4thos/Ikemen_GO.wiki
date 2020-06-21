@@ -1413,7 +1413,7 @@ Returns the rounded value of `val` to specified `precision` (number of digits af
 >float  
 
 ```ini
-trigger1 = Round(var(3), -2)
+trigger1 = Round(var(3), -2) > 100
 ```
 
 ## <a name="triggernew_roundtype">RoundType</a>
