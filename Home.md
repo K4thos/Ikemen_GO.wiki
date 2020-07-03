@@ -1792,7 +1792,6 @@ Set an integer value with = to the name of the key map (string). If you have thi
 * Was born in 1964
 * Is from Japan
 * Uses Ansatsuken
-* It can be recognized from the other party that it is a character
 
 The map can be recognized by a `Map` trigger and its value can be modified or set by `MapSet` and `MapAdd` state controllers.
 
