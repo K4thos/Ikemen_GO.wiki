@@ -51,11 +51,6 @@ Features documentation
     + [RedLife](#sctrlchanged_hitdef_redlife)
     + [Score](#sctrlchanged_hitdef_score)
     + [TeamSide](#sctrlchanged_hitdef_teamside)
-  * [LifeAdd parameters](#sctrlchanged_lifeadd)
-    + [DizzyPoints](#sctrlchanged_lifeadd_dizzypoints)
-    + [GuardPoints](#sctrlchanged_lifeadd_guardpoints)
-    + [RedLife](#sctrlchanged_lifeadd_redlife)
-    + [Score](#sctrlchanged_lifeadd_score)
   * [Projectile parameters](#sctrlchanged_projectile)
     + [Platform](#sctrlchanged_projectile_platform)
     + [PlatformWidth](#sctrlchanged_projectile_platformwidth)
@@ -752,22 +747,7 @@ Specifies the score value added to P1 and P2 score count.
 
 ### <a name="sctrlchanged_hitdef_teamside">TeamSide</a>
 
-Makes the LifeAdd be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).
-
-## <a name="sctrlchanged_lifeadd">Life Add parameters</a>
-
-### <a name="sctrlchanged_lifeadd_dizzypoints">DizzyPoints</a>
-
-Specifies the amount of dizzy points to give P2 if this LifeAdd is set. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` specified in data/common.const (0 by default), scaled by the targets' defense multipliers if necessary.
-
-### <a name="sctrlchanged_lifeadd_redlife">RedLife</a>
-
-Specifies the amount of red life to give P2 if this LifeAdd is set. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToRedLifeMul` specified in data/common.const (0 by default), scaled by the targets' defense multipliers if necessary.
-
-### <a name="sctrlchanged_lifeaddf_score">Score</a>
-
-Specifies the score value added to P1 and P2 score count.
-
+Makes the HitDef be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).
 
 ## <a name="sctrlchanged_projectile">Projectile parameters</a>
 
