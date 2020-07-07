@@ -729,7 +729,7 @@ Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it s
 
 ### <a name="sctrlchanged_assertspecial_noairjump">NoAirJump</a>
 
-Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=A && Command="holdup"` and AirJump.Num allows
+Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=A && Command="holdup"` and `AirJump.Num` allows
 
 ### <a name="sctrlchanged_assertspecial_nobrake">NoBrake</a>
 
