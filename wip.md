@@ -40,6 +40,16 @@ Features documentation
     + [RedirectID](#sctrlchanged_all_redirectid)
   * [AppendToClipboard, DisplayToClipboard](#sctrlchanged_clipboard)
   * [AssertSpecial parameters](#sctrlchanged_assertspecial)
+    + [NoAirJump](#sctrlchanged_assertspecial_noairjump)
+    + [NoBrake](#sctrlchanged_assertspecial_nobrake)
+    + [NoCrouch](#sctrlchanged_assertspecial_nocrouch)
+    + [NoFastRecoverFromLieDown](#sctrlchanged_assertspecial_nofastrecoverfromliedown)
+    + [NoFallCount](#sctrlchanged_assertspecial_nofallcount)
+    + [NoFallDefenceUp](#sctrlchanged_assertspecial_nofalldefenceup)
+    + [NoGetUpFromLieDown](#sctrlchanged_assertspecial_nogetupfromliedown)
+    + [NoHardcodedKeys](#sctrlchanged_assertspecial_nohardcodedkeys)
+    + [NoJump](#sctrlchanged_assertspecial_nojump)
+    + [NoStand](#sctrlchanged_assertspecial_nostand)
     + [RoundNotSkip](#sctrlchanged_assertspecial_roundnotskip)
   * [Helper parameters](#sctrlchanged_helper)
     + [ExtendsMap](#sctrlchanged_helper_extendsmap)
@@ -51,6 +61,11 @@ Features documentation
     + [RedLife](#sctrlchanged_hitdef_redlife)
     + [Score](#sctrlchanged_hitdef_score)
     + [TeamSide](#sctrlchanged_hitdef_teamside)
+  * [ModifyExplod parameters](#sctrlchanged_modifyexplod)
+    + [anim](#sctrlchanged_modifyexplod_anim)
+    + [ignorehitpause](#sctrlchanged_modifyexplod_ignorehitpause)
+    + [ownpal](#sctrlchanged_modifyexplod_ownpal)
+    + [space](#sctrlchanged_modifyexplod_space)
   * [Projectile parameters](#sctrlchanged_projectile)
     + [Platform](#sctrlchanged_projectile_platform)
     + [PlatformWidth](#sctrlchanged_projectile_platformwidth)
@@ -712,9 +727,49 @@ Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it s
 
 ## <a name="sctrlchanged_assertspecial">AssertSpecial parameters</a>
 
+### <a name="sctrlchanged_assertspecial_noairjump">NoAirJump</a>
+
+Disables the hard-coded state transitions to State 45 when Ctrl=1 && StateType=A && Command="holdup" and AirJump.Num allows
+
+### <a name="sctrlchanged_assertspecial_nobrake">NoBrake</a>
+
+Disables the hard-coded state transitions to State 0 when StateNo=20 && Command!="holdfwd" && Command!="holdback"
+
+### <a name="sctrlchanged_assertspecial_nocrouch">NoCrouch</a>
+
+Disables the hard-coded state transitions to State 10 when Ctrl=1 && StateType=S. && Command="holddown"
+
+### <a name="sctrlchanged_assertspecial_nofastrecoverfromliedown">NoFastRecoverFromLieDown</a>
+
+Disables the hard-coded faster recover from lie down on key input mashing when StateType=L && GetHitVar(RecoverTime)) > 0
+
+### <a name="sctrlchanged_assertspecial_nofallcount">NoFallCount</a>
+
+Disables the hard-coded FallCount increment when StateNo=5070 || StateNo=5100
+
+### <a name="sctrlchanged_assertspecial_nofalldefenceup">NoFallDefenceUp</a>
+
+Disables the hard-coded defence-up when StateNo=5070 || StateNo=5100
+
+### <a name="sctrlchanged_assertspecial_nogetupfromliedown">NoGetUpFromLieDown</a>
+
+Disables the hard-coded state transitions to State 5120 when StateNo=5110 && GetHitVar(RecoverTime)) = 0
+
+### <a name="sctrlchanged_assertspecial_nohardcodedkeys">NoHardcodedKeys</a>
+
+Disables the hard-coded state transitions when pressing directional keys (combination of NoJump, NoAirJump, NoCrouch, NoStand, NoWalk, NoBrake, NoGuard, NoAirGuard)
+
+### <a name="sctrlchanged_assertspecial_nojump">NoJump</a>
+
+Disables the hard-coded state transitions to State 40 when Ctrl=1 && StateType=S && Command="holdup"
+
+### <a name="sctrlchanged_assertspecial_nostand">NoStand</a>
+
+Disables the hard-coded state transitions to State 12 when && StateType=C && Command!="holddown"
+
 ### <a name="sctrlchanged_assertspecial_roundnotskip">RoundNotSkip</a>
 
-Parameter specified in the AssertSpecial flag. During execution, you can no longer skip the intro and victory pose by pressing a button.
+Disables intro and victory pose skipping by pressing a button
 
 ## <a name="sctrlchanged_helper">Helper parameters</a>
 
@@ -755,6 +810,24 @@ Specifies the score value added to P1 and P2 score count.
 ### <a name="sctrlchanged_hitdef_teamside">TeamSide</a>
 
 Makes the HitDef be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).
+
+## <a name="sctrlchanged_modifyexplod">ModifyExplod parameters</a>
+
+### <a name="sctrlchanged_modifyexplod_anim">anim</a>
+
+Modifies the `anim` parameter of an existing Explod.
+
+### <a name="sctrlchanged_modifyexplod_ignorehitpause">ignorehitpause</a>
+
+Modifies the `ignorehitpause` parameter of an existing Explod.
+
+### <a name="sctrlchanged_modifyexplod_ownpal">ownpal</a>
+
+Modifies the `ownpal` parameter of an existing Explod.
+
+### <a name="sctrlchanged_modifyexplod_space">space</a>
+
+Modifies the `space` parameter of an existing Explod.
 
 ## <a name="sctrlchanged_projectile">Projectile parameters</a>
 
