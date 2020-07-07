@@ -174,6 +174,8 @@ Features documentation
       - [Up to 8 faces for simul mode](#lifebar_existing_simulface_8)
     + [[Simul Name]](#lifebar_existing_simulname)
       - [Up to 8 names for simul mode](#lifebar_existing_simulname_8)
+    + [[Time]](#lifebar_existing_time)
+      - [Multiple fonts](#lifebar_existing_time_fonts)
   * [New lifebar DEF file sections](#lifebar_new)
     + [[AILevel]](#lifebar_new_ailevel)
     + [[Challenger]](#lifebar_new_challenger)
@@ -2014,6 +2016,16 @@ Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Face
 #### <a name="lifebar_existing_simulname_8">Up to 8 names for simul mode</a>
 
 Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Name] section.
+
+### <a name="lifebar_existing_time">[Time]</a>
+
+#### <a name="lifebar_existing_time_fonts">Multiple fonts</a>
+
+*counter.font* element can store additional value in its name, using following format:
+
+`counter.font<time_value>`
+
+font assigned like this replaces default *counter.font* element, if round time is higher or equals the *<time_value>*. For example *counter.font10* means that counter element will use this font if round time is equal or less than 10s, otherwise default *counter.font* element is used. There can be multiple font assignments with extra value (no hard limits). Use *counter.font-1* to assign font to display when round time is disabled.
 
 ## <a name="lifebar_new">New lifebar DEF file sections</a>
 
