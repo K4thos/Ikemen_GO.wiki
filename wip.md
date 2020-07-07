@@ -138,6 +138,8 @@ Features documentation
     + [XBottomZoomDelta](#stage_background_xbottomzoomdelta)
   * [[Info]](#stage_info)
     + [AttachedChar](#stage_info_attachedchar)
+    + [RoundXDef](#stage_info_roundxdef)
+    + [RoundLoop](#stage_info_roundloop)
   * [[Music]](#stage_music)
     + [bgmusic.alt](#stage_music_bgmusicalt)
     + [bgmusic.life](#stage_music_bgmusiclife)
@@ -147,8 +149,8 @@ Features documentation
 - [Lifebar features](#lifebar)
   * [Changes to existing sections](#lifebar_existing)
     + [*(all sections)*](#lifebar_existing_all)
-      - [palfx](#lifebar_existing_all_palfx)
-      - [top layer](#lifebar_existing_all_top)
+      - [PalFX](#lifebar_existing_all_palfx)
+      - [Top layer](#lifebar_existing_all_top)
     + [[Combo]](#lifebar_existing_combo)
       - [Damage and percentage value](#lifebar_existing_combo_value)
     + [[Face] *(all variants)*](#lifebar_existing_face)
@@ -1811,6 +1813,24 @@ This extra character is not taken into account for anything match related (not r
 
 Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisible and/or make it not affecting the camera/pushboxes.
 
+### <a name="stage_info_roundxdef">RoundXDef</a>
+
+`RoundXDef` parameters can be used to preload more than 1 stage before match and swap to it at particular round. *X* in parameter name refers to round number and the parameter points to stage DEF file. Data read from `RoundXDef`, `AttachedChar` and music parameters is not read again by stages preloaded via `RoundXDef` parameter - they use parameter values from the main stage instead.
+
+Hint: The main stage itself can be either normal stage (in such case assigning `round1def` parameter doesn't make much sense) or a shell with only *[Info]* and *[Music]* sections, if it's meant to be used just to load particular `RoundXDef` parameters combination.
+
+*Example:*
+
+```ini
+round1def = stages/kfm.def
+round2def = stages/kfm_evenning.def
+round3def = stages/kfm_night.def
+```
+
+### <a name="stage_info_roundloop">RoundLoop</a>
+
+If set to 1 stages loaded via [RoundXDef](#stage_info_roundxdef) parameters will loop over once there are not enough stage variants for amount of rounds existing in match.
+
 ## <a name="stage_music">[Music]</a>
 
 ### <a name="stage_music_bgmusicalt">bgmusic.alt</a>
@@ -1855,7 +1875,7 @@ Specify the display magnification of the portrait for screenpack rendering (loca
 
 ### <a name="lifebar_existing_all">*(all sections)*</a>
 
-#### <a name="lifebar_existing_all_palfx">palfx</a>
+#### <a name="lifebar_existing_all_palfx">PalFX</a>
 
 Similarly to [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) lifebar `anim` and `spr` elements can have temporary or permanent effects applied to their palettes via `palfx` element types:
 * `palfx.time`: *duration*: specifies the number of ticks that the palette effects should last (default: -1 - infinite)
@@ -1873,7 +1893,7 @@ Hint: When it comes to lifebars the main use case of palfx is adjusting palette 
 p1.front90.palfx.mul = 250,224,120
 ```
 
-#### <a name="lifebar_existing_all_top">top layer</a>
+#### <a name="lifebar_existing_all_top">Top layer</a>
 
 All sections that have access to background elements rendering (`bg`, `bg0` etc.) also support additional `top` layer rendered on top of other elements from the same layerno.
 
