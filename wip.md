@@ -1872,6 +1872,10 @@ Hint: When it comes to lifebars the main use case of palfx is adjusting palette 
 p1.front90.palfx.mul = 250,224,120
 ```
 
+#### <a name="lifebar_existing_all_top">top layer</a>
+
+All sections that have access to background elements rendering (`bg`, `bg0` etc.) also support additional `top` layer rendered on top of other elements from the same layerno.
+
 ### <a name="lifebar_existing_combo">[Combo]</a>
 
 #### <a name="lifebar_existing_combo_value">Damage and percentage value</a>
