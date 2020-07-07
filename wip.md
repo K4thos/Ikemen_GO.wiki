@@ -1815,7 +1815,7 @@ Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisibl
 
 ### <a name="stage_info_roundxdef">RoundXDef</a>
 
-`RoundXDef` parameters can be used to preload more than 1 stage before match and swap to it at particular round. *X* in parameter name refers to round number and the parameter points to stage DEF file. Data read from `RoundXDef`, `AttachedChar` and music parameters is not read again by stages preloaded via `RoundXDef` parameter - they use parameter values from the main stage instead.
+`RoundXDef` parameters can be used to preload more than 1 stage before match and swap to it at particular round. *X* in parameter name refers to round number and the parameter points to stage DEF file. Data read from `RoundXDef`, `AttachedChar` and music parameters is not read again by stages preloaded via `RoundXDef` parameter - they use parameter values from the main stage instead. Last loaded stage remains if next round doesn't have `RoundXDef` parameter assigned.
 
 Hint: The main stage itself can be either normal stage (in such case assigning `round1def` parameter doesn't make much sense) or a shell for example only with *[Info]* and *[Music]* sections, if it's meant to be used just to load particular `RoundXDef` parameters combination.
 
@@ -1829,7 +1829,7 @@ round3def = stages/kfm_night.def
 
 ### <a name="stage_info_roundloop">RoundLoop</a>
 
-If set to 1 stages loaded via [RoundXDef](#stage_info_roundxdef) parameters will loop over once there are not enough stage variants for amount of rounds existing in match.
+If set to 1, starting from second round, stages loaded via [RoundXDef](#stage_info_roundxdef) parameters will show up in ascending order, ignoring exact round numbers, looped over if needed.
 
 ## <a name="stage_music">[Music]</a>
 
