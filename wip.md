@@ -729,47 +729,47 @@ Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it s
 
 ### <a name="sctrlchanged_assertspecial_noairjump">NoAirJump</a>
 
-Disables the hard-coded state transitions to State 45 when Ctrl=1 && StateType=A && Command="holdup" and AirJump.Num allows
+Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=A && Command="holdup"` and AirJump.Num allows
 
 ### <a name="sctrlchanged_assertspecial_nobrake">NoBrake</a>
 
-Disables the hard-coded state transitions to State 0 when StateNo=20 && Command!="holdfwd" && Command!="holdback"
+Disables the hard-coded state transitions to State 0 when `StateNo=20 && Command!="holdfwd" && Command!="holdback"`
 
 ### <a name="sctrlchanged_assertspecial_nocrouch">NoCrouch</a>
 
-Disables the hard-coded state transitions to State 10 when Ctrl=1 && StateType=S. && Command="holddown"
+Disables the hard-coded state transitions to State 10 when `Ctrl=1 && StateType=S && Command="holddown"`
 
 ### <a name="sctrlchanged_assertspecial_nofastrecoverfromliedown">NoFastRecoverFromLieDown</a>
 
-Disables the hard-coded faster recover from lie down on key input mashing when StateType=L && GetHitVar(RecoverTime)) > 0
+Disables the hard-coded faster recover from lie down on key input mashing when `StateType=L && GetHitVar(RecoverTime) > 0`
 
 ### <a name="sctrlchanged_assertspecial_nofallcount">NoFallCount</a>
 
-Disables the hard-coded FallCount increment when StateNo=5070 || StateNo=5100
+Disables the hard-coded FallCount increment when `StateNo=5070 || StateNo=5100`
 
 ### <a name="sctrlchanged_assertspecial_nofalldefenceup">NoFallDefenceUp</a>
 
-Disables the hard-coded defence-up when StateNo=5070 || StateNo=5100
+Disables the hard-coded defence-up when `StateNo=5070 || StateNo=5100`
 
 ### <a name="sctrlchanged_assertspecial_nogetupfromliedown">NoGetUpFromLieDown</a>
 
-Disables the hard-coded state transitions to State 5120 when StateNo=5110 && GetHitVar(RecoverTime)) = 0
+Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && GetHitVar(RecoverTime) = 0`
 
 ### <a name="sctrlchanged_assertspecial_nohardcodedkeys">NoHardcodedKeys</a>
 
-Disables the hard-coded state transitions when pressing directional keys (combination of NoJump, NoAirJump, NoCrouch, NoStand, NoWalk, NoBrake, NoGuard, NoAirGuard)
+Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoGuard`, `NoAirGuard`)
 
 ### <a name="sctrlchanged_assertspecial_nojump">NoJump</a>
 
-Disables the hard-coded state transitions to State 40 when Ctrl=1 && StateType=S && Command="holdup"
+Disables the hard-coded state transitions to State 40 when `Ctrl=1 && StateType=S && Command="holdup"`
 
 ### <a name="sctrlchanged_assertspecial_nostand">NoStand</a>
 
-Disables the hard-coded state transitions to State 12 when && StateType=C && Command!="holddown"
+Disables the hard-coded state transitions to State 12 when `StateType=C && Command!="holddown"`
 
 ### <a name="sctrlchanged_assertspecial_roundnotskip">RoundNotSkip</a>
 
-Disables intro and victory pose skipping by pressing a button
+Disables intro and victory pose skipping via button press.
 
 ## <a name="sctrlchanged_helper">Helper parameters</a>
 
