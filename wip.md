@@ -146,6 +146,8 @@ Features documentation
     + [PortraitScale](#stage_stageinfo_portraitscale)
 - [Lifebar features](#lifebar)
   * [Changes to existing sections](#lifebar_existing)
+    + [*(all sections)*](#lifebar_existing_all)
+      - [PalFX](#lifebar_existing_all_palfx)
     + [[Combo]](#lifebar_existing_combo)
       - [Damage and percentage value](#lifebar_existing_combo_value)
     + [[Face] *(all variants)*](#lifebar_existing_face)
@@ -1848,6 +1850,26 @@ Specify the display magnification of the portrait for screenpack rendering (loca
 
 ## <a name="lifebar_existing">Changes to existing sections</a>
 
+### <a name="lifebar_existing_all">*(all sections)*</a>
+
+#### <a name="lifebar_existing_all_palfx">palfx</a>
+
+Similarly to [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) lifebar `anim` and `spr` elements can have temporary or permanent effects applied to their palettes via `palfx` element types:
+* `palfx.time`: *duration*: specifies the number of ticks that the palette effects should last (default: -1 - infinite)
+* `palfx.add`: *add_r*, *add_g*, *add_b*: see below
+* `palfx.mul`: *mul_r*, *mul_g*, *mul_b*: each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: no change, i.e. add = 0,0,0 and mul = 256,256,256)
+* `palfx.sinadd`: *ampl_r*, *ampl_g*, *ampl_b*, *period*: creates an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components)
+* `palfx.invertall`: if non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0)
+* `palfx.color`: this affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256)
+
+Hint: When it comes to lifebars the main use case of palfx is adjusting palette without need to duplicate sprites to do so.
+
+*Example:*
+
+```ini
+p1.front90.palfx.mul = 250,224,120
+```
+
 ### <a name="lifebar_existing_combo">[Combo]</a>
 
 #### <a name="lifebar_existing_combo_value">Damage and percentage value</a>
@@ -1898,6 +1920,12 @@ spr / anim added like this replaces default *front* element, if life percentage 
 `pX.red`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
 
 Controls Red Life bar visuals. If enabled, the bar is rendered at the bottom (below `mid` and `front` elements)
+
+*red* element can store additional value in its name, using following format:
+
+`red<redlife_value>`
+
+spr / anim added like this replaces default *red* element, if red life value is higher or equals the *<redlife_value>*. For example *pX.red100.spr* means that red life will use sprite/animation assigned by this element if player's red life reaches 100, otherwise default *pX.red* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
 #### <a name="lifebar_existing_lifebar_depleting">Unhardcoded Life depleting behavior</a>
 
