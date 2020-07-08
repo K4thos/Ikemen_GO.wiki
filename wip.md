@@ -2518,7 +2518,7 @@ where:
   * `audioducking`: Audio Ducking
   * `keyboard`: Key Config
   * `gamepad`: Joystick Config
-  * `inputdefault`: resets Key/Joystick settings
+  * `inputdefault`: Resets Key/Joystick settings
   * `lifemul`: Life
   * `gamespeed`: Game Speed
   * `autoguard`: Auto-Guard
@@ -2555,6 +2555,16 @@ where:
   * `back`: Back to previous menu
   * `savereturn`: Save and Return
   * `return`: Return Without Saving
+
+  **ESC menu**
+
+  * `keyboard`: Key Config
+  * `gamepad`: Joystick Config
+  * `inputdefault`: Resets Key/Joystick settings
+  * `commandlist`: Movelists
+  * `characterchange`: Back to select screen
+  * `exit`: Back to main menu
+  * `back`: Back to previous menu
 
 You can mix and move items into different submenus (including nested ones) without any limitations. Order in which menu items will show up on the screen depends on their order in screenpack DEF file. Submenus should be declared before parameters referring to items grouped inside those menus. For Main Menu, if there is only 1 valid option in submenu (*back* item doesn't count) then that option will be triggered, skipping the submenu display. Itemnames added via external modules also work with this system.
 
