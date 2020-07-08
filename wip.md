@@ -260,7 +260,7 @@ Features documentation
   * [Dizzy mechanics](#misc_dizzy)
   * [Game Modes](#misc_modes)
   * [Guard Break mechanics](#misc_guardbreak)
-  * [Movelist](#misc_movelist)
+  * [Movelists](#misc_movelists)
   * [New buttons](#misc_buttons)
   * [Negative states](#misc_states)
   * [Netplay](#misc_netplay)
@@ -1848,7 +1848,7 @@ Notice the lack of whitespace between *src_spr_grp* and *src_spr_item*.
 
 #### <a name="char_def_files_movelist">Movelist</a>
 
-Ikemen GO Esc menu allows viewing [character's commands](#misc_movelist) during the game. The command data doesn't appear out of no where, it has to be assigned via character's DEF file, under *[Info]* section, using new `movelist` file type (recommended file extension: `dat`).
+Ikemen GO Esc menu allows viewing [character's commands](#misc_movelists) during the game. The command data doesn't appear out of no where, it has to be assigned via character's DEF file, under *[Files]* section, using new `movelist` file type (recommended file extension: `dat`).
 
 ### <a name="char_def_info">[Info]</a>
 
@@ -2660,9 +2660,9 @@ Amount of Guard Points to start with can be set via `guardpoints` parameter unde
 
 Guard Points can be optionally visualized by meter, via lifebar [GuardBar] section. Blocking attacks decreases the meter (empty guard meter means that the character has no Guard Points left and is forced to Guard Break state)
 
-## <a name="misc_movelist">Movelist</a>
+## <a name="misc_movelists">Movelists</a>
 
-Ikemen GO Esc menu allows viewing character's commands during the game. The command data doesn't appear out of no where, it has to be assigned via character's DEF file, under *[Info]* section, using new [movelist](#misc_movelist) file type.
+Ikemen GO Esc menu allows viewing character's commands during the game. The command data doesn't appear out of no where, it has to be assigned via character's DEF file, under *[Files]* section, using new [movelist](#char_def_files_movelist) file type.
 
 The implementation is similar to [command.dat](http://www.progettosnaps.net/command/) functionality known from MAME (the same concept, just with additional align and colors syntax, and more intuitive glyph naming conventions).
 
