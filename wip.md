@@ -94,6 +94,7 @@ Features documentation
   * [GameMode](#triggernew_gamemode)
   * [GetPlayerID](#triggernew_getplayerid)
   * [InCustomState](#triggernew_incustomstate)
+  * [LocalScale](#triggernew_localscale)
   * [MajorVersion](#triggernew_majorversion)
   * [Map](#triggernew_map)
   * [Max (math)](#triggernew_max)
@@ -1176,6 +1177,25 @@ Returns 1 if character is in custom state (character forced into his opponent's 
 
 ```ini
 trigger1 = InCustomState
+```
+
+## <a name="triggernew_localscale">LocalScale</a>
+
+Scale ratio between 240p coordinate space and state owner's coordinate space. The scale ratio between coordinate spaces is the ratio of their widths e.g. for character with 1280x720 localcoord LocalScale = 0.25.
+
+>Format:  
+>LocalScale  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+Hint: Can be used for calculating custom ConstXp values or the other way around - converting the value from the player's coordinate space to different coordinate space.
+
+```ini
+trigger1 = BackEdgeDist * LocalScale >= Map(_iksys_tagSwitchDist)
 ```
 
 ## <a name="triggernew_majorversion">MajorVersion</a>
