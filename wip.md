@@ -2652,7 +2652,50 @@ Guard Points can be optionally visualized by meter, via lifebar [GuardBar] secti
 
 ## <a name="misc_movelist">Movelist</a>
 
+Ikemen GO Esc menu allows viewing character's commands during the game. The command data doesn't appear out of no where, it has to be assigned via character's DEF file, under *[Info]* section, using new [movelist](#misc_movelist) file type.
 
+The implementation is similar to [command.dat](http://www.progettosnaps.net/command/) functionality known from MAME (the same concept, just with additional align and colors syntax, and more intuitive glyph naming conventions).
+
+Here is an example movelist declaration:
+```
+<#f0f000>:Throws:</>
+Seoi Nage				[_B/_F]_+[^MP/^SP]
+Tsukami Nage				[_B/_F]_+[^MK/^SK]
+
+<#f0f000>:Air Throw:</>
+Izuna Otoshi				_AIR[_B/_F]_+[^MP/^SP]
+
+<#f0f000>:Command Moves:</>
+Hiji Otoshi				_AIR_D_+^MP
+Kubi Kudaki				_F_+^MP
+Kamaitachi				_DF_+^SK
+Sankaku Tobi				_AIRcorner_F
+
+<#f0f000>:Special Moves:</>
+Forward Leap				_D_DF_F_+^P
+_!Bushin Izuna Otoshi			_)^P
+_!Izuna No Hiji Otoshi			_(^P
+Houzantou				_D_DB_B_+^P
+```
+which with default screenpack and art resources distributed with engine is automatically converted to look like this in game:
+![movelist](https://user-images.githubusercontent.com/8928195/86943020-2f150680-c146-11ea-8ba9-d3834c9abaa2.png)
+
+As you can see movelist file is a normal text file in which text can be mixed with image references (let's call them *glyphs*). Declared glyphs (by default prefixed with `_` and `^`, followed by uppercase letters or symbols) are swapped with appropriate images scaled to match font height. Enclosing portion of text between `<#hex_rgba></>` (where `hex_rgba` is HTML style RGBA hex color declaration) changes text color. Text alignment can be adjusted in each line via TAB key (none = left align, 1 TAB = text centered, 2 or more = right align). Other than this the file is rendered exactly as it is.
+
+Refer to *chars/kfm/movelist.dat* for example movelist declaration.
+
+Glyphs need to have 64x64 resolution. New ones can be added into `data/glyphs.sff` file and declared via screenpack DEF file under `[Glyphs]` section, using following parameter name and values:
+`glyphTextRef = spriteGoup, spriteIndex`
+
+Example:
+
+```ini
+[Glyphs]
+^3P = 64, 0
+_QCF = 109, 0
+```
+
+List of all glyphs assigned by default (note: all art is temporary and will be replaced once someone contribute new resources)
 
 ## <a name="misc_buttons">New buttons</a>
 
