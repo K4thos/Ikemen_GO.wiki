@@ -201,7 +201,7 @@ Features documentation
     + [[AILevel]](#lifebar_new_ailevel)
     + [[Challenger]](#lifebar_new_challenger)
     + [[Guardbar]](#lifebar_new_guardbar)
-    + [[Info *(localcoord)*]](#lifebar_new_info)
+    + [[Info] *(localcoord)*](#lifebar_new_info)
     + [[Match]](#lifebar_new_match)
     + [[Mode]](#lifebar_new_mode)
     + [[Ratio]](#lifebar_new_ratio)
@@ -2205,7 +2205,7 @@ spr / anim added like this replaces default *front* element, if guard points per
    `%d` = guard points value, `%p` = percantage guard points
 * `pX.range.x`: range values
 
-### <a name="lifebar_new_info">Info *(localcoord)*</a>
+### <a name="lifebar_new_info">[Info] *(localcoord)*</a>
 
 `localcoord`: local coordinate space width and height (default: same as screenpack localcoord)
 
