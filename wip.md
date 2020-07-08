@@ -188,6 +188,8 @@ Features documentation
       - [Default sound for round start](#lifebar_existing_round_defaultsound)
       - [Final round element](#lifebar_existing_round_final)
       - [Powerbar sound assignment for each player](#lifebar_existing_round_powerbarsound)
+      - [Unhardcoded KO slowdown](#lifebar_existing_round_slowdown)
+      - [Unhardcoded match fade](#lifebar_existing_round_fade)
       - [Win type events](#lifebar_existing_round_wintype)
     + [[Simul Face]](#lifebar_existing_simulface)
       - [Up to 8 faces for simul mode](#lifebar_existing_simulface_8)
@@ -2095,7 +2097,21 @@ If exists, `round.final.` assignment will trigger in the final round instead of 
 
 `levelX.snd` parameter from [Powerbar] section now supports `pX.` prefix in order to optionally differentiate sounds among players (or to disable them for particular player) by assigning dummy sound entry).
 
-#### <a name="lifebar_existing_round_wintype"> Win type events</a>
+#### <a name="lifebar_existing_round_slowdown">Unhardcoded KO slowdown</a>
+
+* `slow.fadetime`: KO slowdown fade length (default: 75% of `slow.time`)
+* `slow.speed`: KO slowdown game speed adjustment (default: 0.25)
+
+#### <a name="lifebar_existing_round_fade">Unhardcoded match fade</a>
+
+* `fadein.time`: round start fade time (default: 30)
+* `fadein.col`: round start fade color (default: 0,0,0)
+* `fadeout.time`: round end fade time (default: 30, extends `over.time` if `fadeout.time` is longer)
+* `fadeout.col`: round end fade color (default: 0,0,0)
+* `shutter.time`: skip intro fade time (default: 15, whole anim is twice as long)
+* `shutter.col`: skip intro fade color (default: 0,0,0)
+
+#### <a name="lifebar_existing_round_wintype">Win type events</a>
 
 Following win type events are supported:
 * `n`: win by normal attack
