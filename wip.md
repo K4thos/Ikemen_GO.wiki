@@ -2117,7 +2117,7 @@ slow.time = 60
 slow.speed = 0.25
 slow.fadetime = 45
 ```
-It works as follows: KO slowdown starts as soon as the opponent team is defeated. Total KO slowdown duation is equal `slow.time` amount of frames (60). The game speed is first multiplied by `slow.speed` value (25%) which in this example lasts 15 frames (with default speed affected by *slow.speed* it ends up being 1s), and than is linearly restored to 100% in the duration of `slow.fadetime` (45 frames).
+It works as follows: KO slowdown starts as soon as the opponent team is defeated. Total KO slowdown duation is equal `slow.time` amount of frames (60). The game speed is multiplied by `slow.speed` value (25%), which in this example lasts for 15 frames (with default speed affected by *slow.speed* it ends up being 1s), and than is linearly restored to 100% of the original speed in the duration of `slow.fadetime` (45 frames).
 
 #### <a name="lifebar_existing_round_fade">Unhardcoded match fade</a>
 
