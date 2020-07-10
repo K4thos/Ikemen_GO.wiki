@@ -40,16 +40,6 @@ Features documentation
     + [RedirectID](#sctrlchanged_all_redirectid)
   * [AppendToClipboard, DisplayToClipboard](#sctrlchanged_clipboard)
   * [AssertSpecial parameters](#sctrlchanged_assertspecial)
-    + [NoAirJump](#sctrlchanged_assertspecial_noairjump)
-    + [NoBrake](#sctrlchanged_assertspecial_nobrake)
-    + [NoCrouch](#sctrlchanged_assertspecial_nocrouch)
-    + [NoFastRecoverFromLieDown](#sctrlchanged_assertspecial_nofastrecoverfromliedown)
-    + [NoFallCount](#sctrlchanged_assertspecial_nofallcount)
-    + [NoFallDefenceUp](#sctrlchanged_assertspecial_nofalldefenceup)
-    + [NoGetUpFromLieDown](#sctrlchanged_assertspecial_nogetupfromliedown)
-    + [NoHardcodedKeys](#sctrlchanged_assertspecial_nohardcodedkeys)
-    + [NoJump](#sctrlchanged_assertspecial_nojump)
-    + [NoStand](#sctrlchanged_assertspecial_nostand)
     + [RoundNotSkip](#sctrlchanged_assertspecial_roundnotskip)
   * [Helper parameters](#sctrlchanged_helper)
     + [ExtendsMap](#sctrlchanged_helper_extendsmap)
@@ -61,11 +51,6 @@ Features documentation
     + [RedLife](#sctrlchanged_hitdef_redlife)
     + [Score](#sctrlchanged_hitdef_score)
     + [TeamSide](#sctrlchanged_hitdef_teamside)
-  * [ModifyExplod parameters](#sctrlchanged_modifyexplod)
-    + [anim](#sctrlchanged_modifyexplod_anim)
-    + [ignorehitpause](#sctrlchanged_modifyexplod_ignorehitpause)
-    + [ownpal](#sctrlchanged_modifyexplod_ownpal)
-    + [space](#sctrlchanged_modifyexplod_space)
   * [Projectile parameters](#sctrlchanged_projectile)
     + [Platform](#sctrlchanged_projectile_platform)
     + [PlatformWidth](#sctrlchanged_projectile_platformwidth)
@@ -94,7 +79,6 @@ Features documentation
   * [GameMode](#triggernew_gamemode)
   * [GetPlayerID](#triggernew_getplayerid)
   * [InCustomState](#triggernew_incustomstate)
-  * [LocalScale](#triggernew_localscale)
   * [MajorVersion](#triggernew_majorversion)
   * [Map](#triggernew_map)
   * [Max (math)](#triggernew_max)
@@ -143,8 +127,6 @@ Features documentation
       - [guardpoints](#char_cns_data_guardpoints)
     + [[RemapPreset]](#char_cns_remappreset)
   * [Character DEF](#char_def)
-    + [[Files]](#char_def_files)
-      - [Movelist](#char_def_files_movelist)
     + [[Info]](#char_def_info)
       - [LifebarName](#char_def_info_lifebarname)
       - [PortraitScale](#char_def_info_portraitscale)
@@ -156,8 +138,6 @@ Features documentation
     + [XBottomZoomDelta](#stage_background_xbottomzoomdelta)
   * [[Info]](#stage_info)
     + [AttachedChar](#stage_info_attachedchar)
-    + [RoundXDef](#stage_info_roundxdef)
-    + [RoundLoop](#stage_info_roundloop)
   * [[Music]](#stage_music)
     + [bgmusic.alt](#stage_music_bgmusicalt)
     + [bgmusic.life](#stage_music_bgmusiclife)
@@ -166,9 +146,6 @@ Features documentation
     + [PortraitScale](#stage_stageinfo_portraitscale)
 - [Lifebar features](#lifebar)
   * [Changes to existing sections](#lifebar_existing)
-    + [*(all sections)*](#lifebar_existing_all)
-      - [PalFX](#lifebar_existing_all_palfx)
-      - [Top layer](#lifebar_existing_all_top)
     + [[Combo]](#lifebar_existing_combo)
       - [Damage and percentage value](#lifebar_existing_combo_value)
     + [[Face] *(all variants)*](#lifebar_existing_face)
@@ -190,20 +167,15 @@ Features documentation
       - [Default sound for round start](#lifebar_existing_round_defaultsound)
       - [Final round element](#lifebar_existing_round_final)
       - [Powerbar sound assignment for each player](#lifebar_existing_round_powerbarsound)
-      - [Unhardcoded KO slowdown](#lifebar_existing_round_slowdown)
-      - [Unhardcoded match fade](#lifebar_existing_round_fade)
       - [Win type events](#lifebar_existing_round_wintype)
     + [[Simul Face]](#lifebar_existing_simulface)
       - [Up to 8 faces for simul mode](#lifebar_existing_simulface_8)
     + [[Simul Name]](#lifebar_existing_simulname)
       - [Up to 8 names for simul mode](#lifebar_existing_simulname_8)
-    + [[Time]](#lifebar_existing_time)
-      - [Multiple fonts](#lifebar_existing_time_fonts)
   * [New lifebar DEF file sections](#lifebar_new)
     + [[AILevel]](#lifebar_new_ailevel)
     + [[Challenger]](#lifebar_new_challenger)
     + [[Guardbar]](#lifebar_new_guardbar)
-    + [[Info] *(localcoord)*](#lifebar_new_info)
     + [[Match]](#lifebar_new_match)
     + [[Mode]](#lifebar_new_mode)
     + [[Ratio]](#lifebar_new_ratio)
@@ -260,7 +232,6 @@ Features documentation
   * [Dizzy mechanics](#misc_dizzy)
   * [Game Modes](#misc_modes)
   * [Guard Break mechanics](#misc_guardbreak)
-  * [Movelists](#misc_movelists)
   * [New buttons](#misc_buttons)
   * [Negative states](#misc_states)
   * [Netplay](#misc_netplay)
@@ -734,49 +705,9 @@ Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it s
 
 ## <a name="sctrlchanged_assertspecial">AssertSpecial parameters</a>
 
-### <a name="sctrlchanged_assertspecial_noairjump">NoAirJump</a>
-
-Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=A && Command="holdup"` and `AirJump.Num` allows
-
-### <a name="sctrlchanged_assertspecial_nobrake">NoBrake</a>
-
-Disables the hard-coded state transitions to State 0 when `StateNo=20 && Command!="holdfwd" && Command!="holdback"`
-
-### <a name="sctrlchanged_assertspecial_nocrouch">NoCrouch</a>
-
-Disables the hard-coded state transitions to State 10 when `Ctrl=1 && StateType=S && Command="holddown"`
-
-### <a name="sctrlchanged_assertspecial_nofastrecoverfromliedown">NoFastRecoverFromLieDown</a>
-
-Disables the hard-coded faster recover from lie down on key input mashing when `StateType=L && GetHitVar(RecoverTime) > 0`
-
-### <a name="sctrlchanged_assertspecial_nofallcount">NoFallCount</a>
-
-Disables the hard-coded FallCount increment when `StateNo=5070 || StateNo=5100`
-
-### <a name="sctrlchanged_assertspecial_nofalldefenceup">NoFallDefenceUp</a>
-
-Disables the hard-coded defence-up when `StateNo=5070 || StateNo=5100`
-
-### <a name="sctrlchanged_assertspecial_nogetupfromliedown">NoGetUpFromLieDown</a>
-
-Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && GetHitVar(RecoverTime) = 0`
-
-### <a name="sctrlchanged_assertspecial_nohardcodedkeys">NoHardcodedKeys</a>
-
-Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoGuard`, `NoAirGuard`)
-
-### <a name="sctrlchanged_assertspecial_nojump">NoJump</a>
-
-Disables the hard-coded state transitions to State 40 when `Ctrl=1 && StateType=S && Command="holdup"`
-
-### <a name="sctrlchanged_assertspecial_nostand">NoStand</a>
-
-Disables the hard-coded state transitions to State 12 when `StateType=C && Command!="holddown"`
-
 ### <a name="sctrlchanged_assertspecial_roundnotskip">RoundNotSkip</a>
 
-Disables intro and victory pose skipping via button press.
+Parameter specified in the AssertSpecial flag. During execution, you can no longer skip the intro and victory pose by pressing a button.
 
 ## <a name="sctrlchanged_helper">Helper parameters</a>
 
@@ -817,24 +748,6 @@ Specifies the score value added to P1 and P2 score count.
 ### <a name="sctrlchanged_hitdef_teamside">TeamSide</a>
 
 Makes the HitDef be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).
-
-## <a name="sctrlchanged_modifyexplod">ModifyExplod parameters</a>
-
-### <a name="sctrlchanged_modifyexplod_anim">anim</a>
-
-Modifies the `anim` parameter of an existing Explod.
-
-### <a name="sctrlchanged_modifyexplod_ignorehitpause">ignorehitpause</a>
-
-Modifies the `ignorehitpause` parameter of an existing Explod.
-
-### <a name="sctrlchanged_modifyexplod_ownpal">ownpal</a>
-
-Modifies the `ownpal` parameter of an existing Explod.
-
-### <a name="sctrlchanged_modifyexplod_space">space</a>
-
-Modifies the `space` parameter of an existing Explod.
 
 ## <a name="sctrlchanged_projectile">Projectile parameters</a>
 
@@ -1183,25 +1096,6 @@ Returns 1 if character is in custom state (character forced into his opponent's 
 
 ```ini
 trigger1 = InCustomState
-```
-
-## <a name="triggernew_localscale">LocalScale</a>
-
-Scale ratio between 240p coordinate space and state owner's coordinate space. The scale ratio between coordinate spaces is the ratio of their widths e.g. for character with 1280x720 localcoord LocalScale = 0.25.
-
->Format:  
->LocalScale  
->  
->Arguments:  
->none  
->  
->Return type:  
->float  
-
-Hint: Can be used for calculating custom ConstXp values or the other way around - converting the value from the player's coordinate space to different coordinate space.
-
-```ini
-trigger1 = BackEdgeDist * LocalScale >= Map(_iksys_tagSwitchDist)
 ```
 
 ## <a name="triggernew_majorversion">MajorVersion</a>
@@ -1844,12 +1738,6 @@ Notice the lack of whitespace between *src_spr_grp* and *src_spr_item*.
 
 ## <a name="char_def">Character DEF</a>
 
-### <a name="char_def_files">[Files]</a>
-
-#### <a name="char_def_files_movelist">Movelist</a>
-
-Ikemen GO Esc menu allows viewing [character's commands](#misc_movelists) during the game. The command data doesn't appear out of no where, it has to be assigned via character's DEF file, under *[Files]* section, using new `movelist` file type (recommended file extension: `dat`).
-
 ### <a name="char_def_info">[Info]</a>
 
 #### <a name="char_def_info_lifebarname">LifebarName</a>
@@ -1918,24 +1806,6 @@ This extra character is not taken into account for anything match related (not r
 
 Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisible and/or make it not affecting the camera/pushboxes.
 
-### <a name="stage_info_roundxdef">RoundXDef</a>
-
-`RoundXDef` parameters can be used to preload more than 1 stage before match and swap to it at particular round. *X* in parameter name refers to round number and the parameter points to stage DEF file. Data read from `RoundXDef`, `AttachedChar` and music parameters is not read again by stages preloaded via `RoundXDef` parameter - they use parameter values from the main stage instead. Last loaded stage remains if next round doesn't have `RoundXDef` parameter assigned.
-
-Hint: The main stage itself can be either normal stage (in such case assigning `round1def` parameter doesn't make much sense) or a shell for example only with *[Info]* and *[Music]* sections, if it's meant to be used just to load particular `RoundXDef` parameters combination.
-
-*Example:*
-
-```ini
-round1def = stages/kfm.def
-round2def = stages/kfm_evenning.def
-round3def = stages/kfm_night.def
-```
-
-### <a name="stage_info_roundloop">RoundLoop</a>
-
-If set to 1, starting from second round, stages loaded via [RoundXDef](#stage_info_roundxdef) parameters will show up in ascending order, ignoring exact round numbers, looped over if needed.
-
 ## <a name="stage_music">[Music]</a>
 
 ### <a name="stage_music_bgmusicalt">bgmusic.alt</a>
@@ -1977,30 +1847,6 @@ Specify the display magnification of the portrait for screenpack rendering (loca
 # <a name="lifebar">Lifebar features</a>
 
 ## <a name="lifebar_existing">Changes to existing sections</a>
-
-### <a name="lifebar_existing_all">*(all sections)*</a>
-
-#### <a name="lifebar_existing_all_palfx">PalFX</a>
-
-Similarly to [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) lifebar `anim` and `spr` elements can have temporary or permanent effects applied to their palettes via `palfx` element types:
-* `palfx.time`: *duration*: specifies the number of ticks that the palette effects should last (default: -1 - infinite)
-* `palfx.add`: *add_r*, *add_g*, *add_b*: see below
-* `palfx.mul`: *mul_r*, *mul_g*, *mul_b*: each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: no change, i.e. add = 0,0,0 and mul = 256,256,256)
-* `palfx.sinadd`: *ampl_r*, *ampl_g*, *ampl_b*, *period*: creates an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components)
-* `palfx.invertall`: if non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0)
-* `palfx.color`: this affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256)
-
-Hint: When it comes to lifebars the main use case of palfx is adjusting palette without need to duplicate sprites to do so.
-
-*Example:*
-
-```ini
-p1.front90.palfx.mul = 250,224,120
-```
-
-#### <a name="lifebar_existing_all_top">Top layer</a>
-
-All sections that have access to background elements rendering (`bg`, `bg0` etc.) also support additional `top` layer rendered on top of other elements from the same layerno.
 
 ### <a name="lifebar_existing_combo">[Combo]</a>
 
@@ -2053,12 +1899,6 @@ spr / anim added like this replaces default *front* element, if life percentage 
 
 Controls Red Life bar visuals. If enabled, the bar is rendered at the bottom (below `mid` and `front` elements)
 
-*red* element can store additional value in its name, using following format:
-
-`red<redlife_value>`
-
-spr / anim added like this replaces default *red* element, if red life value is higher or equals the *<redlife_value>*. For example *pX.red100.spr* means that red life will use sprite/animation assigned by this element if player's red life reaches 100, otherwise default *pX.red* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
-
 #### <a name="lifebar_existing_lifebar_depleting">Unhardcoded Life depleting behavior</a>
 
 * `mid.freeze`: 0 disables mid element wait during gethit/combo (default: 1)
@@ -2106,21 +1946,7 @@ If exists, `round.final.` assignment will trigger in the final round instead of 
 
 `levelX.snd` parameter from [Powerbar] section now supports `pX.` prefix in order to optionally differentiate sounds among players (or to disable them for particular player) by assigning dummy sound entry).
 
-#### <a name="lifebar_existing_round_slowdown">Unhardcoded KO slowdown</a>
-
-* `slow.fadetime`: KO slowdown fade length (default: 75% of `slow.time`)
-* `slow.speed`: KO slowdown game speed adjustment (default: 0.25)
-
-#### <a name="lifebar_existing_round_fade">Unhardcoded match fade</a>
-
-* `fadein.time`: round start fade time (default: 30)
-* `fadein.col`: round start fade color (default: 0,0,0)
-* `fadeout.time`: round end fade time (default: 30, extends `over.time` if `fadeout.time` is longer)
-* `fadeout.col`: round end fade color (default: 0,0,0)
-* `shutter.time`: skip intro fade time (default: 15, whole anim is twice as long)
-* `shutter.col`: skip intro fade color (default: 0,0,0)
-
-#### <a name="lifebar_existing_round_wintype">Win type events</a>
+#### <a name="lifebar_existing_round_wintype"> Win type events</a>
 
 Following win type events are supported:
 * `n`: win by normal attack
@@ -2160,16 +1986,6 @@ Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Face
 #### <a name="lifebar_existing_simulname_8">Up to 8 names for simul mode</a>
 
 Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Name] section.
-
-### <a name="lifebar_existing_time">[Time]</a>
-
-#### <a name="lifebar_existing_time_fonts">Multiple fonts</a>
-
-*counter.font* element can store additional value in its name, using following format:
-
-`counter.font<time_value>`
-
-font assigned like this replaces default *counter.font* element, if round time is higher or equals the *<time_value>*. For example *counter.font10* means that counter element will use this font if round time is equal or less than 10s, otherwise default *counter.font* element is used. There can be multiple font assignments with extra value (no hard limits). Use *counter.font-1* to assign font to display when round time is disabled.
 
 ## <a name="lifebar_new">New lifebar DEF file sections</a>
 
@@ -2213,10 +2029,6 @@ spr / anim added like this replaces default *front* element, if guard points per
   `pX.value.text` element that adjusts the displayed string, accepts following variables:
    `%d` = guard points value, `%p` = percantage guard points
 * `pX.range.x`: range values
-
-### <a name="lifebar_new_info">[Info] *(localcoord)*</a>
-
-`localcoord`: local coordinate space width and height (default: same as screenpack localcoord)
 
 ### <a name="lifebar_new_match">[Match]</a>
 
@@ -2518,7 +2330,7 @@ where:
   * `audioducking`: Audio Ducking
   * `keyboard`: Key Config
   * `gamepad`: Joystick Config
-  * `inputdefault`: Resets Key/Joystick settings
+  * `inputdefault`: resets Key/Joystick settings
   * `lifemul`: Life
   * `gamespeed`: Game Speed
   * `autoguard`: Auto-Guard
@@ -2555,16 +2367,6 @@ where:
   * `back`: Back to previous menu
   * `savereturn`: Save and Return
   * `return`: Return Without Saving
-
-  **ESC menu**
-
-  * `keyboard`: Key Config
-  * `gamepad`: Joystick Config
-  * `inputdefault`: Resets Key/Joystick settings
-  * `commandlist`: Movelists
-  * `characterchange`: Back to select screen
-  * `exit`: Back to main menu
-  * `back`: Back to previous menu
 
 You can mix and move items into different submenus (including nested ones) without any limitations. Order in which menu items will show up on the screen depends on their order in screenpack DEF file. Submenus should be declared before parameters referring to items grouped inside those menus. For Main Menu, if there is only 1 valid option in submenu (*back* item doesn't count) then that option will be triggered, skipping the submenu display. Itemnames added via external modules also work with this system.
 
@@ -2659,130 +2461,6 @@ Guard Points will start to recover, if character menages to avoid pressure (bloc
 Amount of Guard Points to start with can be set via `guardpoints` parameter under character's cns [Data] section. If omitted, it defaults to Life parameter.
 
 Guard Points can be optionally visualized by meter, via lifebar [GuardBar] section. Blocking attacks decreases the meter (empty guard meter means that the character has no Guard Points left and is forced to Guard Break state)
-
-## <a name="misc_movelists">Movelists</a>
-
-Ikemen GO Esc menu allows viewing character's commands during the game. The command data doesn't appear out of no where, it has to be assigned via character's DEF file, under *[Files]* section, using new [movelist](#char_def_files_movelist) file type.
-
-The implementation is similar to [command.dat](http://www.progettosnaps.net/command/) functionality known from MAME (the same concept, just with additional align and colors syntax, and more intuitive glyph naming conventions).
-
-Here is an example movelist declaration:
-```
-<#f0f000>:Throws:</>
-Seoi Nage				[_B/_F]_+[^MP/^SP]
-Tsukami Nage				[_B/_F]_+[^MK/^SK]
-
-<#f0f000>:Air Throw:</>
-Izuna Otoshi				_AIR[_B/_F]_+[^MP/^SP]
-
-<#f0f000>:Command Moves:</>
-Hiji Otoshi				_AIR_D_+^MP
-Kubi Kudaki				_F_+^MP
-Kamaitachi				_DF_+^SK
-Sankaku Tobi				_AIRcorner_F
-
-<#f0f000>:Special Moves:</>
-Forward Leap				_D_DF_F_+^P
-_!Bushin Izuna Otoshi			_)^P
-_!Izuna No Hiji Otoshi			_(^P
-Houzantou				_D_DB_B_+^P
-```
-which with default screenpack and art resources distributed with engine is automatically converted to look like this in game:
-![movelist](https://user-images.githubusercontent.com/8928195/86955101-57593100-c157-11ea-8adf-775b0b7f73c8.png)
-
-As you can see movelist file is a normal text file in which text can be mixed with image references (let's call them *glyphs*). Declared glyphs (by default prefixed with `_` and `^`, followed by uppercase letters or symbols) are swapped with appropriate images scaled to match font height. Enclosing portion of text between `<#hex_rgba></>` (where `hex_rgba` is HTML style RGBA hex color declaration) changes text color. Text alignment can be adjusted in each line via TAB key (none = left align, 1 TAB = text centered, 2 or more = right align). Other than this the file is rendered exactly as it is.
-
-Refer to *chars/kfm/movelist.dat* for example movelist declaration.
-
-Glyphs need to have 64x64 resolution. New ones can be added into `data/glyphs.sff` file and declared via screenpack DEF file under `[Glyphs]` section, using following parameter name and values:
-`glyphTextRef = spriteGoup, spriteIndex`
-
-Example:
-
-```ini
-[Glyphs]
-^3P = 64, 0
-_QCF = 109, 0
-```
-
-Refer to `[Menu]` section in screenpack DEF file distributed with the engine (*data/system.def*) for list of parameters that can be used to adjust fonts, scale, positioning etc.
-
-List of all glyphs assigned by default (note: all art is temporary and will be replaced once someone contribute new resources)
-<table class="tftable" border="1">
-<tr><th>Image</th><th>Glyph</th><th>Sprite</th><th>Comment</th></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950437-7902ea00-c150-11ea-8983-fa707a0ee494.png"</td><td>^A</td><td>1, 0</td><td>A</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950438-7902ea00-c150-11ea-9661-5e6020671ec5.png"</td><td>^B</td><td>2, 0</td><td>B</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950441-799b8080-c150-11ea-8598-d74b398158ac.png"</td><td>^C</td><td>3, 0</td><td>C</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950443-799b8080-c150-11ea-8cc4-9cbc4187edc6.png"</td><td>^D</td><td>4, 0</td><td>D</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950467-7dc79e00-c150-11ea-9fb2-53daa92170df.png"</td><td>^W</td><td>23, 0</td><td>W</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950470-7dc79e00-c150-11ea-851c-cf42238235fa.png"</td><td>^X</td><td>24, 0</td><td>X</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950471-7e603480-c150-11ea-89d8-56402d07ab74.png"</td><td>^Y</td><td>25, 0</td><td>Y</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950472-7e603480-c150-11ea-8368-08f33a0fcb70.png"</td><td>^Z</td><td>26, 0</td><td>Z</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950484-80c28e80-c150-11ea-88cd-a6f01560acfb.png"</td><td>_+</td><td>39, 0</td><td>+ (press at the same time as previous button)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950479-8029f800-c150-11ea-9457-0520f708a729.png"</td><td>_.</td><td>40, 0</td><td>...</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950491-8324e880-c150-11ea-9e66-2a3066223636.png"</td><td>_DB</td><td>41, 0</td><td>Down-Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950489-828c5200-c150-11ea-8b4b-9424875c246a.png"</td><td>_D</td><td>42, 0</td><td>Down</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950492-8324e880-c150-11ea-8442-0f77a1757611.png"</td><td>_DF</td><td>43, 0</td><td>Down-Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950488-81f3bb80-c150-11ea-8847-208978eb2c82.png"</td><td>_B</td><td>44, 0</td><td>Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950486-815b2500-c150-11ea-809c-3dc7c316c14d.png"</td><td>_0</td><td>45, 0</td><td>Joystick Ball (no direction)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950548-8cae5080-c150-11ea-8833-d0b170181641.png"</td><td>_F</td><td>46, 0</td><td>Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950550-8d46e700-c150-11ea-80d4-a7f2070de222.png"</td><td>_UB</td><td>47, 0</td><td>Up-Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950549-8cae5080-c150-11ea-85a0-89774deb1ba6.png"</td><td>_U</td><td>48, 0</td><td>Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950552-8d46e700-c150-11ea-9ae9-871a957bdcec.png"</td><td>_UF</td><td>49, 0</td><td>Up-Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950461-7c967100-c150-11ea-9b06-98c48b9bac35.png"</td><td>^S</td><td>51, 0</td><td>Start</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950449-7accad80-c150-11ea-8ae5-399f4a0b9ae9.png"</td><td>^M</td><td>52, 0</td><td>Menu (Select/Back)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950457-7bfdda80-c150-11ea-9d84-025aa38533d9.png"</td><td>^P</td><td>53, 0</td><td>Any Punch (X / Y / Z)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950444-7a341700-c150-11ea-87c7-86255b5eb112.png"</td><td>^K</td><td>54, 0</td><td>Any Kick (A / B / C)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950447-7accad80-c150-11ea-97b4-f81dc8b46968.png"</td><td>^LP</td><td>57, 0</td><td>Light Punch (X)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950454-7b654400-c150-11ea-90c5-453048b3a039.png"</td><td>^MP</td><td>58, 0</td><td>Middle Punch (Y)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950465-7d2f0780-c150-11ea-901e-eba28057d518.png"</td><td>^SP</td><td>59, 0</td><td>Strong Punch (Z)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950446-7a341700-c150-11ea-99eb-9a140d0e7105.png"</td><td>^LK</td><td>60, 0</td><td>Light Kick (A)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950452-7b654400-c150-11ea-8e87-d55f66994603.png"</td><td>^MK</td><td>61, 0</td><td>Middle Kick (B)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950463-7d2f0780-c150-11ea-910f-6c3ab64bcb72.png"</td><td>^SK</td><td>62, 0</td><td>Strong Kick (C)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950435-786a5380-c150-11ea-9b2d-15b4d0f72252.png"</td><td>^3K</td><td>63, 0</td><td>3 Kick (A+B+C)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950436-786a5380-c150-11ea-8b78-645c42d933e4.png"</td><td>^3P</td><td>64, 0</td><td>3 Punch (X+Y+Z)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950429-77392680-c150-11ea-8b00-20c68a8861cc.png"</td><td>^2K</td><td>65, 0</td><td>2 Kick (A+B / B+C / A+C)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950432-77d1bd00-c150-11ea-9656-b7eeab985d74.png"</td><td>^2P</td><td>66, 0</td><td>2 Punch (X+Y / Y+Z / X+Z)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950480-8029f800-c150-11ea-93b5-4f9c46f08425.png"</td><td>_-</td><td>90, 0</td><td>Arrow (tap following Button immediately - use in combos)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950475-7ef8cb00-c150-11ea-8915-67ae4cb6746b.png"</td><td>_!</td><td>91, 0</td><td>Continue Arrow (follow with this move)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950546-8c15ba00-c150-11ea-8ca0-5422140ac93f.png"</td><td>~DB</td><td>92, 0</td><td>hold Down-Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950545-8b7d2380-c150-11ea-8723-62ea6abbafc3.png"</td><td>~D</td><td>93, 0</td><td>hold Down</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950547-8c15ba00-c150-11ea-9ea6-cca1c077306c.png"</td><td>~DF</td><td>94, 0</td><td>hold Down-Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950541-8b7d2380-c150-11ea-8ad5-4340e23ad745.png"</td><td>~B</td><td>95, 0</td><td>hold Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950497-83bd7f00-c150-11ea-8e8b-7f43600f70c7.png"</td><td>~F</td><td>96, 0</td><td>hold Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950535-8a4bf680-c150-11ea-8c99-70541c25cbf3.png"</td><td>~UB</td><td>97, 0</td><td>hold Up-Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950533-89b36000-c150-11ea-91b3-f2cd21ef8006.png"</td><td>~U</td><td>98, 0</td><td>hold Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950536-8a4bf680-c150-11ea-8b54-3545d53b2bda.png"</td><td>~UF</td><td>99, 0</td><td>hold Up-Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950506-85874280-c150-11ea-83f8-9680029c149a.png"</td><td>_HCB</td><td>100, 0</td><td>1/2 Circle Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950510-86b86f80-c150-11ea-9ca0-0d18c25c1275.png"</td><td>_HUF</td><td>101, 0</td><td>1/2 Circle Forward Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950508-861fd900-c150-11ea-98d9-6f17e238a7c1.png"</td><td>_HCF</td><td>102, 0</td><td>1/2 Circle Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950509-861fd900-c150-11ea-907f-8eafab67b245.png"</td><td>_HUB</td><td>103, 0</td><td>1/2 Circle Back Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950526-88823300-c150-11ea-85b5-63a811e342d3.png"</td><td>_QFD</td><td>104, 0</td><td>1/4 Circle Forward Down</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950522-87e99c80-c150-11ea-9fba-7ceea7d2f8c6.png"</td><td>_QDB / _QCB</td><td>105, 0</td><td>1/4 Circle Down Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950518-87510600-c150-11ea-997c-710262392be9.png"</td><td>_QBU</td><td>106, 0</td><td>1/4 Circle Back Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950530-891ac980-c150-11ea-9f88-dceb70ef3dc1.png"</td><td>_QUF</td><td>107, 0</td><td>1/4 Circle Up Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950516-87510600-c150-11ea-92f0-1b8077bfc876.png"</td><td>_QBD</td><td>108, 0</td><td>1/4 Circle Back Down</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950524-87e99c80-c150-11ea-84c2-18e2d9cd890d.png"</td><td>_QDF / _QCF</td><td>109, 0</td><td>1/4 Circle Down Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950528-88823300-c150-11ea-9ef6-07647691ecbe.png"</td><td>_QFU</td><td>110, 0</td><td>1/4 Circle Forward Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950529-891ac980-c150-11ea-9112-63fb9a5149d4.png"</td><td>_QUB</td><td>111, 0</td><td>1/4 Circle Up Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950502-84eeac00-c150-11ea-94f6-617928615660.png"</td><td>_FDF</td><td>112, 0</td><td>Full Clock Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950504-84eeac00-c150-11ea-9069-8b3d803b7ee4.png"</td><td>_FUB</td><td>113, 0</td><td>Full Clock Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950505-85874280-c150-11ea-9d96-a0c62d986882.png"</td><td>_FUF</td><td>114, 0</td><td>Full Count Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950500-84561580-c150-11ea-8e86-eec5ccc98c3f.png"</td><td>_FDB</td><td>115, 0</td><td>Full Count Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950539-8ae48d00-c150-11ea-941f-9531f56f5627.png"</td><td>_XFF</td><td>116, 0</td><td>2x Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950538-8ae48d00-c150-11ea-9850-acc374ea6abf.png"</td><td>_XBB</td><td>117, 0</td><td>2x Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950495-83bd7f00-c150-11ea-9f6f-24da669eb2b6.png"</td><td>_DSF</td><td>118, 0</td><td>Dragon Screw Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950493-8324e880-c150-11ea-962f-66ffed09b6ec.png"</td><td>_DSB</td><td>119, 0</td><td>Dragon Screw Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950487-81f3bb80-c150-11ea-8212-f9aacc6c2e0a.png"</td><td>_AIR</td><td>121, 0</td><td>AIR</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950531-89b36000-c150-11ea-97b7-61a17a2dea40.png"</td><td>_TAP</td><td>122, 0</td><td>TAP</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950513-86b86f80-c150-11ea-97ac-ea6d58eb52d8.png"</td><td>_MAX</td><td>123, 0</td><td>MAX</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950482-8029f800-c150-11ea-91a1-967f23f58ef5.png"</td><td>_^</td><td>127, 0</td><td>Air</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950485-815b2500-c150-11ea-96e1-57fd3076c3b6.png"</td><td>_=</td><td>128, 0</td><td>Squatting</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950478-7f916180-c150-11ea-9386-dcba3a1716e1.png"</td><td>_"</td><td>129, 0</td><td>Close</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950476-7f916180-c150-11ea-896a-de12b2ff77a1.png"</td><td>_(</td><td>130, 0</td><td>Away</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950460-7c967100-c150-11ea-8833-691939daa332.png"</td><td>^Q</td><td>133, 0</td><td>Any Hard Button (A / B / C / X / Y / Z)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950483-80c28e80-c150-11ea-88c0-d38e82c61777.png"</td><td>_`</td><td>135, 0</td><td>Small Dot</td></tr>
-</table>
 
 ## <a name="misc_buttons">New buttons</a>
 
