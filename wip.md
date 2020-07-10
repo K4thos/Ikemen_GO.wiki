@@ -2110,6 +2110,15 @@ If exists, `round.final.` assignment will trigger in the final round instead of 
 * `slow.fadetime`: KO slowdown fade length (default: 75% of `slow.time`)
 * `slow.speed`: KO slowdown game speed adjustment (default: 0.25)
 
+Example:
+
+```ini
+slow.time = 60
+slow.speed = 0.25
+slow.fadetime = 45
+```
+It works as follows: KO slowdown starts as soon as the opponent team is defeated. Total KO slowdown duation is equal `slow.time` amount of frames (60). The game speed is first adjusted to `slow.speed` value (25%) which in this example lasts 15 frames (with default speed it ends up being 1s since 60/15*0.25=1), and than is lineraly restored to 100% in the duration of `slow.fadetime` (45 frames).
+
 #### <a name="lifebar_existing_round_fade">Unhardcoded match fade</a>
 
 * `fadein.time`: round start fade time (default: 30)
