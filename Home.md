@@ -2778,7 +2778,7 @@ List of all glyphs assigned by default (note: all art is temporary and will be r
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950513-86b86f80-c150-11ea-97ac-ea6d58eb52d8.png"</td><td>_MAX</td><td>123, 0</td><td>MAX</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950482-8029f800-c150-11ea-91a1-967f23f58ef5.png"</td><td>_^</td><td>127, 0</td><td>Air</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950485-815b2500-c150-11ea-96e1-57fd3076c3b6.png"</td><td>_=</td><td>128, 0</td><td>Squatting</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950478-7f916180-c150-11ea-9386-dcba3a1716e1.png"</td><td>_)</td><td>129, 0</td><td>Close</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950478-7f916180-c150-11ea-9386-dcba3a1716e1.png"</td><td>_"</td><td>129, 0</td><td>Close</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950476-7f916180-c150-11ea-896a-de12b2ff77a1.png"</td><td>_(</td><td>130, 0</td><td>Away</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950460-7c967100-c150-11ea-8833-691939daa332.png"</td><td>^Q</td><td>133, 0</td><td>Any Hard Button (A / B / C / X / Y / Z)</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950483-80c28e80-c150-11ea-88c0-d38e82c61777.png"</td><td>_`</td><td>135, 0</td><td>Small Dot</td></tr>
