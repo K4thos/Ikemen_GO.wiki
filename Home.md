@@ -2692,7 +2692,7 @@ which with default screenpack and art resources distributed with engine is autom
 
 As you can see movelist file is a normal text file in which text can be mixed with image references (let's call them *glyphs*). Declared glyphs (by default prefixed with `_` and `^`, followed by uppercase letters or symbols) are swapped with appropriate images scaled to match font height. Enclosing portion of text between `<#hex_rgba></>` (where `hex_rgba` is HTML style RGBA hex color declaration) changes text color. Text alignment can be adjusted in each line via TAB key (none = left align, 1 TAB = text centered, 2 or more = right align). Other than this the file is rendered exactly as it is.
 
-Refer to *chars/kfm/movelist.dat* for anather example of movelist declaration.
+Refer to *chars/kfm/movelist.dat* for example movelist declaration.
 
 Glyphs need to have 64x64 resolution. New ones can be added into `data/glyphs.sff` file and declared via screenpack DEF file under `[Glyphs]` section, using following parameter name and values:
 `glyphTextRef = spriteGoup, spriteIndex`
