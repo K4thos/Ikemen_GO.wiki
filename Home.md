@@ -2725,10 +2725,10 @@ List of all glyphs assigned by default (note: all art is temporary and will be r
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950492-8324e880-c150-11ea-8442-0f77a1757611.png"</td><td>_DF</td><td>43, 0</td><td>Down-Forward</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950488-81f3bb80-c150-11ea-8847-208978eb2c82.png"</td><td>_B</td><td>44, 0</td><td>Back</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950486-815b2500-c150-11ea-809c-3dc7c316c14d.png"</td><td>_0</td><td>45, 0</td><td>Joystick Ball (no direction)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950497-83bd7f00-c150-11ea-8e8b-7f43600f70c7.png"</td><td>_F</td><td>46, 0</td><td>Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950548-8cae5080-c150-11ea-8833-d0b170181641.png"</td><td>_F</td><td>46, 0</td><td>Forward</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950535-8a4bf680-c150-11ea-8c99-70541c25cbf3.png"</td><td>_UB</td><td>47, 0</td><td>Up-Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950533-89b36000-c150-11ea-91b3-f2cd21ef8006.png"</td><td>_U</td><td>48, 0</td><td>Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950536-8a4bf680-c150-11ea-8b54-3545d53b2bda.png"</td><td>_UF</td><td>49, 0</td><td>Up-Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950549-8cae5080-c150-11ea-85a0-89774deb1ba6.png"</td><td>_U</td><td>48, 0</td><td>Up</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950552-8d46e700-c150-11ea-9ae9-871a957bdcec.png"</td><td>_UF</td><td>49, 0</td><td>Up-Forward</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950461-7c967100-c150-11ea-9b06-98c48b9bac35.png"</td><td>^S</td><td>51, 0</td><td>Start</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950449-7accad80-c150-11ea-8ae5-399f4a0b9ae9.png"</td><td>^M</td><td>52, 0</td><td>Menu (Select/Back)</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950457-7bfdda80-c150-11ea-9d84-025aa38533d9.png"</td><td>^P</td><td>53, 0</td><td>Any Punch (X / Y / Z)</td></tr>
@@ -2749,10 +2749,10 @@ List of all glyphs assigned by default (note: all art is temporary and will be r
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950545-8b7d2380-c150-11ea-8723-62ea6abbafc3.png"</td><td>~D</td><td>93, 0</td><td>hold Down</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950547-8c15ba00-c150-11ea-9ea6-cca1c077306c.png"</td><td>~DF</td><td>94, 0</td><td>hold Down-Forward</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950541-8b7d2380-c150-11ea-8ad5-4340e23ad745.png"</td><td>~B</td><td>95, 0</td><td>hold Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950548-8cae5080-c150-11ea-8833-d0b170181641.png"</td><td>~F</td><td>96, 0</td><td>hold Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950497-83bd7f00-c150-11ea-8e8b-7f43600f70c7.png"</td><td>~F</td><td>96, 0</td><td>hold Forward</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950550-8d46e700-c150-11ea-80d4-a7f2070de222.png"</td><td>~UB</td><td>97, 0</td><td>hold Up-Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950549-8cae5080-c150-11ea-85a0-89774deb1ba6.png"</td><td>~U</td><td>98, 0</td><td>hold Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950552-8d46e700-c150-11ea-9ae9-871a957bdcec.png"</td><td>~UF</td><td>99, 0</td><td>hold Up-Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950533-89b36000-c150-11ea-91b3-f2cd21ef8006.png"</td><td>~U</td><td>98, 0</td><td>hold Up</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950536-8a4bf680-c150-11ea-8b54-3545d53b2bda.png"</td><td>~UF</td><td>99, 0</td><td>hold Up-Forward</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950506-85874280-c150-11ea-83f8-9680029c149a.png"</td><td>_HCB</td><td>100, 0</td><td>1/2 Circle Back</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950510-86b86f80-c150-11ea-9ca0-0d18c25c1275.png"</td><td>_HUF</td><td>101, 0</td><td>1/2 Circle Forward Up</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950508-861fd900-c150-11ea-98d9-6f17e238a7c1.png"</td><td>_HCF</td><td>102, 0</td><td>1/2 Circle Forward</td></tr>
