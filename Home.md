@@ -748,7 +748,7 @@ Disables the hard-coded state transitions to State 10 when `Ctrl=1 && StateType=
 
 ### <a name="sctrlchanged_assertspecial_nofastrecoverfromliedown">NoFastRecoverFromLieDown</a>
 
-Disables the hard-coded faster recover from lie down on key input mashing when `StateType=L && GetHitVar(RecoverTime)>0`
+Disables the hard-coded faster recover from lie down on key input mashing when `StateType=L && GetHitVar(RecoverTime) > 0`
 
 ### <a name="sctrlchanged_assertspecial_nofallcount">NoFallCount</a>
 
@@ -760,7 +760,7 @@ Disables the hard-coded defence-up when `StateNo=5070 || StateNo=5100`
 
 ### <a name="sctrlchanged_assertspecial_nogetupfromliedown">NoGetUpFromLieDown</a>
 
-Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && GetHitVar(RecoverTime)=0`
+Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && GetHitVar(RecoverTime) = 0`
 
 ### <a name="sctrlchanged_assertspecial_nohardcodedkeys">NoHardcodedKeys</a>
 
