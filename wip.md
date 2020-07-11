@@ -2692,7 +2692,7 @@ As you can see movelist file is a normal text file in which text can be mixed wi
 
 Refer to *chars/kfm/movelist.dat* for anather example of movelist declaration.
 
-Expected glyph sprite offset in SFF file is the same as FNTv2 fonts (x = 0, y = sprite height). Recommented sprite resolution: 64x64. New glyphs can be added into `data/glyphs.sff` file and declared via screenpack DEF file under `[Glyphs]` section, using following parameter name and values:
+Expected glyph sprite offset in SFF file: x = 0, y = sprite height. Recommented sprite resolution: 64x64 (anything smaller than this may not look good when upscaled). New glyphs can be added into `data/glyphs.sff` file and declared via screenpack DEF file under `[Glyphs]` section, using following parameter name and values:
 `glyphTextRef = spriteGoup, spriteIndex`
 
 Example:
