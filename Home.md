@@ -694,7 +694,7 @@ Sets value to all team members maps.
 
 ### <a name="sctrlchanged_all_fightfx">fightfx actions</a>
 
-All anim CNS parameters that previously worked only with character's actions (*[Statedef]*, *ChangeState*, *SelfState*, *ChangeAnim*, *ChangeAnim2*) now also support loading animations from fightfx.air via `f` prefix (same implementation as *Explod* anim parameter).
+All `anim` CNS parameters that previously worked only with character's actions (anim declarations in *[Statedef]*, *ChangeState*, *SelfState*, *ChangeAnim*, *ChangeAnim2*, *Projectile*) now also support loading animations from fightfx.air via `f` prefix (same implementation as *Explod* anim parameter).
 
 ### <a name="sctrlchanged_all_redirectid">RedirectID</a>
 
