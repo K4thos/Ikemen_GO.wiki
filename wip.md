@@ -71,10 +71,7 @@ The simple example above has only 4 scenes. In [Root] scene we trigger intro sto
 - `enemy.order`: next match opponents will be selected from pool of characters with matching `order`(select.def character parameter) value (e.g. *enemy.order = 2*, default: 1)
 - `enemy.teammode`: assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: *single* or whichever mode has been chosen in select screen)
 - `enemy.char`: adds character to p2 team (e.g. *enemy.char = kfm* or *enemy.char = chars/kfm/kfm.def*, default: *randomselect* from characters pool of the current `enemy.order`, declaring the parameter multiple times also increases p2 team size)
-- `music`: forces particular music theme to be used in the next fight. Music volume, loopstart and loopend values can follow, separated by spaces (e.g. *music = sound/song.mp3, 100, 0, 0*)
-- `musicalt`: similar to music, refer to select.def comment for more info.
-- `musiclife`: similar to music, refer to select.def comment for more info.
-- `musicvictory`: similar to music, refer to select.def comment for more info.
+- `music` / `musicalt` / `musiclife` /`musicvictory`: forces particular music theme to be used in the next fight. Music volume, loopstart and loopend values can follow, separated by spaces (e.g. *music = sound/song.mp3, 100, 0, 0*). Refer to select.def for more info what each of these parameter does.
 - `ai`: set the value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings (e.g. *ai = 8*, default: following AI ramping settings)
 - `vsscreen`: set to `false` to to avoid displaying versus screen in the next match (default: *true*)
 - `winscreen`: set to `false` to to avoid displaying victory screen in the next match (default: *true*)
