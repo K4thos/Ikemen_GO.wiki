@@ -84,7 +84,7 @@ The simple example above has only 4 scenes. In [Root] scene we trigger intro sto
 
 This is an index of function-type triggers that can be used via `trigger` and `action` parameters. Unless otherwise specified, we will use P1 to represent the player who is evaluating the trigger, and P2 to represent his opponent (usually the closest opponent when in team mode). If trigger does not have additional comment it means that it works like CNS/ZSS trigger equivalent or is self explentaory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. Many of these triggers are not really usefull post match. All triggers are case sensitive.
 
-### <a name="misc_arcs_triggers_redirection">Redirection</a>
+#### <a name="misc_arcs_triggers_redirection">Trigger Redirection</a>
 
 All redirections returns *true* if they were able to match existing player/helper, or *false* otherwise. Lua code that follows after redirection will be executed by matched player/helper (default: `player(1)`).
 
@@ -100,15 +100,18 @@ Example: `trigger = win() or (player(2) and lose())`
 - `enemynear(X)`
 - `playerid(X)`
 
-### <a name="misc_arcs_triggers_vanilla">Vanilla triggers</a>
+#### <a name="misc_arcs_triggers_cns">Triggers with CNS equivalents</a>
 
 - `ailevel()`
 - `alive()`
 - `anim()`
+- `animelemlength()`
 - `animelemno()`
 - `animelemtime()`
 - `animexist()`
+- `animlength()`
 - `animtime()`
+- `attack()`
 - `authorname()`
 - `backedge()`
 - `backedgebodydist()`
@@ -118,18 +121,32 @@ Example: `trigger = win() or (player(2) and lose())`
 - `cameraposY()`
 - `camerazoom()`
 - `canrecover()`
+- `cheated()`
+- `combocount()`
+- `consecutivewins()`
 - `const("param_name")`
 - `ctrl()`
+- `damagecount()`
+- `defence()`
+- `dizzy()`
+- `dizzypoints()`
+- `dizzypointsmax()`
 - `drawgame()`
 - `facing()`
+- `firstattack()`
 - `frontedge()`
 - `frontedgebodydist()`
 - `frontedgedist()`
 - `fvar(var_num)`
 - `gameheight()`
+- `gamemode()`
 - `gametime()`
 - `gamewidth()`
 - `gethitvar("param_name")`
+- `getplayerid()`
+- `guardbreak()`
+- `guardpoints()`
+- `guardpointsmax()`
 - `hitcount()`
 - `hitdefattr()`: returns string starting with S, C or A, followed by all hitdef attributes separated by commas
 - `hitfall()`
@@ -139,23 +156,30 @@ Example: `trigger = win() or (player(2) and lose())`
 - `hitvelX()`
 - `hitvelY()`
 - `id()`
+- `incustomstate()`
 - `inguarddist()`
 - `ishelper()`
 - `ishometeam()`
 - `leftedge()`
 - `life()`
 - `lifemax()`
+- `localscale()`
 - `lose()`
 - `loseko()`
 - `losetime()`
+- `majorversion()`
+- `map("map_name")`
 - `matchno()`
 - `matchover()`
+- `memberno()`
 - `movecontact()`
+- `movecountered()`
 - `moveguarded()`
 - `movehit()`
-- `movetype()`
 - `movereversed()`
+- `movetype()`
 - `name()`
+- `networkplayer()`
 - `numenemy()`
 - `numexplod()`
 - `numhelper()`
@@ -170,99 +194,72 @@ Example: `trigger = win() or (player(2) and lose())`
 - `palno()`
 - `parentdistX()`
 - `parentdistY()`
+- `pausetime()`
+- `physics()`
+- `playeridexist()`
+- `playerno()`
 - `posX()`
 - `posY()`
 - `power()`
 - `powermax()`
-- `playeridexist()`
 - `prevstateno()`
 - `projcanceltime()`
 - `projcontacttime()`
 - `projguardedtime()`
 - `projhittime()`
+- `ratiolevel()`
+- `receiveddamage()`
+- `receivedhits()`
+- `redlife()`
 - `rightedge()`
 - `rootdistX()`
 - `rootdistY()`
 - `roundno()`
 - `roundsexisted()`
 - `roundstate()`
+- `roundtype()`
+- `scorecurrent()`
+- `scoreround()`
+- `scoretotal()`
 - `screenheight()`
 - `screenposX()`
 - `screenposY()`
 - `screenwidth()`
 - `selfanimexist()`
+- `selfstatenoexist()`
+- `stagebackedge()`
+- `stagefrontedge()`
+- `stagevar("param_name")`
+- `standby()`
 - `stateno()`
 - `statetype()`
-- `stagevar("param_name")`
 - `sysfvar(var_num)`
 - `sysvar(var_num)`
 - `teammode()`
 - `teamside()`
 - `tickspersecond()`
 - `time()`
+- `timeleft()`
+- `timeround()`
+- `timetotal()`
 - `topedge()`
 - `uniqhitcount()`
 - `var(var_num)`
 - `velX()`
 - `velY()`
 - `win()`
-- `winko()`
-- `wintime()`
-- `winperfect()`
-- `winnormal()`
-- `winspecial()`
-- `winhyper()`
 - `wincheese()`
-- `winthrow()`
+- `winhyper()`
+- `winko()`
+- `winnormal()`
+- `winperfect()`
+- `winspecial()`
 - `winsuicide()`
 - `winteammate()`
+- `winthrow()`
+- `wintime()`
 
-### <a name="misc_arcs_triggers_extra">Ikemen GO extra triggers</a>
-
-- `animelemlength()`
-- `animlength()`
-- `attack()`
-- `cheated()`
-- `combocount()`
-- `consecutivewins()`
-- `damagecount()`
-- `defence()`
-- `dizzy()`
-- `dizzypoints()`
-- `dizzypointsmax()`
-- `firstattack()`
-- `gamemode()`
-- `getplayerid()`
-- `guardbreak()`
-- `guardpoints()`
-- `guardpointsmax()`
-- `incustomstate()`
-- `localscale()`
-- `majorversion()`
-- `map("map_name")`
-- `memberno()`
-- `movecountered()`
-- `networkplayer()`
-- `pausetime()`
-- `physics()`
-- `playerno()`
-- `ratiolevel()`
-- `receivedhits()`
-- `receiveddamage()`
-- `redlife()`
-- `roundtype()`
-- `scorecurrent()`
-- `scoreround()`
-- `scoretotal()`
-- `selfstatenoexist()`
-- `stagebackedge()`
-- `stagefrontedge()`
-- `standby()`
-- `timeleft()`
-- `timeround()`
-- `timetotal()`
-
-### <a name="misc_arcs_triggers_debug">Lua/debug only triggers</a>
+#### <a name="misc_arcs_triggers_debug">Lua/debug only triggers</a>
 
 - `animelemcount()`
 - `animelemtimesum()`
