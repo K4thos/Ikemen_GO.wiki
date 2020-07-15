@@ -53,7 +53,7 @@ storyboard = chars/kfm/ending.def
 goto = end
 ```
 
-Arc DEF file must contain a [Root] group. Following groups, enclosed in square brackets, declare new scenes. Arc execution starts from the root scene and than follows logic programmed with scene parameters, until it reaches leaf scene. Each scene is read from up to bottom (unless interrupted via `goto` parameter). How you choose to divide up your scenes is up to you. Only root scene has defined name, other scenes can have whatever name you want.
+Arc DEF file must contain a [Root] group. Following groups, enclosed in square brackets, declare new scenes. Arc execution starts from the root scene and than follows logic programmed with scene parameters, until it reaches the end of leaf scene. Each scene is read from up to bottom (unless interrupted via `goto` parameter). How you choose to divide up your scenes is up to you. Only root scene has defined name, other scenes can have whatever name you want.
 
 The simple example above has only 4 scenes. In [Root] scene we trigger intro storyboard, in [Scene 1] we're fighting against 6 enemies with *order* character parameter = 1 (which is a default value, so there is no need to set it). In [Scene 2] and [Scene 3] group we're fighting against one opponent with *order* = 2 and 3 respectively. [Scene 3] group is also a leaf scene used to display character's ending and end the arc DEF execution.
 
