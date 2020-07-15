@@ -82,7 +82,7 @@ The simple example above has only 4 scenes. In [Root] scene we trigger intro sto
 
 ### <a name="misc_arcs_triggers">Triggers</a>
 
-This is an index of function-type triggers that can be used via `trigger` and `action` parameters. Unless otherwise specified, we will use P1 to represent the player who is evaluating the trigger, and P2 to represent his opponent (usually the closest opponent when in team mode). If trigger does not have additional comment it means that it works like CNS/ZSS trigger equivalent or is self explentaory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. Many of these triggers are not really usefull post match. All triggers are case sensitive.
+This is an index of function-type triggers that can be used via `trigger` and `action` parameters. If trigger does not have additional comment it means that it works like CNS/ZSS trigger equivalent or is self explentaory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. Many of these triggers are not really usefull for story paths feature but the same triggers can be also executed from lua during match (see *global.lua* file for some examples). All triggers are case sensitive.
 
 #### <a name="misc_arcs_triggers_redirection">Trigger Redirection</a>
 
