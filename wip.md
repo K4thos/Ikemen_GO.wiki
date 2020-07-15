@@ -83,7 +83,7 @@ The simple example above has only 4 scenes. In [Root] scene we trigger intro sto
 
 ### <a name="misc_arcs_triggers">Triggers</a>
 
-This is an index of function-type triggers that can be used via `trigger`, `lua` and `lua_global` parameters. Triggers without additional comment either work like CNS/ZSS trigger equivalents or are self explentaory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All triggers are case sensitive. See *global.lua* file for some examples of mixing lua code with triggers and trigger redirections.
+This is an index of function-type triggers that can be used via `trigger`, `lua` and `lua_global` parameters. Triggers without additional comment either work like CNS/ZSS trigger equivalents or are self explentaory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All triggers are case sensitive.
 
 #### <a name="misc_arcs_triggers_redirection">Trigger Redirection</a>
 
