@@ -64,19 +64,19 @@ The simple example above has only 4 scenes. In [Root] scene we trigger intro sto
 - `trigger`: lua code that can call CNS/ZSS style triggers that return data from the last match or custom lua functions. The whole line of code has to return *true*, otherwise parameters that follows it will be ignored (until the next *trigger* parameter is found and returns *true*)
 - `action`: executes lua code specified
 - `fight`: set to `true` to start the match with either default p2 and stage info or data set via dedicated scene parameters
-- `storyboard`: triggers storyboard using path set in paramvalue (e.g. `storyboard = chars/kfm/intro.def`)
-- `teammode`: assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: `single` or whichever mode has been chosen in select screen)
-- `charX`: assigns character to p1 team at the given slot (where *X* in parameter name refers to slot number) (e.g. `char1 = kfm` or `char1 = chars/kfm/kfm.def`, default: this parameter is not reset between scenes, so last character assigned at the given slot stays by default)
-- `enemy.order`: next match opponents will be selected from pool of characters with matching `order`(select.def character parameter) value (e.g. `enemy.order = 2`, default: 1)
-- `enemy.teammode`: assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: `single` or whichever mode has been chosen in select screen)
-- `enemy.char`: adds character to p2 team (e.g. `enemy.char = kfm` or `enemy.char = chars/kfm/kfm.def`, default: `randomselect` from characters pool of the current `enemy.order`, declaring the parameter multiple times also increases p2 team size)
-- `music`: forces particular music theme to be used in the next fight. Music volume, loopstart and loopend values can follow, separated by spaces (e.g. `music = sound/song.mp3, 100, 0, 0`)
+- `storyboard`: triggers storyboard using path set in paramvalue (e.g. *storyboard = chars/kfm/intro.def*)
+- `teammode`: assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: *single* or whichever mode has been chosen in select screen)
+- `charX`: assigns character to p1 team at the given slot (where *X* in parameter name refers to slot number) (e.g. *char1 = kfm* or *char1 = chars/kfm/kfm.def*, default: this parameter is not reset between scenes, so last character assigned at the given slot stays by default)
+- `enemy.order`: next match opponents will be selected from pool of characters with matching `order`(select.def character parameter) value (e.g. *enemy.order = 2*, default: 1)
+- `enemy.teammode`: assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: *single* or whichever mode has been chosen in select screen)
+- `enemy.char`: adds character to p2 team (e.g. *enemy.char = kfm* or *enemy.char = chars/kfm/kfm.def*, default: *randomselect* from characters pool of the current `enemy.order`, declaring the parameter multiple times also increases p2 team size)
+- `music`: forces particular music theme to be used in the next fight. Music volume, loopstart and loopend values can follow, separated by spaces (e.g. *music = sound/song.mp3, 100, 0, 0*)
 - `musicalt`: similar to music, refer to select.def comment for more info.
 - `musiclife`: similar to music, refer to select.def comment for more info.
 - `musicvictory`: similar to music, refer to select.def comment for more info.
-- `ai`: set the value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings (e.g. `ai = 8`, default: following AI ramping settings)
-- `vsscreen`: set to `false` to to avoid displaying versus screen in the next match (default: `true`)
-- `winscreen`: set to `false` to to avoid displaying victory screen in the next match (default: `true`)
+- `ai`: set the value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings (e.g. *ai = 8*, default: following AI ramping settings)
+- `vsscreen`: set to `false` to to avoid displaying versus screen in the next match (default: *true*)
+- `winscreen`: set to `false` to to avoid displaying victory screen in the next match (default: *true*)
 - `rounds`: overwrites amount of rounds needed to defeat the next enemy
 - `time`: assigns custom round time for the next match (value in seconds, default: RoundTime config.json setting)
 
