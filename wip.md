@@ -146,7 +146,7 @@ Example: `trigger = win() or (player(2) and lose())`
 - `guardpoints()`
 - `guardpointsmax()`
 - `hitcount()`
-- `hitdefattr()`: returns string starting with S, C or A, followed by all hitdef attributes separated by commas
+- `hitdefattr()`: returns string starting with S, C or A, followed by hitdef attributes separated by commas e.g. *hitdefattr() == "S, HT"*
 - `hitfall()`
 - `hitover()`
 - `hitpausetime()`
