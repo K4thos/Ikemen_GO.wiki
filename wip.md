@@ -60,25 +60,25 @@ The simple example above has only 4 scenes. In [Root] scene we trigger intro sto
 
 ### <a name="misc_arcs_parameters">Scene parameters</a>
 
-- goto: link used to move from one scene to another (if paramvalue contains scene name, e.g. `goto = Scene 1`); display continue screen and repeat the current scene from beginning, without randomly selecting new character and stage (if `goto = continue`), or end the story arc execution (via `goto = end`)
-- trigger: lua code that can call CNS/ZSS style triggers that return data from the last match or custom lua functions. The whole line of code has to return *true*, otherwise parameters that follows it will be ignored (until the next *trigger* parameter is found and returns *true*)
-- action: executes lua code specified
-- fight: set to `true` to start the match with either default p2 and stage info or data set via dedicated scene parameters
-- storyboard: triggers storyboard using path set in paramvalue (e.g. `storyboard = chars/kfm/intro.def`)
-- teammode: assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: `single` or whichever mode has been chosen in select screen)
-- charX: assigns character to p1 team at the given slot (where *X* in parameter name refers to slot number) (e.g. `char1 = kfm` or `char1 = chars/kfm/kfm.def`, default: this parameter is not reset between scenes, so last character assigned at the given slot stays by default)
-- enemy.order: next match opponents will be selected from pool of characters with matching `order`(select.def character parameter) value (e.g. `enemy.order = 2`, default: 1)
-- enemy.teammode: assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: `single` or whichever mode has been chosen in select screen)
-- enemy.char: adds character to p2 team (e.g. `enemy.char = kfm` or `enemy.char = chars/kfm/kfm.def`, default: `randomselect` from characters pool of the current `enemy.order`, declaring the parameter multiple times also increases p2 team size)
-- music: forces particular music theme to be used in the next fight. Music volume, loopstart and loopend values can follow, separated by spaces (e.g. `music = sound/song.mp3, 100, 0, 0`)
-- musicalt: similar to music, refer to select.def comment for more info.
-- musiclife: similar to music, refer to select.def comment for more info.
-- musicvictory: similar to music, refer to select.def comment for more info.
-- ai: set the value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings (e.g. `ai = 8`, default: following AI ramping settings)
-- vsscreen: set to `false` to to avoid displaying versus screen in the next match (default: `true`)
-- winscreen: set to `false` to to avoid displaying victory screen in the next match (default: `true`)
-- rounds: overwrites amount of rounds needed to defeat the next enemy
-- time: assigns custom round time for the next match (value in seconds, default: RoundTime config.json setting)
+- `goto`: link used to move from one scene to another (if paramvalue contains scene name, e.g. `goto = Scene 1`); display continue screen and repeat the current scene from beginning, without randomly selecting new character and stage (if `goto = continue`), or end the story arc execution (via `goto = end`)
+- `trigger`: lua code that can call CNS/ZSS style triggers that return data from the last match or custom lua functions. The whole line of code has to return *true*, otherwise parameters that follows it will be ignored (until the next *trigger* parameter is found and returns *true*)
+- `action`: executes lua code specified
+- `fight`: set to `true` to start the match with either default p2 and stage info or data set via dedicated scene parameters
+- `storyboard`: triggers storyboard using path set in paramvalue (e.g. `storyboard = chars/kfm/intro.def`)
+- `teammode`: assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: `single` or whichever mode has been chosen in select screen)
+- `charX`: assigns character to p1 team at the given slot (where *X* in parameter name refers to slot number) (e.g. `char1 = kfm` or `char1 = chars/kfm/kfm.def`, default: this parameter is not reset between scenes, so last character assigned at the given slot stays by default)
+- `enemy.order`: next match opponents will be selected from pool of characters with matching `order`(select.def character parameter) value (e.g. `enemy.order = 2`, default: 1)
+- `enemy.teammode`: assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: `single` or whichever mode has been chosen in select screen)
+- `enemy.char`: adds character to p2 team (e.g. `enemy.char = kfm` or `enemy.char = chars/kfm/kfm.def`, default: `randomselect` from characters pool of the current `enemy.order`, declaring the parameter multiple times also increases p2 team size)
+- `music`: forces particular music theme to be used in the next fight. Music volume, loopstart and loopend values can follow, separated by spaces (e.g. `music = sound/song.mp3, 100, 0, 0`)
+- `musicalt`: similar to music, refer to select.def comment for more info.
+- `musiclife`: similar to music, refer to select.def comment for more info.
+- `musicvictory`: similar to music, refer to select.def comment for more info.
+- `ai`: set the value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings (e.g. `ai = 8`, default: following AI ramping settings)
+- `vsscreen`: set to `false` to to avoid displaying versus screen in the next match (default: `true`)
+- `winscreen`: set to `false` to to avoid displaying victory screen in the next match (default: `true`)
+- `rounds`: overwrites amount of rounds needed to defeat the next enemy
+- `time`: assigns custom round time for the next match (value in seconds, default: RoundTime config.json setting)
 
 ### <a name="misc_arcs_triggers">Triggers</a>
 
@@ -86,199 +86,200 @@ This is an index of function-type triggers that can be used via `trigger` and `a
 
 ### <a name="misc_arcs_triggers_redirection">Redirection</a>
 
-All redirections returns *true* if they were able to match existing player/helper, or *false* otherwise. Lua code that follows after redirection will be executed by matched player/helper (default: `player(1)`). Example: `trigger = win() or (player(2) and lose())`
+All redirections returns *true* if they were able to match existing player/helper, or *false* otherwise. Lua code that follows after redirection will be executed by matched player/helper (default: `player(1)`).
+Example: `trigger = win() or (player(2) and lose())`
 
-- player(X)
-- parent(X)
-- root(X)
-- helper(X)
-- target(X)
-- partner(X)
-- enemy(X)
-- enemynear(X)
-- playerid(X)
+- `player(X)`
+- `parent(X)`
+- `root(X)`
+- `helper(X)`
+- `target(X)`
+- `partner(X)`
+- `enemy(X)`
+- `enemynear(X)`
+- `playerid(X)`
 
 ### <a name="misc_arcs_triggers_vanilla">Vanilla triggers</a>
 
-- ailevel()
-- alive()
-- anim()
-- animelemno()
-- animelemtime()
-- animexist()
-- animtime()
-- authorname()
-- backedge()
-- backedgebodydist()
-- backedgedist()
-- bottomedge()
-- cameraposX()
-- cameraposY()
-- camerazoom()
-- canrecover()
-- const("param_name")
-- ctrl()
-- drawgame()
-- facing()
-- frontedge()
-- frontedgebodydist()
-- frontedgedist()
-- fvar(var_num)
-- gameheight()
-- gametime()
-- gamewidth()
-- gethitvar("param_name")
-- hitcount()
-- hitdefattr(): returns string starting with S, C or A, followed by all hitdef attributes separated by commas
-- hitfall()
-- hitover()
-- hitpausetime()
-- hitshakeover()
-- hitvelX()
-- hitvelY()
-- id()
-- inguarddist()
-- ishelper()
-- ishometeam()
-- leftedge()
-- life()
-- lifemax()
-- lose()
-- loseko()
-- losetime()
-- matchno()
-- matchover()
-- movecontact()
-- moveguarded()
-- movehit()
-- movetype()
-- movereversed()
-- name()
-- numenemy()
-- numexplod()
-- numhelper()
-- numpartner()
-- numproj()
-- numprojid()
-- numtarget()
-- p2bodydistX()
-- p2bodydistY()
-- p2distX()
-- p2distY()
-- palno()
-- parentdistX()
-- parentdistY()
-- posX()
-- posY()
-- power()
-- powermax()
-- playeridexist()
-- prevstateno()
-- projcanceltime()
-- projcontacttime()
-- projguardedtime()
-- projhittime()
-- rightedge()
-- rootdistX()
-- rootdistY()
-- roundno()
-- roundsexisted()
-- roundstate()
-- screenheight()
-- screenposX()
-- screenposY()
-- screenwidth()
-- selfanimexist()
-- stateno()
-- statetype()
-- stagevar("param_name")
-- sysfvar(var_num)
-- sysvar(var_num)
-- teammode()
-- teamside()
-- tickspersecond()
-- time()
-- topedge()
-- uniqhitcount()
-- var(var_num)
-- velX()
-- velY()
-- win()
-- winko()
-- wintime()
-- winperfect()
-- winnormal()
-- winspecial()
-- winhyper()
-- wincheese()
-- winthrow()
-- winsuicide()
-- winteammate()
+- `ailevel()`
+- `alive()`
+- `anim()`
+- `animelemno()`
+- `animelemtime()`
+- `animexist()`
+- `animtime()`
+- `authorname()`
+- `backedge()`
+- `backedgebodydist()`
+- `backedgedist()`
+- `bottomedge()`
+- `cameraposX()`
+- `cameraposY()`
+- `camerazoom()`
+- `canrecover()`
+- `const("param_name")`
+- `ctrl()`
+- `drawgame()`
+- `facing()`
+- `frontedge()`
+- `frontedgebodydist()`
+- `frontedgedist()`
+- `fvar(var_num)`
+- `gameheight()`
+- `gametime()`
+- `gamewidth()`
+- `gethitvar("param_name")`
+- `hitcount()`
+- `hitdefattr()`: returns string starting with S, C or A, followed by all hitdef attributes separated by commas
+- `hitfall()`
+- `hitover()`
+- `hitpausetime()`
+- `hitshakeover()`
+- `hitvelX()`
+- `hitvelY()`
+- `id()`
+- `inguarddist()`
+- `ishelper()`
+- `ishometeam()`
+- `leftedge()`
+- `life()`
+- `lifemax()`
+- `lose()`
+- `loseko()`
+- `losetime()`
+- `matchno()`
+- `matchover()`
+- `movecontact()`
+- `moveguarded()`
+- `movehit()`
+- `movetype()`
+- `movereversed()`
+- `name()`
+- `numenemy()`
+- `numexplod()`
+- `numhelper()`
+- `numpartner()`
+- `numproj()`
+- `numprojid()`
+- `numtarget()`
+- `p2bodydistX()`
+- `p2bodydistY()`
+- `p2distX()`
+- `p2distY()`
+- `palno()`
+- `parentdistX()`
+- `parentdistY()`
+- `posX()`
+- `posY()`
+- `power()`
+- `powermax()`
+- `playeridexist()`
+- `prevstateno()`
+- `projcanceltime()`
+- `projcontacttime()`
+- `projguardedtime()`
+- `projhittime()`
+- `rightedge()`
+- `rootdistX()`
+- `rootdistY()`
+- `roundno()`
+- `roundsexisted()`
+- `roundstate()`
+- `screenheight()`
+- `screenposX()`
+- `screenposY()`
+- `screenwidth()`
+- `selfanimexist()`
+- `stateno()`
+- `statetype()`
+- `stagevar("param_name")`
+- `sysfvar(var_num)`
+- `sysvar(var_num)`
+- `teammode()`
+- `teamside()`
+- `tickspersecond()`
+- `time()`
+- `topedge()`
+- `uniqhitcount()`
+- `var(var_num)`
+- `velX()`
+- `velY()`
+- `win()`
+- `winko()`
+- `wintime()`
+- `winperfect()`
+- `winnormal()`
+- `winspecial()`
+- `winhyper()`
+- `wincheese()`
+- `winthrow()`
+- `winsuicide()`
+- `winteammate()`
 
 ### <a name="misc_arcs_triggers_extra">Ikemen GO extra triggers</a>
 
-- animelemlength()
-- animlength()
-- attack()
-- cheated()
-- combocount()
-- consecutivewins()
-- damagecount()
-- defence()
-- dizzy()
-- dizzypoints()
-- dizzypointsmax()
-- firstattack()
-- gamemode()
-- getplayerid()
-- guardbreak()
-- guardpoints()
-- guardpointsmax()
-- incustomstate()
-- localscale()
-- majorversion()
-- map("map_name")
-- memberno()
-- movecountered()
-- networkplayer()
-- pausetime()
-- physics()
-- playerno()
-- ratiolevel()
-- receivedhits()
-- receiveddamage()
-- redlife()
-- roundtype()
-- scorecurrent()
-- scoreround()
-- scoretotal()
-- selfstatenoexist()
-- stagebackedge()
-- stagefrontedge()
-- standby()
-- timeleft()
-- timeround()
-- timetotal()
+- `animelemlength()`
+- `animlength()`
+- `attack()`
+- `cheated()`
+- `combocount()`
+- `consecutivewins()`
+- `damagecount()`
+- `defence()`
+- `dizzy()`
+- `dizzypoints()`
+- `dizzypointsmax()`
+- `firstattack()`
+- `gamemode()`
+- `getplayerid()`
+- `guardbreak()`
+- `guardpoints()`
+- `guardpointsmax()`
+- `incustomstate()`
+- `localscale()`
+- `majorversion()`
+- `map("map_name")`
+- `memberno()`
+- `movecountered()`
+- `networkplayer()`
+- `pausetime()`
+- `physics()`
+- `playerno()`
+- `ratiolevel()`
+- `receivedhits()`
+- `receiveddamage()`
+- `redlife()`
+- `roundtype()`
+- `scorecurrent()`
+- `scoreround()`
+- `scoretotal()`
+- `selfstatenoexist()`
+- `stagebackedge()`
+- `stagefrontedge()`
+- `standby()`
+- `timeleft()`
+- `timeround()`
+- `timetotal()`
 
 ### <a name="misc_arcs_triggers_debug">Lua/debug only triggers</a>
 
-- animelemcount()
-- animelemtimesum()
-- animtimesum()
-- animowner()
-- gameend()
-- gamespeed()
-- localcoord()
-- matchtime()
-- paused()
-- roundover()
-- roundstart()
-- selectno()
-- spritegroup()
-- spritenumber()
-- stateowner()
-- stateownerid()
-- stateownername()
-- tickcount()
-- vsync()
-- winnerteam()
+- `animelemcount()`
+- `animelemtimesum()`
+- `animtimesum()`
+- `animowner()`
+- `gameend()`
+- `gamespeed()`
+- `localcoord()`
+- `matchtime()`
+- `paused()`
+- `roundover()`
+- `roundstart()`
+- `selectno()`
+- `spritegroup()`
+- `spritenumber()`
+- `stateowner()`
+- `stateownerid()`
+- `stateownername()`
+- `tickcount()`
+- `vsync()`
+- `winnerteam()`
