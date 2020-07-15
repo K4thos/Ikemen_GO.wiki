@@ -66,7 +66,7 @@ The simple example above has only 4 scenes. In [Root] scene we trigger intro sto
 - `lua_global`: executes lua code on each frame during the next fight (use it for example to set some variable that will be read here post fight etc.)
 - `fight`: set to `true` to start the match with either default p2 and stage info or data set via dedicated scene parameters
 - `storyboard`: triggers storyboard using path set in paramvalue (e.g. *storyboard = chars/kfm/intro.def*)
-- `teammode`: assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: *single* or whichever mode has been chosen in select screen)
+- `teammode`: assigns p1 team mode to `single`, `simul`, `tag` or `turns` (default: *single* or whichever mode has been chosen in select screen)
 - `charX`: assigns character to p1 team at the given slot (where *X* in parameter name refers to slot number) (e.g. *char1 = kfm* or *char1 = chars/kfm/kfm.def*, default: this parameter is not reset between scenes, so last character assigned at the given slot stays by default)
 - `enemy.order`: next match opponents will be selected from pool of characters with matching `order`(select.def character parameter) value (e.g. *enemy.order = 2*, default: 1)
 - `enemy.teammode`: assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: *single* or whichever mode has been chosen in select screen)
