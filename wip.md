@@ -62,7 +62,7 @@ The simple example above has only 4 scenes. In [Root] scene we trigger intro sto
 
 - `goto`: link used to move from one scene to another (if paramvalue contains scene name, e.g. `goto = Scene 1`); display continue screen and repeat the current scene from beginning, without randomly selecting new character and stage (if `goto = continue`), or end the story arc execution (via `goto = end`)
 - `trigger`: lua code that can call CNS/ZSS style triggers that return data from the last match or custom lua functions. The whole line of code has to return *true*, otherwise parameters that follows it will be ignored (until the next *trigger* parameter is found and returns *true*)
-- `action`: executes lua code specified
+- `action`: executes lua code
 - `fight`: set to `true` to start the match with either default p2 and stage info or data set via dedicated scene parameters
 - `storyboard`: triggers storyboard using path set in paramvalue (e.g. *storyboard = chars/kfm/intro.def*)
 - `teammode`: assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: *single* or whichever mode has been chosen in select screen)
