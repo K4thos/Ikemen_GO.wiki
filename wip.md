@@ -84,7 +84,7 @@ This is an index of function-type triggers that can be used via `trigger`, `lua`
 
 #### <a name="misc_arcs_triggers_redirection">Trigger Redirection</a>
 
-Redirection returns *true* if it succesfully finds *n-th* player/helper, or *false* otherwise. Lua code that follows after redirection will be executed by matched player/helper. If no redirection has been used, triggers are checked via Player 1.
+Redirection returns *true* if it succesfully finds *n-th* player/helper, or *false* otherwise. Lua code that follows after redirection will be executed via matched player/helper. If no redirection has been used, triggers are executed via Player 1.
 
 Example: `trigger = win() or (player(2) and lose())`
 
