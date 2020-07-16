@@ -49,11 +49,14 @@ if matchno() == 5 then
 end
 
 for i = matchno(), 8 do
-    LaunchFight{exclude = {"Blanka", "Sakura", "Juni", "Juli", "Final Bison"}}
+    LaunchFight{exclude = {"Sakura", "Juni", "Juli", "Final Bison"}}
 end
 
 if matchno() == 9 then
-	LaunchFight{p2char[1] = "Sakura"}
+	LaunchFight{
+		p2char[1] = "Sakura",
+		exclude = {"Juni", "Juli", "Final Bison"}, --in case p2 used simul/tag/turns team mode
+	}
 end
 
 if matchno() == 10 then
