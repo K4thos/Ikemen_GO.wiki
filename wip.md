@@ -100,7 +100,7 @@ This section contains list of function-type triggers that can be used directly i
 
 #### <a name="misc_arcs_trigger_redirection">Trigger Redirection</a>
 
-Redirection returns *true* if it succesfully finds *n-th* player/helper, or *false* otherwise. Lua code that follows after redirection will be executed via matched player/helper. If no redirection has been used, triggers are executed via Player 1.
+Redirection returns *true* if it succesfully finds *n-th* player, or *false* otherwise. Lua code that follows after redirection will be executed via matched player/helper. If no redirection has been used, triggers are executed via Player 1.
 
 - `player(n)`
 - `parent(n)`
