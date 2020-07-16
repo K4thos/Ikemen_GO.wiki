@@ -122,7 +122,7 @@ LaunchStoryboard('chars/kfm/intro.def')
 >Assigns character to p2 team at the given slot number (default: slots are cleared, random character up to the team size chosen in the select screen)  
 >  
 >exclude = {*list*} (table)  
->List of characters to exlude from random selection (default: empty, all chars with particular order are randomly selectable)  
+>List of characters to exlude from random selection. Characters that we've already fight against in the current aracde run with this character are automatically exluded (default: empty list)  
 >  
 >music = "*path*" (string)  
 >Path to the music theme to be used in this match  
