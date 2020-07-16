@@ -4,7 +4,11 @@
 
 By default mugen and ikemen go offers rather simplistic classic arcade mode. While this system allows one to recreate more traditional fighting game arcade mode paths like SF2's, Mugen's flexibility isn't really reflected in this - arcade mode restricts you to either only single opponent, simul/tag teams or turn-based teams and allows very limited customization via select.def character parameters and maxmatches settings.
 
-Story Mode / Arcade Paths feature offers similar functionality but allows one to design arcade paths (for e.g. with rival matches, Simul battles mixed alongside Single, hidden bosses, branching paths etc.) and/or story arcs (e.g. cinematic stories where author decides exactly who the player fights as in each match, against who, with multiple storyboards displayed along the way) with great flexibility, thanks to premade Lua functions and access to CNS/ZSS style trigger functions.
+This feature offers similar functionality but with much greater flexibility, thanks to premade Lua functions and access to CNS/ZSS style trigger functions. This section explains how to implement:
+- custom Arcade Paths (for e.g. with rival matches, Simul battles mixed alongside Single, hidden bosses, branching paths etc.)
+- Story Mode Arcs (selectable from main menu as part of Story Mode, e.g. cinematic stories where author decides exactly who the player fights as in each match, against who, with multiple storyboards displayed along the way) 
+
+Everything below refers to designing custom arcade paths, but the only practical difference between arcade paths and story mode arcs is the fact that the latter doesn't use select screen (so there is no default p1 character, team mode, team size and swapping character after continue - which means you need to assign `LaunchFight` arguments for p1 side, just like you do for p2, without relying on default values).
 
 ### <a name="misc_arcs_basics">Basics</a>
 
