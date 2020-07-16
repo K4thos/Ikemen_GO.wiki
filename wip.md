@@ -111,16 +111,16 @@ LaunchStoryboard('chars/kfm/intro.def')
 >Assigns p1 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen in the select screen)  
 >  
 >p1char = {*list*} (table)  
->List of characters to assign to p1 team side (default: characters already assigned). To overwrite a single slot you can also use *p1char[slotNum]* syntax.    
+>List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side (default: characters already assigned). To overwrite a single slot you can also use *p1char[slotNum]* syntax.    
 >  
 >p2teammode = *mode* (int)  
 >Assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen in the select screen)  
 >  
 >p2char = {*list*} (table)  
->List of characters to assign to p2 team side (default: random characters with the particular order, up to the team size chosen in the select screen)  
+>List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side (default: random characters with the particular order, up to the team size chosen in the select screen)  
 >  
 >exclude = {*list*} (table)  
->List of characters to exlude from random selection. Characters that we've already fight against in the current aracde run with this character are automatically exluded (default: empty list)  
+>List of characters (names/paths enclosed in quotation, separated by commas) to exlude from random selection. Characters that we've already fight against in the current aracde run with this character are automatically exluded (default: empty list)  
 >  
 >music = "*path*" (string)  
 >Path to the music theme to be used in this match  
