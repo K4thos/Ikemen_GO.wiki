@@ -79,7 +79,7 @@ LaunchStoryboard('chars/Karin/ending.def')
 
 While this may seem overwhelming at first, keep in mind that usually single arcade path can be reused among different characters with very little changes. For example adopting above Karin arcade path to [every other SFA3 character](https://streetfighter.fandom.com/wiki/List_of_rival_battles#Street_Fighter_Alpha_3) is a matter of changing rival names and in some cases removing or swapping Juni/Juli fight with Balrog (so it's not much work at all)
 
-Once you familiarize yourself with pre-made lua functions, as well as basic lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you will be able to create both simple and more complicated, branching storylines with different story routes, secret bosses, multiple endings etc.
+Once you familiarize yourself with pre-made lua functions, as well as basic lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you should be able to create both simple and more complicated, branching storylines with different story routes, secret bosses, multiple endings etc.
 
 ### <a name="misc_arcs_execute">Execute Functions</a>
 
