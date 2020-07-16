@@ -24,7 +24,7 @@ The example above works as follows. First we're starting intro storyboard via pr
 
 Let's say we want the final fight to be against secret boss, but only if player has not lose any round along the way (match against order = 3 character otherwise). In such case the code can look for example like this:
 ```lua
-if consecutivewins() == 6 then
+if consecutivewins() == 7 then
 	LaunchFight{p2char[1] = "SuaveDude"}
 else
 	LaunchFight{order = 3}
