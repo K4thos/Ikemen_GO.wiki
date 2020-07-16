@@ -32,15 +32,15 @@ end
 ```
 For more complicated conditions you may need to use lua code to store extra data during match (see `lua` argument description below)
 
-As a reference here is an example of an arcade path that exists in Street Fighter Alpha 3 for Karin (rival stages are not assigned in this example since we're assuming that they they are already associated with particular characters via select.def parameters)
+As a reference here is an example of an arcade path that exists in Street Fighter Alpha 3, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and against final boss at the end. (rival stages are not assigned in this example since we're assuming that they they are already associated with particular characters via select.def parameters)
 ```lua
 LaunchStoryboard('chars/Karin/intro.def')
 for i = 1, 4 do
-    LaunchFight{}
+    LaunchFight{exclude = {"Blanka", "Sakura", "Juni", "Juli", "Final Bison"}}
 end
 LaunchFight{p2char[1] = "Blanka"}
 for i = 1, 3 do
-    LaunchFight{}
+    LaunchFight{exclude = {"Blanka", "Sakura", "Juni", "Juli", "Final Bison"}}
 end
 LaunchFight{p2char[1] = "Sakura"}
 LaunchFight{
@@ -98,6 +98,9 @@ LaunchStoryboard('chars/kfm/intro.def')
 >  
 >p2char[slot] = "*character*" (string)  
 >Assigns character to p2 team at the given slot number (default: slots are cleared, random character up to the team size chosen in the select screen)  
+>  
+>exclude = {*list*} (table)  
+>List of characters to exlude from random selection (default: empty, all chars with particular order are randomly selectable)  
 >  
 >music = "*path*" (string)  
 >Path to the music theme to be used in this match  
