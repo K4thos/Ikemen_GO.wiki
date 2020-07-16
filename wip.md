@@ -22,6 +22,49 @@ LaunchStoryboard('chars/kfm/ending.def')
 
 The example above works as follows. First we're starting intro storyboard via premade function called `LaunchStoryboard`, than we're fighting against 6 enemies with default settings (random selection from  characters pool with order 1, random stage and so forth), followed by matches against opponents with order = 2 and order = 3. The custom arcade path is concluded with ending storyboard.
 
+Here is an example of triggering an extra fight versus 2 simul mode characters at the same time: (despite chosing single team mode during select screen)
+```lua
+LaunchFight{
+	p2char[1] = "Juni",
+	p2char[2] = "Juli",
+	p2teammode = "simul"
+}
+```
+
+Let's say we want the final fight to be against secret boss if player has not lose any round along the way, and random order = 3 character otherwise. In such case the code can look for example like this:
+```lua
+if consequtivewins() == 6 then
+	LaunchFight{p2char[1] = "SuaveDude"}
+else
+	LaunchFight{order = 3}
+end
+```
+For more complicated conditions you may need to use lua during match to store extra match data during match (see `lua` argument description below)
+
+As a reference here is an example of arcade path that exists in SFA3 game for Karin character: (rival stages are not assigned since we're assuming they are already associated with particular characters via select.def character parameters)
+```lua
+LaunchStoryboard('chars/Karin/intro.def')
+for i = 1, 4 do
+    LaunchFight{}
+end
+LaunchFight{p2char[1] = "Blanka"}
+for i = 1, 3 do
+    LaunchFight{}
+end
+LaunchFight{p2char[1] = "Sakura"}
+LaunchFight{
+	p2char[1] = "Juni",
+	p2char[2] = "Juli",
+	p2teammode = "simul",
+}
+LaunchFight{
+	p2char[1] = "Final Bison",
+	p2teammode = "single",
+}
+LaunchStoryboard('chars/Karin/ending.def')
+```
+
+
 Once you familiarize yourself with pre-made lua functions, as well as basic lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you will be able to create both simple and more complicated, branching storylines with different story routes, secret bosses, multiple endings etc.
 
 ### <a name="misc_arcs_execute">Execute Functions</a>
