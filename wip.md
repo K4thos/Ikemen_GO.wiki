@@ -22,11 +22,11 @@ LaunchStoryboard('chars/kfm/ending.def')
 
 The example above works as follows. First we're starting intro storyboard via premade function called `LaunchStoryboard`, than we're fighting against 6 enemies with default settings (random selection from  characters pool with order 1, random stage and so forth), followed by matches against opponents with order = 2 and order = 3. The custom arcade path is concluded with ending storyboard.
 
-Once you familiarize yourself with pre-made lua functions created with story mode and custom paths in mind, as well as basic lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you will be able to create both simple and more complicated, branching storylines with different story routes, secret bosses, multiple endings etc.
+Once you familiarize yourself with pre-made lua functions, as well as basic lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you will be able to create both simple and more complicated, branching storylines with different story routes, secret bosses, multiple endings etc.
 
-### <a name="misc_arcs_functions">Launch Functions</a>
+### <a name="misc_arcs_execute">Execute Functions</a>
 
-#### <a name="misc_arcs_functions_launchstoryboard">LaunchStoryboard</a>
+#### <a name="misc_arcs_execute_launchstoryboard">LaunchStoryboard</a>
 
 >Format:  
 >LaunchStoryboard(path)  
@@ -38,7 +38,7 @@ Once you familiarize yourself with pre-made lua functions created with story mod
 LaunchStoryboard('chars/kfm/intro.def')
 ```
 
-#### <a name="misc_arcs_functions_launchstoryboard">LaunchFight</a>
+#### <a name="misc_arcs_execute_launchfight">LaunchFight</a>
 
 >Format:  
 >LaunchFight{args}  
@@ -91,11 +91,11 @@ LaunchFight{
 }
 ```
 
-### <a name="misc_arcs_triggers">Trigger Functions</a>
+### <a name="misc_arcs_trigger">Trigger Functions</a>
 
 This is an index of function-type triggers that can be used directly from lua code. Triggers without additional comment either work like CNS/ZSS trigger equivalents or are self explentaory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All triggers are case sensitive.
 
-#### <a name="misc_arcs_triggers_redirection">Trigger Redirection</a>
+#### <a name="misc_arcs_trigger_redirection">Trigger Redirection</a>
 
 Redirection returns *true* if it succesfully finds *n-th* player/helper, or *false* otherwise. Lua code that follows after redirection will be executed via matched player/helper. If no redirection has been used, triggers are executed via Player 1.
 
@@ -109,7 +109,7 @@ Redirection returns *true* if it succesfully finds *n-th* player/helper, or *fal
 - `enemynear(n)`
 - `playerid(n)`
 
-#### <a name="misc_arcs_triggers_cns">Triggers with CNS equivalents</a>
+#### <a name="misc_arcs_triggers_cns">Trigger with CNS equivalents</a>
 
 - `ailevel()`
 - `alive()`
@@ -268,7 +268,7 @@ Redirection returns *true* if it succesfully finds *n-th* player/helper, or *fal
 - `winthrow()`
 - `wintime()`
 
-#### <a name="misc_arcs_triggers_debug">Lua/debug only triggers</a>
+#### <a name="misc_arcs_trigger_debug">Lua/debug only triggers</a>
 
 - `animelemcount()`
 - `animelemtimesum()`
