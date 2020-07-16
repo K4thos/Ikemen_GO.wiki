@@ -106,7 +106,7 @@ LaunchStoryboard('chars/kfm/intro.def')
 >  
 >Optional arguments:  
 >continue = *bool* (true or false)  
->Decides if character is allowed to continue on lost or draw match (default: true)  
+>Decides if character is allowed to continue and rematch on lost or draw match (default: true). If *false* the continue screen won't show up but the lua script execution continues (this can be useful for example for branching storyline on defeat).  
 >  
 >order = *num* (int)  
 >Random selection limited to character with this order (default: 1)  
