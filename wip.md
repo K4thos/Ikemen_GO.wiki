@@ -79,6 +79,9 @@ LaunchStoryboard('chars/kfm/intro.def')
 >  
 >time = *num* (int)  
 >Overwrites round time (in seconds) for this match (default: RoundTime config.json setting)  
+>  
+>lua = "*code*" (string)  
+>Lua code that will be executed each frame during match (e.g. call your custom function in order to store extra match data read via trigger functions)  
 
 ```ini
 LaunchFight{
@@ -93,7 +96,7 @@ LaunchFight{
 
 ### <a name="misc_arcs_trigger">Trigger Functions</a>
 
-This is an index of function-type triggers that can be used directly from lua code. Triggers without additional comment either work like CNS/ZSS trigger equivalents or are self explentaory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All triggers are case sensitive.
+This is an index of function-type triggers that can be used directly from lua code. Triggers without additional comment either work like CNS/ZSS trigger equivalents or are self explentaory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All triggers are case sensitive. These triggers works from within Lua both in-match and after match.
 
 #### <a name="misc_arcs_trigger_redirection">Trigger Redirection</a>
 
