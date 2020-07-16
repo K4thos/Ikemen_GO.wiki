@@ -1,4 +1,4 @@
-## <a name="misc_arcs">Story Mode / Arcade Paths</a>
+## <a name="misc_arcs">Story Mode Arcs / Arcade Paths</a>
 
 ### <a name="misc_arcs_overview">Overview</a>
 
