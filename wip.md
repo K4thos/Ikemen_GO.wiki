@@ -12,7 +12,7 @@ Examples below discuss designing custom arcade paths, but the only practical dif
 
 ### <a name="misc_arcs_basics">Basics</a>
 
-Let's start with a simple arc that replicates default mugen arcade *maxmatches* ordering priority matches. If you're not already familiar with how arcade mode works in mugen, refer to comments in select.def distributed with the engine.
+Let's start with a simple arcade path that replicates default mugen arcade *maxmatches* ordering priority matches. If you're not already familiar with how arcade mode works in mugen, refer to comments in select.def distributed with the engine.
 
 ```lua
 LaunchStoryboard('chars/kfm/intro.def')
