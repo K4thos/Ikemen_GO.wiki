@@ -146,9 +146,8 @@ LaunchStoryboard('chars/kfm/intro.def')
 
 ```ini
 LaunchFight{
-	p2char[1] = "Juni",
-	p2char[2] = "Juli",
-	p2teammode = "simul"
+	p2char = {"Juni", "Juli"},
+	p2teammode = "simul",
 	time = 60,
 	rounds = 1,
 	stage = "stages/dolls.def",
