@@ -22,15 +22,6 @@ LaunchStoryboard('chars/kfm/ending.def')
 
 The example above works as follows. First we're starting intro storyboard via premade function called `LaunchStoryboard`, than we're fighting against 6 enemies with default settings (random selection from  characters pool with order 1, random stage and so forth), followed by matches against opponents with order = 2 and order = 3. The custom arcade path is concluded with ending storyboard.
 
-Here is an example of triggering an extra fight versus 2 simul mode characters at the same time: (despite chosing single team mode during select screen)
-```lua
-LaunchFight{
-	p2char[1] = "Juni",
-	p2char[2] = "Juli",
-	p2teammode = "simul"
-}
-```
-
 Let's say we want the final fight to be against secret boss if player has not lose any round along the way, and random order = 3 character otherwise. In such case the code can look for example like this:
 ```lua
 if consequtivewins() == 6 then
