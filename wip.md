@@ -24,7 +24,7 @@ The example above works as follows. First we're starting intro storyboard via pr
 
 Once you familiarize yourself with pre-made lua functions created with story mode and custom paths in mind, as well as basic lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you will be able to create both simple and more complicated, branching storylines with different story routes, secret bossesm endings etc.
 
-### <a name="misc_arcs_functions">Functions</a>
+### <a name="misc_arcs_functions">Launch Functions</a>
 
 #### <a name="misc_arcs_functions_launchstoryboard">LaunchStoryboard</a>
 
@@ -91,7 +91,7 @@ LaunchFight{
 }
 ```
 
-### <a name="misc_arcs_triggers">Triggers</a>
+### <a name="misc_arcs_triggers">Trigger Functions</a>
 
 This is an index of function-type triggers that can be used directly from lua code. Triggers without additional comment either work like CNS/ZSS trigger equivalents or are self explentaory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All triggers are case sensitive.
 
