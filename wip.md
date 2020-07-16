@@ -32,7 +32,7 @@ end
 ```
 For more complicated conditions you may need to use lua code to store extra data during match (see `lua` argument description below)
 
-As a reference here is an example of an arcade path that exists in Street Fighter Alpha 3, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and against final boss at the end. (rival stages are not assigned in this example since we're assuming that they they are already associated with particular characters via select.def parameters)
+As a reference here is an example of an arcade path that exists in Street Fighter Alpha 3, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and against defined final boss at the end. (rival stages are not assigned in this example since we're assuming that they they are already associated with particular characters via select.def parameters)
 ```lua
 LaunchStoryboard('chars/Karin/intro.def')
 for i = 1, 4 do
