@@ -30,7 +30,7 @@ else
 	LaunchFight{order = 3}
 end
 ```
-For more complicated conditions you may need to use lua during match to store extra match data during match (see `lua` argument description below)
+For more complicated conditions you may need to use lua code to store extra data during match (see `lua` argument description below)
 
 As a reference here is an example of arcade path that exists in SFA3 game for Karin character: (rival stages are not assigned since we're assuming they are already associated with particular characters via select.def character parameters)
 ```lua
