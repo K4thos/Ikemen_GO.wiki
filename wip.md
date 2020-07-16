@@ -25,7 +25,7 @@ The example above works as follows. First we're starting intro storyboard via pr
 Let's say we want the final fight to be against secret boss, but only if player has not lose any round along the way (match against order = 3 character otherwise). In such case the code can look for example like this:
 ```lua
 if consecutivewins() == 7 then
-	LaunchFight{p2char[1] = "SuaveDude"}
+	LaunchFight{p2char = {"SuaveDude"}}
 else
 	LaunchFight{order = 3}
 end
@@ -45,7 +45,7 @@ for i = matchno(), 4 do
 end
 
 if matchno() == 5 then
-	LaunchFight{p2char[1] = "Blanka"}
+	LaunchFight{p2char = {"Blanka"}}
 end
 
 for i = matchno(), 8 do
@@ -54,21 +54,20 @@ end
 
 if matchno() == 9 then
 	LaunchFight{
-		p2char[1] = "Sakura",
+		p2char = {"Sakura"},
 		exclude = {"Juni", "Juli", "Final Bison"}, --in case p2 used simul/tag/turns team mode
 	}
 end
 
 if matchno() == 10 then
 	LaunchFight{
-		p2char[1] = "Juni",
-		p2char[2] = "Juli",
+		p2char = {"Juni", "Juli"}
 		p2teammode = "simul",
 	}
 end
 
 LaunchFight{
-	p2char[1] = "Final Bison",
+	p2char = {"Final Bison"},
 	p2teammode = "single",
 }
 
@@ -111,14 +110,14 @@ LaunchStoryboard('chars/kfm/intro.def')
 >p1teammode = "*mode*" (string)  
 >Assigns p1 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen in the select screen)  
 >  
->p1char[slot] = "*character*" (string)  
->Assigns character to p1 team at the given slot number (default: character already assigned to this slot)  
+>p1char = {*list*} (table)  
+>List of characters to assign to p1 team side (default: characters already assigned). To overwrite a single slot you can also use *p1char[slotNum]* syntax.    
 >  
 >p2teammode = *mode* (int)  
 >Assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen in the select screen)  
 >  
->p2char[slot] = "*character*" (string)  
->Assigns character to p2 team at the given slot number (default: slots are cleared, random character up to the team size chosen in the select screen)  
+>p2char = {*list*} (table)  
+>List of characters to assign to p2 team side (default: random characters with the particular order, up to the team size chosen in the select screen)  
 >  
 >exclude = {*list*} (table)  
 >List of characters to exlude from random selection. Characters that we've already fight against in the current aracde run with this character are automatically exluded (default: empty list)  
