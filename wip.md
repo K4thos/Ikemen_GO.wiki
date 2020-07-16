@@ -67,7 +67,6 @@ if matchno() == 10 then
 	}
 end
 
--- leave the last match without matchno() check to ensure this fight to occur, even if current match is larger than amount of matches coded for this character
 LaunchFight{
 	p2char[1] = "Final Bison",
 	p2teammode = "single",
