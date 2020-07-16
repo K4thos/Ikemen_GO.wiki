@@ -22,7 +22,7 @@ LaunchStoryboard('chars/kfm/ending.def')
 
 The example above works as follows. First we're starting intro storyboard via premade function called `LaunchStoryboard`, than we're fighting against 6 enemies with default settings (random selection from  characters pool with order 1, random stage and so forth), followed by matches against opponents with order = 2 and order = 3. The custom arcade path is concluded with ending storyboard.
 
-Once you familiarize yourself with pre-made lua functions created with story mode and custom paths in mind, as well as basic lua syntax (at least read how to declare variables, use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you will be able to create both simple and more complicated, branching storylines with different story routes, secret bossesm endings etc.
+Once you familiarize yourself with pre-made lua functions created with story mode and custom paths in mind, as well as basic lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you will be able to create both simple and more complicated, branching storylines with different story routes, secret bossesm endings etc.
 
 ### <a name="misc_arcs_functions">Functions</a>
 
