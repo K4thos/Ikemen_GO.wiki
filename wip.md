@@ -34,7 +34,7 @@ For more complicated conditions you may need to use lua code to store extra data
 
 Above example implementation has 2 drawbacks. Let's say SuaveDude has the same order number than rest of characters. In such case we usually don't want him to be selectable randomly. That's why adding `exclude = {list of characters to exclude}` may be a good idea. Another problem is a situation when we change the character on continue (at the same time swapping lua arcade path with another one). If we do it in any time after the first match, additional `matchno()` trigger precaution is needed to ensure that we won't display the intro storyboard or fight matches that we already cleared when the new lua file is parsed from the beginning.
 
-As a reference here is an example of properly coded arcade path that exists in Street Fighter Alpha 3, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and against defined final boss at the end. It will work correctly regardless of what team mode we've selected at the start and we can continue arcade progress even if the previous character has been switched to Karin at the middle of arcade run (at least if the current match is not larger than amount of matches coded for Karin). Rival stages are not assigned in this example since we're assuming that they are already associated with particular characters via select.def parameters.
+As a reference here is an example of properly coded arcade path that exists in Street Fighter Alpha 3, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and against defined final boss at the end. It will work correctly regardless of what team mode we've selected at the start and we can continue arcade progress even if the previous character has been switched to Karin at the middle of arcade run. Rival stages are not assigned in this example since we're assuming that they are already associated with particular characters via select.def parameters.
 ```lua
 if matchno() == 1 then
 	LaunchStoryboard('chars/Karin/intro.def')
@@ -67,12 +67,11 @@ if matchno() == 10 then
 	}
 end
 
-if matchno() == 11 then
-	LaunchFight{
-		p2char[1] = "Final Bison",
-		p2teammode = "single",
-	}
-end
+-- leave the last match without matchno() check to ensure this fight to occur, even if current match is larger than amount of matches coded for this character
+LaunchFight{
+	p2char[1] = "Final Bison",
+	p2teammode = "single",
+}
 
 LaunchStoryboard('chars/Karin/ending.def')
 ```
