@@ -32,26 +32,45 @@ end
 ```
 For more complicated conditions you may need to use lua code to store extra data during match (see `lua` argument description below)
 
-As a reference here is an example of an arcade path that exists in Street Fighter Alpha 3, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and against defined final boss at the end. (rival stages are not assigned in this example since we're assuming that they are already associated with particular characters via select.def parameters)
+Above example implementation has 2 drawbacks. Let's say SuaveDude has the same order number than rest of characters. In such case we usually don't want him to be selectable randomly. That's why adding `exclude = {list of character to exclude}` may be a good idea. Another problem is a situation when we change the character on continue (at the same time swapping lua arcade path with another one). If we do it in any time after the first match, additional `matchno()` trigger precaution is needed to ensure that we won't display the intro storyboard or fight matches that we already cleared when the new lua file is parsed from the beginning.
+
+As a reference here is an example of properly coded arcade path that exists in Street Fighter Alpha 3, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and against defined final boss at the end. It will work correctly regardless of what team mode we've selected at the start and we can continue arcade progress even if the previous character has been switched to Karin at the middle of arcade run. Rival stages are not assigned in this example since we're assuming that they are already associated with particular characters via select.def parameters.
 ```lua
-LaunchStoryboard('chars/Karin/intro.def')
-for i = 1, 4 do
+if matchno() == 1 then
+	LaunchStoryboard('chars/Karin/intro.def')
+end
+
+for i = matchno(), 4 do
     LaunchFight{exclude = {"Blanka", "Sakura", "Juni", "Juli", "Final Bison"}}
 end
-LaunchFight{p2char[1] = "Blanka"}
-for i = 1, 3 do
+
+if matchno() == 5 then
+	LaunchFight{p2char[1] = "Blanka"}
+end
+
+for i = matchno(), 8 do
     LaunchFight{exclude = {"Blanka", "Sakura", "Juni", "Juli", "Final Bison"}}
 end
-LaunchFight{p2char[1] = "Sakura"}
-LaunchFight{
-	p2char[1] = "Juni",
-	p2char[2] = "Juli",
-	p2teammode = "simul",
-}
-LaunchFight{
-	p2char[1] = "Final Bison",
-	p2teammode = "single",
-}
+
+if matchno() == 9 then
+	LaunchFight{p2char[1] = "Sakura"}
+end
+
+if matchno() == 10 then
+	LaunchFight{
+		p2char[1] = "Juni",
+		p2char[2] = "Juli",
+		p2teammode = "simul",
+	}
+end
+
+if matchno() == 11 then
+	LaunchFight{
+		p2char[1] = "Final Bison",
+		p2teammode = "single",
+	}
+end
+
 LaunchStoryboard('chars/Karin/ending.def')
 ```
 
