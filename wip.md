@@ -63,6 +63,7 @@ if matchno() == 10 then
 	LaunchFight{
 		p2char = {"Juni", "Juli"}
 		p2teammode = "simul",
+		p2teamsize = 2, --in case simul team size chosen during select screen is larger
 	}
 end
 
@@ -110,11 +111,17 @@ LaunchStoryboard('chars/kfm/intro.def')
 >p1teammode = "*mode*" (string)  
 >Assigns p1 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen in the select screen)  
 >  
+>p1teamsize = *num* (int)  
+>Limits/expands p1 team size to this number (default: team size chosen during select screen).  
+>  
 >p1char = {*list*} (table)  
 >List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side (default: characters already assigned). To overwrite a single slot you can also use *p1char[slotNum]* syntax.    
 >  
->p2teammode = *mode* (int)  
->Assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen in the select screen)  
+>p2teammode = "*mode*" (string)  
+>Assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen in the select screen).  
+>  
+>p2teamsize = *num* (int)  
+>Limits/expands p2 team size to this number (default: team size chosen during select screen).  
 >  
 >p2char = {*list*} (table)  
 >List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side (default: random characters with the particular order, up to the team size chosen in the select screen)  
