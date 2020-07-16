@@ -32,7 +32,7 @@ end
 ```
 For more complicated conditions you may need to use lua code to store extra data during match (see `lua` argument description below)
 
-As a reference here is an example of arcade path that exists in SFA3 game for Karin character (rival stages are not assigned in this example since we're assuming they they are already associated with particular characters via select.def character parameters)
+As a reference here is an example of an arcade path that exists in Street Fighter Alpha 3 for Karin (rival stages are not assigned in this example since we're assuming they they are already associated with particular characters via select.def character parameters)
 ```lua
 LaunchStoryboard('chars/Karin/intro.def')
 for i = 1, 4 do
