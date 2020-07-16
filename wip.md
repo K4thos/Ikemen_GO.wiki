@@ -48,10 +48,10 @@ LaunchStoryboard('chars/kfm/intro.def')
 >  
 >Optional arguments:  
 >continue = *bool* (true or false)  
->Decides if character is allowed to continue on lost or draw match (default: `true`)  
+>Decides if character is allowed to continue on lost or draw match (default: true)  
 >  
 >order = *num* (int)  
->Random selection limited to character with this order (default: `1`)  
+>Random selection limited to character with this order (default: 1)  
 >  
 >p1teammode = "*mode*" (string)  
 >Assigns p1 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen in the select screen)  
