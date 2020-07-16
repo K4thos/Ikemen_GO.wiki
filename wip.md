@@ -55,7 +55,7 @@ end
 if matchno() == 9 then
 	LaunchFight{
 		p2char = {"Sakura"},
-		exclude = {"Juni", "Juli", "Final Bison"}, --in case p2 used simul/tag/turns team mode
+		exclude = {"Juni", "Juli", "Final Bison"}, --in case p2 uses simul/tag/turns team mode
 	}
 end
 
