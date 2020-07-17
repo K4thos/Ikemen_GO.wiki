@@ -1847,7 +1847,7 @@ Notice the lack of whitespace between *src_spr_grp* and *src_spr_item*.
 
 #### <a name="char_def_files_movelist">Movelist</a>
 
-Ikemen GO Esc menu allows viewing [character's commands](#misc_movelists) during the game. The command data doesn't appear out of no where, it has to be assigned via character's DEF file, under *[Files]* section, using new `movelist` file type (recommended file extension: `dat`).
+Ikemen GO Pause menu allows viewing [character's commands](#misc_movelists) during the game. The command data doesn't appear out of no where, it has to be assigned via character's DEF file, under *[Files]* section, using new `movelist` file type (recommended file extension: `dat`).
 
 ### <a name="char_def_info">[Info]</a>
 
@@ -2564,7 +2564,7 @@ where:
   * `savereturn`: Save and Return
   * `return`: Return Without Saving
 
-  **ESC menu**
+  **Pause menu**
 
   * `keyboard`: Key Config
   * `gamepad`: Joystick Config
@@ -2660,7 +2660,7 @@ Guard Points can be optionally visualized by meter, via lifebar [GuardBar] secti
 
 ## <a name="misc_movelists">Movelists</a>
 
-Ikemen GO Esc menu allows viewing character's commands during the game. The command data doesn't appear out of no where, it has to be assigned via character's DEF file, under *[Files]* section, using new [movelist](#char_def_files_movelist) file type.
+Ikemen GO Pause menu allows viewing character's commands during the game. The command data doesn't appear out of no where, it has to be assigned via character's DEF file, under *[Files]* section, using new [movelist](#char_def_files_movelist) file type.
 
 The implementation is similar to [command.dat](http://www.progettosnaps.net/command/) functionality known from MAME (the same concept, just with additional align and colors syntax, and more intuitive glyph naming conventions).
 
