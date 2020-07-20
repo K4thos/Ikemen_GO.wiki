@@ -12,7 +12,7 @@ Examples below discuss designing custom arcade paths, but the only practical dif
 
 ### <a name="misc_arcs_basics">Basics</a>
 
-Custom arcade paths can be assigned via character's DEF file [Arcade] section and/or as select.def character's paramter, in both cases using this format:
+Custom arcade paths can be assigned via character's DEF file [Arcade] section and/or as select.def character's parameter, using this format:
 ```ini
 arcadepath = path_to_lua_file
 ratiopath = path_to_lua_file
