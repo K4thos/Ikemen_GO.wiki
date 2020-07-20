@@ -19,7 +19,7 @@ ratiopath = path_to_lua_file
 ```
 Path to lua file is relative to the folder of character. `ratiopath` parameter is assigned if p2 team mode has been set to 'ratio' (select.def `arcade.ratiomatches` settings if not set), for other p2 team modes `arcadepath` parameter is used instead (or select.def `*.maxmatches` settings, if parameter is not set).
 
-Story mode arcs can be assigned via select.def, under [Story Mode] section. Refer to select.def distributed with engine for more information.
+Story mode arcs can be assigned via select.def, under [StoryMode] section. Refer to select.def distributed with engine for more information.
 
 Let's start with a simple arcade path that replicates default mugen arcade *maxmatches* ordering priority system. If you're not already familiar with how arcade mode works in mugen, refer to comments in select.def distributed with the engine.
 
