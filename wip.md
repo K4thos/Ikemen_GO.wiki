@@ -151,7 +151,7 @@ LaunchStoryboard('chars/kfm/intro.def')
 >Overwrites round time (in seconds) for this match (default: RoundTime config.json setting)  
 >  
 >lua = "*code*" (string)  
->Lua code that will be executed each frame during match (e.g. call your custom function in order to store extra match data read via trigger functions)  
+>Lua code that will be executed each frame during match (e.g. call your custom function to store extra match data gathered via trigger functions)  
 
 ```ini
 LaunchFight{
