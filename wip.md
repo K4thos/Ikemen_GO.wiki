@@ -10,6 +10,8 @@ This feature offers similar functionality but with much greater flexibility, tha
 
 Examples below discuss designing custom arcade paths, but the only practical difference between arcade paths and story mode arcs is the fact that the latter doesn't use select screen (so there is no default p1 character, team mode, team size and swapping character after continue - which means you need to assign `LaunchFight` arguments for p1 side, just like you do for p2, without relying on default values).
 
+Functionality wise, this feature makes front ends like [Mugen Story Mode](https://mugen.fandom.com/wiki/Mugen_Story_Mode) obsolete.
+
 ### <a name="misc_arcs_basics">Basics</a>
 
 Custom arcade paths can be assigned via character's DEF file [Arcade] section and/or as select.def character's parameter, using this format:
