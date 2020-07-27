@@ -606,13 +606,55 @@ trigger1 = AnimElem = 21
 value = 100
 ```
 
-## <a name="sctrlnew_tagin">TagIn</a>
-
-TODO: outdated description
-
 ## <a name="sctrlnew_tagout">TagOut</a>
 
-TODO: outdated description
+Makes the player and/or the specified partner enter Standby state.  
+If no parameters are given it affects the player that called it.  
+(Also affects helpers)
+
+**Required parameters:**  
+> None
+
+**Optional parameters:**  
+> **self** `Boolean`  
+>  If false TagIn will not affect the player that called it.  
+> **partner** `Int`  
+> Specifies what teammate is afected by TagIn.  
+> **stateNo** `Int`  
+> Specifies which state to go into.  
+> **partnerStateNo** `Int`  
+> Specifies which state the partner goes into.  
+
+**Example:**
+```ini
+[State]
+type = TagOut
+trigger1 = Time = 0
+```
+
+## <a name="sctrlnew_tagin">TagIn</a>
+
+Makes the player and/or the specified partner enter Standby state.  
+If no parameters are given it affects the player that called it.  
+(Also affects helpers)
+
+**Required parameters:**  
+> None
+
+**Optional parameters:**
+> *All TagIn parameter work with some extra ones specified bellow*  
+>   
+> **ctrl** `Boolean`  
+> Changes the player control flag.  
+> **partnerCtrl** `Boolean`  
+> Changes the partner control flag. (Needs `partner`)  
+
+**Example:**
+```ini
+[State]
+type = TagIn
+trigger1 = Time = 0
+```
 
 ## <a name="sctrlnew_targetdizzypointsadd">TargetDizzyPointsAdd</a>
 
