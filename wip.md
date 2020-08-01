@@ -135,7 +135,7 @@ LaunchStoryboard('chars/kfm/intro.def')
 >List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side (default: random characters with the particular order, up to the team size chosen in the select screen)  
 >  
 >exclude = {*list*} (table)  
->List of characters (names/paths enclosed in quotation, separated by commas) to temporary exclude from random selection. Characters that we've already fight against in the current aracde run with this character are automatically excluded (default: empty list)  
+>List of characters (names/paths enclosed in quotation, separated by commas) to exclude from random selection (affects only this match, characters are still available during next function call). Characters that we've already fight against in the current aracde run with this character are automatically excluded (default: empty list)  
 >  
 >music = "*path*" (string)  
 >Path to the music theme to be used in this match  
