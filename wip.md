@@ -28,10 +28,10 @@ Let's start with a simple arcade path that replicates default mugen arcade *maxm
 ```lua
 LaunchStoryboard('chars/kfm/intro.def')
 for i = 1, 6 do
-    LaunchFight{}
+	if not LaunchFight{} then return end
 end
-LaunchFight{order = 2}
-LaunchFight{order = 3}
+if not LaunchFight{order = 2} then return end
+if not LaunchFight{order = 3} then return end
 LaunchStoryboard('chars/kfm/ending.def')
 ```
 
@@ -40,51 +40,54 @@ The example above works as follows. First we're starting intro storyboard via pr
 Let's say we want the final fight to be against secret boss, but only if player has not lose any round along the way (match against order = 3 character otherwise). In such case the code can look for example like this:
 ```lua
 if consecutivewins() == 7 then
-	LaunchFight{p2char = {"SuaveDude"}}
+	if not LaunchFight{p2char = {"SuaveDude"}} then return end
 else
-	LaunchFight{order = 3}
+	if not LaunchFight{order = 3} then return end
 end
 ```
 For more complicated conditions that can't be easily read post-match (like amount of perfect rounds etc.), you may need to use lua code to store extra data during fight (see `lua` argument description below)
 
-Above example implementation has 2 drawbacks. Let's say SuaveDude has the same order number as the rest of characters. In such case we usually don't want him to be a possible random opponent. This can be solved by using `exclude = {list of characters to exclude}` argument. Another problem is a situation when we change the character on continue (at the same time swapping lua arcade path with another one). If we do it at any time after the first match, additional `matchno()` trigger precautions are needed to ensure that we won't display the intro storyboard or fights that we've cleared already, when the new lua file associated with different character is read from the beginning.
+Above example implementation has 2 drawbacks. Let's say SuaveDude has the same order number as the rest of characters. In such case we usually don't want him to be a possible random opponent. This can be solved by using `exclude = {list of characters to exclude}` argument. Another problem is a situation when character can be changed on continue (at the same time swapping current lua arcade path with another one). Additional `matchno()` trigger precautions are needed to ensure that we won't display the intro storyboard or fights that we've cleared already, when the new lua file associated with particular character is read from the beginning.
 
 As a reference here is an example of code that recreates Street Fighter Alpha 3 arcade path, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and final battle against defined boss. It will work correctly regardless of what team mode we've selected for p1 and p2 at the start and we can continue arcade progress even if the previous character has been switched to Karin at the middle of arcade run. Rival stages are not assigned in this example since we're assuming that they are already associated with particular characters via select.def parameters.
 ```lua
 if matchno() == 1 then
-	LaunchStoryboard('chars/Karin/intro.def')
+	if not LaunchStoryboard('chars/Karin/intro.def') then return end
 end
 
 for i = matchno(), 4 do
-    LaunchFight{exclude = {"Blanka", "Sakura", "Juni", "Juli", "Final Bison"}}
+    if not LaunchFight{exclude = {"Blanka", "Sakura", "Juni", "Juli", "Final Bison"}} then return end
 end
 
 if matchno() == 5 then
-	LaunchFight{p2char = {"Blanka"}}
+	if not LaunchFight{p2char = {"Blanka"}} then return end
 end
 
 for i = matchno(), 8 do
-    LaunchFight{exclude = {"Sakura", "Juni", "Juli", "Final Bison"}}
+    if not LaunchFight{exclude = {"Sakura", "Juni", "Juli", "Final Bison"}} then return end
 end
 
 if matchno() == 9 then
-	LaunchFight{
+	local ok = LaunchFight{
 		p2char = {"Sakura"},
 		exclude = {"Juni", "Juli", "Final Bison"}, --in case p2 uses simul/tag/turns team mode
 	}
+	if not ok then return end
 end
 
 if matchno() == 10 then
-	LaunchFight{
+	local ok = LaunchFight{
 		p2char = {"Juni", "Juli"}
 		p2teammode = "simul",
 	}
+	if not ok then return end
 end
 
-LaunchFight{
+local ok = LaunchFight{
 	p2char = {"Final Bison"},
 	p2teammode = "single",
 }
+if not ok then return end
 
 LaunchStoryboard('chars/Karin/ending.def')
 ```
@@ -100,6 +103,9 @@ Once you familiarize yourself with pre-made lua functions, as well as basic lua 
 >Format:  
 >LaunchStoryboard(path)  
 >  
+>Return:  
+>none  
+>  
 >Required arguments:  
 >path of the storyboard to execute  
 
@@ -114,6 +120,10 @@ LaunchStoryboard('chars/kfm/intro.def')
 >  
 >Required arguments:  
 >none  
+>  
+>Return:  
+>*bool*  
+>Returns *false* if further lua script execution should be stopped (based on function parameter and match result), otherwise returns *true*  
 >  
 >Optional arguments:  
 >continue = *bool* (true or false)  
