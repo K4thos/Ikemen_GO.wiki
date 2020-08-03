@@ -105,7 +105,7 @@ Once you familiarize yourself with pre-made lua functions, as well as basic lua 
 >  
 >Return:  
 >*bool*  
->Returns *false* if storyboard doesn't exist, otherwise returns *true*  
+>Returns *false* if storyboard doesn't exist, otherwise *true*  
 >  
 >Required arguments:  
 >path of the storyboard to execute  
@@ -124,7 +124,7 @@ LaunchStoryboard('chars/kfm/intro.def')
 >  
 >Return:  
 >*bool*  
->Returns *false* if further lua script execution should be stopped (based on function parameter and match result), otherwise returns *true*  
+>Returns *false* if further lua script execution should be stopped (based on function parameter and match result), otherwise *true*  
 >  
 >Optional arguments:  
 >continue = *bool* (true or false)  
