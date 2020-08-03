@@ -104,7 +104,8 @@ Once you familiarize yourself with pre-made lua functions, as well as basic lua 
 >LaunchStoryboard(path)  
 >  
 >Return:  
->none  
+>*bool*  
+>Returns *false* if storyboard doesn't exist, otherwise returns *true*  
 >  
 >Required arguments:  
 >path of the storyboard to execute  
