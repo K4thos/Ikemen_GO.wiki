@@ -139,11 +139,17 @@ LaunchStoryboard('chars/kfm/intro.def')
 >p1char = {*list*} (table)  
 >List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side (default: characters already assigned). To overwrite a single slot you can also use *p1char[slotNum]* syntax.    
 >  
+>p1rounds = *num* (int)  
+>Number of rounds p1 needs to be defeated for p2 to win.  
+>  
 >p2teammode = "*mode*" (string)  
 >Assigns p2 team mode to `single`, `simul`, `tag` or `turns` (arcade default: team mode chosen in the select screen) (story default: *single*). Using this argument also prevents epxanding team size above *p2char* count (in case of larger team sizes selected during select screen)  
 >  
 >p2char = {*list*} (table)  
 >List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side (default: random characters with the particular order, up to the team size chosen in the select screen)  
+>  
+>p2rounds = *num* (int)  
+>Number of rounds p2 needs to be defeated for p1 to win.  
 >  
 >exclude = {*list*} (table)  
 >List of characters (names/paths enclosed in quotation, separated by commas) to exclude from random selection (affects only this match, characters are still available during next function call). Characters that we've already fight against in the current aracde run with this character are automatically excluded (default: empty list)  
