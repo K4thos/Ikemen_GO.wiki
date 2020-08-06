@@ -323,7 +323,6 @@ Redirection returns *true* if it succesfully finds *n-th* player, or *false* oth
 - `projcontacttime(id)`
 - `projguardedtime(id)`
 - `projhittime(id)`
-- `random()`
 - `ratiolevel()`
 - `receiveddamage()`
 - `receivedhits()`
