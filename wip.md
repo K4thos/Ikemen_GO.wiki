@@ -241,7 +241,7 @@ Redirection returns *true* if it succesfully finds *n-th* player, or *false* oth
 - `frontedge()`
 - `frontedgebodydist()`
 - `frontedgedist()`
-- `fvar(var_num)`
+- `fvar(var_no)`
 - `gameheight()`
 - `gamemode()`
 - `gametime()`
@@ -350,8 +350,8 @@ Redirection returns *true* if it succesfully finds *n-th* player, or *false* oth
 - `standby()`
 - `stateno()`
 - `statetype()`
-- `sysfvar(var_num)`
-- `sysvar(var_num)`
+- `sysfvar(var_no)`
+- `sysvar(var_no)`
 - `teammode()`
 - `teamside()`
 - `tickspersecond()`
@@ -362,7 +362,7 @@ Redirection returns *true* if it succesfully finds *n-th* player, or *false* oth
 - `timetotal()`
 - `topedge()`
 - `uniqhitcount()`
-- `var(var_num)`
+- `var(var_no)`
 - `velX()`
 - `velY()`
 - `win()`
