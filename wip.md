@@ -231,7 +231,6 @@ Redirection returns *true* if it succesfully finds *n-th* player, or *false* oth
 - `const480p(value)`
 - `const720p(value)`
 - `ctrl()`
-- `damagecount()`
 - `defence()`
 - `dizzy()`
 - `dizzypoints()`
