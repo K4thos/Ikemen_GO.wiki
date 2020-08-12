@@ -8,7 +8,7 @@ This feature offers similar functionality but with much greater flexibility, tha
 - custom Arcade Paths (for e.g. with rival matches, Simul battles mixed alongside Single, hidden bosses, branching paths etc.)
 - Story Mode Arcs (selectable from main menu as part of Story Mode, e.g. cinematic stories where author decides exactly who the player fights as in each match, against who, with multiple storyboards displayed along the way) 
 
-Examples below discuss designing custom arcade paths, but the only practical difference between arcade paths and story mode arcs (accessible via separate Story Mode mode selectable from main menu) is the fact that the latter doesn't use select screen (so there is no default p1 character, team mode, team size and swapping character after continue - which means you need to assign `LaunchFight` arguments for p1 side, just like you do for p2, without relying on default values).
+Examples below discuss designing custom arcade paths, but the only practical difference between arcade paths and story mode arcs (accessible via separate Story Mode item selectable from main menu) is the fact that the latter doesn't use select screen (so there is no default p1 character, team mode, team size and swapping character after continue - which means you need to assign `LaunchFight` arguments for p1 side, just like you do for p2, without relying on default values).
 
 In-game functionality wise, this feature makes front ends like [Mugen Story Mode](https://mugen.fandom.com/wiki/Mugen_Story_Mode) obsolete.
 
