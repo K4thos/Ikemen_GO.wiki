@@ -45,7 +45,8 @@ else
 	if not LaunchFight{order = 3} then return end
 end
 ```
-For more complicated conditions that can't be easily read post-match (like amount of perfect rounds etc.), you may need to use lua code to store extra data during fight (see `lua` argument description below)
+
+For more complicated conditions that can't be easily read post-match (like amount of perfect rounds etc.), you may need to either save this data during game to character variables/maps (so that it can be later read via `Var` / `Map` triggers) or run actual lua code during fight to dynamically store everything you need (see `lua` argument of LaunchFight function below).
 
 Above example implementation has 2 drawbacks. Let's say SuaveDude has the same order number as the rest of characters. In such case we usually don't want him to be a possible random opponent. This can be solved by using `exclude = {list of characters to exclude}` argument. Another problem is a situation when character can be changed on continue (at the same time swapping current lua arcade path with another one). Additional `matchno()` trigger precautions are needed to ensure that we won't display the intro storyboard or fights that we've cleared already, when the new lua file associated with particular character is read from the beginning.
 
