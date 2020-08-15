@@ -382,6 +382,7 @@ Redirection returns *true* if it succesfully finds *n-th* player, or *false* oth
 - `animelemtimesum()`
 - `animtimesum()`
 - `animowner()`
+- `continue()`
 - `gameend()`
 - `gamespeed()`
 - `localcoord()`
