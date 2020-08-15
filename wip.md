@@ -52,8 +52,8 @@ Above example implementation has 2 drawbacks. Let's say SuaveDude has the same o
 
 As a reference here is an example of code that recreates Street Fighter Alpha 3 arcade path, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and final battle against defined boss. It will work correctly regardless of what team mode we've selected for p1 and p2 at the start and we can continue arcade progress even if the previous character has been switched to Karin at the middle of arcade run. Rival stages are not assigned in this example since we're assuming that they are already associated with particular characters via select.def parameters.
 ```lua
-if matchno() == 1 then
-	if not LaunchStoryboard('chars/Karin/intro.def') then return end
+if matchno() == 1 and not continue() then
+	LaunchStoryboard('chars/Karin/intro.def')
 end
 
 for i = matchno(), 4 do
