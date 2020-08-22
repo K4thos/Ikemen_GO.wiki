@@ -2728,7 +2728,7 @@ _!Izuna No Hiji Otoshi			_(^P
 Houzantou				_D_DB_B_+^P
 ```
 which with default screenpack and art resources distributed with engine is automatically converted to look like this in game:
-![movelist]()
+![movelist](https://user-images.githubusercontent.com/)
 
 As you can see movelist file is a normal text file in which text can be mixed with image references (let's call them *glyphs*). Declared glyphs (by default prefixed with `_` and `^`, followed by uppercase letters or symbols) are swapped with appropriate images scaled to match font height. Enclosing portion of text between `<#hex_rgba></>` (where `hex_rgba` is HTML style RGBA hex color declaration) changes text color. Text alignment can be adjusted in each line via TAB key (none = left align, 1 TAB = text centered, 2 or more = right align). Other than this the file is rendered exactly as it is.
 
