@@ -1889,7 +1889,7 @@ Notice the lack of whitespace between *src_spr_grp* and *src_spr_item*.
 
 #### <a name="char_def_files_movelist">Movelist</a>
 
-Ikemen GO Pause menu allows viewing [character's commands](#misc_movelists) during the game. The command data doesn't appear out of no where, it has to be assigned via character's DEF file, under *[Files]* section, using new `movelist` file type (recommended file extension: `dat`).
+Ikemen GO Pause menu allows viewing [character's commands](#misc_movelists) during the game. The command data has to be assigned via character's DEF file, under *[Files]* section, using new `movelist` file type (recommended file extension: `dat`).
 
 ### <a name="char_def_info">[Info]</a>
 
@@ -2702,7 +2702,7 @@ Guard Points can be optionally visualized by meter, via lifebar [GuardBar] secti
 
 ## <a name="misc_movelists">Movelists</a>
 
-Ikemen GO Pause menu allows viewing character's commands during the game. The command data doesn't appear out of no where, it has to be assigned via character's DEF file, under *[Files]* section, using new [movelist](#char_def_files_movelist) file type.
+Ikemen GO Pause menu allows viewing character's commands during the game. The command data has to be assigned via character's DEF file, under *[Files]* section, using new [movelist](#char_def_files_movelist) file type.
 
 The implementation is similar to [command.dat](http://www.progettosnaps.net/command/) functionality known from MAME (the same concept, just with additional align and colors syntax, and more intuitive glyph naming conventions).
 
@@ -2728,7 +2728,7 @@ _!Izuna No Hiji Otoshi			_(^P
 Houzantou				_D_DB_B_+^P
 ```
 which with default screenpack and art resources distributed with engine is automatically converted to look like this in game:
-![movelist](https://user-images.githubusercontent.com/8928195/86955101-57593100-c157-11ea-8adf-775b0b7f73c8.png)
+![movelist]()
 
 As you can see movelist file is a normal text file in which text can be mixed with image references (let's call them *glyphs*). Declared glyphs (by default prefixed with `_` and `^`, followed by uppercase letters or symbols) are swapped with appropriate images scaled to match font height. Enclosing portion of text between `<#hex_rgba></>` (where `hex_rgba` is HTML style RGBA hex color declaration) changes text color. Text alignment can be adjusted in each line via TAB key (none = left align, 1 TAB = text centered, 2 or more = right align). Other than this the file is rendered exactly as it is.
 
@@ -2750,78 +2750,78 @@ Refer to `[Menu]` section in screenpack DEF file distributed with the engine (*d
 List of all glyphs assigned by default (note: all art is temporary and will be replaced once someone contribute new resources)
 <table class="tftable" border="1">
 <tr><th>Image</th><th>Glyph</th><th>Sprite</th><th>Comment</th></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950437-7902ea00-c150-11ea-8983-fa707a0ee494.png"</td><td>^A</td><td>1, 0</td><td>A</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950438-7902ea00-c150-11ea-9661-5e6020671ec5.png"</td><td>^B</td><td>2, 0</td><td>B</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950441-799b8080-c150-11ea-8598-d74b398158ac.png"</td><td>^C</td><td>3, 0</td><td>C</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950443-799b8080-c150-11ea-8cc4-9cbc4187edc6.png"</td><td>^D</td><td>4, 0</td><td>D</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950467-7dc79e00-c150-11ea-9fb2-53daa92170df.png"</td><td>^W</td><td>23, 0</td><td>W</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950470-7dc79e00-c150-11ea-851c-cf42238235fa.png"</td><td>^X</td><td>24, 0</td><td>X</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950471-7e603480-c150-11ea-89d8-56402d07ab74.png"</td><td>^Y</td><td>25, 0</td><td>Y</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950472-7e603480-c150-11ea-8368-08f33a0fcb70.png"</td><td>^Z</td><td>26, 0</td><td>Z</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950484-80c28e80-c150-11ea-88cd-a6f01560acfb.png"</td><td>_+</td><td>39, 0</td><td>+ (press at the same time as previous button)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950479-8029f800-c150-11ea-9457-0520f708a729.png"</td><td>_.</td><td>40, 0</td><td>...</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950491-8324e880-c150-11ea-9e66-2a3066223636.png"</td><td>_DB</td><td>41, 0</td><td>Down-Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950489-828c5200-c150-11ea-8b4b-9424875c246a.png"</td><td>_D</td><td>42, 0</td><td>Down</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950492-8324e880-c150-11ea-8442-0f77a1757611.png"</td><td>_DF</td><td>43, 0</td><td>Down-Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950488-81f3bb80-c150-11ea-8847-208978eb2c82.png"</td><td>_B</td><td>44, 0</td><td>Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950486-815b2500-c150-11ea-809c-3dc7c316c14d.png"</td><td>_0</td><td>45, 0</td><td>Joystick Ball (no direction)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950497-83bd7f00-c150-11ea-8e8b-7f43600f70c7.png"</td><td>_F</td><td>46, 0</td><td>Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950535-8a4bf680-c150-11ea-8c99-70541c25cbf3.png"</td><td>_UB</td><td>47, 0</td><td>Up-Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950533-89b36000-c150-11ea-91b3-f2cd21ef8006.png"</td><td>_U</td><td>48, 0</td><td>Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950536-8a4bf680-c150-11ea-8b54-3545d53b2bda.png"</td><td>_UF</td><td>49, 0</td><td>Up-Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950461-7c967100-c150-11ea-9b06-98c48b9bac35.png"</td><td>^S</td><td>51, 0</td><td>Start</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950449-7accad80-c150-11ea-8ae5-399f4a0b9ae9.png"</td><td>^M</td><td>52, 0</td><td>Menu (Select/Back)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950457-7bfdda80-c150-11ea-9d84-025aa38533d9.png"</td><td>^P</td><td>53, 0</td><td>Any Punch (X / Y / Z)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950444-7a341700-c150-11ea-87c7-86255b5eb112.png"</td><td>^K</td><td>54, 0</td><td>Any Kick (A / B / C)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950447-7accad80-c150-11ea-97b4-f81dc8b46968.png"</td><td>^LP</td><td>57, 0</td><td>Light Punch (X)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950454-7b654400-c150-11ea-90c5-453048b3a039.png"</td><td>^MP</td><td>58, 0</td><td>Middle Punch (Y)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950465-7d2f0780-c150-11ea-901e-eba28057d518.png"</td><td>^SP</td><td>59, 0</td><td>Strong Punch (Z)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950446-7a341700-c150-11ea-99eb-9a140d0e7105.png"</td><td>^LK</td><td>60, 0</td><td>Light Kick (A)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950452-7b654400-c150-11ea-8e87-d55f66994603.png"</td><td>^MK</td><td>61, 0</td><td>Middle Kick (B)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950463-7d2f0780-c150-11ea-910f-6c3ab64bcb72.png"</td><td>^SK</td><td>62, 0</td><td>Strong Kick (C)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950435-786a5380-c150-11ea-9b2d-15b4d0f72252.png"</td><td>^3K</td><td>63, 0</td><td>3 Kick (A+B+C)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950436-786a5380-c150-11ea-8b78-645c42d933e4.png"</td><td>^3P</td><td>64, 0</td><td>3 Punch (X+Y+Z)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950429-77392680-c150-11ea-8b00-20c68a8861cc.png"</td><td>^2K</td><td>65, 0</td><td>2 Kick (A+B / B+C / A+C)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950432-77d1bd00-c150-11ea-9656-b7eeab985d74.png"</td><td>^2P</td><td>66, 0</td><td>2 Punch (X+Y / Y+Z / X+Z)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950480-8029f800-c150-11ea-93b5-4f9c46f08425.png"</td><td>_-</td><td>90, 0</td><td>Arrow (tap following Button immediately - use in combos)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950475-7ef8cb00-c150-11ea-8915-67ae4cb6746b.png"</td><td>_!</td><td>91, 0</td><td>Continue Arrow (follow with this move)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950546-8c15ba00-c150-11ea-8ca0-5422140ac93f.png"</td><td>~DB</td><td>92, 0</td><td>hold Down-Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950545-8b7d2380-c150-11ea-8723-62ea6abbafc3.png"</td><td>~D</td><td>93, 0</td><td>hold Down</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950547-8c15ba00-c150-11ea-9ea6-cca1c077306c.png"</td><td>~DF</td><td>94, 0</td><td>hold Down-Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950541-8b7d2380-c150-11ea-8ad5-4340e23ad745.png"</td><td>~B</td><td>95, 0</td><td>hold Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950548-8cae5080-c150-11ea-8833-d0b170181641.png"</td><td>~F</td><td>96, 0</td><td>hold Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950550-8d46e700-c150-11ea-80d4-a7f2070de222.png"</td><td>~UB</td><td>97, 0</td><td>hold Up-Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950549-8cae5080-c150-11ea-85a0-89774deb1ba6.png"</td><td>~U</td><td>98, 0</td><td>hold Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950552-8d46e700-c150-11ea-9ae9-871a957bdcec.png"</td><td>~UF</td><td>99, 0</td><td>hold Up-Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950506-85874280-c150-11ea-83f8-9680029c149a.png"</td><td>_HCB</td><td>100, 0</td><td>1/2 Circle Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950510-86b86f80-c150-11ea-9ca0-0d18c25c1275.png"</td><td>_HUF</td><td>101, 0</td><td>1/2 Circle Forward Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950508-861fd900-c150-11ea-98d9-6f17e238a7c1.png"</td><td>_HCF</td><td>102, 0</td><td>1/2 Circle Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950509-861fd900-c150-11ea-907f-8eafab67b245.png"</td><td>_HUB</td><td>103, 0</td><td>1/2 Circle Back Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950526-88823300-c150-11ea-85b5-63a811e342d3.png"</td><td>_QFD</td><td>104, 0</td><td>1/4 Circle Forward Down</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950522-87e99c80-c150-11ea-9fba-7ceea7d2f8c6.png"</td><td>_QDB / _QCB</td><td>105, 0</td><td>1/4 Circle Down Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950518-87510600-c150-11ea-997c-710262392be9.png"</td><td>_QBU</td><td>106, 0</td><td>1/4 Circle Back Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950530-891ac980-c150-11ea-9f88-dceb70ef3dc1.png"</td><td>_QUF</td><td>107, 0</td><td>1/4 Circle Up Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950516-87510600-c150-11ea-92f0-1b8077bfc876.png"</td><td>_QBD</td><td>108, 0</td><td>1/4 Circle Back Down</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950524-87e99c80-c150-11ea-84c2-18e2d9cd890d.png"</td><td>_QDF / _QCF</td><td>109, 0</td><td>1/4 Circle Down Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950528-88823300-c150-11ea-9ef6-07647691ecbe.png"</td><td>_QFU</td><td>110, 0</td><td>1/4 Circle Forward Up</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950529-891ac980-c150-11ea-9112-63fb9a5149d4.png"</td><td>_QUB</td><td>111, 0</td><td>1/4 Circle Up Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950502-84eeac00-c150-11ea-94f6-617928615660.png"</td><td>_FDF</td><td>112, 0</td><td>Full Clock Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950504-84eeac00-c150-11ea-9069-8b3d803b7ee4.png"</td><td>_FUB</td><td>113, 0</td><td>Full Clock Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950505-85874280-c150-11ea-9d96-a0c62d986882.png"</td><td>_FUF</td><td>114, 0</td><td>Full Count Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950500-84561580-c150-11ea-8e86-eec5ccc98c3f.png"</td><td>_FDB</td><td>115, 0</td><td>Full Count Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950539-8ae48d00-c150-11ea-941f-9531f56f5627.png"</td><td>_XFF</td><td>116, 0</td><td>2x Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950538-8ae48d00-c150-11ea-9850-acc374ea6abf.png"</td><td>_XBB</td><td>117, 0</td><td>2x Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950495-83bd7f00-c150-11ea-9f6f-24da669eb2b6.png"</td><td>_DSF</td><td>118, 0</td><td>Dragon Screw Forward</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950493-8324e880-c150-11ea-962f-66ffed09b6ec.png"</td><td>_DSB</td><td>119, 0</td><td>Dragon Screw Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950487-81f3bb80-c150-11ea-8212-f9aacc6c2e0a.png"</td><td>_AIR</td><td>121, 0</td><td>AIR</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950531-89b36000-c150-11ea-97b7-61a17a2dea40.png"</td><td>_TAP</td><td>122, 0</td><td>TAP</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950513-86b86f80-c150-11ea-97ac-ea6d58eb52d8.png"</td><td>_MAX</td><td>123, 0</td><td>MAX</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950482-8029f800-c150-11ea-91a1-967f23f58ef5.png"</td><td>_^</td><td>127, 0</td><td>Air</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950485-815b2500-c150-11ea-96e1-57fd3076c3b6.png"</td><td>_=</td><td>128, 0</td><td>Squatting</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950478-7f916180-c150-11ea-9386-dcba3a1716e1.png"</td><td>_)</td><td>129, 0</td><td>Close</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950476-7f916180-c150-11ea-896a-de12b2ff77a1.png"</td><td>_(</td><td>130, 0</td><td>Away</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950460-7c967100-c150-11ea-8833-691939daa332.png"</td><td>^Q</td><td>133, 0</td><td>Any Hard Button (A / B / C / X / Y / Z)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/86950483-80c28e80-c150-11ea-88c0-d38e82c61777.png"</td><td>_`</td><td>135, 0</td><td>Small Dot</td></tr>
+	<tr><td><img src=""</td><td>^A</td><td>1, 0</td><td>A</td></tr>
+	<tr><td><img src=""</td><td>^B</td><td>2, 0</td><td>B</td></tr>
+	<tr><td><img src=""</td><td>^C</td><td>3, 0</td><td>C</td></tr>
+	<tr><td><img src=""</td><td>^D</td><td>4, 0</td><td>D</td></tr>
+	<tr><td><img src=""</td><td>^W</td><td>23, 0</td><td>W</td></tr>
+	<tr><td><img src=""</td><td>^X</td><td>24, 0</td><td>X</td></tr>
+	<tr><td><img src=""</td><td>^Y</td><td>25, 0</td><td>Y</td></tr>
+	<tr><td><img src=""</td><td>^Z</td><td>26, 0</td><td>Z</td></tr>
+	<tr><td><img src=""</td><td>_+</td><td>39, 0</td><td>+ (press at the same time as previous button)</td></tr>
+	<tr><td><img src=""</td><td>_.</td><td>40, 0</td><td>...</td></tr>
+	<tr><td><img src=""</td><td>_DB</td><td>41, 0</td><td>Down-Back</td></tr>
+	<tr><td><img src=""</td><td>_D</td><td>42, 0</td><td>Down</td></tr>
+	<tr><td><img src=""</td><td>_DF</td><td>43, 0</td><td>Down-Forward</td></tr>
+	<tr><td><img src=""</td><td>_B</td><td>44, 0</td><td>Back</td></tr>
+	<tr><td><img src=""</td><td>_0</td><td>45, 0</td><td>Joystick Ball (no direction)</td></tr>
+	<tr><td><img src=""</td><td>_F</td><td>46, 0</td><td>Forward</td></tr>
+	<tr><td><img src=""</td><td>_UB</td><td>47, 0</td><td>Up-Back</td></tr>
+	<tr><td><img src=""</td><td>_U</td><td>48, 0</td><td>Up</td></tr>
+	<tr><td><img src=""</td><td>_UF</td><td>49, 0</td><td>Up-Forward</td></tr>
+	<tr><td><img src=""</td><td>^S</td><td>51, 0</td><td>Start</td></tr>
+	<tr><td><img src=""</td><td>^M</td><td>52, 0</td><td>Menu (Select/Back)</td></tr>
+	<tr><td><img src=""</td><td>^P</td><td>53, 0</td><td>Any Punch (X / Y / Z)</td></tr>
+	<tr><td><img src=""</td><td>^K</td><td>54, 0</td><td>Any Kick (A / B / C)</td></tr>
+	<tr><td><img src=""</td><td>^LP</td><td>57, 0</td><td>Light Punch (X)</td></tr>
+	<tr><td><img src=""</td><td>^MP</td><td>58, 0</td><td>Middle Punch (Y)</td></tr>
+	<tr><td><img src=""</td><td>^SP</td><td>59, 0</td><td>Strong Punch (Z)</td></tr>
+	<tr><td><img src=""</td><td>^LK</td><td>60, 0</td><td>Light Kick (A)</td></tr>
+	<tr><td><img src=""</td><td>^MK</td><td>61, 0</td><td>Middle Kick (B)</td></tr>
+	<tr><td><img src=""</td><td>^SK</td><td>62, 0</td><td>Strong Kick (C)</td></tr>
+	<tr><td><img src=""</td><td>^3K</td><td>63, 0</td><td>3 Kick (A+B+C)</td></tr>
+	<tr><td><img src=""</td><td>^3P</td><td>64, 0</td><td>3 Punch (X+Y+Z)</td></tr>
+	<tr><td><img src=""</td><td>^2K</td><td>65, 0</td><td>2 Kick (A+B / B+C / A+C)</td></tr>
+	<tr><td><img src=""</td><td>^2P</td><td>66, 0</td><td>2 Punch (X+Y / Y+Z / X+Z)</td></tr>
+	<tr><td><img src=""</td><td>_-</td><td>90, 0</td><td>Arrow (tap following Button immediately - use in combos)</td></tr>
+	<tr><td><img src=""</td><td>_!</td><td>91, 0</td><td>Continue Arrow (follow with this move)</td></tr>
+	<tr><td><img src=""</td><td>~DB</td><td>92, 0</td><td>hold Down-Back</td></tr>
+	<tr><td><img src=""</td><td>~D</td><td>93, 0</td><td>hold Down</td></tr>
+	<tr><td><img src=""</td><td>~DF</td><td>94, 0</td><td>hold Down-Forward</td></tr>
+	<tr><td><img src=""</td><td>~B</td><td>95, 0</td><td>hold Back</td></tr>
+	<tr><td><img src=""</td><td>~F</td><td>96, 0</td><td>hold Forward</td></tr>
+	<tr><td><img src=""</td><td>~UB</td><td>97, 0</td><td>hold Up-Back</td></tr>
+	<tr><td><img src=""</td><td>~U</td><td>98, 0</td><td>hold Up</td></tr>
+	<tr><td><img src=""</td><td>~UF</td><td>99, 0</td><td>hold Up-Forward</td></tr>
+	<tr><td><img src=""</td><td>_HCB</td><td>100, 0</td><td>1/2 Circle Back</td></tr>
+	<tr><td><img src=""</td><td>_HUF</td><td>101, 0</td><td>1/2 Circle Forward Up</td></tr>
+	<tr><td><img src=""</td><td>_HCF</td><td>102, 0</td><td>1/2 Circle Forward</td></tr>
+	<tr><td><img src=""</td><td>_HUB</td><td>103, 0</td><td>1/2 Circle Back Up</td></tr>
+	<tr><td><img src=""</td><td>_QFD</td><td>104, 0</td><td>1/4 Circle Forward Down</td></tr>
+	<tr><td><img src=""</td><td>_QDB / _QCB</td><td>105, 0</td><td>1/4 Circle Down Back</td></tr>
+	<tr><td><img src=""</td><td>_QBU</td><td>106, 0</td><td>1/4 Circle Back Up</td></tr>
+	<tr><td><img src=""</td><td>_QUF</td><td>107, 0</td><td>1/4 Circle Up Forward</td></tr>
+	<tr><td><img src=""</td><td>_QBD</td><td>108, 0</td><td>1/4 Circle Back Down</td></tr>
+	<tr><td><img src=""</td><td>_QDF / _QCF</td><td>109, 0</td><td>1/4 Circle Down Forward</td></tr>
+	<tr><td><img src=""</td><td>_QFU</td><td>110, 0</td><td>1/4 Circle Forward Up</td></tr>
+	<tr><td><img src=""</td><td>_QUB</td><td>111, 0</td><td>1/4 Circle Up Back</td></tr>
+	<tr><td><img src=""</td><td>_FDF</td><td>112, 0</td><td>Full Clock Forward</td></tr>
+	<tr><td><img src=""</td><td>_FUB</td><td>113, 0</td><td>Full Clock Back</td></tr>
+	<tr><td><img src=""</td><td>_FUF</td><td>114, 0</td><td>Full Count Forward</td></tr>
+	<tr><td><img src=""</td><td>_FDB</td><td>115, 0</td><td>Full Count Back</td></tr>
+	<tr><td><img src=""</td><td>_XFF</td><td>116, 0</td><td>2x Forward</td></tr>
+	<tr><td><img src=""</td><td>_XBB</td><td>117, 0</td><td>2x Back</td></tr>
+	<tr><td><img src=""</td><td>_DSF</td><td>118, 0</td><td>Dragon Screw Forward</td></tr>
+	<tr><td><img src=""</td><td>_DSB</td><td>119, 0</td><td>Dragon Screw Back</td></tr>
+	<tr><td><img src=""</td><td>_AIR</td><td>121, 0</td><td>AIR</td></tr>
+	<tr><td><img src=""</td><td>_TAP</td><td>122, 0</td><td>TAP</td></tr>
+	<tr><td><img src=""</td><td>_MAX</td><td>123, 0</td><td>MAX</td></tr>
+	<tr><td><img src=""</td><td>_^</td><td>127, 0</td><td>Air</td></tr>
+	<tr><td><img src=""</td><td>_=</td><td>128, 0</td><td>Squatting</td></tr>
+	<tr><td><img src=""</td><td>_)</td><td>129, 0</td><td>Close</td></tr>
+	<tr><td><img src=""</td><td>_(</td><td>130, 0</td><td>Away</td></tr>
+	<tr><td><img src=""</td><td>^Q</td><td>133, 0</td><td>Any Hard Button (A / B / C / X / Y / Z)</td></tr>
+	<tr><td><img src=""</td><td>_`</td><td>135, 0</td><td>Small Dot</td></tr>
 </table>
 
 ## <a name="misc_buttons">New buttons</a>
