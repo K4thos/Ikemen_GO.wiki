@@ -387,6 +387,7 @@ Redirection returns *true* if it succesfully finds *n-th* player, or *false* oth
 - `gamespeed()`
 - `localcoord()`
 - `matchtime()`
+- `network()`
 - `paused()`
 - `roundover()`
 - `roundstart()`
