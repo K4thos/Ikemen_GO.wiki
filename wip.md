@@ -48,7 +48,10 @@ end
 
 For more complicated conditions that can't be easily read post-match (like amount of perfect rounds etc.), you may need to either save this data during game to character variables/maps (so that it can be later read via `var` / `fvar` / `map` triggers) or run actual lua code during fight to dynamically store everything you need (see `lua` argument of LaunchFight function below).
 
-Above example implementation has 2 drawbacks. Let's say SuaveDude has the same order number as the rest of characters. In such case we usually don't want him to be a possible random opponent. This can be solved by using `exclude = {list of characters to exclude}` argument. Another problem is a situation when character can be changed on continue (at the same time swapping current lua arcade path with another one, or the same one, but reloaded). Additional `matchno()` trigger precautions are needed to ensure that we won't display the intro storyboard or fights that we've cleared already, when the new lua file associated with particular character is read from the beginning.
+Above example implementation, while functional, still needs few more additions to make it work reliably in all situations.
+1. Let's say SuaveDude has the same order number as the rest of characters. In such case we usually don't want him to be a possible random opponent. This can be solved by using `exclude = {list of characters to exclude}` argument.
+2. Another problem is a situation when character can be changed on continue (at the same time swapping current Lua arcade path with another one). Additional `matchno()` trigger precautions are needed to ensure that we won't display the intro storyboard or fights that we've cleared already, when the new Lua file associated with particular character is read from the beginning.
+3. `return` can be used at any point of the script execution, which ends the current script run. In order to mark that there are no more matches left (so that the mode should be considered "cleared") add `setMatchNo(-1)` call before returning (usually at the end of your script, since that's the natural place where basic path without branching is concluded). Only doing so will trigger end credits display as well as hiscores appending.
 
 As a reference here is an example of code that recreates Street Fighter Alpha 3 arcade path, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and final battle against defined boss. It will work correctly regardless of what team mode we've selected for p1 and p2 at the start and we can continue arcade progress even if the previous character has been switched to Karin at the middle of arcade run. Rival stages are not assigned in this example since we're assuming that they are already associated with particular characters via select.def parameters.
 ```lua
@@ -93,6 +96,8 @@ local ok = LaunchFight{
 if not ok then return end
 
 LaunchStoryboard('chars/Karin/ending.def')
+
+setMatchNo(-1)
 ```
 
 While this may seem overwhelming at first, keep in mind that usually your code can be reused among different characters with very little changes. For example adopting above Karin arcade path to [every other SFA3 character](https://streetfighter.fandom.com/wiki/List_of_rival_battles#Street_Fighter_Alpha_3) is a matter of changing rival names and in some cases removing or swapping Juni/Juli fight with Balrog (so it's not much work at all)
