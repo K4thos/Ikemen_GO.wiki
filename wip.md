@@ -90,7 +90,6 @@ end
 
 local ok = LaunchFight{
 	p2char = {"Final Bison"},
-	p2numchar = 1,
 	p2teammode = "single",
 }
 if not ok then return end
