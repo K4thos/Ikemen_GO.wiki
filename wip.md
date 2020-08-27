@@ -82,7 +82,7 @@ end
 if matchno() == 10 then
 	local ok = LaunchFight{
 		p2char = {"Juni", "Juli"}
-		p2numchar = 2, --prevents appending additional chars in case of larger default team size
+		p2numchars = 2, --prevents appending additional chars in case of larger default team size
 		p2teammode = "simul",
 	}
 	if not ok then return end
@@ -149,11 +149,11 @@ LaunchStoryboard('chars/kfm/intro.def')
 >p1numchars = "*num*" (int)  
 >Forces particular team size (default: team size chosen during select screen in arcade, or *1* in story mode, but not less than p1char count).  
 >  
->p1teammode = "*mode*" (string)  
->Assigns p1 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
->  
 >p1numratio = "*num*" (int)  
 >Forces particular ratio setting (1-4) if turns team mode is selected (default: same as the ratio chosen during select screen in arcade, if selected, 0 otherwise).  
+>  
+>p1teammode = "*mode*" (string)  
+>Assigns p1 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
 >  
 >p1rounds = *num* (int)  
 >Number of rounds p1 has to lose to be considered defeated (default: value heritage from options).  
@@ -164,11 +164,11 @@ LaunchStoryboard('chars/kfm/intro.def')
 >p2numchars = "*num*" (int)  
 >Forces particular team size (default: team size chosen during select screen in arcade, or *1* in story mode, but not less than p2char count).  
 >  
->p2teammode = "*mode*" (string)  
->Assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
->  
 >p2numratio = "*num*" (int)  
 >Forces particular ratio setting (1-4) if turns team mode is selected (default: follows *arcade.ratiomatches* select.def settings in arcade, if selected, 0 otherwise).  
+>  
+>p2teammode = "*mode*" (string)  
+>Assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
 >  
 >p2rounds = *num* (int)  
 >Number of rounds p2 has to lose to be considered defeated (default: assigned as character parameter or value heritage from options).  
