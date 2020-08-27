@@ -79,6 +79,7 @@ end
 if matchno() == 10 then
 	local ok = LaunchFight{
 		p2char = {"Juni", "Juli"}
+		p2numchar = 2, --prevents appending additional chars in case of larger default team size
 		p2teammode = "simul",
 	}
 	if not ok then return end
@@ -86,6 +87,7 @@ end
 
 local ok = LaunchFight{
 	p2char = {"Final Bison"},
+	p2numchar = 1,
 	p2teammode = "single",
 }
 if not ok then return end
@@ -129,46 +131,52 @@ LaunchStoryboard('chars/kfm/intro.def')
 >  
 >Optional arguments:  
 >continue = *bool* (true or false)  
->Decides if character is allowed to continue and rematch lost or draw fight (default: true). If *false* the continue screen won't show up but the lua script execution continues (this can be useful for example for branching storyline on defeat).  
+>Decides if character is allowed to continue and rematch lost or draw fight (default: true). If *false* the continue screen won't show up but the lua script execution continues (this can be useful for example for branching storyline on defeat)  
+>  
+>quickcontinue = *bool* (true or false)  
+>Decides if player is allowed to select new character after continue screen. If *false* the rematch is done with the same character (default: value heritage from options)  
 >  
 >order = *num* (int)  
->Random selection limited to character with this order (default: 1)  
->  
->p1teammode = "*mode*" (string)  
->Assigns p1 team mode to `single`, `simul`, `tag` or `turns` (arcade default: team mode chosen in the select screen) (story default: *single*). Using this argument also prevents epxanding team size above *p1char* count (in case of larger team sizes selected during select screen)  
+>Random selection limited to characters with this order (default: 1)  
 >  
 >p1char = {*list*} (table)  
->List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side (default: characters already assigned). To overwrite a single slot you can also use *p1char[slotNum]* syntax.    
+>List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side (default: previously assigned chars). To overwrite a single slot you can also use *p1char[slotNum]* syntax.    
+>  
+>p1numchars = "*num*" (int)  
+>Forces particular team size (default: team size chosen during select screen in arcade, or *1* in story mode, but not less than p1char count).  
+>  
+>p1teammode = "*mode*" (string)  
+>Assigns p1 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
 >  
 >p1rounds = *num* (int)  
->Number of rounds p1 needs to be defeated for p2 to win.  
->  
->p2teammode = "*mode*" (string)  
->Assigns p2 team mode to `single`, `simul`, `tag` or `turns` (arcade default: team mode chosen in the select screen) (story default: *single*). Using this argument also prevents epxanding team size above *p2char* count (in case of larger team sizes selected during select screen)  
+>Number of rounds p1 has to lose to be considered defeated (default: value heritage from options).  
 >  
 >p2char = {*list*} (table)  
->List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side (default: random characters with the particular order, up to the team size chosen in the select screen)  
+>List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side (default: random characters with the particular order, up to the team size chosen in the select screen in arcade or at least 1 in story mode)    
+>  
+>p2numchars = "*num*" (int)  
+>Forces particular team size (default: team size chosen during select screen in arcade, or *1* in story mode, but not less than p2char count).  
+>  
+>p2teammode = "*mode*" (string)  
+>Assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
 >  
 >p2rounds = *num* (int)  
->Number of rounds p2 needs to be defeated for p1 to win.  
+>Number of rounds p2 has to lose to be considered defeated (default: assigned as character parameter or value heritage from options).  
 >  
 >exclude = {*list*} (table)  
 >List of characters (names/paths enclosed in quotation, separated by commas) to exclude from random selection (affects only this match, characters are still available during next function call). Characters that we've already fight against in the current aracde run with this character are automatically excluded (default: empty list)  
 >  
 >music = "*path*" (string)  
->Path to the music theme to be used in this match  
+>Path to the music theme to be used in this match (default: music assigned as select.def parameter or default stage music)  
 >  
 >stage = "*path*" (string)  
->Path to the stage to be used in this match (default: random selection or assigned via select.def char stage param)  
+>Path to the stage to be used in this match (default: stage assigned as select.def parameter or randomized)  
 >  
 >ai = *ailevel* (int)  
->Set the value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings (default: following AI ramping settings)  
->  
->rounds = *num* (int)  
->Overwrites amount of rounds needed to defeat the enemy (default: config.json settings)  
+>Set the value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings (default: following AI ramping settings in arcade or value heritage from options)  
 >  
 >time = *num* (int)  
->Overwrites round time (in seconds) for this match (default: RoundTime config.json setting)  
+>Overwrites round time (in seconds) for this match (default: value heritage from options, adjusted by tag team size)  
 >  
 >lua = "*code*" (string)  
 >Lua code that will be executed each frame during match (e.g. call your custom function to store extra match data gathered via trigger functions)  
@@ -176,9 +184,10 @@ LaunchStoryboard('chars/kfm/intro.def')
 ```ini
 LaunchFight{
 	p2char = {"Juni", "Juli"},
+	p2numchars = 2,
 	p2teammode = "simul",
+	p2rounds = 1,
 	time = 60,
-	rounds = 1,
 	stage = "stages/dolls.def",
 }
 ```
