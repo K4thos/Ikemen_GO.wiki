@@ -175,7 +175,7 @@ LaunchStoryboard('chars/kfm/intro.def')
 >ai = *ailevel* (int)  
 >Set the value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings (default: following AI ramping settings in arcade or value heritage from options)  
 >  
->time = *num* (int)  
+>roundtime = *num* (int)  
 >Overwrites round time (in seconds) for this match (default: value heritage from options, adjusted by tag team size)  
 >  
 >lua = "*code*" (string)  
@@ -187,7 +187,7 @@ LaunchFight{
 	p2numchars = 2,
 	p2teammode = "simul",
 	p2rounds = 1,
-	time = 60,
+	roundtime = 60,
 	stage = "stages/dolls.def",
 }
 ```
