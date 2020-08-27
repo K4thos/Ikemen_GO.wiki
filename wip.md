@@ -152,6 +152,9 @@ LaunchStoryboard('chars/kfm/intro.def')
 >p1teammode = "*mode*" (string)  
 >Assigns p1 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
 >  
+>p1numratio = "*num*" (int)  
+>Forces particular ratio setting (1-4) if turns team mode is selected (default: same as the ratio chosen during select screen in arcade, if selected, 0 otherwise).  
+>  
 >p1rounds = *num* (int)  
 >Number of rounds p1 has to lose to be considered defeated (default: value heritage from options).  
 >  
@@ -163,6 +166,9 @@ LaunchStoryboard('chars/kfm/intro.def')
 >  
 >p2teammode = "*mode*" (string)  
 >Assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
+>  
+>p2numratio = "*num*" (int)  
+>Forces particular ratio setting (1-4) if turns team mode is selected (default: follows *arcade.ratiomatches* select.def settings in arcade, if selected, 0 otherwise).  
 >  
 >p2rounds = *num* (int)  
 >Number of rounds p2 has to lose to be considered defeated (default: assigned as character parameter or value heritage from options).  
