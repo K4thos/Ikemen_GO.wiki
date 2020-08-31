@@ -372,6 +372,7 @@ Redirection returns *true* if it succesfully finds *n-th* player, or *false* oth
 - `sysvar(var_no)`
 - `teammode()`
 - `teamside()`
+- `teamsize()`
 - `tickspersecond()`
 - `time()`
 - `timeleft()`
