@@ -283,6 +283,7 @@ Redirection returns *true* if it succesfully finds *n-th* player, or *false* oth
 - `inguarddist()`
 - `ishelper(optional_id)`
 - `ishometeam()`
+- `ishost()`
 - `leftedge()`
 - `life()`
 - `lifemax()`
@@ -302,7 +303,6 @@ Redirection returns *true* if it succesfully finds *n-th* player, or *false* oth
 - `movereversed()`
 - `movetype()`
 - `name()`
-- `networkplayer()`
 - `numenemy()`
 - `numexplod(optional_id)`
 - `numhelper(optional_id)`
