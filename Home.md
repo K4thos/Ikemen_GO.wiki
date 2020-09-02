@@ -2656,9 +2656,9 @@ Ikemen GO uses following common files, that works globally and are loaded from d
 
 * `common.snd`: common sounds (already existed in mugen, path is assigned via lifebar DEF file)
 
-* `common.cmd`: common commands (path is adjustable via config.json)
+* `common.cmd`: common commands (path is adjustable via *save/config.json*)
 
-* `common.air`: common animations using local sprites (path is adjustable via config.json)
+* `common.air`: common animations using local sprites (path is adjustable via *save/config.json*)
 
 * `fightfx.sff` and `fightfx.air`: common animations using common sprites (already existed in mugen, but here working [without limitations](#sctrlchanged_all_fightfx))
 
