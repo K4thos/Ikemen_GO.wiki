@@ -1493,7 +1493,7 @@ trigger1 = RatioLevel > 0
 
 ## <a name="triggernew_receivedhits">ReceivedHits</a>
 
-Returns the total number of hits done by the opposite team to this character, in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
+Returns the total number of hits done by the opposite team to this character, in the currently ongoing combo. Unlike GetHitVar(hitcount), it takes into account all hits, including those applied by HitAdd. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too.
 
 >Format:  
 >ReceivedHits  
