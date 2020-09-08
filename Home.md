@@ -608,22 +608,23 @@ value = 100
 
 ## <a name="sctrlnew_tagout">TagOut</a>
 
-Makes the player and/or the specified partner enter Standby state.  
-If no parameters are given it affects the player that called it.  
-(Also affects helpers)
+Makes the P1 and/or the specified partner enter Standby state. If no parameters are given it affects the player that called it. (Also affects helpers)
 
-**Required parameters:**  
-> None
-
-**Optional parameters:**  
-> **self** `Boolean`  
->  If false TagIn will not affect the player that called it.  
-> **partner** `Int`  
-> Specifies what teammate is afected by TagIn.  
-> **stateNo** `Int`  
-> Specifies which state to go into.  
-> **partnerStateNo** `Int`  
-> Specifies which state the partner goes into.  
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>self = "*self_flag*" (int)  
+>Set to 0 to not affect P1. Defaults to 1.  
+>  
+>partner = "*partner_no*" (int)  
+>Specifies what teammate is afected.  
+>  
+>stateno = "*state_no*" (int)  
+>The number of the state to change P1 to.  
+>  
+>partnerstateno = "*partnerstate_no*" (int)  
+>The number of the state to change *partner_no* to.  
 
 **Example:**
 ```ini
@@ -634,25 +635,23 @@ trigger1 = Time = 0
 
 ## <a name="sctrlnew_tagin">TagIn</a>
 
-Makes the player and/or the specified partner enter Standby state.  
-If no parameters are given it affects the player that called it.  
-(Also affects helpers)
+Makes the P1 and/or the specified partner exit Standby state. If no parameters are given it affects the player that called it. (Also affects helpers)
 
-**Required parameters:**  
-> None
-
-**Optional parameters:**
-> *All TagIn parameter work with some extra ones specified bellow*  
->   
-> **ctrl** `Boolean`  
-> Changes the player control flag.  
-> **partnerCtrl** `Boolean`  
-> Changes the partner control flag. (Needs `partner`)  
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+*All TagOut parameters work with some extra ones specified bellow*  
+>ctrl = "*ctrl_flag*" (int)  
+>Sets the P1 control flag.  
+>  
+>partnerctrl = "*partnerctrl_flag*" (int)  
+>Sets the *partner_no* control flag.  
 
 **Example:**
 ```ini
 [State]
-type = TagIn
+type = TagOut
 trigger1 = Time = 0
 ```
 
