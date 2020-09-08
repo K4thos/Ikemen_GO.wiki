@@ -606,6 +606,28 @@ trigger1 = AnimElem = 21
 value = 100
 ```
 
+## <a name="sctrlnew_tagin">TagIn</a>
+
+Makes the P1 and/or the specified partner exit Standby state. If no parameters are given it affects the player that called it. (Also affects helpers)
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+*All [TagOut](#sctrlnew_tagout) parameters work with some extra ones specified bellow*  
+>ctrl = "*ctrl_flag*" (int)  
+>Sets the P1 control flag.  
+>  
+>partnerctrl = "*partnerctrl_flag*" (int)  
+>Sets the *partner_no* control flag.  
+
+**Example:**
+```ini
+[State]
+type = TagOut
+trigger1 = Time = 0
+```
+
 ## <a name="sctrlnew_tagout">TagOut</a>
 
 Makes the P1 and/or the specified partner enter Standby state. If no parameters are given it affects the player that called it. (Also affects helpers)
@@ -625,28 +647,6 @@ Makes the P1 and/or the specified partner enter Standby state. If no parameters 
 >  
 >partnerstateno = "*partnerstate_no*" (int)  
 >The number of the state to change *partner_no* to.  
-
-**Example:**
-```ini
-[State]
-type = TagOut
-trigger1 = Time = 0
-```
-
-## <a name="sctrlnew_tagin">TagIn</a>
-
-Makes the P1 and/or the specified partner exit Standby state. If no parameters are given it affects the player that called it. (Also affects helpers)
-
->Required parameters:  
->none  
->  
->Optional parameters:  
-*All TagOut parameters work with some extra ones specified bellow*  
->ctrl = "*ctrl_flag*" (int)  
->Sets the P1 control flag.  
->  
->partnerctrl = "*partnerctrl_flag*" (int)  
->Sets the *partner_no* control flag.  
 
 **Example:**
 ```ini
