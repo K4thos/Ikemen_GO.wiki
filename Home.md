@@ -177,16 +177,16 @@ Features documentation
     + [[Info]](#lifebar_existing_info)
       - [localcoord](#lifebar_existing_info_localcoord)
     + [[Lifebar] *(all variants)*](#lifebar_existing_lifebar)
-      - [Changing colors](#lifebar_existing_lifebar_colors)
       - [Draw order](#lifebar_existing_lifebar_draworder)
       - [Life value](#lifebar_existing_lifebar_value)
+      - [Multiple front elements](#lifebar_existing_lifebar_front)
       - [Red Life](#lifebar_existing_lifebar_redlife)
       - [Unhardcoded Life depleting behavior](#lifebar_existing_lifebar_depleting)
     + [[Name] *(all variants)*](#lifebar_existing_name)
       - [Draw order](#lifebar_existing_name_draworder)
     + [[Powerbar] *(all variants)*](#lifebar_existing_powerbar)
-      - [Changing colors](#lifebar_existing_powerbar_colors)
       - [Draw order](#lifebar_existing_powerbar_draworder)
+      - [Multiple front elements](#lifebar_existing_powerbar_front)
       - [Power value](#lifebar_existing_powerbar_value)
     + [[Round]](#lifebar_existing_round)
       - [Default sound for round start](#lifebar_existing_round_defaultsound)
@@ -2080,19 +2080,19 @@ Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated
 
 `pX.draworder`: order in which pX elements are rendered (1-8)
 
-#### <a name="lifebar_existing_lifebar_colors">Changing colors</a>
+#### <a name="lifebar_existing_lifebar_value">Life value</a>
+
+* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+* `pX.value.text` element that adjusts the displayed string, accepts following variables:
+`%d` = life value, `%p` = percentage life value
+
+#### <a name="lifebar_existing_lifebar_front">Multiple front elements</a>
 
 *front* element can store additional value in its name, using following format:
 
 `front<life_percentage>`
 
 spr / anim added like this replaces default *front* element, if life percentage is higher or equals the *<life_percentage>*. For example *pX.front90.spr* means that lifebar will use sprite/animation assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
-
-#### <a name="lifebar_existing_lifebar_value">Life value</a>
-
-* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
-* `pX.value.text` element that adjusts the displayed string, accepts following variables:
-`%d` = life value, `%p` = percentage life value
 
 #### <a name="lifebar_existing_lifebar_redlife">Red Life</a>
 
@@ -2121,17 +2121,17 @@ spr / anim added like this replaces default *red* element, if red life value is 
 
 ### <a name="lifebar_existing_powerbar">[Powerbar] *(all variants)*</a>
 
-#### <a name="lifebar_existing_powerbar_colors">Changing colors</a>
+#### <a name="lifebar_existing_powerbar_draworder">Draw order</a>
+
+`pX.draworder`: order in which pX elements are rendered (1-8)
+
+#### <a name="lifebar_existing_powerbar_front">Multiple front elements</a>
 
 *front* element can store additional value in its name, using following format:
 
 `front<power_value>`
 
 spr / anim added like this replaces default *front* element, if power value is higher or equals the *<power_value>*. For example *pX.front3000.spr* means that powerbar will use sprite/animation assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
-
-#### <a name="lifebar_existing_powerbar_draworder">Draw order</a>
-
-`pX.draworder`: order in which pX elements are rendered (1-8)
 
 #### <a name="lifebar_existing_powerbar_value">Power value</a>
 
