@@ -2070,7 +2070,7 @@ Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated
 
 ### <a name="lifebar_existing_info">[Info]</a>
 
-#### <a name="lifebar_existing_info_localcoord">Draw order</a>
+#### <a name="lifebar_existing_info_localcoord">localcoord</a>
 
 `localcoord`: local coordinate space width and height (default: same as screenpack localcoord)
 
