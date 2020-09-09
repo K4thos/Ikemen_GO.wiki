@@ -174,6 +174,8 @@ Features documentation
     + [[Face] *(all variants)*](#lifebar_existing_face)
       - [Draw order](#lifebar_existing_face_draworder)
       - [KO overlay](#lifebar_existing_face_ko)
+    + [[Info]](#lifebar_existing_info)
+      - [localcoord](#lifebar_existing_info_localcoord)
     + [[Lifebar] *(all variants)*](#lifebar_existing_lifebar)
       - [Changing colors](#lifebar_existing_lifebar_colors)
       - [Draw order](#lifebar_existing_lifebar_draworder)
@@ -203,7 +205,6 @@ Features documentation
     + [[AILevel]](#lifebar_new_ailevel)
     + [[Challenger]](#lifebar_new_challenger)
     + [[Guardbar]](#lifebar_new_guardbar)
-    + [[Info] *(localcoord)*](#lifebar_new_info)
     + [[Match]](#lifebar_new_match)
     + [[Mode]](#lifebar_new_mode)
     + [[Ratio]](#lifebar_new_ratio)
@@ -2067,6 +2068,12 @@ Combo percentage value can be formatted using following new parameters:
 
 Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated party member)
 
+### <a name="lifebar_existing_info">[Info]</a>
+
+#### <a name="lifebar_existing_info_localcoord">Draw order</a>
+
+`localcoord`: local coordinate space width and height (default: same as screenpack localcoord)
+
 ### <a name="lifebar_existing_lifebar">[Lifebar] *(all variants)*</a>
 
 #### <a name="lifebar_existing_lifebar_draworder">Draw order</a>
@@ -2262,10 +2269,6 @@ spr / anim added like this replaces default *front* element, if guard points per
   `pX.value.text` element that adjusts the displayed string, accepts following variables:
    `%d` = guard points value, `%p` = percantage guard points
 * `pX.range.x`: range values
-
-### <a name="lifebar_new_info">[Info] *(localcoord)*</a>
-
-`localcoord`: local coordinate space width and height (default: same as screenpack localcoord)
 
 ### <a name="lifebar_new_match">[Match]</a>
 
