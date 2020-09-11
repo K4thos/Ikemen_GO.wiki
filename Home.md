@@ -264,6 +264,7 @@ Features documentation
   * [New buttons](#misc_buttons)
   * [Negative states](#misc_states)
   * [Netplay](#misc_netplay)
+    + [General information](#misc_netplay_general)
     + [Hamachi LAN](#misc_netplay_hamachi)
   * [Rank system](#misc_rank)
   * [Ratio Team mode](#misc_ratio)
@@ -2842,7 +2843,17 @@ States in Ikemen GO are loaded in this order: `-4`, `-3`, `-2`, `-1`, `normal st
 
 ## <a name="misc_netplay">Netplay</a>
 
-Ikemen's netcode is your typical delay-based netcode. Because of how peer-to-peer netplay works (the engine only sends inputs and waits to the other player to receive them), both people playing ikemen go essentially need the same game and configuration (at least those options that can affect the gameplay, e.g. speed, life, time, gameplay settings etc.)
+### <a name="misc_netplay_general">General information</a>
+
+In Ikemen Go there are no dedicated servers, one player hosts and the other connects. Ikemen's netcode is your typical delay-based netcode. Because of how peer-to-peer netplay works (the engine only sends inputs and waits to the other player to receive them), both players essentially need the same game and configuration (at least those options that can affect the gameplay, e.g. speed, life, time, gameplay settings etc.)
+
+The host never has to enter anything in the IP window when attempting netplay; the peer, however, needs to enter the host's public IP. By default, simply doing that won't work, even with Ikemen Go being allowed through the firewall.
+
+A common solution is for the host to forward port 7500 (or whatever port they want to use, most people leave it at the default of 7500) through their router settings; doing so allows the peer to enter the host's public IP when connecting and all should be good. Be aware that the peer does not need to port forward, just the host.
+
+The process can be streamlined by using VLAN/LANbridgers/tunneling software like Hamachi and Radmin. Both players will need to install the same software and occupy the same room/lobby/whatever, with the peer entering the host's IP address as assigned by the software (instead of sharing their public IP).
+
+If this has all been done correctly and you're still not able to connect, make sure Ikemen GO and the VLAN are allowed through your firewall. Also try swapping who's hosting, as sometimes people aren't able to host, but can connect just fine.
 
 ### <a name="misc_netplay_hamachi">Hamachi LAN</a>
 
