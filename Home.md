@@ -2889,7 +2889,7 @@ To enable Ratio Mode option add following line to screenpack DEF file, under [Se
 
 You will also need to assign icon elements for all possible ratio combinations to be displayed in the team selection screen (refer to default system.def file distributed with the engine for a reference)
 
-If you want to display ratio level during match you will have to update the lifebar (as explained in lifebar [[Ratio]](#lifebar_new_ratio) section documentation)
+In order to display ratio level during match lifebar needs to be updated, as explained in lifebar [[Ratio]](#lifebar_new_ratio) section documentation.
 
 ## <a name="misc_boundhigh">Reasons for not handling BoundHigh fluctuation processing by ZoomOut</a>
 
