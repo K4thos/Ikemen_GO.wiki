@@ -385,15 +385,10 @@ Redirection returns *true* if it succesfully finds *n-th* player, or *false* oth
 - `velX()`
 - `velY()`
 - `win()`
-- `wincheese()`
 - `winhyper()`
 - `winko()`
-- `winnormal()`
 - `winperfect()`
 - `winspecial()`
-- `winsuicide()`
-- `winteammate()`
-- `winthrow()`
 - `wintime()`
 
 #### <a name="misc_arcs_trigger_debug">Lua/debug only triggers</a>
