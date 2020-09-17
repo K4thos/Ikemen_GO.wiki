@@ -2923,11 +2923,13 @@ Ikemen GO offers common solution for Red Life mechanics, often found in commerci
 
 When this feature is enabled in options, percentage of the amount of damage character receives from a hit adds into Red Life value.
 
-Exact Red Life value can be assigned directly in HitDef, via optional `redlife` parameter. If omitted, it defaults to hit_damage (from HitDef damage parameter) multiplied by the value of `Default.LifeToRedLifeMul` specified in `data/common.const`. TargetLifeAdd damage also adds into Red Life and is multiplied by this constant.
+Exact Red Life value can be assigned directly in HitDef, via optional [redlife](#sctrlchanged_hitdef_redlife) parameter. If omitted, it defaults to hit_damage (from HitDef damage parameter) multiplied by the value of `Default.LifeToRedLifeMul` specified in `data/common.const`. TargetLifeAdd damage also adds into Red Life and is multiplied by this constant.
 
 Red Life will start to recover, if character is tagged out (has `Standby` flag assigned by `TagOut` sctrl). Character's normal Life is recovered alongside Red Life. Life regeneration implementation can be adjusted via `data/tag.zss` file.
 
-Red Life can be optionally visualized under [LifeBar] section, via `pX.red` element. Since life recovery happens (by default) only when character is tagged out, visualizing Red Life only makes sense for [Tag LifeBar] section and its variants.
+Dedicated state controllers can be used to manually control red life value: [TargetRedLifeAdd](#sctrlnew_targetredlifeadd), [RedLifeAdd](#sctrlnew_redlifeadd), [RedLifeSet](#sctrlnew_redlifeset).
+
+Red Life can be optionally visualized under [LifeBar] section, via [pX.red](#lifebar_existing_lifebar_redlife) element. Since life recovery happens (by default) only when character is tagged out, visualizing Red Life only makes sense for [Tag LifeBar] section and its variants.
 
 ## <a name="misc_save">Save files</a>
 
