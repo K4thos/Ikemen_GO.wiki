@@ -1900,7 +1900,7 @@ Name of character to display on lifebar (DisplayName is used by default, if Life
 
 #### <a name="char_def_info_portraitscale">PortraitScale</a>
 
-Specify the display magnification of the portrait for screenpack rendering (localcoord-compliant display magnification is overwritten)
+Specify the display magnification of the portrait for screenpack rendering (overwrittes localcoord-compliant display magnification)
 
 ### <a name="char_def_map">[Map]</a>
 
@@ -2014,7 +2014,7 @@ Optional adjustments:
 
 ### <a name="stage_stageinfo_portraitscale">PortraitScale</a>
 
-Specify the display magnification of the portrait for screenpack rendering (localcoord-compliant display magnification is overwritten)
+Specify the display magnification of the portrait for screenpack rendering (overwrittes localcoord-compliant display magnification)
 
 # <a name="lifebar">Lifebar features</a>
 
