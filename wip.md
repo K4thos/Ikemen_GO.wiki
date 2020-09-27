@@ -143,6 +143,9 @@ LaunchStoryboard('chars/kfm/intro.def')
 >order = *num* (int)  
 >Random selection limited to characters with this order (default: 1)  
 >  
+>orderskip = *bool* (true or false)  
+>Decides if match should be skipped if there is at least 1 character of particular order, but not enough to form unique team. If *false* remaining team members will be chosen randomly from the available pool of characters with this order (default: true)  
+>  
 >p1char = {*list*} (table)  
 >List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side (default: previously assigned chars). To overwrite a single slot you can also use *p1char[slotNum]* syntax.    
 >  
