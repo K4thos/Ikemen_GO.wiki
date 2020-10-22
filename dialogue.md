@@ -34,7 +34,7 @@ Token list:
 - `<state=redirection,state_no>`: changes the state number of the player
 - `<wait=ticks>`: amount of ticks delay before sctrl resume further text parameter parsing
 
-As an example, below code showcases Symphony of the Night intro recreated with Dialogue sctrl, using various advanced tokens (keep in mind that in most cases, when you don't have to switch face sprites, play voiceovers or adjust timings, the only commonly used *text* token is `<pX>`)
+As an example, below code showcases Symphony of the Night (in)famous cutscene recreated with Dialogue sctrl, using various advanced tokens (keep in mind that in most cases, when you don't have to switch face sprites, play voiceovers or adjust timings, the only commonly used *text* token is `<pX>`)
 
 Click on the image to watch the video corresponding to below code on youtube.
 
