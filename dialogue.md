@@ -4,11 +4,13 @@ Assigns a dialogue data to be displayed either right before lifebar calls fight 
 
 >Required parameters:  
 >textX = "*text*" (string)  
->String containing information needed for displaying dialogue. There can be multiple *text* parameters assigned, each suffixed with numbers in ascending order. The parameter stores both text, as well as optional tokens (enclosed in <> brackets) for controlling other aspects of dialogue (listed below). With appropriate screenpack parameters it's possible to skip text parameters during dialogue via button press without ending it all together (refer to system.def distributed with engine for a working example)
+>String containing information needed for displaying dialogue. There can be multiple *text* parameters assigned, each suffixed with numbers in ascending order. The parameter stores both text, as well as optional tokens (enclosed in <> brackets) for controlling other aspects of dialogue (listed below).
 >  
 >Optional parameters:  
 >hidebars = *bars_flag* (int)  
 >Set to nonzero to hide lifebars as soon as the sctrl is called (by default lifebar is hidden only when actual dialogue starts).  
+
+With appropriate screenpack parameters it's possible to skip text parameters during dialogue via button press without ending it all together (refer to system.def distributed with engine for a working example)
 
 **Optional text tokens**
 
