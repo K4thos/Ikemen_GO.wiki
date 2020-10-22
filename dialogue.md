@@ -10,7 +10,7 @@ Assigns a dialogue data to be displayed either right before lifebar calls fight 
 >hidebars = *bars_flag* (int)  
 >Set to nonzero to hide lifebars as soon as the sctrl is called (by default lifebar is hidden only when actual dialogue starts).  
 
-With appropriate screenpack parameters it's possible to skip text parameters during dialogue via button press without ending it all together (refer to system.def distributed with engine for a working example)
+How the rendered dialogue will look like (positioning, default face sprites, background definition, default time between text etc.) is controlled by `[Dialogue Info]` screenpack parameters (refer to system.def distributed with engine for a working example). With appropriate screenpack parameters it's also possible to skip text parameters during dialogue via button press without ending it all together.
 
 **Optional text tokens**
 
