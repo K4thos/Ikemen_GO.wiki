@@ -12,7 +12,7 @@ Assigns a dialogue data to be displayed at the last frame of first round RoundSt
 
 **Optional text tokens**
 
-Tokens prefixed with *pX* (where X is 1 or 2) refers to screenpack [Dialogue Info] parameters prefixed the same way. Some tokens accepts *redirection* argument that points to which player assets (sprite, sound, anim, state) should be used.
+Tokens prefixed with *pX* (where X is 1 or 2) refers to screenpack `[Dialogue Info]` parameters prefixed the same way. Some tokens accepts *redirection* argument that points to which player assets (sprite, sound, anim, state) should be used.
 
 Following redirection are supported:
 - `self`: redirects to player that called the sctrl
