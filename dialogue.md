@@ -38,7 +38,7 @@ As an example, below code showcases Symphony of the Night (in)famous cutscene re
 
 Click on the image to watch the video corresponding to below code on youtube.
 
-[![IMAGE ALT TEXT](http://img.youtube.com/vi/BbUnJT9KnnU/0.jpg)](http://www.youtube.com/watch?v=BbUnJT9KnnU "Ikemen GO SotN intro")
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/BbUnJT9KnnU/0.jpg)](http://www.youtube.com/watch?v=BbUnJT9KnnU "Ikemen GO SotN cutscene")
 
 ```ini
 [State 191, Dialogue]
