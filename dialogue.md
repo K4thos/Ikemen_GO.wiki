@@ -21,7 +21,7 @@ Following redirection are supported:
 - `partner(X)`: redirects to partner X of the player that called the sctrl (defaults to 0, the first partner, if bracket is ommiteed)
 - `enemy(X)`: redirects to enemy X of the player that called the sctrl (defaults to 0, the first enemy, if bracket is ommiteed)
 - `playerID(ID)`: redirects to the player with unique ID equal to ID
-- `name("charname")`: redirects to the player with particular name (the internal name specified in the .DEF file, which may not be the same as the displayed name) that matches string
+- `name("name")`: redirects to the player with particular name (the internal name specified in the .DEF file, which may not be the same as the displayed name) that matches string
 
 Token list:
 - `<pX>`: changes which dialogue box side (replace X with 1 or 2) should be used to render text. Defaults to p1 side.
