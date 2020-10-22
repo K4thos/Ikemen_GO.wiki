@@ -1,6 +1,6 @@
 ## <a name="sctrlnew_dialogue">Dialogue</a>
 
-Assigns a dialogue data to be displayed either right before lifebar calls fight during first round (last frame of  RoundState = 1) or at the last active frame of the match (RoundState = 4, right before screen starts fading out). If more than 1 player calls this sctrl, who will end up initiating dialogue is chosen randomly. This state controller requires screenpack parameters defined under `[Dialogue Info]` section - if missing, dialogue won't be initiated at all.
+Assigns a dialogue data to be displayed either right before lifebar calls fight during first round (last frame of  RoundState = 1) or at the last active frame of the match (RoundState = 4, right before screen starts fading out). If more than 1 player calls this sctrl, who will end up initiating dialogue is chosen randomly.
 
 >Required parameters:  
 >textX = "*text*" (string)  
@@ -10,7 +10,7 @@ Assigns a dialogue data to be displayed either right before lifebar calls fight 
 >hidebars = *bars_flag* (int)  
 >Set to nonzero to hide lifebars as soon as the sctrl is called (by default lifebar is hidden only when actual dialogue starts).  
 
-How the rendered dialogue will look like (positioning, default face sprites, background definition, default time between text etc.) is controlled by `[Dialogue Info]` screenpack parameters (refer to system.def distributed with engine for a working example). With appropriate screenpack parameters it's also possible to skip text parameters during dialogue via button press without ending it all together.
+How the rendered dialogue will look like (positioning, default face sprites, background definition, default time between text etc.) is controlled by `[Dialogue Info]` screenpack parameters (refer to system.def distributed with engine for a working example). With appropriate screenpack parameters it's also possible to skip text parameters during dialogue via button press without ending it all together. If this screenpack group is missing, dialogue won't be initiated at all (since `enabled` parameter defaults to 0).
 
 **Optional text tokens**
 
