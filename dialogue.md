@@ -31,7 +31,7 @@ Token list:
 - `<sound=redirection,group_no,sound_no,volumscale>`: plays back a sound. *volumscale* argument is optional (defaults to 255).
 - `<anim=redirection,anim_no>`: changes the action number of the player's animation
 - `<state=redirection,state_no>`: changes the state number of the player
-- `<displayname=redirection>`: part of the dialogue text and will be replaced with redirected player displayname (as specified in displayname parameter within the .DEF file)
+- `<displayname=redirection>`: part of the dialogue text replaced automatically with redirected player displayname (as specified in displayname parameter within the .DEF file)
 - `<wait=ticks>`: amount of ticks delay before sctrl resume further text parameter parsing
 
 As an example, below code showcases Symphony of the Night (in)famous cutscene recreated with Dialogue sctrl, using various advanced tokens (keep in mind that in most cases, when you don't have to switch face sprites, play voiceovers or adjust timings, the only commonly used *text* token is `<pX>`)
