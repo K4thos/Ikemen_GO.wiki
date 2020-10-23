@@ -18,6 +18,7 @@ Features documentation
   * [ParentMapAdd](#sctrlnew_parentmapadd)
   * [ParentMapSet](#sctrlnew_parentmapset)
   * [PrintToConsole](#sctrlnew_printtoconsole)
+  * [RankAdd](#sctrlnew_rankadd)
   * [RedLifeAdd](#sctrlnew_redlifeadd)
   * [RedLifeSet](#sctrlnew_redlifeset)
   * [RemapSprite](#sctrlnew_remapsprite)
@@ -437,8 +438,6 @@ Additional notes: The main goal of this state controller is eliminating limitati
 
 ## <a name="sctrlnew_lifebaraction">LifebarAction</a>
 
-## <a name="sctrlnew_lifebaraction">LifebarAction</a>
-
 Displays text/sprites/anims synchronized with each other, using [lifebar data](#lifebar_new_action). The intended use case is implementation of messages, often found in commercial fighting games.
 
 >Required parameters:  
@@ -586,6 +585,30 @@ params = var(17):=1,var(17)/.230
 ;The value of var(17) is 1, which is 4.347826% of 23.
 ;	--Kiwi.
 ```
+
+## <a name="sctrlnew_rankadd">RankAdd</a>
+
+State controller used during match to store rank data that results in match performance being graded at the end of each round (during RoundState = 4).
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>value = *add_amt* (float)  
+>*add_amt* is the number to add to the player's rank points.  
+>  
+>max = *max_amt* (float)  
+>Sum of already stored rank points and points added by *add_amt* parameter won't exceed this value (you don't have to use default prefixes)  
+>  
+>type = "*rank_prefix*" (string)  
+>Defines rank type. String typed here corresponds to screenpack parameters prefixed with this string (you don't have to use default prefixes)  
+>  
+>icon = "*icon_prefix*" (string)  
+>Assigns icon for displaying during rank screen. String typed here corresponds to screenpack parameters prefixed with this string.  
+
+How the rank screen will look like is controlled by `[Rank Info]` screenpack parameters (refer to system.def distributed with engine for a working example). If this screenpack group is missing, rank grade won't be displayed at all (`enabled` parameter defaults to 0).
+
+Refer to *data/rank.zss* file for example rank system state controller implementation (by default the engine is distributed with system that closely resembles one present in add004).
 
 ## <a name="sctrlnew_redlifeadd">RedLifeAdd</a>
 
