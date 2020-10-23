@@ -405,31 +405,31 @@ Modifies damage and/or hittime (ground.hittime, air.hittime, down.hittime, guard
 >none  
 >  
 >Optional parameters:  
->id = id_no (int)  
+>id = *id_no* (int)  
 >Only player with ID number equal to id_no will be affected. Set ID to -1 to affect all players. The default value is -1.  
 >  
->damagemul = damage_mul (float)  
+>damagemul = *damage_mul* (float)  
 >Specifies the desired damage multiplier. For instance, damage_mul of 0.5 halves the damage.  
 >  
->damageadd = damage_add (int)  
+>damageadd = *damage_add* (int)  
 >Specifies value to add to the damage (applied before damage_mul is used).  
 >  
->damagemin = damage_min (int)  
+>damagemin = *damage_min* (int)  
 >Specifies minimum damage value (adjusted after applying damage_add and damage_mul).  
 >  
->damagemax = damage_max (int)  
+>damagemax = *damage_max* (int)  
 >Specifies maximum damage value (adjusted after applying damage_add and damage_mul).  
 >  
->hittimemul = hittime_mul (float)  
+>hittimemul = *hittime_mul* (float)  
 >Specifies the desired hittime multiplier. For instance, hittime_mul of 0.5 halves the hittime.  
 >  
->hittimeadd = hittime_add (int)  
+>hittimeadd = *hittime_add* (int)  
 >Specifies value to add to the hittime (applied before hittime_mul is used).  
 >  
->hittimemin = hittime_min (int)  
+>hittimemin = *hittime_min* (int)  
 >Specifies minimum hittime value (adjusted after applying hittime_add and hittime_mul).  
 >  
->hittimemax = hittime_max (int)  
+>hittimemax = *hittime_max* (int)  
 >Specifies maximum hittime value (adjusted after applying hittime_add and hittime_mul).  
 
 Additional notes: The main goal of this state controller is eliminating limitations that makes typical damage dampening and hitstun decay methods unreliable in Simul and Tag team modes, when 2 or more players are within the same red hitbox range (only 1 player using correct hit scaling values in such case, regardless if they are applied via HitDef or AttackMulSet sctrl).
