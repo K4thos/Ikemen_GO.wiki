@@ -93,7 +93,6 @@ Features documentation
   * [Cheated](#triggernew_cheated)
   * [ComboCount](#triggernew_combocount)
   * [ConsecutiveWins](#triggernew_consecutivewins)
-  * [DamageCount](#triggernew_damagecount)
   * [Dizzy](#triggernew_dizzy)
   * [DizzyPoints](#triggernew_dizzypoints)
   * [DizzyPointsMax](#triggernew_dizzypointsmax)
@@ -106,6 +105,7 @@ Features documentation
   * [GameMode](#triggernew_gamemode)
   * [GetPlayerID](#triggernew_getplayerid)
   * [InCustomState](#triggernew_incustomstate)
+  * [IsHost](#triggernew_ishost)
   * [LocalScale](#triggernew_localscale)
   * [MajorVersion](#triggernew_majorversion)
   * [Map](#triggernew_map)
@@ -113,7 +113,6 @@ Features documentation
   * [MemberNo](#triggernew_memberno)
   * [Min (math)](#triggernew_min)
   * [MoveCountered](#triggernew_movecountered)
-  * [NetworkPlayer](#triggernew_networkplayer)
   * [P5Name, P6Name, P7Name, P8Name](#triggernew_pxname)
   * [PauseTime](#triggernew_pausetime)
   * [Physics](#triggernew_physics)
@@ -125,15 +124,14 @@ Features documentation
   * [RedLife](#triggernew_redlife)
   * [Round (math)](#triggernew_round)
   * [RoundType](#triggernew_roundtype)
-  * [ScoreCurrent](#triggernew_scorecurrent)
-  * [ScoreRound](#triggernew_scoreround)
+  * [Score](#triggernew_score)
   * [ScoreTotal](#triggernew_scoretotal)
   * [SelfStatenoExist](#triggernew_selfstatenoexist)
   * [StageBackEdge](#triggernew_stagebackedge)
   * [StageFrontEdge](#triggernew_stagefrontedge)
   * [Standby](#triggernew_standby)
-  * [TimeLeft](#triggernew_timeleft)
-  * [TimeRound](#triggernew_timeround)
+  * [TimeElapsed](#triggernew_timeelapsed)
+  * [TimeRemaining](#triggernew_timeremaining)
   * [TimeTotal](#triggernew_timetotal)
 - [Changes to triggers](#triggerchanged)
   * [AiLevelF](#triggerchanged_ailevelf)
@@ -142,6 +140,8 @@ Features documentation
     + [attr](#triggerchanged_gethitvar_attr)
     + [dizzypoints](#triggerchanged_gethitvar_dizzypoints)
     + [guardpoints](#triggerchanged_gethitvar_guardpoints)
+    + [id](#triggerchanged_gethitvar_id)
+    + [playerno](#triggerchanged_gethitvar_playerno)
     + [redlife](#triggerchanged_gethitvar_redlife)
     + [score](#triggerchanged_gethitvar_score)
   * [RoundState = -1](#triggerchanged_roundstate)
@@ -1197,23 +1197,6 @@ Returns number of matches won consecutively by this team side. The counter incre
 trigger1 = ConsecutiveWins > 0
 ```
 
-## <a name="triggernew_damagecount">DamageCount</a>
-
-Returns the total amount of unblocked damage dealt by this character in the current round.
-
->Format:  
->DamageCount  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = DamageCount > 500
-```
-
 ## <a name="triggernew_dizzy">Dizzy</a>
 
 Returns 1 if character is under dizzy effect (assigned by DizzySet sctrl).
@@ -1426,6 +1409,23 @@ Returns 1 if character is in custom state (character forced into his opponent's 
 trigger1 = InCustomState
 ```
 
+## <a name="triggernew_ishost">IsHost</a>
+
+Returns if the player is host in online match.
+
+>Format:  
+>IsHost  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = IsHost
+```
+
 ## <a name="triggernew_localscale">LocalScale</a>
 
 Scale ratio between 240p coordinate space and state owner's coordinate space. The scale ratio between coordinate spaces is the ratio of their widths e.g. for character with 1280x720 localcoord LocalScale = 0.25.
@@ -1554,24 +1554,6 @@ This trigger is valid only when the player is in an attack state. MoveCountered 
 
 ```ini
 trigger1 = MoveCountered = 1
-```
-
-## <a name="triggernew_networkplayer">NetworkPlayer</a>
-
-Returns 1 if the player is host in online match, 2 if the player is client, otherwise it returns 0.
-
->Format:  
->NetworkPlayer  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = NetworkPlayer = 1
-  ;triggers only when Player is host
 ```
 
 ## <a name="triggernew_pxname">P5Name, P6Name, P7Name, P8Name</a>
@@ -1780,29 +1762,12 @@ Returns 3 during final round (the match will be over regardless of which team wi
 trigger1 = RoundType != 0
 ```
 
-## <a name="triggernew_scorecurrent">ScoreCurrent</a>
-
-Returns the score points gained in this round by this character.
-
->Format:  
->ScoreCurrent  
->  
->Arguments:  
->none  
->  
->Return type:  
->float  
-
-```ini
-trigger1 = ScoreCurrent > 10000
-```
-
-## <a name="triggernew_scoreround">ScoreRound</a>
+## <a name="triggernew_score">Score</a>
 
 Returns the score points gained in this round by all team members.
 
 >Format:  
->ScoreRound  
+>Score  
 >  
 >Arguments:  
 >none  
@@ -1811,7 +1776,7 @@ Returns the score points gained in this round by all team members.
 >float  
 
 ```ini
-trigger1 = ScoreRound > 10000 + 10000 * NumPartner
+trigger1 = Score > 10000
 ```
 
 ## <a name="triggernew_scoretotal">ScoreTotal</a>
@@ -1901,12 +1866,12 @@ Returns 1 if character is under standby effect (assigned by TagOut sctrl).
 trigger1 = !Standby
 ```
 
-## <a name="triggernew_timeleft">TimeLeft</a>
+## <a name="triggernew_timeelapsed">TimeElapsed</a>
 
-Returns the amount of clock ticks until time over. (-1 if time is disabled)
+Returns the amount of clock ticks since the battle began (0 if time is disabled). Value returned by this trigger corresponds to lifebar timer (only ticks during RoundState = 2)
 
 >Format:  
->TimeLeft  
+>TimeElapsed  
 >  
 >Arguments:  
 >none  
@@ -1915,15 +1880,15 @@ Returns the amount of clock ticks until time over. (-1 if time is disabled)
 >int  
 
 ```ini
-trigger1 = TimeLeft > 600
+trigger1 = TimeElapsed > 600
 ```
 
-## <a name="triggernew_timeround">TimeRound</a>
+## <a name="triggernew_timeremaining">TimeRemaining</a>
 
-Returns the amount of clock ticks since the battle began. (0 if time is disabled)
+Returns the amount of clock ticks until time over (-1 if time is disabled). Value returned by this trigger corresponds to lifebar timer (only ticks during RoundState = 2)
 
 >Format:  
->TimeRound  
+>TimeRemaining  
 >  
 >Arguments:  
 >none  
@@ -1932,7 +1897,7 @@ Returns the amount of clock ticks since the battle began. (0 if time is disabled
 >int  
 
 ```ini
-trigger1 = TimeRound > 600
+trigger1 = TimeRemaining > 600
 ```
 
 ## <a name="triggernew_timetotal">TimeTotal</a>
@@ -1956,11 +1921,11 @@ trigger1 = TimeTotal > 5940
 
 ## <a name="triggerchanged_ailevelf">AiLevelF</a>
 
-In Ikemen GO the AI level can be a float value.
+In Ikemen GO the AI level assigned by AI Ramping can be a float value.
 
-``AiLevel`` still returns an integer (For compatibility reasons)
+``AiLevel`` still returns an integer (for compatibility reasons)
 
-``AiLevelF`` returns the full float32 number.
+``AiLevelF`` returns the full float32 number
 
 ## <a name="triggerchanged_const">Const(constants)</a>
 
@@ -2017,6 +1982,14 @@ Returns last HitDef `dizzypoints` value. (int)
 
 Returns last HitDef `guardpoints` value. (int)
 
+### <a name="triggerchanged_gethitvar_id">id</a>
+
+Returns ID of the last attacker that applied HitDef. (int)
+
+### <a name="triggerchanged_gethitvar_playerno">id</a>
+
+Returns [PlayerNo](#triggernew_playerno) of the last attacker that applied HitDef. (int)
+
 ### <a name="triggerchanged_gethitvar_redlife">redlife</a>
 
 Returns last HitDef `redlife` value. (int)
@@ -2039,7 +2012,7 @@ trigger1 = TeamMode = Tag
 
 ## <a name="triggerchanged_win">Win *(more win types support)*</a>
 
-Win sctrl can be now suffixed also with "Normal", "Special", "Hyper", "Cheese", "Throw", "Suicide", or "Teammate" to return true only when the round has been won by a normal / special / hyper attack, while blocking, by normal throw, by committing suicide (e.g. F1/ctrl+F1), or by being defeated by your own team partner, respectively.
+Win sctrl can be now suffixed also with "Special" and "Hyper" to return true only when the round has been won by a special or hyper attack, respectively.
 
 # <a name="char">Character features</a>
 
@@ -2155,7 +2128,7 @@ Since this phenomenon is a correct operation in the specification, a new paramet
 
 The character with the specified path appears as the character on the stage side. The main use is to allow stages to realize functions that cannot be implemented with stage DEF file alone.
 
-This extra character is not taken into account for anything match related (not rendering lifebar, doesn't have to be beaten to finish the round, is not killable, is not part of P1 or P2 team). `TeamSide` trigger returns 3 for this character.
+This extra character is not taken into account for anything match related (not rendering lifebar, doesn't have to be beaten to finish the round, is not killable, is not part of P1 or P2 team). `TeamSide` trigger returns 0 for this character.
 
 Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisible and/or make it not affecting the camera/pushboxes.
 
