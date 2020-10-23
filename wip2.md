@@ -277,16 +277,11 @@ Features documentation
   * [About BGctrl SinY and SinX](#misc_sin)
   * [About Explod XAngle and YAngle](#misc_angle)
   * [Arcade Paths / Story Mode](#misc_arcs)
-    + [Overview](#misc_arcs_overview)
     + [Basics](#misc_arcs_basics)
-    + [Overview](#misc_arcs_overview)
     + [Execute Functions](#misc_arcs_execute)
-      - [LaunchStoryboard](#misc_arcs_execute_launchstoryboard)
       - [LaunchFight](#misc_arcs_execute_launchfight)
+      - [LaunchStoryboard](#misc_arcs_execute_launchstoryboard)
     + [Trigger Functions](#misc_arcs_trigger)
-    + [Trigger Redirection](#misc_arcs_trigger_redirection)
-    + [Trigger with CNS equivalents](#misc_arcs_triggers_cns)
-    + [Lua/debug only triggers](#misc_arcs_trigger_debug)
   * [Common files](#misc_common)
   * [Dizzy mechanics](#misc_dizzy)
   * [Game Modes](#misc_modes)
@@ -2979,8 +2974,6 @@ and I think that it is better to use this specification because I think it is ea
 
 ## <a name="misc_arcs">Arcade Paths / Story Mode</a>
 
-### <a name="misc_arcs_overview">Overview</a>
-
 By default mugen and ikemen go offers rather simplistic classic arcade mode. While this system allows one to recreate more traditional fighting game arcade mode paths like SF2's, Mugen's flexibility isn't really reflected in this - arcade mode restricts you to either only single opponent, simul/tag teams or turn-based teams and allows very limited customization via select.def character parameters and maxmatches settings.
 
 This feature offers similar functionality but with much greater flexibility, thanks to premade Lua functions and access to CNS/ZSS style trigger functions. This section explains how to implement:
@@ -3084,22 +3077,6 @@ Once you familiarize yourself with pre-made lua functions, as well as basic Lua 
 
 ### <a name="misc_arcs_execute">Execute Functions</a>
 
-#### <a name="misc_arcs_execute_launchstoryboard">LaunchStoryboard</a>
-
->Format:  
->LaunchStoryboard(path)  
->  
->Return:  
->*bool*  
->Returns *false* if storyboard doesn't exist, otherwise *true*  
->  
->Required arguments:  
->path of the storyboard to execute  
-
-```ini
-LaunchStoryboard('chars/kfm/intro.def')
-```
-
 #### <a name="misc_arcs_execute_launchfight">LaunchFight</a>
 
 >Format:  
@@ -3184,13 +3161,29 @@ LaunchFight{
 }
 ```
 
+#### <a name="misc_arcs_execute_launchstoryboard">LaunchStoryboard</a>
+
+>Format:  
+>LaunchStoryboard(path)  
+>  
+>Return:  
+>*bool*  
+>Returns *false* if storyboard doesn't exist, otherwise *true*  
+>  
+>Required arguments:  
+>path of the storyboard to execute  
+
+```ini
+LaunchStoryboard('chars/kfm/intro.def')
+```
+
 ### <a name="misc_arcs_trigger">Trigger Functions</a>
 
-This section contains list of function-type triggers that return match data and can be used directly in lua code. Triggers without additional comment either work like CNS/ZSS trigger equivalents or are self explentaory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All triggers are case sensitive. Triggers work from within Lua both in-match and after match.
+This section contains list of function-type triggers that return match data and can be used directly in lua code. Triggers without additional comment either work like CNS/ZSS trigger equivalents or are self explanatory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All triggers are case sensitive. Triggers work from within Lua both in-match and after match.
 
-#### <a name="misc_arcs_trigger_redirection">Trigger Redirection</a>
+**Trigger Redirection**
 
-Redirection returns *true* if it succesfully finds *n-th* player, or *false* otherwise. Lua code that follows after redirection will be executed via matched player/helper. If no redirection has been used, triggers are executed via Player 1.
+Redirection returns *true* if it successfully finds *n-th* player, or *false* otherwise. Lua code that follows after redirection will be executed via matched player/helper. If no redirection has been used, triggers are executed via Player 1.
 
 - `player(n)`
 - `parent(n)`
@@ -3202,7 +3195,7 @@ Redirection returns *true* if it succesfully finds *n-th* player, or *false* oth
 - `enemynear(n)`
 - `playerid(n)`
 
-#### <a name="misc_arcs_triggers_cns">Trigger with CNS equivalents</a>
+**Trigger with CNS equivalents**
 
 - `ailevel()`
 - `alive()`
@@ -3373,7 +3366,7 @@ Redirection returns *true* if it succesfully finds *n-th* player, or *false* oth
 - `winspecial()`
 - `wintime()`
 
-#### <a name="misc_arcs_trigger_debug">Lua/debug only triggers</a>
+**Lua/debug only triggers**
 
 - `animelemcount()`
 - `animelemtimesum()`
@@ -3725,7 +3718,7 @@ If not interrupted (by either registered input, being hit, or facing nearest ene
 
 The system may be refined in future based on feedback.
 
-In data directory there is also a second zss file named *tag_base.zss* with more basic tag mechanics (simple switching) that can be used as a base for more traditional traditional tag implementations.
+In data directory there is also a second zss file named `tag_base.zss` with more basic tag mechanics (simple switching) that is meant to be used as a base for more traditional tag implementations.
 
 ## <a name="misc_zss">ZSS file format</a>
 
