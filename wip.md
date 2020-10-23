@@ -3508,7 +3508,7 @@ If not interrupted (by either registered input, being hit, or facing nearest ene
 
 The system may be refined in future based on feedback.
 
-In data directory there is also a second zss file named `tag_base.zss` with more basic tag mechanics (simple switching) that is meant to be used as a base for more traditional tag implementations.
+In data directory there is also a second zss file named `tag_base.zss` with more basic tag mechanics that is meant to be used as a base for more traditional tag implementations.
 
 ## <a name="misc_zss">ZSS file format</a>
 
