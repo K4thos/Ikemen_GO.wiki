@@ -25,13 +25,13 @@ Following redirection are supported:
 
 Token list:
 - `<pX>`: changes which dialogue box side (replace X with 1 or 2) should be used to render text. Defaults to p1 side.
-- `<displayname=redirection>`: part of the dialogue text and will be replaced with redirected player displayname (as specified in displayname parameter within the .DEF file)
 - `<pXname="name">`: changes pX side name displayed during dialogue to the string within quotation marks
 - `<pXname=redirection>`: changes pX side name displayed during dialogue to the redirected player displayname (as specified in displayname parameter within the .DEF file)
 - `<pXface=redirection,group_no,sprite_no>`: changes pX side sprite group and index that should be used to render face portrait. Defaults to sprite numbers assigned via screenpack (also defaults to these numbers if specified ones are missing, unless *group_no* is set to -1 - in such case face rendering is completely disabled).
 - `<sound=redirection,group_no,sound_no,volumscale>`: plays back a sound. *volumscale* argument is optional (defaults to 255).
 - `<anim=redirection,anim_no>`: changes the action number of the player's animation
 - `<state=redirection,state_no>`: changes the state number of the player
+- `<displayname=redirection>`: part of the dialogue text and will be replaced with redirected player displayname (as specified in displayname parameter within the .DEF file)
 - `<wait=ticks>`: amount of ticks delay before sctrl resume further text parameter parsing
 
 As an example, below code showcases Symphony of the Night (in)famous cutscene recreated with Dialogue sctrl, using various advanced tokens (keep in mind that in most cases, when you don't have to switch face sprites, play voiceovers or adjust timings, the only commonly used *text* token is `<pX>`)
