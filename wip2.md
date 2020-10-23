@@ -2687,54 +2687,76 @@ where:
   **Main Menu**
   
   * `arcade`: Arcade Mode
-  * `versus`: Versus Mode
   * `teamarcade`: Team Arcade
-  * `teamversus`: Team Versus
   * `teamcoop`: Team Cooperative
-  * `survival`: Survival
-  * `survivalcoop`: Survival Cooperative
-  * `storymode`: Story Mode (reserved, not implemented yet)
-  * `timeattack`: Time Attack
-  * `training`: Training Mode
-  * `watch`: Watch Mode
-  * `options`: Options
-  * `exit`: Exit the game
-  * `back`: Back to previous menu
-  * `freebattle`: Free Battle (Quick Match)
-  * `timechallenge`: Time Challenge
-  * `scorechallenge`: Score Challenge
-  * `vs100kumite`: VS 100 Kumite
-  * `bossrush`: Boss Rush
-  * `trials`: Trials Mode (reserved, not implemented yet)
-  * `records`: Overall score records (reserved, not implemented yet)
-  * `ranking`: Rankings/leaderboards data (reserved, not implemented yet)
-  * `replay`: Replay
-  * `randomtest`: Random AI Battles
-  * `tournament32`: Tournament Mode starting from round of 32 (reserved)
-  * `tournament16`: Tournament Mode starting from round of 16 (reserved)
-  * `tournament8`: Tournament Mode starting from quarterfinals (reserved)
-  * `joinadd`: New IP Address
+  * `versus`: Versus Mode  
+  * `teamversus`: Team Versus
+  * `versuscoop`: Team Versus
+  * `freebattle`: Quick Match
+  * `storymode`: Story Mode
   * `serverhost`: Host Game
   * `serverjoin`: Join Game (reserved submenu)
-  * `connect`: start items appended to serverjoin submenu (with 'ip_' prefix)
-  * `server`: special submenu, opened automatically by serverhost/serverjoin 
+  * `server`: opened automatically by serverhost/serverjoin (reserved submenu)
+  * `joinadd`: New IP Address
   * `netplayversus`: Online Versus
   * `netplayteamcoop`: Online Cooperative
   * `netplaysurvivalcoop`: Online Survival
+  * `tournament`: Tournament Mode (reserved, not implemented yet)
+  * `training`: Training Mode
+  * `trials`: Trials Mode (reserved, not implemented yet)
+  * `timeattack`: Time Attack
+  * `survival`: Survival
+  * `survivalcoop`: Survival Cooperative
+  * `bossrush`: Boss Rush
+  * `vs100kumite`: VS 100 Kumite
+  * `timechallenge`: Time Challenge
+  * `scorechallenge`: Score Challenge
   * `bonusgames`: Bonus Games (reserved submenu)
-  * `bonus`: start items appended to bonusgames submenu (with 'bonus_' prefix)
+  * `watch`: Watch Mode
+  * `randomtest`: Random AI Battles
+  * `replay`: Replay
+  * `options`: Options
+  * `back`: Back to previous menu
+  * `exit`: Exit the game
+  * `bonus`: used internally (reserved)
+  * `connect`: used internally (reserved)
 
   **Options**
   
-  * `roundtime`: Time Limit
-  * `roundsnumsingle`: Rounds to Win Single
-  * `roundsnumteam`: Rounds to Win Simul/Tag
-  * `maxdrawgames`: Max Draw Games
   * `difficulty`: Difficulty Level
+  * `roundtime`: Time Limit
+  * `lifemul`: Life
+  * `singlevsteamlife`: Single VS Team Life
+  * `gamespeed`: Game Speed
+  * `roundsnumsingle`: Rounds to Win (Single)
+  * `maxdrawgames`: Max Draw Games
   * `credits`: Credits
-  * `quickcontinue`: Quick Continue
-  * `airamping`: AI Ramping
   * `aipalette`: AI Palette
+  * `airamping`: AI Ramping
+  * `quickcontinue`: Quick Continue
+  * `autoguard`: Auto-Guard
+  * `stunbar`: Dizzy
+  * `guardbar`: Guard Break
+  * `redlifebar`: Red Life
+  * `teamduplicates`: Team Duplicates
+  * `teamlifeshare`: Team Life Share
+  * `teampowershare`: Team Power Share
+  * `roundsnumtag`: Rounds to Win (Tag)
+  * `losekotag`: Partner KOed Lose
+  * `mintag`: Min Tag Chars
+  * `maxtag`: Max Tag Chars
+  * `roundsnumsimul`: Rounds to Win (Simul)
+  * `losekosimul`: Player KOed Lose
+  * `minsimul`: Min Simul Chars
+  * `maxsimul`: Max Simul Chars
+  * `turnsrecoverybase`: Turns Recovery Base
+  * `turnsrecoverybonus`: Turns Recovery Bonus
+  * `minturns`: Min Turns Chars
+  * `maxturns`: Max Turns Chars
+  * `ratiorecoverybase`: Ratio Recovery Base
+  * `ratiorecoverybonus`: Ratio Recovery Bonus
+  * `ratio1life, ratio2life, ratio3life, ratio4life`: Ratio life adjustment
+  * `ratio1attack, ratio2attack, ratio3attack, ratio4attack`: Ratio damage adjustment
   * `resolution`: Resolution (reserved submenu)
   * `resolution.WxH`: Resolution is assigned based on values used in itemname suffix (e.g. 320x240)
   * `resolution.customres`: Allows to set custom resolution by typing in values
@@ -2749,37 +2771,13 @@ where:
   * `audioducking`: Audio Ducking
   * `keyboard`: Key Config
   * `gamepad`: Joystick Config
+  * `players`: Max Players
   * `inputdefault`: Resets Key/Joystick settings
-  * `lifemul`: Life
-  * `gamespeed`: Game Speed
-  * `autoguard`: Auto-Guard
-  * `guardbar`: Guard Break
-  * `stunbar`: Dizzy
-  * `redlifebar`: Red Life
-  * `singlevsteamlife`: Single VS Team Life
-  * `teamlifeadjustment`: Team Life Adjustment
-  * `teampowershare`: Team Power Share
-  * `losekosimul`: Simul Player KOed Lose
-  * `losekotag`: Tag Partner KOed Lose
-  * `turnsrecoverybase`: Turns Recovery Base
-  * `turnsrecoverybonus`: Turns Recovery Bonus
-  * `minturns`: Min Turns Chars
-  * `maxturns`: Max Turns Chars
-  * `minsimul`: Min Simul Chars
-  * `maxsimul`: Max Simul Chars
-  * `mintag`: Min Tag Chars
-  * `maxtag`: Max Tag Chars
-  * `ratio1life, ratio2life, ratio3life, ratio4life`: Ratio life adjustment
-  * `ratio1attack, ratio2attack, ratio3attack, ratio4attack`: Ratio damage adjustment
   * `debugkeys`: Debug Keys
   * `helpermax`: HelperMax
   * `projectilemax`: PlayerProjectileMax
   * `explodmax`: ExplodMax
   * `afterimagemax`: AfterImageMax
-  * `preloadingsmall`: Small portraits preloading
-  * `preloadingbig`: Select portraits preloading
-  * `preloadingversus`: Versus portraits preloading
-  * `preloadingstage`: Stage portraits preloading
   * `portchange`: Port Change
   * `default`: Default Values
   * `empty`: empty line (additional space between options)
