@@ -10,6 +10,7 @@ Features documentation
   * [GuardPointsAdd](#sctrlnew_guardpointsadd)
   * [GuardPointsSet](#sctrlnew_guardpointsset)
   * [HitScaleSet](#sctrlnew_hitscaleset)
+  * [LifebarAction](#sctrlnew_lifebaraction)
   * [LoadFile](#sctrlnew_loadfile)
   * [MapAdd](#sctrlnew_mapadd)
   * [MapSet](#sctrlnew_mapset)
@@ -409,30 +410,63 @@ Modifies damage and/or hittime (ground.hittime, air.hittime, down.hittime, guard
 >Only player with ID number equal to id_no will be affected. Set ID to -1 to affect all players. The default value is -1.  
 >  
 >damagemul = *damage_mul* (float)  
->Specifies the desired damage multiplier. For instance, damage_mul of 0.5 halves the damage.  
+>Specifies the desired damage multiplier. For instance, *damage_mul* of 0.5 halves the damage.  
 >  
 >damageadd = *damage_add* (int)  
->Specifies value to add to the damage (applied before damage_mul is used).  
+>Specifies value to add to the damage (applied before *damage_mul* is used).  
 >  
 >damagemin = *damage_min* (int)  
->Specifies minimum damage value (adjusted after applying damage_add and damage_mul).  
+>Specifies minimum damage value (adjusted after applying *damage_add* and *damage_mul*).  
 >  
 >damagemax = *damage_max* (int)  
->Specifies maximum damage value (adjusted after applying damage_add and damage_mul).  
+>Specifies maximum damage value (adjusted after applying *damage_add* and *damage_mul*).  
 >  
 >hittimemul = *hittime_mul* (float)  
->Specifies the desired hittime multiplier. For instance, hittime_mul of 0.5 halves the hittime.  
+>Specifies the desired hittime multiplier. For instance, *hittime_mul* of 0.5 halves the hittime.  
 >  
 >hittimeadd = *hittime_add* (int)  
->Specifies value to add to the hittime (applied before hittime_mul is used).  
+>Specifies value to add to the hittime (applied before *hittime_mul* is used).  
 >  
 >hittimemin = *hittime_min* (int)  
->Specifies minimum hittime value (adjusted after applying hittime_add and hittime_mul).  
+>Specifies minimum hittime value (adjusted after applying *hittime_add* and *hittime_mul*).  
 >  
 >hittimemax = *hittime_max* (int)  
->Specifies maximum hittime value (adjusted after applying hittime_add and hittime_mul).  
+>Specifies maximum hittime value (adjusted after applying *hittime_add* and *hittime_mul*).  
 
 Additional notes: The main goal of this state controller is eliminating limitations that makes typical damage dampening and hitstun decay methods unreliable in Simul and Tag team modes, when 2 or more players are within the same red hitbox range (only 1 player using correct hit scaling values in such case, regardless if they are applied via HitDef or AttackMulSet sctrl).
+
+## <a name="sctrlnew_lifebaraction">LifebarAction</a>
+
+## <a name="sctrlnew_lifebaraction">LifebarAction</a>
+
+Displays text/sprites/anims synchronized with each other, using [lifebar data](#lifebar_new_action). The intended use case is implementation of messages, often found in commercial fighting games.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>top = *top_flag* (int)  
+>Set to nonzero to move the message on top of the messages queue (by default new messages is appended as the end).  
+>  
+>time = *time_set* (int)  
+>Specifies how long in ticks the message should be displayed. Defaults to time assigned by lifebar DEF file.  
+>  
+>timemul = *time_mul* (float)  
+>Specifies the desired time multiplier. For instance, *time_mul* of 0.5 halves the time in which the message is displayed.
+>  
+>anim = *anim_no* (int)  
+>Specifies the number of the animation that should be used as a message (declared in lifebar DEF file).  
+>  
+>spr = *group_no*, *sprite_no* (int, int)  
+>Values correspond to the identifying pair that you assigned each sprite in the lifebar sff file.  
+>  
+>snd = *group_no*, *sound_no* (int, int)  
+>Values correspond to the identifying pair that you assigned each sound in the lifebar snd file.  
+>  
+>text = *"message"* (string)  
+>Text to be rendered as a message.  
+
+Refer to *data/action.zss* file and default lifebar distributed with engine for a working example.
 
 ## <a name="sctrlnew_loadfile">LoadFile</a>
 
