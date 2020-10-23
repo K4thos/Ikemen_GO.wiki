@@ -3074,12 +3074,16 @@ You can setup a [Hamachi LAN](https://www.vpn.net) which allows people in your H
 
 ## <a name="misc_rank">Rank system</a>
 
-Ikemen GO offers common solution for Rank mechanics, often found in commercial games. The core of it is [RankAdd](#sctrlnew_rankadd) state controller used for gathering rank data during match. Default system distributed with engine has been adopted from add004 mechanics designed by Shiyo Kakuge.
+Ikemen GO offers common solution for Rank mechanics, often found in commercial games. The core of it is [RankAdd](#sctrlnew_rankadd) state controller used for gathering rank data during match. Default system distributed with engine has been adopted from add004 mechanics designed by Shiyo Kakuge (refer to *data/rank.zss* file for example rank system state controller implementation).
 
-Rank screen look is defined via screenpack `[Rank Info]` section. Different types of rank points (by default belonging to following groups: `tech`, `guard`, `attack`, `life`) can be displayed alongside overall grade as individual gauges showcasing ratio of points gathered in those groups. Rank screen can also display icons assigned by RankAdd sctrl and [score points](#misc_score) collected during match (score points are independent from rank points). Your overall performance during match is graded at the end of each round with one of 14 different rank grades (by default, can be changed).
+Rank screen look is defined via screenpack `[Rank Info]` section (refer to system.def distributed with engine for a working example). If this screenpack group is missing, rank grade won't be displayed at all (enabled parameter defaults to 0).
+
+Different types of rank points (by default belonging to following groups: `tech`, `guard`, `attack`, `life`) can be displayed alongside overall grade as individual gauges showcasing ratio of points gathered in those groups. Rank screen can also display icons assigned by RankAdd sctrl and [score points](#misc_score) collected during match (score points are independent from rank points). Your overall performance during match is graded at the end of each round with one of 14 different rank grades (by default, can be changed).
 
 By default the overall rank grade is calculated as follows:
+
 `Grade = RankScore / 8`
+
 RankScore is a sum of rank points gathered in different rank groups. Result value is floored and the corresponding grade art is displayed (as specified under screenpack `[Rank Info]` section). If you need to adjust this formula or other aspects of rank rendering, which can't be changed by editing screenpack parameters, check out functions that starts with `f_rank` prefix in `external/scripts/start.lua` file.
 
 ## <a name="misc_ratio">Ratio Team mode</a>
