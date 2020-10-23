@@ -278,14 +278,18 @@ Features documentation
   * [About Explod XAngle and YAngle](#misc_angle)
   * [Arcade Paths / Story Mode](#misc_arcs)
     + [Basics](#misc_arcs_basics)
-    + [Execute Functions](#misc_arcs_execute)
-      - [LaunchFight](#misc_arcs_execute_launchfight)
-      - [LaunchStoryboard](#misc_arcs_execute_launchstoryboard)
-    + [Trigger Functions](#misc_arcs_trigger)
+    + [Functions](#misc_arcs_functions)
+      - [LaunchFight](#misc_arcs_functions_launchfight)
+      - [LaunchStoryboard](#misc_arcs_functions_launchstoryboard)
   * [Common files](#misc_common)
   * [Dizzy mechanics](#misc_dizzy)
   * [Game Modes](#misc_modes)
   * [Guard Break mechanics](#misc_guardbreak)
+  * [Lua](#misc_lua)
+    + [General information](#misc_lua_general)
+    + [Content unlocking](#misc_lua_unlock)
+    + [External modules](#misc_lua_modules)
+    + [Triggers](#misc_lua_triggers)
   * [Movelists](#misc_movelists)
   * [New buttons](#misc_buttons)
   * [Negative states](#misc_states)
@@ -2976,7 +2980,7 @@ and I think that it is better to use this specification because I think it is ea
 
 By default mugen and ikemen go offers rather simplistic classic arcade mode. While this system allows one to recreate more traditional fighting game arcade mode paths like SF2's, Mugen's flexibility isn't really reflected in this - arcade mode restricts you to either only single opponent, simul/tag teams or turn-based teams and allows very limited customization via select.def character parameters and maxmatches settings.
 
-This feature offers similar functionality but with much greater flexibility, thanks to premade Lua functions and access to CNS/ZSS style trigger functions. This section explains how to implement:
+This feature offers similar functionality but with much greater flexibility, thanks to premade Lua [functions](#misc_arcs_functions) and access to Lua version of CNS/ZSS style [triggers](#misc_lua_triggers). This section explains how to implement:
 - custom Arcade Paths (for e.g. with rival matches, Simul battles mixed alongside Single, hidden bosses, branching paths etc.)
 - Story Mode Arcs (selectable from main menu as part of Story Mode, e.g. cinematic stories where author decides exactly who the player fights as in each match, against who, with multiple storyboards displayed along the way) 
 
@@ -3075,9 +3079,9 @@ While this may seem overwhelming at first, keep in mind that usually your code c
 
 Once you familiarize yourself with pre-made lua functions, as well as basic Lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm), [arrays](https://www.tutorialspoint.com/lua/lua_arrays.htm), [tables](https://www.tutorialspoint.com/lua/lua_tables.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you should be able to create both simple and more complicated, branching storylines with different story routes, secret bosses, multiple endings etc.
 
-### <a name="misc_arcs_execute">Execute Functions</a>
+### <a name="misc_arcs_functions">Functions</a>
 
-#### <a name="misc_arcs_execute_launchfight">LaunchFight</a>
+#### <a name="misc_arcs_functions_launchfight">LaunchFight</a>
 
 >Format:  
 >LaunchFight{args}  
@@ -3148,7 +3152,7 @@ Once you familiarize yourself with pre-made lua functions, as well as basic Lua 
 >Overwrites round time (in seconds) for this match (default: value heritage from options, adjusted by tag team size)  
 >  
 >lua = "*code*" (string)  
->Lua code that will be executed each frame during match (e.g. call your custom function to store extra match data gathered via trigger functions)  
+>Lua code that will be executed each frame during match (e.g. call your custom function to store extra match data gathered via Lua version of CNS/ZSS style [triggers](#misc_lua_triggers))  
 
 ```ini
 LaunchFight{
@@ -3161,7 +3165,7 @@ LaunchFight{
 }
 ```
 
-#### <a name="misc_arcs_execute_launchstoryboard">LaunchStoryboard</a>
+#### <a name="misc_arcs_functions_launchstoryboard">LaunchStoryboard</a>
 
 >Format:  
 >LaunchStoryboard(path)  
@@ -3176,220 +3180,6 @@ LaunchFight{
 ```ini
 LaunchStoryboard('chars/kfm/intro.def')
 ```
-
-### <a name="misc_arcs_trigger">Trigger Functions</a>
-
-This section contains list of function-type triggers that return match data and can be used directly in lua code. Triggers without additional comment either work like CNS/ZSS trigger equivalents or are self explanatory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All triggers are case sensitive. Triggers work from within Lua both in-match and after match.
-
-**Trigger Redirection**
-
-Redirection returns *true* if it successfully finds *n-th* player, or *false* otherwise. Lua code that follows after redirection will be executed via matched player/helper. If no redirection has been used, triggers are executed via Player 1.
-
-- `player(n)`
-- `parent(n)`
-- `root(n)`
-- `helper(n)`
-- `target(n)`
-- `partner(n)`
-- `enemy(n)`
-- `enemynear(n)`
-- `playerid(n)`
-
-**Trigger with CNS equivalents**
-
-- `ailevel()`
-- `alive()`
-- `anim()`
-- `animelemlength()`
-- `animelemno(time_offset)`
-- `animelemtime(element)`
-- `animexist(animNo)`
-- `animlength()`
-- `animtime()`
-- `attack()`
-- `authorname()`
-- `backedge()`
-- `backedgebodydist()`
-- `backedgedist()`
-- `bottomedge()`
-- `cameraposX()`
-- `cameraposY()`
-- `camerazoom()`
-- `canrecover()`
-- `cheated()`
-- `combocount()`
-- `command("command_name")`
-- `consecutivewins()`
-- `const("param_name")`
-- `const240p(value)`
-- `const480p(value)`
-- `const720p(value)`
-- `ctrl()`
-- `defence()`
-- `dizzy()`
-- `dizzypoints()`
-- `dizzypointsmax()`
-- `drawgame()`
-- `facing()`
-- `firstattack()`
-- `frontedge()`
-- `frontedgebodydist()`
-- `frontedgedist()`
-- `fvar(var_no)`
-- `gameheight()`
-- `gamemode()`
-- `gametime()`
-- `gamewidth()`
-- `gethitvar("param_name")`
-- `getplayerid(player_no)`
-- `guardbreak()`
-- `guardpoints()`
-- `guardpointsmax()`
-- `hitcount()`
-- `hitdefattr()`: returns string starting with S, C or A, followed by hitdef attributes separated by commas e.g. *hitdefattr() == "S, HT"*
-- `hitfall()`
-- `hitover()`
-- `hitpausetime()`
-- `hitshakeover()`
-- `hitvelX()`
-- `hitvelY()`
-- `id()`
-- `incustomstate()`
-- `inguarddist()`
-- `ishelper(optional_id)`
-- `ishometeam()`
-- `ishost()`
-- `leftedge()`
-- `life()`
-- `lifemax()`
-- `localscale()`
-- `lose()`
-- `loseko()`
-- `losetime()`
-- `majorversion()`
-- `map("map_name")`
-- `matchno()`
-- `matchover()`
-- `memberno()`
-- `movecontact()`
-- `movecountered()`
-- `moveguarded()`
-- `movehit()`
-- `movereversed()`
-- `movetype()`
-- `name()`
-- `numenemy()`
-- `numexplod(optional_id)`
-- `numhelper(optional_id)`
-- `numpartner()`
-- `numproj()`
-- `numprojid(id)`
-- `numtarget(id)`
-- `p1name()`
-- `p2name()`
-- `p3name()`
-- `p4name()`
-- `p5name()`
-- `p6name()`
-- `p7name()`
-- `p8name()`
-- `p2bodydistX()`
-- `p2bodydistY()`
-- `p2distX()`
-- `p2distY()`
-- `p2life()`
-- `p2movetype()`
-- `p2stateno()`
-- `p2statetype()`
-- `palno()`
-- `parentdistX()`
-- `parentdistY()`
-- `pausetime()`
-- `physics()`
-- `playeridexist(id)`
-- `playerno()`
-- `posX()`
-- `posY()`
-- `power()`
-- `powermax()`
-- `prevstateno()`
-- `projcanceltime(id)`
-- `projcontacttime(id)`
-- `projguardedtime(id)`
-- `projhittime(id)`
-- `ratiolevel()`
-- `receiveddamage()`
-- `receivedhits()`
-- `redlife()`
-- `rightedge()`
-- `rootdistX()`
-- `rootdistY()`
-- `roundno()`
-- `roundsexisted()`
-- `roundstate()`
-- `roundtype()`
-- `scorecurrent()`
-- `scoreround()`
-- `scoretotal()`
-- `screenheight()`
-- `screenposX()`
-- `screenposY()`
-- `screenwidth()`
-- `selfanimexist(anim_no)`
-- `selfstatenoexist(state_no)`
-- `stagebackedge()`
-- `stagefrontedge()`
-- `stagevar("param_name")`
-- `standby()`
-- `stateno()`
-- `statetype()`
-- `sysfvar(var_no)`
-- `sysvar(var_no)`
-- `teammode()`
-- `teamside()`
-- `teamsize()`
-- `tickspersecond()`
-- `time()`
-- `timeleft()`
-- `timemod(value)`
-- `timeround()`
-- `timetotal()`
-- `topedge()`
-- `uniqhitcount()`
-- `var(var_no)`
-- `velX()`
-- `velY()`
-- `win()`
-- `winhyper()`
-- `winko()`
-- `winperfect()`
-- `winspecial()`
-- `wintime()`
-
-**Lua/debug only triggers**
-
-- `animelemcount()`
-- `animelemtimesum()`
-- `animtimesum()`
-- `animowner()`
-- `continue()`
-- `gameend()`
-- `gamespeed()`
-- `localcoord()`
-- `matchtime()`
-- `network()`
-- `paused()`
-- `roundover()`
-- `roundstart()`
-- `selectno()`
-- `spritegroup()`
-- `spritenumber()`
-- `stateowner()`
-- `stateownerid()`
-- `stateownername()`
-- `tickcount()`
-- `vsync()`
-- `winnerteam()`
 
 ## <a name="misc_common">Common files</a>
 
