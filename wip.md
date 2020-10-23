@@ -3237,6 +3237,32 @@ Amount of Guard Points to start with can be set via `guardpoints` parameter unde
 
 Guard Points can be optionally visualized by meter, via lifebar [GuardBar] section. Blocking attacks decreases the meter (empty guard meter means that the character has no Guard Points left and is forced to Guard Break state)
 
+## <a name="misc_lua">Lua</a>
+
+### <a name="misc_lua_general">General information</a>
+
+Ikemen GO engine is written in [golang](#https://golang.org/) programming language. On top of it the engine uses [Lua](#https://www.lua.org/) as an embedded scripting language, allowing the application functionality to be adjusted after it has been [built](#https://en.wikipedia.org/wiki/Software_build).
+
+Lua code takes control of stuff that happens between matches. Among others scripts are responsible for following tasks:
+- logic behind everything that is displayed outside fight itself (including screenpack parser, which parameters are used for interface rendering)
+- features expanding match functionality (stuff like continue screen, pause menu etc. are all coded in Lua too)
+- game modes logic (the engine itself is responsible for actual fighting, most other stuff is handled exclusively by Lua scripts)
+- game configuration
+
+Default Lua scripts are available within `external/script` directory. Due to the fact that scripts are often updated and expanded between versions, any changes made to them locally may not be forward compatible with future engine releases (at least until the engine stabilizes feature wise). For this reason editing scrips directly is not recommended for normal players that use the engine as mugen replacement, but for full game makers (who decide to branch off to tailer the scripts to work exactly as they need or don't mind extra work in case of code conflicts).
+
+Explanation how Lua language works or how to edit default scripts is outside scope of this article. Following sections briefly explains some of the features that use Lua and at the same time don't require editing default Lua scripts directly.
+
+### <a name="misc_lua_unlock">Content unlocking</a>
+
+
+
+### <a name="misc_lua_modules">External modules</a>
+
+
+### <a name="misc_lua_triggers">Triggers</a>
+
+
 ## <a name="misc_movelists">Movelists</a>
 
 Ikemen GO Pause menu allows viewing character's commands during the game. The command data has to be assigned via character's DEF file, under *[Files]* section, using new [movelist](#char_def_files_movelist) file type.
