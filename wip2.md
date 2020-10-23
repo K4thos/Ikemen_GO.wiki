@@ -3078,9 +3078,9 @@ Ikemen GO offers common solution for Rank mechanics, often found in commercial g
 
 Rank screen look is defined via screenpack `[Rank Info]` section (refer to system.def distributed with engine for a working example). If this screenpack group is missing, rank grade won't be displayed at all (enabled parameter defaults to 0).
 
-Different types of rank points (by default belonging to following groups: `tech`, `guard`, `attack`, `life`) can be displayed alongside overall grade as individual gauges showcasing ratio of points gathered in those groups. Rank screen can also display icons assigned by RankAdd sctrl and [score points](#misc_score) collected during match (score points are independent from rank points). Your overall performance during match is graded at the end of each round with one of 14 different rank grades (by default, can be changed).
+Different types of rank points (by default belonging to following groups: `tech`, `guard`, `attack`, `life`) can be displayed alongside overall grade as individual gauges showcasing ratio of points gathered in those groups. Rank screen can also display icons assigned by RankAdd sctrl and [score points](#misc_score) collected during match (score points are independent from rank points).
 
-By default the overall rank grade is calculated as follows:
+Your overall performance during match is graded at the end of each round with one of 14 different rank grades (by default), calculated as follows:
 
 `Grade = RankScore / 8`
 
