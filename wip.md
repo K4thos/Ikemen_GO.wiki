@@ -3244,14 +3244,14 @@ Guard Points can be optionally visualized by meter, via lifebar [GuardBar] secti
 Ikemen GO engine is written in [golang](#https://golang.org/) programming language. On top of it the engine uses [Lua](#https://www.lua.org/) as an embedded scripting language, allowing the application functionality to be adjusted after it has been [built](#https://en.wikipedia.org/wiki/Software_build).
 
 Lua code takes control of stuff that happens between matches. Among others scripts are responsible for following tasks:
-- logic behind everything that is displayed outside fight itself (including screenpack parser, which parameters are used for interface rendering)
-- features expanding match functionality (stuff like continue screen, pause menu etc. are all coded in Lua too)
-- game modes logic (the engine itself is responsible for actual fighting, most other stuff is handled exclusively by Lua scripts)
-- game configuration
+- Logic behind everything that is displayed outside fight (including screenpack parser, which parameters are used for interface rendering)
+- Features expanding match functionality: Stuff like continue screen, pause menu etc. are all coded in Lua too)
+- Game modes logic: The engine is responsible for fighting. Who will enter the match and what to do with the match result is handled by external Lua scripts.
+- Game configuration
 
-Default Lua scripts are available within `external/script` directory. Due to the fact that scripts are often updated and expanded between versions, any changes made to them locally may not be forward compatible with future engine releases (at least until the engine stabilizes feature wise). For this reason editing scrips directly is not recommended for normal players that use the engine as mugen replacement, but for full game makers (who decide to branch off to tailer the scripts to work exactly as they need or don't mind extra work in case of code conflicts).
+Default Lua scripts are available within `external/script` directory. Due to the fact that scripts are often updated and expanded between versions, any changes made to them locally may not be forward compatible with future engine releases (at least until the engine stabilizes feature wise). For this reason editing scrips directly is not recommended for normal players that use the engine as a Mugen replacement, but for full game makers who decide to branch off to tailer the scripts to work exactly as they need (or don't mind extra work in case of code conflicts).
 
-Explanation how Lua language works or how to edit default scripts is outside scope of this article. Following sections briefly explains some of the features that use Lua and at the same time don't require editing default Lua scripts directly.
+Explanation how Lua language works or how to edit default scripts is outside scope of this article. Following sections briefly showcases some of the features that use Lua and at the same time don't require editing default Lua scripts directly. Also check article dedicated to [Arcade Paths / Story Mode arcs](#misc_arcs), which are also coded in Lua.
 
 ### <a name="misc_lua_unlock">Content unlocking</a>
 
@@ -3260,8 +3260,220 @@ Explanation how Lua language works or how to edit default scripts is outside sco
 ### <a name="misc_lua_modules">External modules</a>
 
 
-### <a name="misc_lua_triggers">Triggers</a>
 
+### <a name="misc_lua_triggers">Lua "triggers"</a>
+
+Full list of functions externalized by engine into Lua is not documented at this point (you will have to dive into existing scripts to learn their names and how to use them). Instead the below list is limited only to Lua functions that works pretty much the same way as CNS/ZSS triggers (useful for implementing more advanced [Arcade Paths / Story Mode arcs](#misc_arcs)). Functions without additional comment either work like CNS/ZSS trigger equivalents or are self explanatory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All functions are case sensitive. They work from within Lua both in-match and after match.
+
+**Trigger Redirection**
+
+Redirection returns *true* if it successfully finds *n-th* player, or *false* otherwise. Lua code that follows after redirection will be executed via matched player/helper. If no redirection has been used, triggers are executed via Player 1.
+
+- `player(n)`
+- `parent(n)`
+- `root(n)`
+- `helper(n)`
+- `target(n)`
+- `partner(n)`
+- `enemy(n)`
+- `enemynear(n)`
+- `playerid(n)`
+
+**Trigger with CNS equivalents**
+
+- `ailevel()`
+- `alive()`
+- `anim()`
+- `animelemlength()`
+- `animelemno(time_offset)`
+- `animelemtime(element)`
+- `animexist(animNo)`
+- `animlength()`
+- `animtime()`
+- `attack()`
+- `authorname()`
+- `backedge()`
+- `backedgebodydist()`
+- `backedgedist()`
+- `bottomedge()`
+- `cameraposX()`
+- `cameraposY()`
+- `camerazoom()`
+- `canrecover()`
+- `cheated()`
+- `combocount()`
+- `command("command_name")`
+- `consecutivewins()`
+- `const("param_name")`
+- `const240p(value)`
+- `const480p(value)`
+- `const720p(value)`
+- `ctrl()`
+- `defence()`
+- `dizzy()`
+- `dizzypoints()`
+- `dizzypointsmax()`
+- `drawgame()`
+- `facing()`
+- `firstattack()`
+- `frontedge()`
+- `frontedgebodydist()`
+- `frontedgedist()`
+- `fvar(var_no)`
+- `gameheight()`
+- `gamemode()`
+- `gametime()`
+- `gamewidth()`
+- `gethitvar("param_name")`
+- `getplayerid(player_no)`
+- `guardbreak()`
+- `guardpoints()`
+- `guardpointsmax()`
+- `hitcount()`
+- `hitdefattr()`: returns string starting with S, C or A, followed by hitdef attributes separated by commas e.g. *hitdefattr() == "S, HT"*
+- `hitfall()`
+- `hitover()`
+- `hitpausetime()`
+- `hitshakeover()`
+- `hitvelX()`
+- `hitvelY()`
+- `id()`
+- `incustomstate()`
+- `inguarddist()`
+- `ishelper(optional_id)`
+- `ishometeam()`
+- `ishost()`
+- `leftedge()`
+- `life()`
+- `lifemax()`
+- `localscale()`
+- `lose()`
+- `loseko()`
+- `losetime()`
+- `majorversion()`
+- `map("map_name")`
+- `matchno()`
+- `matchover()`
+- `memberno()`
+- `movecontact()`
+- `movecountered()`
+- `moveguarded()`
+- `movehit()`
+- `movereversed()`
+- `movetype()`
+- `name()`
+- `numenemy()`
+- `numexplod(optional_id)`
+- `numhelper(optional_id)`
+- `numpartner()`
+- `numproj()`
+- `numprojid(id)`
+- `numtarget(id)`
+- `p1name()`
+- `p2name()`
+- `p3name()`
+- `p4name()`
+- `p5name()`
+- `p6name()`
+- `p7name()`
+- `p8name()`
+- `p2bodydistX()`
+- `p2bodydistY()`
+- `p2distX()`
+- `p2distY()`
+- `p2life()`
+- `p2movetype()`
+- `p2stateno()`
+- `p2statetype()`
+- `palno()`
+- `parentdistX()`
+- `parentdistY()`
+- `pausetime()`
+- `physics()`
+- `playeridexist(id)`
+- `playerno()`
+- `posX()`
+- `posY()`
+- `power()`
+- `powermax()`
+- `prevstateno()`
+- `projcanceltime(id)`
+- `projcontacttime(id)`
+- `projguardedtime(id)`
+- `projhittime(id)`
+- `ratiolevel()`
+- `receiveddamage()`
+- `receivedhits()`
+- `redlife()`
+- `rightedge()`
+- `rootdistX()`
+- `rootdistY()`
+- `roundno()`
+- `roundsexisted()`
+- `roundstate()`
+- `roundtype()`
+- `scorecurrent()`
+- `scoreround()`
+- `scoretotal()`
+- `screenheight()`
+- `screenposX()`
+- `screenposY()`
+- `screenwidth()`
+- `selfanimexist(anim_no)`
+- `selfstatenoexist(state_no)`
+- `stagebackedge()`
+- `stagefrontedge()`
+- `stagevar("param_name")`
+- `standby()`
+- `stateno()`
+- `statetype()`
+- `sysfvar(var_no)`
+- `sysvar(var_no)`
+- `teammode()`
+- `teamside()`
+- `teamsize()`
+- `tickspersecond()`
+- `time()`
+- `timeleft()`
+- `timemod(value)`
+- `timeround()`
+- `timetotal()`
+- `topedge()`
+- `uniqhitcount()`
+- `var(var_no)`
+- `velX()`
+- `velY()`
+- `win()`
+- `winhyper()`
+- `winko()`
+- `winperfect()`
+- `winspecial()`
+- `wintime()`
+
+**Lua/debug only triggers**
+
+- `animelemcount()`
+- `animelemtimesum()`
+- `animtimesum()`
+- `animowner()`
+- `continue()`
+- `gameend()`
+- `gamespeed()`
+- `localcoord()`
+- `matchtime()`
+- `network()`
+- `paused()`
+- `roundover()`
+- `roundstart()`
+- `selectno()`
+- `spritegroup()`
+- `spritenumber()`
+- `stateowner()`
+- `stateownerid()`
+- `stateownername()`
+- `tickcount()`
+- `vsync()`
+- `winnerteam()`
 
 ## <a name="misc_movelists">Movelists</a>
 
