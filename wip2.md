@@ -3084,7 +3084,7 @@ Your overall performance during match is graded at the end of each round with on
 
 `Grade = RankScore / 8`
 
-RankScore is a sum of rank points gathered in different rank groups. Result value is floored and the corresponding grade art is displayed (as specified under screenpack `[Rank Info]` section). If you need to adjust this formula or other aspects of rank rendering that can't be changed by editing screenpack parameters, check out functions that starts with `f_rank` prefix in `external/scripts/start.lua` file.
+RankScore is a sum of rank points gathered in different rank groups. Result value is floored and the corresponding grade art is displayed (as specified under screenpack `[Rank Info]` section). If you need to adjust this formula or other aspects of rank rendering that can't be changed by editing screenpack parameters, check out functions that starts with `f_rank` prefix in *external/script/start.lua* file.
 
 ## <a name="misc_ratio">Ratio Team mode</a>
 
