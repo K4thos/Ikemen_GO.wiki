@@ -2145,7 +2145,7 @@ Returns last HitDef `guardpoints` value. (int)
 
 Returns ID of the last attacker that applied HitDef. (int)
 
-### <a name="triggerchanged_gethitvar_playerno">id</a>
+### <a name="triggerchanged_gethitvar_playerno">playerno</a>
 
 Returns [PlayerNo](#triggernew_playerno) of the last attacker that applied HitDef. (int)
 
