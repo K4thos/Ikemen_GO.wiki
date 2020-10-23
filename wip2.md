@@ -9,6 +9,7 @@ Features documentation
   * [GuardBreakSet](#sctrlnew_guardbreakset)
   * [GuardPointsAdd](#sctrlnew_guardpointsadd)
   * [GuardPointsSet](#sctrlnew_guardpointsset)
+  * [HitScaleSet](#sctrlnew_hitscaleset)
   * [LoadFile](#sctrlnew_loadfile)
   * [MapAdd](#sctrlnew_mapadd)
   * [MapSet](#sctrlnew_mapset)
@@ -41,6 +42,7 @@ Features documentation
     + [RedirectID](#sctrlchanged_all_redirectid)
   * [AppendToClipboard, DisplayToClipboard](#sctrlchanged_clipboard)
   * [AssertSpecial parameters](#sctrlchanged_assertspecial)
+    + [AutoGuard](#sctrlchanged_assertspecial_autoguard)
     + [NoAirJump](#sctrlchanged_assertspecial_noairjump)
     + [NoBrake](#sctrlchanged_assertspecial_nobrake)
     + [NoCrouch](#sctrlchanged_assertspecial_nocrouch)
@@ -49,11 +51,15 @@ Features documentation
     + [NoFallDefenceUp](#sctrlchanged_assertspecial_nofalldefenceup)
     + [NoGetUpFromLieDown](#sctrlchanged_assertspecial_nogetupfromliedown)
     + [NoHardcodedKeys](#sctrlchanged_assertspecial_nohardcodedkeys)
+    + [NoInput](#sctrlchanged_assertspecial_noinput)
     + [NoJump](#sctrlchanged_assertspecial_nojump)
+    + [NoKoVelocity](#sctrlchanged_assertspecial_nokovelocity)
+    + [NoPowerBarDisplay](#sctrlchanged_assertspecial_nopowerbardisplay)
     + [NoStand](#sctrlchanged_assertspecial_nostand)
+    + [NoTurnTarget](#sctrlchanged_assertspecial_noturntarget)
     + [RoundNotSkip](#sctrlchanged_assertspecial_roundnotskip)
   * [Explod parameters](#sctrlchanged_explod)
-    + [under](#sctrlchanged_explod_under)
+    + [Under](#sctrlchanged_explod_under)
   * [Helper parameters](#sctrlchanged_helper)
     + [ExtendsMap](#sctrlchanged_helper_extendsmap)
     + [Immortal](#sctrlchanged_helper_immortal)
@@ -390,6 +396,43 @@ Sets the amount of guard points that the player has.
 >Required parameters:  
 >value = *set_amt* (int)  
 >*set_amt* is the new value to set the player's guard points to.  
+
+## <a name="sctrlnew_hitscaleset">HitScaleSet</a>
+
+Modifies damage and/or hittime (ground.hittime, air.hittime, down.hittime, guard.hittime) values applied by P1 HitDef (also TargetLifeAdd in case of damage parameters), against all enemies or specified player ID. The state controller remains active against specified IDs for as long as P2 is in hit state (MoveType = H), or until changed, if there is no ID specified. Values already set can be overwritten without affecting other assignments.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>id = id_no (int)
+>Only player with ID number equal to id_no will be affected. Set ID to -1 to affect all players. The default value is -1.
+>  
+>damagemul = damage_mul (float)
+>Specifies the desired damage multiplier. For instance, damage_mul of 0.5 halves the damage.
+>  
+>damageadd = damage_add (int)
+>Specifies value to add to the damage (applied before damage_mul is used).
+>  
+>damagemin = damage_min (int)
+>Specifies minimum damage value (adjusted after applying damage_add and damage_mul).
+>  
+>damagemax = damage_max (int)
+>Specifies maximum damage value (adjusted after applying damage_add and damage_mul).
+>  
+>hittimemul = hittime_mul (float)
+>Specifies the desired hittime multiplier. For instance, hittime_mul of 0.5 halves the hittime.
+>  
+>hittimeadd = hittime_add (int)
+>Specifies value to add to the hittime (applied before hittime_mul is used).
+>  
+>hittimemin = hittime_min (int)
+>Specifies minimum hittime value (adjusted after applying hittime_add and hittime_mul).
+>  
+>hittimemax = hittime_max (int)
+>Specifies maximum hittime value (adjusted after applying hittime_add and hittime_mul).
+
+Additional notes: The main goal of this state controller is eliminating limitations that makes typical damage dampening and hitstun decay methods unreliable in Simul and Tag team modes, when 2 or more players are within the same red hitbox range (only 1 player using correct hit scaling values in such case, regardless if they are applied via HitDef or AttackMulSet sctrl).
 
 ## <a name="sctrlnew_loadfile">LoadFile</a>
 
@@ -847,6 +890,10 @@ Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it s
 
 ## <a name="sctrlchanged_assertspecial">AssertSpecial parameters</a>
 
+### <a name="sctrlchanged_assertspecial_autoguard">AutoGuard</a>
+
+While asserted, makes the player guard automatically, without need to press back direction
+
 ### <a name="sctrlchanged_assertspecial_noairjump">NoAirJump</a>
 
 Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=A && Command="holdup"` and `AirJump.Num` allows
@@ -879,17 +926,33 @@ Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && Ge
 
 Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoGuard`, `NoAirGuard`)
 
+### <a name="sctrlchanged_assertspecial_noinput">NoInput</a>
+
+While asserted, makes the player ignore any player/cpu inputs
+
 ### <a name="sctrlchanged_assertspecial_nojump">NoJump</a>
 
 Disables the hard-coded state transitions to State 40 when `Ctrl=1 && StateType=S && Command="holdup"`
+
+### <a name="sctrlchanged_assertspecial_nokovelocity">NoKoVelocity</a>
+
+While asserted, keeps engine from applying HitDef velocity adjustments upon KO
+
+### <a name="sctrlchanged_assertspecial_nopowerbardisplay">NoPowerBarDisplay</a>
+
+While asserted, disables displaying powerbars by this playerno (with team power share option enabled and/or lifebar design with only 1 powerbar per side, the flag has to be asserted on team leader to disable powerbar rendering for whole team)
 
 ### <a name="sctrlchanged_assertspecial_nostand">NoStand</a>
 
 Disables the hard-coded state transitions to State 12 when `StateType=C && Command!="holddown"`
 
+### <a name="sctrlchanged_assertspecial_noturntarget">NoTurnTarget</a>
+
+While asserted, keeps the opponent from automatically turning to face the player
+
 ### <a name="sctrlchanged_assertspecial_roundnotskip">RoundNotSkip</a>
 
-Disables intro and victory pose skipping via button press.
+Disables intro and victory pose skipping via button press
 
 ## <a name="sctrlchanged_explod">Explod parameters</a>
 
