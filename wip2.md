@@ -594,21 +594,19 @@ State controller used during match to store rank data that results in match perf
 >none  
 >  
 >Optional parameters:  
+>type = "*rank_prefix*" (string)  
+>Defines rank type (group). Points gathered within group are rendered as individual bars. If omitted rank points belong to general group (only used to display overall grade). Text typed here corresponds to screenpack parameters prefixed with this string (you don't have to use default prefixes)  
+>  
 >value = *add_amt* (float)  
->*add_amt* is the number to add to the player's rank points.  
+>*add_amt* is the number to add to the player's rank points. Rank points are stored independently for each *rank_prefix*  
 >  
 >max = *max_amt* (float)  
->Sum of already stored rank points and points added by *add_amt* parameter won't exceed this value (you don't have to use default prefixes)  
->  
->type = "*rank_prefix*" (string)  
->Defines rank type. String typed here corresponds to screenpack parameters prefixed with this string (you don't have to use default prefixes)  
+>Sum of already stored rank points (of matching *rank_prefix* group, if specified) and points added by *add_amt* parameter, won't exceed this value.  
 >  
 >icon = "*icon_prefix*" (string)  
->Assigns icon for displaying during rank screen. String typed here corresponds to screenpack parameters prefixed with this string.  
+>Assigns icon for displaying during rank screen. Text typed here corresponds to screenpack parameters prefixed with this string (you don't have to use default prefixes)  
 
-How the rank screen will look like is controlled by `[Rank Info]` screenpack parameters (refer to system.def distributed with engine for a working example). If this screenpack group is missing, rank grade won't be displayed at all (`enabled` parameter defaults to 0).
-
-Refer to *data/rank.zss* file for example rank system state controller implementation (by default the engine is distributed with system that closely resembles one present in add004).
+How the rank screen will look like is controlled by `[Rank Info]` screenpack parameters (refer to system.def distributed with engine for a working example). If this screenpack group is missing, rank grade won't be displayed at all (`enabled` parameter defaults to 0). Refer to *data/rank.zss* file for example rank system state controller implementation. More information about default Ikemen GO rank system is available [here](#misc_rank).
 
 ## <a name="sctrlnew_redlifeadd">RedLifeAdd</a>
 
@@ -3076,7 +3074,13 @@ You can setup a [Hamachi LAN](https://www.vpn.net) which allows people in your H
 
 ## <a name="misc_rank">Rank system</a>
 
-TODO: write documentation once rank implementation in score.zss and lifebar.go is finalized.
+Ikemen GO offers common solution for Rank mechanics, often found in commercial games. The core of it is [RankAdd](#sctrlnew_rankadd) state controller used for gathering rank data during match. Default system distributed with engine has been adopted from add004 mechanics designed by Shiyo Kakuge.
+
+Rank screen look is defined via screenpack `[Rank Info]` section. Different types of rank points (by default belonging to following groups: `tech`, `guard`, `attack`, `life`) can be displayed alongside overall grade as individual gauges showcasing ratio of points gathered in those groups. Rank screen can also display icons assigned by RankAdd sctrl and [score points](#misc_score) collected during match (score points are independent from rank points). Your overall performance during match is graded at the end of each round with one of 14 different rank grades (by default, can be changed).
+
+By default the overall rank grade is calculated as follows:
+`Grade = RankScore / 8`
+RankScore is a sum of rank points gathered in different rank groups. Result value is floored and the corresponding grade art is displayed (as specified under screenpack `[Rank Info]` section). If you need to adjust this formula or other aspects of rank rendering, which can't be changed by editing screenpack parameters, check out functions that starts with `f_rank` prefix in `external/scripts/start.lua` file.
 
 ## <a name="misc_ratio">Ratio Team mode</a>
 
