@@ -3251,19 +3251,80 @@ Lua code takes control of stuff that happens between matches. Among others scrip
 
 Default Lua scripts are available within `external/script` directory. Due to the fact that scripts are often updated and expanded between versions, any changes made to them locally may not be forward compatible with future engine releases (at least until the engine stabilizes feature wise). For this reason editing scrips directly is not recommended for normal players that use the engine as a Mugen replacement, but for full game makers who decide to branch off to tailer the scripts to work exactly as they need (or don't mind extra work in case of code conflicts).
 
-Explanation how Lua language works or how to edit default scripts is outside scope of this article. Following sections briefly showcases some of the features that use Lua and at the same time don't require editing default Lua scripts directly. Also check article dedicated to [Arcade Paths / Story Mode arcs](#misc_arcs), which are also coded in Lua.
+Following sections briefly showcase some of the features that use Lua and at the same time don't require editing default Lua scripts directly. Article dedicated to [Arcade Paths / Story Mode arcs](#misc_arcs) also brings up the topic of external Lua scripts.
+
+Explanation how Lua language works or how to edit default scripts to your liking is outside scope of this article - refer to [dedicated sites](https://www.tutorialspoint.com/lua/) that specialize in teaching programming languages.
 
 ### <a name="misc_lua_unlock">Content unlocking</a>
 
+Current iteration of Lua scripts support in-game unlocking of characters, stages and game modes via optional select.def and screenpack parameters.
 
+**Character unlocking**
+
+Character unlocking can be implemented via select.def `unlock` character parameter. Everything that follows paramvalue is executed as Lua code condition, each time upon loading main menu. If it evaluates to boolean *true* the character locked via select.def `hidden` parameter becomes selectable.
+
+Below is an example of unlocking SuaveDude character based on data gathered during matches (by default used for generating hiscores).
+
+When the game is started data present within *saves/stats.json* file is read into a Lua table called `stats` (table structure is the same as in json file since lua and json tables are declared pretty much the same way). Let's say you want to unlock the character only if player has finished arcade mode (made it to the end defeating final boss) at least once. In such case unlocking condition can look for example as follows:
+
+```lua
+stats.modes ~= nil and stats.modes.arcade ~= nil and stats.modes.arcade.clear >= 1
+```
+Above code will return *true* if condition is met, unlocking SuaveDude as a result, or false if player has not finished arcade mode at least once or deleted old stats.json file. Appropriate table existence checks are needed before reading the value - otherwise script execution would crash if the subtable would be missing)
+
+Due to parameter limitations (everything written in a single line) it's worth to consider preparing Lua function that could be used for this purpose (loaded via [External modules](#misc_lua_modules) functionality).
+
+**Stage unlocking**
+
+As above but the select.def `unlock` parameter is assigned as stage parameter.
+
+**Game Mode unlocking**
+
+Game Modes can be locked in screenpack DEF file, under *[Title Info]* section, by using special `menu.unlock.<itemname>` parameter (where <itemname> should replaced with [itemname](#motif_submenus) parameter associated with particular mode in main menu). Text assigned to this parameter is read as a pure Lua code and works in similar fashion to character and stages unlocking (mode will be visible only if the parameter is missing or if it returns true, otherwise the mode is hidden)
 
 ### <a name="misc_lua_modules">External modules</a>
 
+External lua scripts (let's call them *modules*) are meant to implement features coded in Lua without directly modifying scripts distributed with engine.
 
+They are loaded after all default scripts in following order:
+- any file with `lua` extension placed in `external/mods` directory will be loaded automatically (alphabetical order)
+- paths to lua files can be added into *save/config.json* `Modules` table (in the same way as files are added to config.json `CommonStates`)
+- screenpack can be distributed with its own lua file, referenced in DEF file, under `[Files]` section, via `module = path_to_lua_file` parameter
+
+Keep in mind that despite external modules making your script changes portable (easy to share and not being overwritten by the engine itself upon update), we can't promise that these files will be always compatible with future engine iterations. For example functions overwritten by a module may be changed in a way that your code is not ready for. Ikemen GO Lua code itself could also benefit from a major refactoring effort, so if anyone will ever bother to do it, it could lead to major changes to the scripts flow and logic.
+
+In most cases using modules requires good understanding of scripts distributed with the engine (you need to know how something has been implemented in order to override how it works or expand its current functionality). As an example here is an external module code that adds completely new game mode, without need to edit any of the existing Lua scripts.
+
+```lua
+-- main.t_itemname is a table that stores game mode initialization functions. Each key of this table corresponds to itemname used in screenpack DEF file.
+-- the table can be appended like any other Lua table. After doing so your new mode will work correctly with above mentioned screenpack menu system.
+-- Refer to external/script/main.lua to familiarize yourself with how this table looks like. Also check main.f_default() function that lists game mode flags that can be assign in this step. Below code is just an example.
+main.t_itemname.mynewmode = function()
+	main.f_playerInput(main.playerInput, 1) --keep this in all single player modes
+	main.t_pIn[2] = 1 --keep it like this if you want p1 to have control over p2 side team menu selection
+	main.charparam = {ai = true, music = true, single = true, stage = true, time = true} --which select.def charparam should be used
+	main.lifebar = {match = true, p2ai = true} --which lifebar elements should be rendered
+	main.matchWins = {draw = {0, 0}, simul = {1, 1}, single = {1, 1}, tag = {1, 1}} --amount of rounds to win for each team side and team mode
+	main.storyboard = {credits = true, gameover = true} --which storyboards should be active
+	main.teamMenu = {
+		{ratio = true, simul = true, single = true, tag = true, turns = true}, --which team modes should be selectable by P1 side
+		{ratio = true, simul = true, single = true, tag = true, turns = true}, --which team modes should be selectable by P2 side
+	}
+	main.versusScreen = true --if versus screen should be shown
+	main.txt_mainSelect:update({text = 'Select screen title text'})
+	setGameMode('awesomemode') --change it to string that you want GameMode CNS trigger to return
+	main.luaPath = 'data/myscreenpack/awesomemode.lua' --path to script executed by start.f_selectMode() function. Refer to this article for information how to write script like this: https://github.com/K4thos/Ikemen_GO/wiki/wip#misc_arcs
+	return start.f_selectMode --assigns which function should be called after mode initialization (same functions is used by all default modes but it can be overriden, if you prefer to write your own code)
+end
+```
+
+This is enough to make your external mode functional within engine. Don't forget to also add it to your screenpack DEF file, as explained in [this article](#motif_submenus).
+
+Since external modules code is loaded after default lua scripts, while having access to everything initiated before it, it's also possible to overwrite any function or table present in default script, without touching the file directly. The more intrusive change the higher chance that it won't be forward compatible though.
 
 ### <a name="misc_lua_triggers">Lua "triggers"</a>
 
-Full list of functions externalized by engine into Lua is not documented at this point (you will have to dive into existing scripts to learn their names and how to use them). Instead the below list is limited only to Lua functions that works pretty much the same way as CNS/ZSS triggers (useful for implementing more advanced [Arcade Paths / Story Mode arcs](#misc_arcs)). Functions without additional comment either work like CNS/ZSS trigger equivalents or are self explanatory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All functions are case sensitive. They work from within Lua both in-match and after match.
+Full list of functions externalized by engine into Lua is not documented at this point (you will have to dive into existing scripts to learn their names and how to use them for now). Instead the below list is limited only to Lua functions that works pretty much the same way as CNS/ZSS triggers (useful for implementing more advanced [Arcade Paths / Story Mode arcs](#misc_arcs)). Functions without additional comment either work like CNS/ZSS trigger equivalents or are self explanatory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All functions are case sensitive. They work from within Lua both in-match and after match.
 
 **Trigger Redirection**
 
