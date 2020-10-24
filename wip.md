@@ -3298,7 +3298,9 @@ In most cases using modules requires good understanding of scripts distributed w
 ```lua
 -- main.t_itemname is a table that stores game mode initialization functions. Each key of this table corresponds to itemname used in screenpack DEF file.
 -- the table can be appended like any other Lua table. After doing so your new mode will work correctly with above mentioned screenpack menu system.
--- Refer to external/script/main.lua to familiarize yourself with how this table looks like. Also check main.f_default() function that lists game mode flags that can be assign in this step. Below code is just an example.
+-- Refer to external/script/main.lua to familiarize yourself with how this table looks like (selecting one of the existing modes as a base may be a good idea).
+-- Check main.f_default() function that lists pre-made game mode flags that makes mode configuration easier (by default almost all flags that control pre-made functionalities withing start.lua are set to false, so they have to be enabled here, if you want to use them).
+-- Below code is just an example, not something that is meant to be used as it is.
 main.t_itemname.mynewmode = function()
 	main.f_playerInput(main.playerInput, 1) --keep this in all single player modes
 	main.t_pIn[2] = 1 --keep it like this if you want p1 to have control over p2 side team menu selection
@@ -3320,7 +3322,7 @@ end
 
 This is enough to make your external mode functional within engine. Don't forget to also add it to your screenpack DEF file, as explained in [this article](#motif_submenus).
 
-Since external modules code is loaded after default lua scripts, while having access to everything initiated before it, it's also possible to overwrite any function or table present in default script, without touching the file directly. The more intrusive change the higher chance that it won't be forward compatible though.
+Since external modules code is loaded after default lua scripts, while having access to everything initiated before it, it's also possible to overwrite any function or table present in default script, without touching the file directly. The more intrusive the change is the higher chance that it won't be forward compatible though.
 
 ### <a name="misc_lua_triggers">Lua "triggers"</a>
 
