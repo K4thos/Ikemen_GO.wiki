@@ -2308,7 +2308,7 @@ round3def = stages/kfm_night.def
 
 ### <a name="stage_info_roundloop">RoundLoop</a>
 
-If set to 1, starting from second round, stages loaded via [RoundXDef](#stage_info_roundxdef) parameters will show up in ascending order, ignoring exact round numbers, looped over if needed.
+If set to 1, main stage, as well as stages loaded via [RoundXDef](#stage_info_roundxdef) parameters, will show up in ascending order (regardless of round numbers assigned in `RoundXDef` parameters), looped over if needed.
 
 ## <a name="stage_music">[Music]</a>
 
@@ -2945,6 +2945,8 @@ where:
   * `gamepad`: Joystick Config
   * `inputdefault`: Resets Key/Joystick settings
   * `commandlist`: Movelists
+  * `reset`: Round Reset
+  * `reload`: Rematch
   * `characterchange`: Back to select screen
   * `exit`: Back to main menu
   * `back`: Back to previous menu
@@ -3184,6 +3186,72 @@ LaunchStoryboard('chars/kfm/intro.def')
 
 ## <a name="misc_cmd">Command-line arguments</a>
 
+Ikemen GO accepts optional command-line parameters for Quick-VS mode.
+
+The format is (optional parameters are enclosed in square brackets):
+
+```ini
+  ./ikemen [player1 player2 [-s stage]]
+```
+
+For example, to start quick versus between players named *kfm* and *suave*, you can type:
+
+```ini
+  ./ikemen kfm suave
+```
+
+To play the same two characters in a stage named *temple*, type:
+
+
+```ini
+  ./ikemen kfm suave -s temple
+```
+
+You can specify exact .def files paths for both players and stage:
+
+```ini
+  ./ikemen kfm/newkfm.def suave -s stages/temple.def
+```
+
+Here is a list of all supported command-line options:
+
+Quick VS Options:
+- `-p<n> <playername>`: Loads player n, eg. -p3 kfm (if missing players are loaded in order ascending)
+- `-p<n>.ai <level>`: Sets player n's AI to <level>, eg. -p1.ai 8
+- `-p<n>.color <col>`: Sets player n's color to <col>
+- `-p<n>.power <power>`: Sets player n's power to <power>
+- `-p<n>.life <life>`: Sets player n's life to <life>
+- `-p<n>.lifeMax <lifeMax>`: Sets player n's max life to <lifeMax>
+- `-p<n>.lifeRatio <lifeRatio>`: Sets player n's [life ratio](#misc_ratio) to <lifeRatio>
+- `-p<n>.attackRatio <attackRatio>`: Sets player n's [attack ratio](#misc_ratio) to <attackRatio>
+- `-p<n>.dizzyPoints <dizzyPoints>`: Sets player n's [dizzy points](#misc_dizzy) to <dizzyPoints>
+- `-p<n>.guardPoints <guardPoints>`: Sets player n's [guard points](#misc_guardbreak) to <guardPoints>
+- `-p<n>.input <pn>`: Sets player n's controls to use <pn>'s input settings
+- `-tmode1 <tmode>`: Sets p1 team mode to <tmode>
+- `-tmode2 <tmode>`: Sets p2 team mode to <tmode>
+- `-time <num>`: Round time (-1 to disable)
+- `-rounds <num>`: Plays for <num> rounds, and then quits
+- `-s <stagename>`: Loads stage <stagename>. eg. -s stages/stage0.def
+- `-loadmotif`: Quick-VS started without skipping motif, chars and stage loading
+
+General/Debug Options:
+- `-h` / `-?`: Displays help screen listing some of these parameters
+- `-log <logfile>`: Records match data to <logfile>
+- `-r <path>` / `-rubric <path>`: Loads motif <path>. eg. -r motifdir or -r motifdir/system.def
+- `-lifebar <path>`: Loads lifebar <path>. eg. -lifebar data/fight.def
+- `-storyboard <path>`: Loads storyboard <path>. eg. -storyboard chars/kfm/intro.def
+- `-config <path>`: Loads <path> config file. eg. -config save/config2.json
+- `-stats <path>`: Loads <path> stats file. eg. -stats save/stats2.json
+- `-debug`: Start the match with debug mode already enabled
+- `-nojoy`: Disables joysticks
+- `-nomusic`: Disables music
+- `-nosound`: Disables all sound effects and music
+- `-togglelifebars`: Disables display of the Life and Power bars
+- `-maxpowermode`: Enables auto-refill of Power bars
+- `-ailevel <level>`: Changes game difficulty setting to <level> (1-8)
+- `-speed <speed>`: Changes game speed setting to <speed> (10%-200%)
+- `-stresstest <frameskip>`: Stability test (AI matches at speed increased by <frameskip>)
+- `-speedtest`: Speed test (match speed x100)
 
 ## <a name="misc_common">Common files</a>
 
