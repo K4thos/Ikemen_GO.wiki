@@ -3322,7 +3322,7 @@ Ikemen GO uses following common files, that works globally and are loaded from d
 
 * `fightfx.sff` and `fightfx.air`: common animations using common sprites (already existed in mugen, but here working [without limitations](#sctrlchanged_all_fightfx))
 
-* any cns/zss file referenced in *save/config.json* `CommonStates` array: by default the engine is distributed with `dizzy.zss`, `guardbreak.zss`, `score.zss`, `tag.zss` files containing global implementations of mechanics.
+* any cns/zss file referenced in *save/config.json* `CommonStates` array: by default the engine is distributed with `action.zss`, `dizzy.zss`, `guardbreak.zss`, `rank.zss`, `score.zss`, `tag.zss` files containing global implementations of mechanics.
 
 ## <a name="misc_dizzy">Dizzy mechanics</a>
 
