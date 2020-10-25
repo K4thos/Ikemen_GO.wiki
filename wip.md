@@ -3615,11 +3615,11 @@ List of all glyphs assigned by default
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097016-762ef500-166c-11eb-9f00-b58d61473da5.png"</td><td>^P</td><td>53, 0</td><td>Any Punch (X / Y / Z)</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097009-73cc9b00-166c-11eb-9583-cc8caa7b964c.png"</td><td>^K</td><td>54, 0</td><td>Any Kick (A / B / C)</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097011-74fdc800-166c-11eb-8787-75df8fc166a2.png"</td><td>^LP</td><td>57, 0</td><td>Light Punch (X)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097015-762ef500-166c-11eb-9716-6d2a318d3985.png"</td><td>^MP</td><td>58, 0</td><td>Middle Punch (Y)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097008-73cc9b00-166c-11eb-8ed4-f59679cdadac.png"</td><td>^HP</td><td>59, 0</td><td>Strong Punch (Z)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097015-762ef500-166c-11eb-9716-6d2a318d3985.png"</td><td>^MP</td><td>58, 0</td><td>Medium Punch (Y)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097008-73cc9b00-166c-11eb-8ed4-f59679cdadac.png"</td><td>^HP</td><td>59, 0</td><td>Heavy Punch (Z)</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097010-74653180-166c-11eb-9e91-51568216562e.png"</td><td>^LK</td><td>60, 0</td><td>Light Kick (A)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097014-75965e80-166c-11eb-8f37-696c96616300.png"</td><td>^MK</td><td>61, 0</td><td>Middle Kick (B)</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097007-73340480-166c-11eb-935b-4fe646fe61ad.png"</td><td>^HK</td><td>62, 0</td><td>Strong Kick (C)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097014-75965e80-166c-11eb-8f37-696c96616300.png"</td><td>^MK</td><td>61, 0</td><td>Medium Kick (B)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097007-73340480-166c-11eb-935b-4fe646fe61ad.png"</td><td>^HK</td><td>62, 0</td><td>Heavy Kick (C)</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097001-716a4100-166c-11eb-8040-f04da052e7cc.png"</td><td>^3K</td><td>63, 0</td><td>3 Kick (A+B+C)</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097002-716a4100-166c-11eb-970b-16ed162c2498.png"</td><td>^3P</td><td>64, 0</td><td>3 Punch (X+Y+Z)</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97096999-70391400-166c-11eb-8b90-8cde7a47b33d.png"</td><td>^2K</td><td>65, 0</td><td>2 Kick (A+B / B+C / A+C)</td></tr>
