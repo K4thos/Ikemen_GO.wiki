@@ -2,12 +2,15 @@ IKEMEN Go is a remake of the IKEMEN (open source fighting games engine that supp
 
 Features documentation
 - [New state controllers](#sctrlnew)
+  * [Dialogue](#sctrlnew_dialogue)
   * [DizzySet](#sctrlnew_dizzyset)
   * [DizzyPointsAdd](#sctrlnew_dizzypointsadd)
   * [DizzyPointsSet](#sctrlnew_dizzypointsset)
   * [GuardBreakSet](#sctrlnew_guardbreakset)
   * [GuardPointsAdd](#sctrlnew_guardpointsadd)
   * [GuardPointsSet](#sctrlnew_guardpointsset)
+  * [HitScaleSet](#sctrlnew_hitscaleset)
+  * [LifebarAction](#sctrlnew_lifebaraction)
   * [LoadFile](#sctrlnew_loadfile)
   * [MapAdd](#sctrlnew_mapadd)
   * [MapSet](#sctrlnew_mapset)
@@ -15,6 +18,7 @@ Features documentation
   * [ParentMapAdd](#sctrlnew_parentmapadd)
   * [ParentMapSet](#sctrlnew_parentmapset)
   * [PrintToConsole](#sctrlnew_printtoconsole)
+  * [RankAdd](#sctrlnew_rankadd)
   * [RedLifeAdd](#sctrlnew_redlifeadd)
   * [RedLifeSet](#sctrlnew_redlifeset)
   * [RemapSprite](#sctrlnew_remapsprite)
@@ -40,6 +44,7 @@ Features documentation
     + [RedirectID](#sctrlchanged_all_redirectid)
   * [AppendToClipboard, DisplayToClipboard](#sctrlchanged_clipboard)
   * [AssertSpecial parameters](#sctrlchanged_assertspecial)
+    + [AutoGuard](#sctrlchanged_assertspecial_autoguard)
     + [NoAirJump](#sctrlchanged_assertspecial_noairjump)
     + [NoBrake](#sctrlchanged_assertspecial_nobrake)
     + [NoCrouch](#sctrlchanged_assertspecial_nocrouch)
@@ -48,13 +53,20 @@ Features documentation
     + [NoFallDefenceUp](#sctrlchanged_assertspecial_nofalldefenceup)
     + [NoGetUpFromLieDown](#sctrlchanged_assertspecial_nogetupfromliedown)
     + [NoHardcodedKeys](#sctrlchanged_assertspecial_nohardcodedkeys)
+    + [NoInput](#sctrlchanged_assertspecial_noinput)
     + [NoJump](#sctrlchanged_assertspecial_nojump)
+    + [NoKoVelocity](#sctrlchanged_assertspecial_nokovelocity)
+    + [NoPowerBarDisplay](#sctrlchanged_assertspecial_nopowerbardisplay)
     + [NoStand](#sctrlchanged_assertspecial_nostand)
+    + [NoTurnTarget](#sctrlchanged_assertspecial_noturntarget)
     + [RoundNotSkip](#sctrlchanged_assertspecial_roundnotskip)
+  * [Explod parameters](#sctrlchanged_explod)
+    + [under](#sctrlchanged_explod_under)
   * [Helper parameters](#sctrlchanged_helper)
     + [ExtendsMap](#sctrlchanged_helper_extendsmap)
-    + [keyctrl](#sctrlchanged_helper_keyctrl)
+    + [Immortal](#sctrlchanged_helper_immortal)
     + [InheritJuggle](#sctrlchanged_helper_inheritjuggle)
+    + [keyctrl](#sctrlchanged_helper_keyctrl)
   * [HitDef parameters](#sctrlchanged_hitdef)
     + [DizzyPoints](#sctrlchanged_hitdef_dizzypoints)
     + [GuardPoints](#sctrlchanged_hitdef_guardpoints)
@@ -81,7 +93,6 @@ Features documentation
   * [Cheated](#triggernew_cheated)
   * [ComboCount](#triggernew_combocount)
   * [ConsecutiveWins](#triggernew_consecutivewins)
-  * [DamageCount](#triggernew_damagecount)
   * [Dizzy](#triggernew_dizzy)
   * [DizzyPoints](#triggernew_dizzypoints)
   * [DizzyPointsMax](#triggernew_dizzypointsmax)
@@ -91,9 +102,13 @@ Features documentation
   * [GuardPointsMax](#triggernew_guardpointsmax)
   * [FirstAttack](#triggernew_firstattack)
   * [Float (math)](#triggernew_float)
+  * [HelperName](#triggernew_helpername)
+  * [HitOverridden](#triggernew_hitoverridden)
   * [GameMode](#triggernew_gamemode)
   * [GetPlayerID](#triggernew_getplayerid)
   * [InCustomState](#triggernew_incustomstate)
+  * [InDialogue](#triggernew_indialogue)
+  * [IsHost](#triggernew_ishost)
   * [LocalScale](#triggernew_localscale)
   * [MajorVersion](#triggernew_majorversion)
   * [Map](#triggernew_map)
@@ -101,27 +116,30 @@ Features documentation
   * [MemberNo](#triggernew_memberno)
   * [Min (math)](#triggernew_min)
   * [MoveCountered](#triggernew_movecountered)
-  * [NetworkPlayer](#triggernew_networkplayer)
   * [P5Name, P6Name, P7Name, P8Name](#triggernew_pxname)
   * [PauseTime](#triggernew_pausetime)
   * [Physics](#triggernew_physics)
   * [PlayerNo](#triggernew_playerno)
   * [Rand (math)](#triggernew_rand)
+  * [Rank](#triggernew_rank)
   * [RatioLevel](#triggernew_ratiolevel)
   * [ReceivedHits](#triggernew_receivedhits)
   * [ReceivedDamage](#triggernew_receiveddamage)
   * [RedLife](#triggernew_redlife)
   * [Round (math)](#triggernew_round)
   * [RoundType](#triggernew_roundtype)
-  * [ScoreCurrent](#triggernew_scorecurrent)
-  * [ScoreRound](#triggernew_scoreround)
+  * [Score](#triggernew_score)
   * [ScoreTotal](#triggernew_scoretotal)
   * [SelfStatenoExist](#triggernew_selfstatenoexist)
+  * [StageConst](#triggernew_stageconst)
   * [StageBackEdge](#triggernew_stagebackedge)
   * [StageFrontEdge](#triggernew_stagefrontedge)
+  * [StageTime](#triggernew_stagetime)
   * [Standby](#triggernew_standby)
-  * [TimeLeft](#triggernew_timeleft)
-  * [TimeRound](#triggernew_timeround)
+  * [TeamLeader](#triggernew_teamleader)
+  * [TeamSize](#triggernew_teamsize)
+  * [TimeElapsed](#triggernew_timeelapsed)
+  * [TimeRemaining](#triggernew_timeremaining)
   * [TimeTotal](#triggernew_timetotal)
 - [Changes to triggers](#triggerchanged)
   * [AiLevelF](#triggerchanged_ailevelf)
@@ -130,6 +148,8 @@ Features documentation
     + [attr](#triggerchanged_gethitvar_attr)
     + [dizzypoints](#triggerchanged_gethitvar_dizzypoints)
     + [guardpoints](#triggerchanged_gethitvar_guardpoints)
+    + [id](#triggerchanged_gethitvar_id)
+    + [playerno](#triggerchanged_gethitvar_playerno)
     + [redlife](#triggerchanged_gethitvar_redlife)
     + [score](#triggerchanged_gethitvar_score)
   * [RoundState = -1](#triggerchanged_roundstate)
@@ -167,10 +187,12 @@ Features documentation
 - [Lifebar features](#lifebar)
   * [Changes to existing sections](#lifebar_existing)
     + [*(all sections)*](#lifebar_existing_all)
+      - [layerno = -1](#lifebar_existing_all_layerno)
       - [PalFX](#lifebar_existing_all_palfx)
       - [Top layer](#lifebar_existing_all_top)
     + [[Combo]](#lifebar_existing_combo)
       - [Damage and percentage value](#lifebar_existing_combo_value)
+      - [Unhardcoded show/hide speed](#lifebar_existing_combo_speed)
     + [[Face] *(all variants)*](#lifebar_existing_face)
       - [Draw order](#lifebar_existing_face_draworder)
       - [KO overlay](#lifebar_existing_face_ko)
@@ -188,12 +210,14 @@ Features documentation
       - [Draw order](#lifebar_existing_powerbar_draworder)
       - [Multiple front elements](#lifebar_existing_powerbar_front)
       - [Power value](#lifebar_existing_powerbar_value)
+      - [Separate bar for each power level](#lifebar_existing_powerbar_levelbars)
     + [[Round]](#lifebar_existing_round)
       - [Default sound for round start](#lifebar_existing_round_defaultsound)
       - [Final round element](#lifebar_existing_round_final)
       - [Powerbar sound assignment for each player](#lifebar_existing_round_powerbarsound)
       - [Unhardcoded KO slowdown](#lifebar_existing_round_slowdown)
       - [Unhardcoded match fade](#lifebar_existing_round_fade)
+      - [Unhardcoded time before fight is called](#lifebar_existing_round_callfight)
       - [Win type events](#lifebar_existing_round_wintype)
     + [[Simul Face]](#lifebar_existing_simulface)
       - [Up to 8 faces for simul mode](#lifebar_existing_simulface_8)
@@ -202,6 +226,7 @@ Features documentation
     + [[Time]](#lifebar_existing_time)
       - [Multiple fonts](#lifebar_existing_time_fonts)
   * [New lifebar DEF file sections](#lifebar_new)
+    + [[Action]](#lifebar_new_action)
     + [[AILevel]](#lifebar_new_ailevel)
     + [[Challenger]](#lifebar_new_challenger)
     + [[Guardbar]](#lifebar_new_guardbar)
@@ -256,10 +281,21 @@ Features documentation
   * [About ZoomDelta on stage](#misc_zoomdelta)
   * [About BGctrl SinY and SinX](#misc_sin)
   * [About Explod XAngle and YAngle](#misc_angle)
+  * [Arcade Paths / Story Mode](#misc_arcs)
+    + [Basics](#misc_arcs_basics)
+    + [Functions](#misc_arcs_functions)
+      - [LaunchFight](#misc_arcs_functions_launchfight)
+      - [LaunchStoryboard](#misc_arcs_functions_launchstoryboard)
+  * [Command-line arguments](#misc_cmd)
   * [Common files](#misc_common)
   * [Dizzy mechanics](#misc_dizzy)
   * [Game Modes](#misc_modes)
   * [Guard Break mechanics](#misc_guardbreak)
+  * [Lua](#misc_lua)
+    + [General information](#misc_lua_general)
+    + [Content unlocking](#misc_lua_unlock)
+    + [External modules](#misc_lua_modules)
+    + [Triggers](#misc_lua_triggers)
   * [Movelists](#misc_movelists)
   * [New buttons](#misc_buttons)
   * [Negative states](#misc_states)
@@ -276,6 +312,68 @@ Features documentation
   * [ZSS file format](#misc_zss)
 
 # <a name="sctrlnew">New state controllers</a>
+
+## <a name="sctrlnew_dialogue">Dialogue</a>
+
+Assigns a dialogue data to be displayed either right before lifebar calls fight during first round (last frame of  RoundState = 1) or at the last active frame of the final round (RoundState = 4, right before screen starts fading out). If more than 1 player calls this sctrl, who will end up initiating dialogue is chosen randomly.
+
+>Required parameters:  
+>textX = "*dialogue_info*" (string)  
+>String containing information needed for displaying dialogue. There can be multiple *text* parameters assigned, each suffixed with numbers in ascending order. The parameter stores both text, as well as optional tokens (enclosed in <> brackets) for controlling other aspects of dialogue (listed below).
+>  
+>Optional parameters:  
+>hidebars = *bars_flag* (int)  
+>Set to nonzero to hide lifebars as soon as the sctrl is called (by default lifebar is hidden only when actual dialogue starts).  
+
+How the rendered dialogue will look like (positioning, default face sprites, background definition, default time between text etc.) is controlled by `[Dialogue Info]` screenpack parameters (refer to system.def distributed with engine for a working example). With appropriate screenpack parameters it's also possible to skip to the next *text* parameter during dialogue via button press, without ending it all together. If this screenpack group is missing, dialogue won't be initiated at all (`enabled` parameter defaults to 0).
+
+**Optional text tokens**
+
+Tokens prefixed with *pX* (where X is 1 or 2) refers to screenpack `[Dialogue Info]` parameters prefixed the same way. Some tokens accepts *redirection* argument that points to which player assets (sprite, sound, anim, state) should be used.
+
+Following redirection are supported:
+- `self`: redirects to player that called the sctrl
+- `partner(X)`: redirects to partner X of the player that called the sctrl (defaults to 0, the first partner, if bracket is ommiteed)
+- `enemy(X)`: redirects to enemy X of the player that called the sctrl (defaults to 0, the first enemy, if bracket is ommiteed)
+- `playerID(ID)`: redirects to the player with unique ID equal to ID
+- `name("name")`: redirects to the player with particular name (the internal name specified in the .DEF file, which may not be the same as the displayed name) that matches string
+
+Token list:
+- `<pX>`: changes which dialogue box side (replace X with 1 or 2) should be used to render text. Defaults to p1 side.
+- `<pXname="name">`: changes pX side name displayed during dialogue to the string within quotation marks
+- `<pXname=redirection>`: changes pX side name displayed during dialogue to the redirected player displayname (as specified in displayname parameter within the .DEF file)
+- `<pXface=redirection,group_no,sprite_no>`: changes pX side sprite group and index that should be used to render face portrait. Defaults to sprite numbers assigned via screenpack (also defaults to these numbers if specified ones are missing, unless *group_no* is set to -1 - in such case face rendering is completely disabled).
+- `<sound=redirection,group_no,sound_no,volumscale>`: plays back a sound. *volumscale* argument is optional (defaults to 255).
+- `<anim=redirection,anim_no>`: changes the action number of the player's animation
+- `<state=redirection,state_no>`: changes the state number of the player
+- `<displayname=redirection>`: part of the dialogue text replaced automatically with redirected player displayname (as specified in displayname parameter within the .DEF file)
+- `<wait=ticks>`: amount of ticks delay before sctrl resume further text parameter parsing
+
+As an example, below code showcases Symphony of the Night (in)famous cutscene recreated with Dialogue sctrl, using various advanced tokens (keep in mind that in most cases, when you don't have to switch face sprites, play voiceovers or adjust timings, the only commonly used *text* token is `<pX>`)
+
+Click on the image to watch the video corresponding to below code.
+
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/BbUnJT9KnnU/0.jpg)](http://www.youtube.com/watch?v=BbUnJT9KnnU "Ikemen GO SotN cutscene")
+
+```ini
+[State 191, Dialogue]
+type = Dialogue
+trigger1 = enemy,Name="Demitri Maximoff"
+hidebars = 1
+text1 = "<p1><p1face=self,9100,0><p2face=enemy,9100,4><sound=self,9100,0>Die monster.<wait=60> You don't belong in this world!"
+text2 = "<p2><sound=enemy,9100,0>It was not by my hand that I am once again given flesh.<wait=120> I was called here by humans, who wish to pay me tribute.<wait=170>"
+text3 = "<p1><p1face=self,9100,1><sound=self,9100,1>Tribute!?!<wait=30> You steal men's souls, and make them your slaves!<wait=90>"
+text4 = "<p2><p2face=enemy,9100,2><sound=enemy,9100,1>Perhaps the same could be said of all religions...<wait=30>"
+text5 = "<p1><p1face=self,9100,7><sound=self,9100,2>Your words are as empty as your soul!<wait=80><p1face=self,9100,4> Mankind ill needs a savior such as you!<wait=70>"
+text6 = "<p2><p2face=enemy,9100,5><sound=enemy,9100,2>What is a man?<wait=75><p1face=self,9100,2> A miserable little pile of secrets!<wait=75> But enough talk...<wait=30> Have at you!"
+
+[State 180, Dialogue]
+type = Dialogue
+trigger1 = Win && enemy,Name="Demitri Maximoff"
+text1 = "<p2><p1face=self,9100,6><p2face=enemy,9100,3><sound=enemy,9200,0><anim=self,0><state=enemy,5500>How?<wait=120> How is that I have been so defeated?<wait=120>"
+text2 = "<p1><p1face=self,9100,3><sound=self,9200,0><displayname=enemy>, you have been doomed ever since you lost the ability to love.<wait=20>"
+text3 = "<p2><p2face=enemy,9100,0><sound=enemy,9200,1>Ah...<wait=90> sarcasm.<p1face=self,9100,5><wait=40><p1state=186>"
+```
 
 ## <a name="sctrlnew_dizzyset">DizzySet</a>
 
@@ -324,6 +422,74 @@ Sets the amount of guard points that the player has.
 >Required parameters:  
 >value = *set_amt* (int)  
 >*set_amt* is the new value to set the player's guard points to.  
+
+## <a name="sctrlnew_hitscaleset">HitScaleSet</a>
+
+Modifies damage and/or hittime (ground.hittime, air.hittime, down.hittime, guard.hittime) values applied by P1 HitDef (also TargetLifeAdd in case of damage parameters), against all enemies or specified player ID. The state controller remains active against specified IDs for as long as P2 is in hit state (MoveType = H), or until changed, if there is no ID specified. Values already set can be overwritten without affecting other assignments.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>id = *id_no* (int)  
+>Only player with ID number equal to id_no will be affected. Set ID to -1 to affect all players. The default value is -1.  
+>  
+>damagemul = *damage_mul* (float)  
+>Specifies the desired damage multiplier. For instance, *damage_mul* of 0.5 halves the damage.  
+>  
+>damageadd = *damage_add* (int)  
+>Specifies value to add to the damage (applied before *damage_mul* is used).  
+>  
+>damagemin = *damage_min* (int)  
+>Specifies minimum damage value (adjusted after applying *damage_add* and *damage_mul*).  
+>  
+>damagemax = *damage_max* (int)  
+>Specifies maximum damage value (adjusted after applying *damage_add* and *damage_mul*).  
+>  
+>hittimemul = *hittime_mul* (float)  
+>Specifies the desired hittime multiplier. For instance, *hittime_mul* of 0.5 halves the hittime.  
+>  
+>hittimeadd = *hittime_add* (int)  
+>Specifies value to add to the hittime (applied before *hittime_mul* is used).  
+>  
+>hittimemin = *hittime_min* (int)  
+>Specifies minimum hittime value (adjusted after applying *hittime_add* and *hittime_mul*).  
+>  
+>hittimemax = *hittime_max* (int)  
+>Specifies maximum hittime value (adjusted after applying *hittime_add* and *hittime_mul*).  
+
+Additional notes: The main goal of this state controller is eliminating limitations that makes typical damage dampening and hitstun decay methods unreliable in Simul and Tag team modes, when 2 or more players are within the same red hitbox range (only 1 player using correct hit scaling values in such case, regardless if they are applied via HitDef or AttackMulSet sctrl).
+
+## <a name="sctrlnew_lifebaraction">LifebarAction</a>
+
+Displays text/sprites/anims synchronized with each other, using [lifebar data](#lifebar_new_action). The intended use case is implementation of messages, often found in commercial fighting games.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>top = *top_flag* (int)  
+>Set to nonzero to move the message on top of the messages queue (by default new messages is appended as the end).  
+>  
+>time = *time_set* (int)  
+>Specifies how long in ticks the message should be displayed. Defaults to time assigned by lifebar DEF file.  
+>  
+>timemul = *time_mul* (float)  
+>Specifies the desired time multiplier. For instance, *time_mul* of 0.5 halves the time in which the message is displayed.
+>  
+>anim = *anim_no* (int)  
+>Specifies the number of the animation that should be used as a message (declared in lifebar DEF file).  
+>  
+>spr = *group_no*, *sprite_no* (int, int)  
+>Values correspond to the identifying pair that you assigned each sprite in the lifebar sff file.  
+>  
+>snd = *group_no*, *sound_no* (int, int)  
+>Values correspond to the identifying pair that you assigned each sound in the lifebar snd file.  
+>  
+>text = *"message"* (string)  
+>Text to be rendered as a message.  
+
+Refer to *data/action.zss* file and default lifebar distributed with engine for a working example.
 
 ## <a name="sctrlnew_loadfile">LoadFile</a>
 
@@ -443,6 +609,28 @@ params = var(17):=1,var(17)/.230
 ;The value of var(17) is 1, which is 4.347826% of 23.
 ;	--Kiwi.
 ```
+
+## <a name="sctrlnew_rankadd">RankAdd</a>
+
+State controller used during match to store rank data that results in match performance being graded at the end of each round (during RoundState = 4).
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>type = "*rank_prefix*" (string)  
+>Defines rank type (group). Points gathered within group are rendered as individual bars. If omitted rank points belong to general group (only used to display overall grade). Text typed here corresponds to screenpack parameters prefixed with this string (you don't have to use default prefixes)  
+>  
+>value = *add_amt* (float)  
+>*add_amt* is the number to add to the player's rank points. Rank points are stored independently for each *rank_prefix*  
+>  
+>max = *max_amt* (float)  
+>Sum of already stored rank points (of matching *rank_prefix* group, if specified) and points added by *add_amt* parameter, won't exceed this value.  
+>  
+>icon = "*icon_prefix*" (string)  
+>Assigns icon for displaying during rank screen. Text typed here corresponds to screenpack parameters prefixed with this string (you don't have to use default prefixes)  
+
+How the rank screen will look like is controlled by `[Rank Info]` screenpack parameters (refer to system.def distributed with engine for a working example). If this screenpack group is missing, rank grade won't be displayed at all (`enabled` parameter defaults to 0). Refer to *data/rank.zss* file for example rank system state controller implementation. More information about default Ikemen GO rank system is available [here](#misc_rank).
 
 ## <a name="sctrlnew_redlifeadd">RedLifeAdd</a>
 
@@ -620,14 +808,19 @@ Makes the P1 and/or the specified partner exit Standby state. If no parameters a
 >ctrl = "*ctrl_flag*" (int)  
 >Sets the P1 control flag.  
 >  
->partnerctrl = "*partnerctrl_flag*" (int)  
+>leader = *leader_playerno* (int)  
+>Sets the player who is considered a [team leader](#triggernew_teamleader) to the specified playerno.  
+>  
+>partnerctrl = *partnerctrl_flag* (int)  
 >Sets the *partner_no* control flag.  
 
 **Example:**
 ```ini
 [State]
-type = TagOut
+type = TagIn
 trigger1 = Time = 0
+leader = PlayerNo
+stateno = 5600
 ```
 
 ## <a name="sctrlnew_tagout">TagOut</a>
@@ -638,16 +831,16 @@ Makes the P1 and/or the specified partner enter Standby state. If no parameters 
 >none  
 >  
 >Optional parameters:  
->self = "*self_flag*" (int)  
+>self = *self_flag* (int)  
 >Set to 0 to not affect P1. Defaults to 1.  
 >  
->partner = "*partner_no*" (int)  
+>partner = *partner_no* (int)  
 >Specifies what teammate is afected.  
 >  
->stateno = "*state_no*" (int)  
+>stateno = *state_no* (int)  
 >The number of the state to change P1 to.  
 >  
->partnerstateno = "*partnerstate_no*" (int)  
+>partnerstateno = *partnerstate_no* (int)  
 >The number of the state to change *partner_no* to.  
 
 **Example:**
@@ -776,6 +969,10 @@ Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it s
 
 ## <a name="sctrlchanged_assertspecial">AssertSpecial parameters</a>
 
+### <a name="sctrlchanged_assertspecial_autoguard">AutoGuard</a>
+
+While asserted, makes the player guard automatically, without need to press back direction
+
 ### <a name="sctrlchanged_assertspecial_noairjump">NoAirJump</a>
 
 Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=A && Command="holdup"` and `AirJump.Num` allows
@@ -808,23 +1005,53 @@ Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && Ge
 
 Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoGuard`, `NoAirGuard`)
 
+### <a name="sctrlchanged_assertspecial_noinput">NoInput</a>
+
+While asserted, makes the player ignore any player/cpu inputs
+
 ### <a name="sctrlchanged_assertspecial_nojump">NoJump</a>
 
 Disables the hard-coded state transitions to State 40 when `Ctrl=1 && StateType=S && Command="holdup"`
+
+### <a name="sctrlchanged_assertspecial_nokovelocity">NoKoVelocity</a>
+
+While asserted, keeps engine from applying HitDef velocity adjustments upon KO
+
+### <a name="sctrlchanged_assertspecial_nopowerbardisplay">NoPowerBarDisplay</a>
+
+While asserted, disables displaying powerbars by this playerno (with team power share option enabled and/or lifebar design with only 1 powerbar per side, the flag has to be asserted on team leader to disable powerbar rendering for whole team)
 
 ### <a name="sctrlchanged_assertspecial_nostand">NoStand</a>
 
 Disables the hard-coded state transitions to State 12 when `StateType=C && Command!="holddown"`
 
+### <a name="sctrlchanged_assertspecial_noturntarget">NoTurnTarget</a>
+
+While asserted, keeps the opponent from automatically turning to face the player
+
 ### <a name="sctrlchanged_assertspecial_roundnotskip">RoundNotSkip</a>
 
-Disables intro and victory pose skipping via button press.
+Disables intro and victory pose skipping via button press
+
+## <a name="sctrlchanged_explod">Explod parameters</a>
+
+### <a name="sctrlchanged_explod_under">under</a>
+
+If set to 1, the explod will be drawn under lifebar. This parameter is overwritten by `ontop` parameter, if also assigned. Defaults to 0.
 
 ## <a name="sctrlchanged_helper">Helper parameters</a>
 
 ### <a name="sctrlchanged_helper_extendsmap">ExtendsMap</a>
 
-When set to 1, the parent map is inherited by Helper. Defaults to 0.
+If set to 1, the parent map is inherited by helper. Defaults to 0.
+
+### <a name="sctrlchanged_helper_immortal">Immortal</a>
+
+If set to 1, the helper's life can't be reduced to 0. Defaults to 0.
+
+### <a name="sctrlchanged_helper_inheritjuggle">InheritJuggle</a>
+
+If set to 1, helper's attacks also update parent's target list and add to the parent's juggle points. Also, the helper will inherit its parent's juggle points against attacked enemy. Setting it to 2 does the same thing but for root instead of parent. Defaults to 0.
 
 ### <a name="sctrlchanged_helper_keyctrl">keyctrl</a>
 
@@ -833,10 +1060,6 @@ In mugen this parameter accepts a single bollean int value that makes the helper
 ```ini
 keyctrl = 1, 3
 ```
-
-### <a name="sctrlchanged_helper_inheritjuggle">InheritJuggle</a>
-
-If set to 1, helper's attacks also update parent's target list and add to the parent's juggle points. Also, the helper will inherit its parent's juggle points against attacked enemy. Setting it to 2 does the same thing but for root instead of parent. Defaults to 0.
 
 ## <a name="sctrlchanged_hitdef">HitDef parameters</a>
 
@@ -998,23 +1221,6 @@ Returns number of matches won consecutively by this team side. The counter incre
 trigger1 = ConsecutiveWins > 0
 ```
 
-## <a name="triggernew_damagecount">DamageCount</a>
-
-Returns the total amount of unblocked damage dealt by this character in the current round.
-
->Format:  
->DamageCount  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = DamageCount > 500
-```
-
 ## <a name="triggernew_dizzy">Dizzy</a>
 
 Returns 1 if character is under dizzy effect (assigned by DizzySet sctrl).
@@ -1099,6 +1305,44 @@ Converts argument evaluating to int type into float type.
 
 ```ini
 fvar(10) = Float(Life) / LifeMax
+```
+
+## <a name="triggernew_helpername">HelperName</a>
+
+Returns the helper's name (assigned via helper's name parameter, defaults to "<parent>'s helper" if unique name is not assigned).
+
+>Format:  
+>HelperName [oper] "name"  
+>  
+>Arguments:  
+>[oper]  
+>=, != (other operators not valid)  
+>  
+>"name" (string)  
+>Name to compare against. Must be in double quotes.  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = HelperName = "Parry Detection"
+```
+
+## <a name="triggernew_hitoverridden">HitOverridden</a>
+
+Returns 1 during frame in which player has overridden default gethit behavior via HitOverride state controller. Otherwise returns 0.
+
+>Format:  
+>HitOverridden  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = HitOverridden
 ```
 
 ## <a name="triggernew_gamemode">GameMode</a>
@@ -1225,6 +1469,40 @@ Returns 1 if character is in custom state (character forced into his opponent's 
 
 ```ini
 trigger1 = InCustomState
+```
+
+## <a name="triggernew_indialogue">InDialogue</a>
+
+Returns 1 during ongoing dialogue initiated by [Dialogue](#sctrlnew_dialogue) state controller.
+
+>Format:  
+>InDialogue  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = InDialogue
+```
+
+## <a name="triggernew_ishost">IsHost</a>
+
+Returns if the player is host in online match.
+
+>Format:  
+>IsHost  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = IsHost
 ```
 
 ## <a name="triggernew_localscale">LocalScale</a>
@@ -1357,24 +1635,6 @@ This trigger is valid only when the player is in an attack state. MoveCountered 
 trigger1 = MoveCountered = 1
 ```
 
-## <a name="triggernew_networkplayer">NetworkPlayer</a>
-
-Returns 1 if the player is host in online match, 2 if the player is client, otherwise it returns 0.
-
->Format:  
->NetworkPlayer  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = NetworkPlayer = 1
-  ;triggers only when Player is host
-```
-
 ## <a name="triggernew_pxname">P5Name, P6Name, P7Name, P8Name</a>
 
 Same as P1Name-P4Name, except that these return the name of other team members, if present. If there is no such opponent, then it returns 0 no matter what name is specified. Similarly, P5Name != "name" will return 1 no matter what name is specified.
@@ -1473,6 +1733,23 @@ Generates pseudo-random numbers uniformly distributed between given range. Its f
 
 ```ini
 trigger1 = Rand(var(3), 666) > 100
+```
+
+## <a name="triggernew_rank">Rank</a>
+
+Returns sum of rank points collected by team in the current round (rank points are granted via [RankAdd](#sctrlnew_rankadd) state controller)
+
+>Format:  
+>Rank  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = Rank > 100
 ```
 
 ## <a name="triggernew_ratiolevel">RatioLevel</a>
@@ -1581,29 +1858,12 @@ Returns 3 during final round (the match will be over regardless of which team wi
 trigger1 = RoundType != 0
 ```
 
-## <a name="triggernew_scorecurrent">ScoreCurrent</a>
-
-Returns the score points gained in this round by this character.
-
->Format:  
->ScoreCurrent  
->  
->Arguments:  
->none  
->  
->Return type:  
->float  
-
-```ini
-trigger1 = ScoreCurrent > 10000
-```
-
-## <a name="triggernew_scoreround">ScoreRound</a>
+## <a name="triggernew_score">Score</a>
 
 Returns the score points gained in this round by all team members.
 
 >Format:  
->ScoreRound  
+>Score  
 >  
 >Arguments:  
 >none  
@@ -1612,7 +1872,7 @@ Returns the score points gained in this round by all team members.
 >float  
 
 ```ini
-trigger1 = ScoreRound > 10000 + 10000 * NumPartner
+trigger1 = Score > 10000
 ```
 
 ## <a name="triggernew_scoretotal">ScoreTotal</a>
@@ -1651,6 +1911,24 @@ trigger1 = !SelfStatenoExist(200)
   ;Triggers if the player is missing state 200.
 ```
 
+## <a name="triggernew_stageconst">StageConst</a>
+
+Returns the value of one of the stage's constants. Stage constant variables can be set under stage's DEF [Constants] section.
+
+>Format:  
+>StageConst(param_name)  
+>  
+>Arguments:  
+>param_name  
+>The name of the constant to check (string).  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = StageConst(WaterGround) = 1
+```
+
 ## <a name="triggernew_stagebackedge">StageBackEdge</a>
 
 Returns the distance to the stage edge behind you.
@@ -1685,6 +1963,23 @@ Returns the distance to the stage edge in front of you.
 trigger1 = StageFrontEdge < 100
 ```
 
+## <a name="triggernew_stagetime">StageTime</a>
+
+Returns the amount of ticks since the last stage background reset. Value returned by this trigger corresponds directly to amount of times stage backgrounds have been updated (taking into account pause, super pause, as well as `resetbg` stage parameter), which allows to reliably synchronize [attachedchar](#stage_info_attachedchar) actions to what's currently displayed by stage.
+
+>Format:  
+>StageTime  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = StageTime > 600
+```
+
 ## <a name="triggernew_standby">Standby</a>
 
 Returns 1 if character is under standby effect (assigned by TagOut sctrl).
@@ -1702,29 +1997,29 @@ Returns 1 if character is under standby effect (assigned by TagOut sctrl).
 trigger1 = !Standby
 ```
 
-## <a name="triggernew_timeleft">TimeLeft</a>
+## <a name="triggernew_teamleader">TeamLeader</a>
 
-Returns the amount of clock ticks until time over. (-1 if time is disabled)
+In *single*, *turns* and *ratio* team modes the trigger returns currently active [playerno](#sctrlnew_playerno); in *simul* and *tag* team leader is the first party member (TeamLeader = TeamSide). Who is considered team leader can be also manually adjusted via optional TagIn sctrl leader parameter. Swapping leader changes lifebar elements assignment (leader uses P1 lifebar elements, remaining players positions are moved accordingly, in ascending players order).
 
 >Format:  
->TimeLeft  
+>TeamLeader  
 >  
 >Arguments:  
 >none  
 >  
 >Return type:  
->int  
+>boolean int (1 or 0)  
 
 ```ini
-trigger1 = TimeLeft > 600
+trigger1 = TeamLeader = PlayerNo
 ```
 
-## <a name="triggernew_timeround">TimeRound</a>
+## <a name="triggernew_teamsize">TeamSize</a>
 
-Returns the amount of clock ticks since the battle began. (0 if time is disabled)
+Returns character's team size (for *turns* mode it returns information that was previously not obtainable, for other team modes the returned value is equivalent to using `NumPartner + 1`)
 
 >Format:  
->TimeRound  
+>TeamSize  
 >  
 >Arguments:  
 >none  
@@ -1733,7 +2028,41 @@ Returns the amount of clock ticks since the battle began. (0 if time is disabled
 >int  
 
 ```ini
-trigger1 = TimeRound > 600
+trigger1 = TeamSize = 4
+```
+
+## <a name="triggernew_timeelapsed">TimeElapsed</a>
+
+Returns the amount of clock ticks since the battle began (0 if time is disabled). Value returned by this trigger corresponds to lifebar timer (only ticks during RoundState = 2)
+
+>Format:  
+>TimeElapsed  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = TimeElapsed > 600
+```
+
+## <a name="triggernew_timeremaining">TimeRemaining</a>
+
+Returns the amount of clock ticks until time over (-1 if time is disabled). Value returned by this trigger corresponds to lifebar timer (only ticks during RoundState = 2)
+
+>Format:  
+>TimeRemaining  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = TimeRemaining > 600
 ```
 
 ## <a name="triggernew_timetotal">TimeTotal</a>
@@ -1757,11 +2086,11 @@ trigger1 = TimeTotal > 5940
 
 ## <a name="triggerchanged_ailevelf">AiLevelF</a>
 
-In Ikemen GO the AI level can be a float value.
+In Ikemen GO the AI level assigned by AI Ramping can be a float value.
 
-``AiLevel`` still returns an integer (For compatibility reasons)
+``AiLevel`` still returns an integer (for compatibility reasons)
 
-``AiLevelF`` returns the full float32 number.
+``AiLevelF`` returns the full float32 number
 
 ## <a name="triggerchanged_const">Const(constants)</a>
 
@@ -1818,6 +2147,14 @@ Returns last HitDef `dizzypoints` value. (int)
 
 Returns last HitDef `guardpoints` value. (int)
 
+### <a name="triggerchanged_gethitvar_id">id</a>
+
+Returns ID of the last attacker that applied HitDef. (int)
+
+### <a name="triggerchanged_gethitvar_playerno">playerno</a>
+
+Returns [PlayerNo](#triggernew_playerno) of the last attacker that applied HitDef. (int)
+
 ### <a name="triggerchanged_gethitvar_redlife">redlife</a>
 
 Returns last HitDef `redlife` value. (int)
@@ -1840,7 +2177,7 @@ trigger1 = TeamMode = Tag
 
 ## <a name="triggerchanged_win">Win *(more win types support)*</a>
 
-Win sctrl can be now suffixed also with "Normal", "Special", "Hyper", "Cheese", "Throw", "Suicide", or "Teammate" to return true only when the round has been won by a normal / special / hyper attack, while blocking, by normal throw, by committing suicide (e.g. F1/ctrl+F1), or by being defeated by your own team partner, respectively.
+Win sctrl can be now suffixed also with "Special" and "Hyper" to return true only when the round has been won by a special or hyper attack, respectively.
 
 # <a name="char">Character features</a>
 
@@ -1956,7 +2293,7 @@ Since this phenomenon is a correct operation in the specification, a new paramet
 
 The character with the specified path appears as the character on the stage side. The main use is to allow stages to realize functions that cannot be implemented with stage DEF file alone.
 
-This extra character is not taken into account for anything match related (not rendering lifebar, doesn't have to be beaten to finish the round, is not killable, is not part of P1 or P2 team). `TeamSide` trigger returns 3 for this character.
+This extra character is not taken into account for anything match related (not rendering lifebar, doesn't have to be beaten to finish the round, is not killable, is not part of P1 or P2 team). `TeamSide` trigger returns 0 for this character.
 
 Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisible and/or make it not affecting the camera/pushboxes.
 
@@ -1976,7 +2313,7 @@ round3def = stages/kfm_night.def
 
 ### <a name="stage_info_roundloop">RoundLoop</a>
 
-If set to 1, starting from second round, stages loaded via [RoundXDef](#stage_info_roundxdef) parameters will show up in ascending order, ignoring exact round numbers, looped over if needed.
+If set to 1, main stage, as well as stages loaded via [RoundXDef](#stage_info_roundxdef) parameters, will show up in ascending order (regardless of round numbers assigned in `RoundXDef` parameters), looped over if needed.
 
 ## <a name="stage_music">[Music]</a>
 
@@ -2022,6 +2359,12 @@ Specify the display magnification of the portrait for screenpack rendering (over
 
 ### <a name="lifebar_existing_all">*(all sections)*</a>
 
+#### <a name="lifebar_existing_all_layerno">layerno = -1</a>
+
+`layerno` is element that lets you set the layer to which the display element will be drawn on. 0 is in front of the background, but behind the players. 1 is in front of the players, but behind the foreground. 2 is in front of the foreground. The default is 0 in most cases.
+
+Ikemen GO adds support for additional layerno = -1, which works just like layerno = 0, but is rendered before it. With proper usage of this layer you should be able to change rendering order of various lifebar groups and elements (for example rendering faces below life gauge), without affecting how the lifebar is drawn in relation to players.
+
 #### <a name="lifebar_existing_all_palfx">PalFX</a>
 
 Similarly to [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) lifebar `anim` and `spr` elements can have temporary or permanent effects applied to their palettes via `palfx` element types:
@@ -2056,6 +2399,11 @@ All sections that have access to background elements rendering (`bg`, `bg0` etc.
 Combo percentage value can be formatted using following new parameters:
 * `format.decimal.places`: how many decimal places should the percentage damage be rounded to (0 means no decimal point will be shown at all)
 * `format.decimal.separator`: what symbol should be used to separate decimal points of the value
+
+#### <a name="lifebar_existing_combo_speed">Unhardcoded show/hide speed</a>
+
+* `teamX.showspeed`: text showing up speed (1 = instant)
+* `teamX.hidespeed`: text hiding speed (the larger value, the faster speed)
 
 ### <a name="lifebar_existing_face">[Face] *(all variants)*</a>
 
@@ -2140,6 +2488,10 @@ spr / anim added like this replaces default *front* element, if power value is h
 * `pX.value.text` element that adjusts the displayed string, accepts following variables:
 `%d` = power value, `%p` = percentage power value
 
+#### <a name="lifebar_existing_powerbar_levelbars">Separate bar for each power level</a>
+
+* `pX.levelbars`: 1 changes single bar design into separate bars for each power level (default: 0)
+
 ### <a name="lifebar_existing_round">[Round]</a>
 
 #### <a name="lifebar_existing_round_defaultsound">Default sound for round start</a>
@@ -2176,6 +2528,11 @@ It works as follows: KO slowdown starts as soon as the opponent team is defeated
 * `fadeout.col`: round end fade color (default: 0,0,0)
 * `shutter.time`: skip intro fade time (default: 15, whole anim is twice as long)
 * `shutter.col`: skip intro fade color (default: 0,0,0)
+
+#### <a name="lifebar_existing_round_callfight">Unhardcoded time before fight is called</a>
+
+In mugen time between `round` element is triggered and the `fight` is called is hardcoded to 60 frames. In Ikemen GO this value can be adjusted viafollowing parameter:
+* `callfight.time`: time to wait before starting fight (default: 60)
 
 #### <a name="lifebar_existing_round_wintype">Win type events</a>
 
@@ -2229,6 +2586,24 @@ Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Name
 font assigned like this replaces default *counter.font* element, if round time is higher or equals the *<time_value>*. For example *counter10.font* means that counter element will use this font if round time is equal or less than 10s, otherwise default *counter.font* element is used. There can be multiple font assignments with extra value (no hard limits). Use *counter-1.font* to assign font to display when round time is disabled.
 
 ## <a name="lifebar_new">New lifebar DEF file sections</a>
+
+### <a name="lifebar_new_action">[Action]</a>
+
+Definition parameters for displaying text/sprites/anims messages called by [LifebarAction](#sctrlnew_lifebaraction) state controller.
+
+Supported parameters: (in all cases *teamX* refers to team side - *team1* / *team2*)
+* `teamX.pos`: coords to show
+* `teamX.spacing`: spacing between messages
+* `teamX.start.x`: starting x-coords
+* `teamX.bg`: message background element spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `teamX.front.offset`: front element (image called via sctrl) offset
+* `teamX.front.scale`: front element scale
+* `teamX.text`: followed by usual suffixes to control font and layout settings
+* `teamX.displaytime`: time to show text
+* `teamX.showspeed`: message showing up speed (1 = instant)
+* `teamX.hidespeed`: message hiding speed (the larger value, the faster speed)
+
+Refer to *data/fight.def* file for a working example.
 
 ### <a name="lifebar_new_ailevel">[AILevel]</a>
 
@@ -2509,54 +2884,76 @@ where:
   **Main Menu**
   
   * `arcade`: Arcade Mode
-  * `versus`: Versus Mode
   * `teamarcade`: Team Arcade
-  * `teamversus`: Team Versus
   * `teamcoop`: Team Cooperative
-  * `survival`: Survival
-  * `survivalcoop`: Survival Cooperative
-  * `storymode`: Story Mode (reserved, not implemented yet)
-  * `timeattack`: Time Attack
-  * `training`: Training Mode
-  * `watch`: Watch Mode
-  * `options`: Options
-  * `exit`: Exit the game
-  * `back`: Back to previous menu
-  * `freebattle`: Free Battle (Quick Match)
-  * `timechallenge`: Time Challenge
-  * `scorechallenge`: Score Challenge
-  * `vs100kumite`: VS 100 Kumite
-  * `bossrush`: Boss Rush
-  * `trials`: Trials Mode (reserved, not implemented yet)
-  * `records`: Overall score records (reserved, not implemented yet)
-  * `ranking`: Rankings/leaderboards data (reserved, not implemented yet)
-  * `replay`: Replay
-  * `randomtest`: Random AI Battles
-  * `tournament32`: Tournament Mode starting from round of 32 (reserved)
-  * `tournament16`: Tournament Mode starting from round of 16 (reserved)
-  * `tournament8`: Tournament Mode starting from quarterfinals (reserved)
-  * `joinadd`: New IP Address
+  * `versus`: Versus Mode  
+  * `teamversus`: Team Versus
+  * `versuscoop`: Team Versus
+  * `freebattle`: Quick Match
+  * `storymode`: Story Mode
   * `serverhost`: Host Game
   * `serverjoin`: Join Game (reserved submenu)
-  * `connect`: start items appended to serverjoin submenu (with 'ip_' prefix)
-  * `server`: special submenu, opened automatically by serverhost/serverjoin 
+  * `server`: opened automatically by serverhost/serverjoin (reserved submenu)
+  * `joinadd`: New IP Address
   * `netplayversus`: Online Versus
   * `netplayteamcoop`: Online Cooperative
   * `netplaysurvivalcoop`: Online Survival
+  * `tournament`: Tournament Mode (reserved, not implemented yet)
+  * `training`: Training Mode
+  * `trials`: Trials Mode (reserved, not implemented yet)
+  * `timeattack`: Time Attack
+  * `survival`: Survival
+  * `survivalcoop`: Survival Cooperative
+  * `bossrush`: Boss Rush
+  * `vs100kumite`: VS 100 Kumite
+  * `timechallenge`: Time Challenge
+  * `scorechallenge`: Score Challenge
   * `bonusgames`: Bonus Games (reserved submenu)
-  * `bonus`: start items appended to bonusgames submenu (with 'bonus_' prefix)
+  * `watch`: Watch Mode
+  * `randomtest`: Random AI Battles
+  * `replay`: Replay
+  * `options`: Options
+  * `back`: Back to previous menu
+  * `exit`: Exit the game
+  * `bonus`: used internally (reserved)
+  * `connect`: used internally (reserved)
 
   **Options**
   
-  * `roundtime`: Time Limit
-  * `roundsnumsingle`: Rounds to Win Single
-  * `roundsnumteam`: Rounds to Win Simul/Tag
-  * `maxdrawgames`: Max Draw Games
   * `difficulty`: Difficulty Level
+  * `roundtime`: Time Limit
+  * `lifemul`: Life
+  * `singlevsteamlife`: Single VS Team Life
+  * `gamespeed`: Game Speed
+  * `roundsnumsingle`: Rounds to Win (Single)
+  * `maxdrawgames`: Max Draw Games
   * `credits`: Credits
-  * `quickcontinue`: Quick Continue
-  * `airamping`: AI Ramping
   * `aipalette`: AI Palette
+  * `airamping`: AI Ramping
+  * `quickcontinue`: Quick Continue
+  * `autoguard`: Auto-Guard
+  * `stunbar`: Dizzy
+  * `guardbar`: Guard Break
+  * `redlifebar`: Red Life
+  * `teamduplicates`: Team Duplicates
+  * `teamlifeshare`: Team Life Share
+  * `teampowershare`: Team Power Share
+  * `roundsnumtag`: Rounds to Win (Tag)
+  * `losekotag`: Partner KOed Lose
+  * `mintag`: Min Tag Chars
+  * `maxtag`: Max Tag Chars
+  * `roundsnumsimul`: Rounds to Win (Simul)
+  * `losekosimul`: Player KOed Lose
+  * `minsimul`: Min Simul Chars
+  * `maxsimul`: Max Simul Chars
+  * `turnsrecoverybase`: Turns Recovery Base
+  * `turnsrecoverybonus`: Turns Recovery Bonus
+  * `minturns`: Min Turns Chars
+  * `maxturns`: Max Turns Chars
+  * `ratiorecoverybase`: Ratio Recovery Base
+  * `ratiorecoverybonus`: Ratio Recovery Bonus
+  * `ratio1life, ratio2life, ratio3life, ratio4life`: Ratio life adjustment
+  * `ratio1attack, ratio2attack, ratio3attack, ratio4attack`: Ratio damage adjustment
   * `resolution`: Resolution (reserved submenu)
   * `resolution.WxH`: Resolution is assigned based on values used in itemname suffix (e.g. 320x240)
   * `resolution.customres`: Allows to set custom resolution by typing in values
@@ -2571,37 +2968,13 @@ where:
   * `audioducking`: Audio Ducking
   * `keyboard`: Key Config
   * `gamepad`: Joystick Config
+  * `players`: Max Players
   * `inputdefault`: Resets Key/Joystick settings
-  * `lifemul`: Life
-  * `gamespeed`: Game Speed
-  * `autoguard`: Auto-Guard
-  * `guardbar`: Guard Break
-  * `stunbar`: Dizzy
-  * `redlifebar`: Red Life
-  * `singlevsteamlife`: Single VS Team Life
-  * `teamlifeadjustment`: Team Life Adjustment
-  * `teampowershare`: Team Power Share
-  * `losekosimul`: Simul Player KOed Lose
-  * `losekotag`: Tag Partner KOed Lose
-  * `turnsrecoverybase`: Turns Recovery Base
-  * `turnsrecoverybonus`: Turns Recovery Bonus
-  * `minturns`: Min Turns Chars
-  * `maxturns`: Max Turns Chars
-  * `minsimul`: Min Simul Chars
-  * `maxsimul`: Max Simul Chars
-  * `mintag`: Min Tag Chars
-  * `maxtag`: Max Tag Chars
-  * `ratio1life, ratio2life, ratio3life, ratio4life`: Ratio life adjustment
-  * `ratio1attack, ratio2attack, ratio3attack, ratio4attack`: Ratio damage adjustment
   * `debugkeys`: Debug Keys
   * `helpermax`: HelperMax
   * `projectilemax`: PlayerProjectileMax
   * `explodmax`: ExplodMax
   * `afterimagemax`: AfterImageMax
-  * `preloadingsmall`: Small portraits preloading
-  * `preloadingbig`: Select portraits preloading
-  * `preloadingversus`: Versus portraits preloading
-  * `preloadingstage`: Stage portraits preloading
   * `portchange`: Port Change
   * `default`: Default Values
   * `empty`: empty line (additional space between options)
@@ -2615,6 +2988,8 @@ where:
   * `gamepad`: Joystick Config
   * `inputdefault`: Resets Key/Joystick settings
   * `commandlist`: Movelists
+  * `reset`: Round Reset
+  * `reload`: Rematch
   * `characterchange`: Back to select screen
   * `exit`: Back to main menu
   * `back`: Back to previous menu
@@ -2646,6 +3021,280 @@ In MUGEN1.1, if this is used, the viewing angle works slightly, so the image is 
 but IKEMEN GO does not have this distortion because it is drawn in orthographic projection.
 At the moment, we can't confirm the character that makes the effect strange by eliminating this distortion,
 and I think that it is better to use this specification because I think it is easier for the producer to make it without distortion.
+
+## <a name="misc_arcs">Arcade Paths / Story Mode</a>
+
+By default mugen and ikemen go offers rather simplistic classic arcade mode. While this system allows one to recreate more traditional fighting game arcade mode paths like SF2's, Mugen's flexibility isn't really reflected in this - arcade mode restricts you to either only single opponent, simul/tag teams or turn-based teams and allows very limited customization via select.def character parameters and maxmatches settings.
+
+This feature offers similar functionality but with much greater flexibility, thanks to premade Lua [functions](#misc_arcs_functions) and access to Lua version of CNS/ZSS style [triggers](#misc_lua_triggers). This section explains how to implement:
+- custom Arcade Paths (for e.g. with rival matches, Simul battles mixed alongside Single, hidden bosses, branching paths etc.)
+- Story Mode Arcs (selectable from main menu as part of Story Mode, e.g. cinematic stories where author decides exactly who the player fights as in each match, against who, with multiple storyboards displayed along the way) 
+
+Examples below discuss designing custom arcade paths, but the only practical difference between arcade paths and story mode arcs is the fact that the latter doesn't use select screen (so there is no default p1 character, team mode, team size and swapping character after continue - which means you need to assign `LaunchFight` arguments for p1 side, just like you do for p2, without relying on default values).
+
+In-game functionality wise, this feature makes front ends like [Mugen Story Mode](https://mugen.fandom.com/wiki/Mugen_Story_Mode) obsolete.
+
+### <a name="misc_arcs_basics">Basics</a>
+
+Custom arcade paths can be assigned via character's DEF file [Arcade] section and/or as select.def character's parameter, using this format:
+```ini
+arcadepath = path_to_lua_file
+ratiopath = path_to_lua_file
+```
+Path to lua file is relative to the folder of character. `ratiopath` parameter is assigned if p2 team mode has been set to *ratio* (select.def *arcade.ratiomatches* settings, if not set), for other p2 team modes `arcadepath` parameter is used instead (or select.def *arcade.maxmatches* / *team.maxmatches* settings, if parameter is not set).
+
+Story mode arcs can be assigned via select.def, under *[StoryMode]* section. Refer to select.def distributed with engine for more information.
+
+Let's start with a simple arcade path that replicates default mugen arcade *maxmatches* ordering priority system. If you're not already familiar with how arcade mode works in mugen, refer to comments in select.def distributed with the engine.
+
+```lua
+LaunchStoryboard('chars/kfm/intro.def')
+for i = 1, 6 do
+	if not LaunchFight{} then return end
+end
+if not LaunchFight{order = 2} then return end
+if not LaunchFight{order = 3} then return end
+LaunchStoryboard('chars/kfm/ending.def')
+```
+
+The example above works as follows. First we're starting intro storyboard via premade function called `LaunchStoryboard`, than we're fighting against 6 enemies with default settings (random selection from  characters pool with order 1, random stage and so forth), followed by matches against opponents with order = 2 and order = 3. The custom arcade path is concluded with ending storyboard.
+
+Let's say we want the final fight to be against secret boss, but only if player has not lose any round along the way (match against order = 3 character otherwise). In such case the code can look for example like this:
+```lua
+if consecutivewins() == 7 then
+	if not LaunchFight{p2char = {"SuaveDude"}} then return end
+else
+	if not LaunchFight{order = 3} then return end
+end
+```
+
+For more complicated conditions that can't be easily read post-match (like amount of perfect rounds etc.), you may need to either save this data during game to character variables/maps (so that it can be later read via `var` / `fvar` / `map` triggers) or run actual lua code during fight to dynamically store everything you need (see `lua` argument of LaunchFight function below).
+
+Above example implementation, while functional, still needs few more additions to make it work reliably in all situations.
+1. Let's say SuaveDude has the same order number as the rest of characters (which makes him valid for random selection like any other character with this order). Usually we don't want rival character to be a possible random opponent. This can be solved by using LaunchFight function `exclude = {list of characters to exclude}` argument.
+2. Another problem is a situation when character can be changed on continue (at the same time swapping current Lua arcade path with another one). Additional `matchno()` trigger precautions are needed to ensure that we won't display the intro storyboard or fights that we've cleared already, when the new Lua file associated with particular character is read from the beginning.
+3. `return` can be used at any point of the script execution, which ends the current script run. In order to mark that there are no more matches left (so that the mode should be considered "cleared") add `setMatchNo(-1)` call before returning (usually at the end of your script, since that's the natural place where basic path without branching is concluded). Only doing so will trigger end credits display as well as hiscores appending.
+
+As a reference here is an example of code that recreates Street Fighter Alpha 3 arcade path, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and final battle against defined boss. It will work correctly regardless of what team mode we've selected for p1 and p2 at the start and we can continue arcade progress even if the previous character has been switched to Karin at the middle of arcade run. Rival stages are not assigned in this example since we're assuming that they are already associated with particular characters via select.def parameters.
+```lua
+if matchno() == 1 and not continue() then
+	LaunchStoryboard('chars/Karin/intro.def')
+end
+
+for i = matchno(), 4 do
+    if not LaunchFight{exclude = {"Blanka", "Sakura", "Juni", "Juli", "Final Bison"}} then return end
+end
+
+if matchno() == 5 then
+	if not LaunchFight{p2char = {"Blanka"}} then return end
+end
+
+for i = matchno(), 8 do
+    if not LaunchFight{exclude = {"Sakura", "Juni", "Juli", "Final Bison"}} then return end
+end
+
+if matchno() == 9 then
+	local ok = LaunchFight{
+		p2char = {"Sakura"},
+		exclude = {"Juni", "Juli", "Final Bison"}, --since we're not forcing single mode
+	}
+	if not ok then return end
+end
+
+if matchno() == 10 then
+	local ok = LaunchFight{
+		p2char = {"Juni", "Juli"}
+		p2numchars = 2, --prevents appending additional chars in case of larger default team size
+		p2teammode = "simul",
+	}
+	if not ok then return end
+end
+
+local ok = LaunchFight{
+	p2char = {"Final Bison"},
+	p2teammode = "single",
+}
+if not ok then return end
+
+LaunchStoryboard('chars/Karin/ending.def')
+
+setMatchNo(-1)
+```
+
+While this may seem overwhelming at first, keep in mind that usually your code can be reused among different characters with very little changes. For example adopting above Karin arcade path to [every other SFA3 character](https://streetfighter.fandom.com/wiki/List_of_rival_battles#Street_Fighter_Alpha_3) is a matter of changing rival names and in some cases removing or swapping Juni/Juli fight with Balrog (so it's not much work at all)
+
+Once you familiarize yourself with pre-made lua functions, as well as basic Lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm), [arrays](https://www.tutorialspoint.com/lua/lua_arrays.htm), [tables](https://www.tutorialspoint.com/lua/lua_tables.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you should be able to create both simple and more complicated, branching storylines with different story routes, secret bosses, multiple endings etc.
+
+### <a name="misc_arcs_functions">Functions</a>
+
+#### <a name="misc_arcs_functions_launchfight">LaunchFight</a>
+
+>Format:  
+>LaunchFight{args}  
+>  
+>Required arguments:  
+>none  
+>  
+>Return:  
+>*bool*  
+>Returns *false* if further lua script execution should be stopped (based on function parameter and match result), otherwise *true*  
+>  
+>Optional arguments:  
+>continue = *bool* (true or false)  
+>Decides if character is allowed to continue and rematch lost or draw fight (default: true). If *false* the continue screen won't show up but the lua script execution continues (this can be useful for example for branching storyline on defeat)  
+>  
+>quickcontinue = *bool* (true or false)  
+>Decides if player is allowed to select new character after continue screen. If *false* the rematch is done with the same character (default: value heritage from options)  
+>  
+>order = *num* (int)  
+>Random selection limited to characters with this order (default: 1)  
+>  
+>orderskip = *bool* (true or false)  
+>Decides if match should be skipped if there is at least 1 character of particular order, but not enough to form unique team. If *false* remaining team members will be chosen randomly from the available pool of characters with this order (default: true)  
+>  
+>p1char = {*list*} (table)  
+>List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side (default: previously assigned chars). To overwrite a single slot you can also use *p1char[slotNum]* syntax.    
+>  
+>p1numchars = "*num*" (int)  
+>Forces particular team size (default: team size chosen during select screen in arcade, or *1* in story mode, but not less than p1char count).  
+>  
+>p1numratio = "*num*" (int)  
+>Forces particular ratio setting (1-4) if turns team mode is selected (default: same as the ratio chosen during select screen in arcade, if selected, 0 otherwise).  
+>  
+>p1teammode = "*mode*" (string)  
+>Assigns p1 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
+>  
+>p1rounds = *num* (int)  
+>Number of rounds p1 has to lose to be considered defeated (default: value heritage from options).  
+>  
+>p2char = {*list*} (table)  
+>List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side (default: random characters with the particular order, up to the team size chosen in the select screen in arcade or at least 1 in story mode)    
+>  
+>p2numchars = "*num*" (int)  
+>Forces particular team size (default: team size chosen during select screen in arcade, or *1* in story mode, but not less than p2char count).  
+>  
+>p2numratio = "*num*" (int)  
+>Forces particular ratio setting (1-4) if turns team mode is selected (default: follows *arcade.ratiomatches* select.def settings in arcade, if selected, 0 otherwise).  
+>  
+>p2teammode = "*mode*" (string)  
+>Assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
+>  
+>p2rounds = *num* (int)  
+>Number of rounds p2 has to lose to be considered defeated (default: assigned as character parameter or value heritage from options).  
+>  
+>exclude = {*list*} (table)  
+>List of characters (names/paths enclosed in quotation, separated by commas) to exclude from random selection (affects only this match, characters are still available during next function call). Characters that we've already fight against in the current aracde run with this character are automatically excluded (default: empty list)  
+>  
+>music = "*path*" (string)  
+>Path to the music theme to be used in this match (default: music assigned as select.def parameter or default stage music)  
+>  
+>stage = "*path*" (string)  
+>Path to the stage to be used in this match (default: stage assigned as select.def parameter or randomized)  
+>  
+>ai = *ailevel* (int)  
+>Set the value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings (default: following AI ramping settings in arcade or value heritage from options)  
+>  
+>roundtime = *num* (int)  
+>Overwrites round time (in seconds) for this match (default: value heritage from options, adjusted by tag team size)  
+>  
+>lua = "*code*" (string)  
+>Lua code that will be executed each frame during match (e.g. call your custom function to store extra match data gathered via Lua version of CNS/ZSS style [triggers](#misc_lua_triggers))  
+
+```ini
+LaunchFight{
+	p2char = {"Juni", "Juli"},
+	p2numchars = 2,
+	p2teammode = "simul",
+	p2rounds = 1,
+	roundtime = 60,
+	stage = "stages/dolls.def",
+}
+```
+
+#### <a name="misc_arcs_functions_launchstoryboard">LaunchStoryboard</a>
+
+>Format:  
+>LaunchStoryboard(path)  
+>  
+>Return:  
+>*bool*  
+>Returns *false* if storyboard doesn't exist, otherwise *true*  
+>  
+>Required arguments:  
+>path of the storyboard to execute  
+
+```ini
+LaunchStoryboard('chars/kfm/intro.def')
+```
+
+## <a name="misc_cmd">Command-line arguments</a>
+
+Ikemen GO accepts optional command-line parameters for Quick-VS mode.
+
+The format is (optional parameters are enclosed in square brackets):
+
+```ini
+  ./Ikemen_GO [player1 player2 [-s stage]]
+```
+
+For example, to start quick versus between players named *kfm* and *suave*, you can type:
+
+```ini
+  ./Ikemen_GO kfm suave
+```
+
+To play the same two characters in a stage named *temple*, type:
+
+
+```ini
+  ./Ikemen_GO kfm suave -s temple
+```
+
+You can specify exact .def files paths for both players and stage:
+
+```ini
+  ./Ikemen_GO kfm/newkfm.def suave -s stages/temple.def
+```
+
+Here is a list of all supported command-line options:
+
+Quick VS Options:
+* `-p<n> <playername>`: Loads player n, eg. -p3 kfm (if missing players are loaded in order ascending)
+* `-p<n>.ai <level>`: Sets player n's AI to <level>, eg. -p1.ai 8
+* `-p<n>.color <col>`: Sets player n's color to <col>
+* `-p<n>.power <power>`: Sets player n's power to <power>
+* `-p<n>.life <life>`: Sets player n's life to <life>
+* `-p<n>.lifeMax <lifeMax>`: Sets player n's max life to <lifeMax>
+* `-p<n>.lifeRatio <lifeRatio>`: Sets player n's [life ratio](#misc_ratio) to <lifeRatio>
+* `-p<n>.attackRatio <attackRatio>`: Sets player n's [attack ratio](#misc_ratio) to <attackRatio>
+* `-p<n>.dizzyPoints <dizzyPoints>`: Sets player n's [dizzy points](#misc_dizzy) to <dizzyPoints>
+* `-p<n>.guardPoints <guardPoints>`: Sets player n's [guard points](#misc_guardbreak) to <guardPoints>
+* `-p<n>.input <pn>`: Sets player n's controls to use <pn>'s input settings
+* `-tmode1 <tmode>`: Sets p1 team mode to <tmode>
+* `-tmode2 <tmode>`: Sets p2 team mode to <tmode>
+* `-time <num>`: Round time (-1 to disable)
+* `-rounds <num>`: Plays for <num> rounds, and then quits
+* `-s <stagename>`: Loads stage <stagename>. eg. -s stages/stage0.def
+* `-loadmotif`: Quick-VS started without skipping motif, chars and stage loading
+
+General/Debug Options:
+* `-h` / `-?`: Displays help screen listing some of these parameters
+* `-log <logfile>`: Records match data to <logfile>
+* `-r <path>` / `-rubric <path>`: Loads motif <path>. eg. -r motifdir or -r motifdir/system.def
+* `-lifebar <path>`: Loads lifebar <path>. eg. -lifebar data/fight.def
+* `-storyboard <path>`: Loads storyboard <path>. eg. -storyboard chars/kfm/intro.def
+* `-config <path>`: Loads <path> config file. eg. -config save/config2.json
+* `-stats <path>`: Loads <path> stats file. eg. -stats save/stats2.json
+* `-debug`: Start the match with debug mode already enabled
+* `-nojoy`: Disables joysticks
+* `-nomusic`: Disables music
+* `-nosound`: Disables all sound effects and music
+* `-togglelifebars`: Disables display of the Life and Power bars
+* `-maxpowermode`: Enables auto-refill of Power bars
+* `-ailevel <level>`: Changes game difficulty setting to <level> (1-8)
+* `-speed <speed>`: Changes game speed setting to <speed> (10%-200%)
+* `-stresstest <frameskip>`: Stability test (AI matches at speed increased by <frameskip>)
+* `-speedtest`: Speed test (match speed x100)
 
 ## <a name="misc_common">Common files</a>
 
@@ -2703,6 +3352,307 @@ Amount of Guard Points to start with can be set via `guardpoints` parameter unde
 
 Guard Points can be optionally visualized by meter, via lifebar [GuardBar] section. Blocking attacks decreases the meter (empty guard meter means that the character has no Guard Points left and is forced to Guard Break state)
 
+## <a name="misc_lua">Lua</a>
+
+### <a name="misc_lua_general">General information</a>
+
+Ikemen GO engine is written in [golang](#https://golang.org/) programming language. On top of it the engine uses [Lua](#https://www.lua.org/) as an embedded scripting language, allowing the application functionality to be adjusted after it has been [built](#https://en.wikipedia.org/wiki/Software_build).
+
+Lua code takes control of stuff that happens between matches. Among others scripts are responsible for following tasks:
+- Logic behind everything that is displayed outside fight (including screenpack parser, which parameters are used for interface rendering)
+- Features expanding match functionality: Stuff like continue screen, pause menu etc. are all coded in Lua too)
+- Game modes logic: The engine is responsible for fighting. Who will enter the match and what to do with the match result is handled by external Lua scripts.
+- Game configuration
+
+Default Lua scripts are available within `external/script` directory. Due to the fact that scripts are often updated and expanded between versions, any changes made to them locally may not be forward compatible with future engine releases (at least until the engine stabilizes feature wise). For this reason editing scrips directly is not recommended for normal players that use the engine as a Mugen replacement, but for full game makers who decide to branch off to tailer the scripts to work exactly as they need (or don't mind extra work in case of code conflicts).
+
+Following sections briefly showcase some of the features that use Lua and at the same time don't require editing default Lua scripts directly. Article dedicated to [Arcade Paths / Story Mode arcs](#misc_arcs) also brings up the topic of external Lua scripts.
+
+Explanation how Lua language works or how to edit default scripts to your liking is outside scope of this article - refer to [dedicated sites](https://www.tutorialspoint.com/lua/) that specialize in teaching programming languages.
+
+### <a name="misc_lua_unlock">Content unlocking</a>
+
+Current iteration of Lua scripts support in-game unlocking of characters, stages and game modes via optional select.def and screenpack parameters.
+
+**Character unlocking**
+
+Character unlocking can be implemented via select.def `unlock` character parameter. Everything that follows paramvalue is executed as Lua code condition, each time upon loading main menu. If it evaluates to boolean *true* the character locked via select.def `hidden` parameter becomes selectable.
+
+Below is an example of unlocking SuaveDude character based on data gathered during matches (by default used for generating hiscores).
+
+When the game is started data present within *saves/stats.json* file is read into a Lua table called `stats` (table structure is the same as in json file since lua and json tables are declared pretty much the same way). Let's say you want to unlock the character only if player has finished arcade mode (made it to the end defeating final boss) at least once. In such case unlocking condition can look for example as follows:
+
+```lua
+stats.modes ~= nil and stats.modes.arcade ~= nil and stats.modes.arcade.clear >= 1
+```
+Above code will return *true* if condition is met, unlocking SuaveDude as a result, or false if player has not finished arcade mode at least once or deleted old stats.json file. Appropriate table existence checks are needed before reading the value - otherwise script execution would crash if the subtable would be missing)
+
+Due to parameter limitations (everything written in a single line) it's worth to consider preparing Lua function that could be used for this purpose (loaded via [External modules](#misc_lua_modules) functionality).
+
+**Stage unlocking**
+
+As above but the select.def `unlock` parameter is assigned as stage parameter.
+
+**Game Mode unlocking**
+
+Game Modes can be locked in screenpack DEF file, under *[Title Info]* section, by using special `menu.unlock.<itemname>` parameter (where <itemname> should replaced with [itemname](#motif_submenus) parameter associated with particular mode in main menu). Text assigned to this parameter is read as a pure Lua code and works in similar fashion to character and stages unlocking (mode will be visible only if the parameter is missing or if it returns true, otherwise the mode is hidden)
+
+### <a name="misc_lua_modules">External modules</a>
+
+External lua scripts (let's call them *modules*) are meant to implement features coded in Lua without directly modifying scripts distributed with engine.
+
+They are loaded after all default scripts in following order:
+- any file with `lua` extension placed in `external/mods` directory will be loaded automatically (alphabetical order)
+- paths to lua files can be added into *save/config.json* `Modules` table (in the same way as files are added to config.json `CommonStates`)
+- screenpack can be distributed with its own lua file, referenced in DEF file, under `[Files]` section, via `module = path_to_lua_file` parameter
+
+Keep in mind that despite external modules making your script changes portable (easy to share and not being overwritten by the engine itself upon update), we can't promise that these files will be always compatible with future engine iterations. For example functions overwritten by a module may be changed in a way that your code is not ready for. Ikemen GO Lua code itself could also benefit from a major refactoring effort, so if anyone will ever bother to do it, it could lead to major changes to the scripts flow and logic.
+
+In most cases using modules requires good understanding of scripts distributed with the engine (you need to know how something has been implemented in order to override how it works or expand its current functionality). As an example here is an external module code that adds completely new game mode, without need to edit any of the existing Lua scripts.
+
+```lua
+-- main.t_itemname is a table that stores game mode initialization functions. Each key of this table corresponds to itemname used in screenpack DEF file.
+-- the table can be appended like any other Lua table. After doing so your new mode will work correctly with above mentioned screenpack menu system.
+-- Refer to external/script/main.lua to familiarize yourself with how this table looks like (selecting one of the existing modes as a base may be a good idea).
+-- Check main.f_default() function that lists pre-made game mode flags that makes mode configuration easier (by default almost all flags that control pre-made functionalities withing start.lua are set to false, so they have to be enabled here, if you want to use them).
+-- Below code is just an example, not something that is meant to be used as it is.
+main.t_itemname.mynewmode = function()
+	main.f_playerInput(main.playerInput, 1) --keep this in all single player modes
+	main.t_pIn[2] = 1 --keep it like this if you want p1 to have control over p2 side team menu selection
+	main.charparam = {ai = true, music = true, single = true, stage = true, time = true} --which select.def charparam should be used
+	main.lifebar = {match = true, p2ai = true} --which lifebar elements should be rendered
+	main.matchWins = {draw = {0, 0}, simul = {1, 1}, single = {1, 1}, tag = {1, 1}} --amount of rounds to win for each team side and team mode
+	main.storyboard = {credits = true, gameover = true} --which storyboards should be active
+	main.teamMenu = {
+		{ratio = true, simul = true, single = true, tag = true, turns = true}, --which team modes should be selectable by P1 side
+		{ratio = true, simul = true, single = true, tag = true, turns = true}, --which team modes should be selectable by P2 side
+	}
+	main.versusScreen = true --if versus screen should be shown
+	main.txt_mainSelect:update({text = 'Select screen title text'})
+	setGameMode('awesomemode') --change it to string that you want GameMode CNS trigger to return
+	main.luaPath = 'data/myscreenpack/awesomemode.lua' --path to script executed by start.f_selectMode() function. Refer to this article for information how to write script like this: https://github.com/K4thos/Ikemen_GO/wiki/wip#misc_arcs
+	return start.f_selectMode --assigns which function should be called after mode initialization (same functions is used by all default modes but it can be overriden, if you prefer to write your own code)
+end
+```
+
+This is enough to make your external mode functional within engine. Don't forget to also add it to your screenpack DEF file, as explained in [this article](#motif_submenus).
+
+Since external modules code is loaded after default lua scripts, while having access to everything initiated before it, it's also possible to overwrite any function or table present in default script, without touching the file directly. The more intrusive the change is the higher chance that it won't be forward compatible though.
+
+### <a name="misc_lua_triggers">Lua "triggers"</a>
+
+Full list of functions externalized by engine into Lua is not documented at this point (you will have to dive into existing scripts to learn their names and how to use them for now). Instead the below list is limited only to Lua functions that works pretty much the same way as CNS/ZSS triggers (useful for implementing more advanced [Arcade Paths / Story Mode arcs](#misc_arcs)). Functions without additional comment either work like CNS/ZSS trigger equivalents or are self explanatory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All functions are case sensitive. They work from within Lua both in-match and after match.
+
+**Trigger Redirection**
+
+Redirection returns *true* if it successfully finds *n-th* player, or *false* otherwise. Lua code that follows after redirection will be executed via matched player/helper. If no redirection has been used, triggers are executed via Player 1.
+
+- `player(n)`
+- `parent(n)`
+- `root(n)`
+- `helper(n)`
+- `target(n)`
+- `partner(n)`
+- `enemy(n)`
+- `enemynear(n)`
+- `playerid(n)`
+
+**Trigger with CNS equivalents**
+
+- `ailevel()`
+- `alive()`
+- `anim()`
+- `animelemlength()`
+- `animelemno(time_offset)`
+- `animelemtime(element)`
+- `animexist(animNo)`
+- `animlength()`
+- `animtime()`
+- `attack()`
+- `authorname()`
+- `backedge()`
+- `backedgebodydist()`
+- `backedgedist()`
+- `bottomedge()`
+- `cameraposX()`
+- `cameraposY()`
+- `camerazoom()`
+- `canrecover()`
+- `cheated()`
+- `combocount()`
+- `command("command_name")`
+- `consecutivewins()`
+- `const("param_name")`
+- `const240p(value)`
+- `const480p(value)`
+- `const720p(value)`
+- `ctrl()`
+- `defence()`
+- `dizzy()`
+- `dizzypoints()`
+- `dizzypointsmax()`
+- `drawgame()`
+- `facing()`
+- `firstattack()`
+- `frontedge()`
+- `frontedgebodydist()`
+- `frontedgedist()`
+- `fvar(var_no)`
+- `gameheight()`
+- `gamemode()`
+- `gametime()`
+- `gamewidth()`
+- `gethitvar("param_name")`
+- `getplayerid(player_no)`
+- `guardbreak()`
+- `guardpoints()`
+- `guardpointsmax()`
+- `hitcount()`
+- `hitdefattr()`: returns string starting with S, C or A, followed by hitdef attributes separated by commas e.g. *hitdefattr() == "S, HT"*
+- `hitfall()`
+- `hitover()`
+- `hitpausetime()`
+- `hitshakeover()`
+- `hitvelX()`
+- `hitvelY()`
+- `id()`
+- `incustomstate()`
+- `inguarddist()`
+- `ishelper(optional_id)`
+- `ishometeam()`
+- `ishost()`
+- `leftedge()`
+- `life()`
+- `lifemax()`
+- `localscale()`
+- `lose()`
+- `loseko()`
+- `losetime()`
+- `majorversion()`
+- `map("map_name")`
+- `matchno()`
+- `matchover()`
+- `memberno()`
+- `movecontact()`
+- `movecountered()`
+- `moveguarded()`
+- `movehit()`
+- `movereversed()`
+- `movetype()`
+- `name()`
+- `numenemy()`
+- `numexplod(optional_id)`
+- `numhelper(optional_id)`
+- `numpartner()`
+- `numproj()`
+- `numprojid(id)`
+- `numtarget(id)`
+- `p1name()`
+- `p2name()`
+- `p3name()`
+- `p4name()`
+- `p5name()`
+- `p6name()`
+- `p7name()`
+- `p8name()`
+- `p2bodydistX()`
+- `p2bodydistY()`
+- `p2distX()`
+- `p2distY()`
+- `p2life()`
+- `p2movetype()`
+- `p2stateno()`
+- `p2statetype()`
+- `palno()`
+- `parentdistX()`
+- `parentdistY()`
+- `pausetime()`
+- `physics()`
+- `playeridexist(id)`
+- `playerno()`
+- `posX()`
+- `posY()`
+- `power()`
+- `powermax()`
+- `prevstateno()`
+- `projcanceltime(id)`
+- `projcontacttime(id)`
+- `projguardedtime(id)`
+- `projhittime(id)`
+- `ratiolevel()`
+- `receiveddamage()`
+- `receivedhits()`
+- `redlife()`
+- `rightedge()`
+- `rootdistX()`
+- `rootdistY()`
+- `roundno()`
+- `roundsexisted()`
+- `roundstate()`
+- `roundtype()`
+- `scorecurrent()`
+- `scoreround()`
+- `scoretotal()`
+- `screenheight()`
+- `screenposX()`
+- `screenposY()`
+- `screenwidth()`
+- `selfanimexist(anim_no)`
+- `selfstatenoexist(state_no)`
+- `stagebackedge()`
+- `stagefrontedge()`
+- `stagevar("param_name")`
+- `standby()`
+- `stateno()`
+- `statetype()`
+- `sysfvar(var_no)`
+- `sysvar(var_no)`
+- `teammode()`
+- `teamside()`
+- `teamsize()`
+- `tickspersecond()`
+- `time()`
+- `timeleft()`
+- `timemod(value)`
+- `timeround()`
+- `timetotal()`
+- `topedge()`
+- `uniqhitcount()`
+- `var(var_no)`
+- `velX()`
+- `velY()`
+- `win()`
+- `winhyper()`
+- `winko()`
+- `winperfect()`
+- `winspecial()`
+- `wintime()`
+
+**Lua/debug only triggers**
+
+- `animelemcount()`
+- `animelemtimesum()`
+- `animtimesum()`
+- `animowner()`
+- `continue()`
+- `gameend()`
+- `gamespeed()`
+- `localcoord()`
+- `matchtime()`
+- `network()`
+- `paused()`
+- `roundover()`
+- `roundstart()`
+- `selectno()`
+- `spritegroup()`
+- `spritenumber()`
+- `stateowner()`
+- `stateownerid()`
+- `stateownername()`
+- `tickcount()`
+- `vsync()`
+- `winnerteam()`
+
 ## <a name="misc_movelists">Movelists</a>
 
 Ikemen GO Pause menu allows viewing character's commands during the game. The command data has to be assigned via character's DEF file, under *[Files]* section, using new [movelist](#char_def_files_movelist) file type.
@@ -2712,16 +3662,16 @@ The implementation is similar to [command.dat](http://www.progettosnaps.net/comm
 Here is an example movelist declaration:
 ```
 <#f0f000>:Throws:</>
-Seoi Nage				[_B/_F]_+[^MP/^SP]
-Tsukami Nage				[_B/_F]_+[^MK/^SK]
+Seoi Nage				[_B/_F]_+[^MP/^HP]
+Tsukami Nage				[_B/_F]_+[^MK/^HK]
 
 <#f0f000>:Air Throw:</>
-Izuna Otoshi				_AIR[_B/_F]_+[^MP/^SP]
+Izuna Otoshi				_AIR[_B/_F]_+[^MP/^HP]
 
 <#f0f000>:Command Moves:</>
 Hiji Otoshi				_AIR_D_+^MP
 Kubi Kudaki				_F_+^MP
-Kamaitachi				_DF_+^SK
+Kamaitachi				_DF_+^HK
 Sankaku Tobi				_AIRcorner_F
 
 <#f0f000>:Special Moves:</>
@@ -2731,7 +3681,7 @@ _!Izuna No Hiji Otoshi			_(^P
 Houzantou				_D_DB_B_+^P
 ```
 which with default screenpack and art resources distributed with engine is automatically converted to look like this in game:
-![movelist](https://user-images.githubusercontent.com/)
+![movelist](https://user-images.githubusercontent.com/8928195/97097259-fbb3a480-166e-11eb-9fab-ec154f565d32.png)
 
 As you can see movelist file is a normal text file in which text can be mixed with image references (let's call them *glyphs*). Declared glyphs (by default prefixed with `_` and `^`, followed by uppercase letters or symbols) are swapped with appropriate images scaled to match font height. Enclosing portion of text between `<#hex_rgba></>` (where `hex_rgba` is HTML style RGBA hex color declaration) changes text color. Text alignment can be adjusted in each line via TAB key (none = left align, 1 TAB = text centered, 2 or more = right align). Other than this the file is rendered exactly as it is.
 
@@ -2750,81 +3700,80 @@ _QCF = 109, 0
 
 Refer to `[Menu]` section in screenpack DEF file distributed with the engine (*data/system.def*) for list of parameters that can be used to adjust fonts, scale, positioning etc.
 
-List of all glyphs assigned by default (note: all art is temporary and will be replaced once someone contribute new resources)
+List of all glyphs assigned by default
 <table class="tftable" border="1">
 <tr><th>Image</th><th>Glyph</th><th>Sprite</th><th>Comment</th></tr>
-	<tr><td><img src=""</td><td>^A</td><td>1, 0</td><td>A</td></tr>
-	<tr><td><img src=""</td><td>^B</td><td>2, 0</td><td>B</td></tr>
-	<tr><td><img src=""</td><td>^C</td><td>3, 0</td><td>C</td></tr>
-	<tr><td><img src=""</td><td>^D</td><td>4, 0</td><td>D</td></tr>
-	<tr><td><img src=""</td><td>^W</td><td>23, 0</td><td>W</td></tr>
-	<tr><td><img src=""</td><td>^X</td><td>24, 0</td><td>X</td></tr>
-	<tr><td><img src=""</td><td>^Y</td><td>25, 0</td><td>Y</td></tr>
-	<tr><td><img src=""</td><td>^Z</td><td>26, 0</td><td>Z</td></tr>
-	<tr><td><img src=""</td><td>_+</td><td>39, 0</td><td>+ (press at the same time as previous button)</td></tr>
-	<tr><td><img src=""</td><td>_.</td><td>40, 0</td><td>...</td></tr>
-	<tr><td><img src=""</td><td>_DB</td><td>41, 0</td><td>Down-Back</td></tr>
-	<tr><td><img src=""</td><td>_D</td><td>42, 0</td><td>Down</td></tr>
-	<tr><td><img src=""</td><td>_DF</td><td>43, 0</td><td>Down-Forward</td></tr>
-	<tr><td><img src=""</td><td>_B</td><td>44, 0</td><td>Back</td></tr>
-	<tr><td><img src=""</td><td>_0</td><td>45, 0</td><td>Joystick Ball (no direction)</td></tr>
-	<tr><td><img src=""</td><td>_F</td><td>46, 0</td><td>Forward</td></tr>
-	<tr><td><img src=""</td><td>_UB</td><td>47, 0</td><td>Up-Back</td></tr>
-	<tr><td><img src=""</td><td>_U</td><td>48, 0</td><td>Up</td></tr>
-	<tr><td><img src=""</td><td>_UF</td><td>49, 0</td><td>Up-Forward</td></tr>
-	<tr><td><img src=""</td><td>^S</td><td>51, 0</td><td>Start</td></tr>
-	<tr><td><img src=""</td><td>^M</td><td>52, 0</td><td>Menu (Select/Back)</td></tr>
-	<tr><td><img src=""</td><td>^P</td><td>53, 0</td><td>Any Punch (X / Y / Z)</td></tr>
-	<tr><td><img src=""</td><td>^K</td><td>54, 0</td><td>Any Kick (A / B / C)</td></tr>
-	<tr><td><img src=""</td><td>^LP</td><td>57, 0</td><td>Light Punch (X)</td></tr>
-	<tr><td><img src=""</td><td>^MP</td><td>58, 0</td><td>Middle Punch (Y)</td></tr>
-	<tr><td><img src=""</td><td>^SP</td><td>59, 0</td><td>Strong Punch (Z)</td></tr>
-	<tr><td><img src=""</td><td>^LK</td><td>60, 0</td><td>Light Kick (A)</td></tr>
-	<tr><td><img src=""</td><td>^MK</td><td>61, 0</td><td>Middle Kick (B)</td></tr>
-	<tr><td><img src=""</td><td>^SK</td><td>62, 0</td><td>Strong Kick (C)</td></tr>
-	<tr><td><img src=""</td><td>^3K</td><td>63, 0</td><td>3 Kick (A+B+C)</td></tr>
-	<tr><td><img src=""</td><td>^3P</td><td>64, 0</td><td>3 Punch (X+Y+Z)</td></tr>
-	<tr><td><img src=""</td><td>^2K</td><td>65, 0</td><td>2 Kick (A+B / B+C / A+C)</td></tr>
-	<tr><td><img src=""</td><td>^2P</td><td>66, 0</td><td>2 Punch (X+Y / Y+Z / X+Z)</td></tr>
-	<tr><td><img src=""</td><td>_-</td><td>90, 0</td><td>Arrow (tap following Button immediately - use in combos)</td></tr>
-	<tr><td><img src=""</td><td>_!</td><td>91, 0</td><td>Continue Arrow (follow with this move)</td></tr>
-	<tr><td><img src=""</td><td>~DB</td><td>92, 0</td><td>hold Down-Back</td></tr>
-	<tr><td><img src=""</td><td>~D</td><td>93, 0</td><td>hold Down</td></tr>
-	<tr><td><img src=""</td><td>~DF</td><td>94, 0</td><td>hold Down-Forward</td></tr>
-	<tr><td><img src=""</td><td>~B</td><td>95, 0</td><td>hold Back</td></tr>
-	<tr><td><img src=""</td><td>~F</td><td>96, 0</td><td>hold Forward</td></tr>
-	<tr><td><img src=""</td><td>~UB</td><td>97, 0</td><td>hold Up-Back</td></tr>
-	<tr><td><img src=""</td><td>~U</td><td>98, 0</td><td>hold Up</td></tr>
-	<tr><td><img src=""</td><td>~UF</td><td>99, 0</td><td>hold Up-Forward</td></tr>
-	<tr><td><img src=""</td><td>_HCB</td><td>100, 0</td><td>1/2 Circle Back</td></tr>
-	<tr><td><img src=""</td><td>_HUF</td><td>101, 0</td><td>1/2 Circle Forward Up</td></tr>
-	<tr><td><img src=""</td><td>_HCF</td><td>102, 0</td><td>1/2 Circle Forward</td></tr>
-	<tr><td><img src=""</td><td>_HUB</td><td>103, 0</td><td>1/2 Circle Back Up</td></tr>
-	<tr><td><img src=""</td><td>_QFD</td><td>104, 0</td><td>1/4 Circle Forward Down</td></tr>
-	<tr><td><img src=""</td><td>_QDB / _QCB</td><td>105, 0</td><td>1/4 Circle Down Back</td></tr>
-	<tr><td><img src=""</td><td>_QBU</td><td>106, 0</td><td>1/4 Circle Back Up</td></tr>
-	<tr><td><img src=""</td><td>_QUF</td><td>107, 0</td><td>1/4 Circle Up Forward</td></tr>
-	<tr><td><img src=""</td><td>_QBD</td><td>108, 0</td><td>1/4 Circle Back Down</td></tr>
-	<tr><td><img src=""</td><td>_QDF / _QCF</td><td>109, 0</td><td>1/4 Circle Down Forward</td></tr>
-	<tr><td><img src=""</td><td>_QFU</td><td>110, 0</td><td>1/4 Circle Forward Up</td></tr>
-	<tr><td><img src=""</td><td>_QUB</td><td>111, 0</td><td>1/4 Circle Up Back</td></tr>
-	<tr><td><img src=""</td><td>_FDF</td><td>112, 0</td><td>Full Clock Forward</td></tr>
-	<tr><td><img src=""</td><td>_FUB</td><td>113, 0</td><td>Full Clock Back</td></tr>
-	<tr><td><img src=""</td><td>_FUF</td><td>114, 0</td><td>Full Count Forward</td></tr>
-	<tr><td><img src=""</td><td>_FDB</td><td>115, 0</td><td>Full Count Back</td></tr>
-	<tr><td><img src=""</td><td>_XFF</td><td>116, 0</td><td>2x Forward</td></tr>
-	<tr><td><img src=""</td><td>_XBB</td><td>117, 0</td><td>2x Back</td></tr>
-	<tr><td><img src=""</td><td>_DSF</td><td>118, 0</td><td>Dragon Screw Forward</td></tr>
-	<tr><td><img src=""</td><td>_DSB</td><td>119, 0</td><td>Dragon Screw Back</td></tr>
-	<tr><td><img src=""</td><td>_AIR</td><td>121, 0</td><td>AIR</td></tr>
-	<tr><td><img src=""</td><td>_TAP</td><td>122, 0</td><td>TAP</td></tr>
-	<tr><td><img src=""</td><td>_MAX</td><td>123, 0</td><td>MAX</td></tr>
-	<tr><td><img src=""</td><td>_^</td><td>127, 0</td><td>Air</td></tr>
-	<tr><td><img src=""</td><td>_=</td><td>128, 0</td><td>Squatting</td></tr>
-	<tr><td><img src=""</td><td>_)</td><td>129, 0</td><td>Close</td></tr>
-	<tr><td><img src=""</td><td>_(</td><td>130, 0</td><td>Away</td></tr>
-	<tr><td><img src=""</td><td>^Q</td><td>133, 0</td><td>Any Hard Button (A / B / C / X / Y / Z)</td></tr>
-	<tr><td><img src=""</td><td>_`</td><td>135, 0</td><td>Small Dot</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097003-7202d780-166c-11eb-8768-0972490f29ca.png"</td><td>^A</td><td>1, 0</td><td>A</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097004-7202d780-166c-11eb-87c7-f4dd92160120.png"</td><td>^B</td><td>2, 0</td><td>B</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097005-729b6e00-166c-11eb-8c4e-8ac7eb3c4d98.png"</td><td>^C</td><td>3, 0</td><td>C</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097006-73340480-166c-11eb-91aa-4228e3bcd74e.png"</td><td>^D</td><td>4, 0</td><td>D</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097019-76c78b80-166c-11eb-9f2c-34f209f10a0d.png"</td><td>^W</td><td>23, 0</td><td>W</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097020-77602200-166c-11eb-94c5-7685fc8d08a9.png"</td><td>^X</td><td>24, 0</td><td>X</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097021-77f8b880-166c-11eb-9588-7fd5f7287d99.png"</td><td>^Y</td><td>25, 0</td><td>Y</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097022-77f8b880-166c-11eb-937b-7f71baafc0f1.png"</td><td>^Z</td><td>26, 0</td><td>Z</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097031-7af3a900-166c-11eb-86d3-4b11a8c20379.png"</td><td>_+</td><td>39, 0</td><td>+ (press at the same time as previous button)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097302-53521000-166f-11eb-927f-f89fcd488aca.png"</td><td>_.</td><td>40, 0</td><td>...</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097036-7cbd6c80-166c-11eb-8d37-edd2eeb83e25.png"</td><td>_DB</td><td>41, 0</td><td>Down-Back</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097035-7c24d600-166c-11eb-9dd6-1f5db50e4fc5.png"</td><td>_D</td><td>42, 0</td><td>Down</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097037-7d560300-166c-11eb-91e9-40bfc0727e09.png"</td><td>_DF</td><td>43, 0</td><td>Down-Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097034-7c24d600-166c-11eb-81ea-aec07d11d990.png"</td><td>_B</td><td>44, 0</td><td>Back</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097041-7e873000-166c-11eb-8738-24e20db460fc.png"</td><td>_F</td><td>46, 0</td><td>Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097063-85ae3e00-166c-11eb-8df7-fa58976da5e4.png"</td><td>_UB</td><td>47, 0</td><td>Up-Back</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097585-23583c00-1672-11eb-920b-1f65b4361c62.png"</td><td>_U</td><td>48, 0</td><td>Up</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097064-8646d480-166c-11eb-91b4-84f97dd1e226.png"</td><td>_UF</td><td>49, 0</td><td>Up-Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097017-76c78b80-166c-11eb-99ef-e6689994cb30.png"</td><td>^S</td><td>51, 0</td><td>Start</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097013-74fdc800-166c-11eb-9eb9-53470dbe3448.png"</td><td>^M</td><td>52, 0</td><td>Menu (Select/Back)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097016-762ef500-166c-11eb-9f00-b58d61473da5.png"</td><td>^P</td><td>53, 0</td><td>Any Punch (X / Y / Z)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097009-73cc9b00-166c-11eb-9583-cc8caa7b964c.png"</td><td>^K</td><td>54, 0</td><td>Any Kick (A / B / C)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097011-74fdc800-166c-11eb-8787-75df8fc166a2.png"</td><td>^LP</td><td>57, 0</td><td>Light Punch (X)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097015-762ef500-166c-11eb-9716-6d2a318d3985.png"</td><td>^MP</td><td>58, 0</td><td>Medium Punch (Y)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097008-73cc9b00-166c-11eb-8ed4-f59679cdadac.png"</td><td>^HP</td><td>59, 0</td><td>Heavy Punch (Z)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097010-74653180-166c-11eb-9e91-51568216562e.png"</td><td>^LK</td><td>60, 0</td><td>Light Kick (A)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097014-75965e80-166c-11eb-8f37-696c96616300.png"</td><td>^MK</td><td>61, 0</td><td>Medium Kick (B)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097007-73340480-166c-11eb-935b-4fe646fe61ad.png"</td><td>^HK</td><td>62, 0</td><td>Heavy Kick (C)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097001-716a4100-166c-11eb-8040-f04da052e7cc.png"</td><td>^3K</td><td>63, 0</td><td>3 Kick (A+B+C)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097002-716a4100-166c-11eb-970b-16ed162c2498.png"</td><td>^3P</td><td>64, 0</td><td>3 Punch (X+Y+Z)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97096999-70391400-166c-11eb-8b90-8cde7a47b33d.png"</td><td>^2K</td><td>65, 0</td><td>2 Kick (A+B / B+C / A+C)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097000-70d1aa80-166c-11eb-80c5-b8aa9dc74d97.png"</td><td>^2P</td><td>66, 0</td><td>2 Punch (X+Y / Y+Z / X+Z)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097028-79c27c00-166c-11eb-9923-f3a1bc5e066a.png"</td><td>_-</td><td>90, 0</td><td>Arrow (tap following Button immediately - use in combos)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097023-78914f00-166c-11eb-84ae-816c96958721.png"</td><td>_!</td><td>91, 0</td><td>Continue Arrow (follow with this move)</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097069-88109800-166c-11eb-8a2b-ac1536b012a9.png"</td><td>~DB</td><td>92, 0</td><td>hold Down-Back</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097068-87780180-166c-11eb-8d59-b7a1a88c72d6.png"</td><td>~D</td><td>93, 0</td><td>hold Down</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097070-88a92e80-166c-11eb-82f8-b9eccb962ac4.png"</td><td>~DF</td><td>94, 0</td><td>hold Down-Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097067-87780180-166c-11eb-8143-504f42175bdb.png"</td><td>~B</td><td>95, 0</td><td>hold Back</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097071-88a92e80-166c-11eb-8049-b7e30e158b81.png"</td><td>~F</td><td>96, 0</td><td>hold Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097073-89da5b80-166c-11eb-8342-395db1f30619.png"</td><td>~UB</td><td>97, 0</td><td>hold Up-Back</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097072-8941c500-166c-11eb-8f3a-e1d722047173.png"</td><td>~U</td><td>98, 0</td><td>hold Up</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097075-89da5b80-166c-11eb-92cc-b6c6055c5ebb.png"</td><td>~UF</td><td>99, 0</td><td>hold Up-Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097047-8050f380-166c-11eb-8ce1-2a23591f6659.png"</td><td>_HCB</td><td>100, 0</td><td>1/2 Circle Back</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097050-81822080-166c-11eb-88d2-12acef0071f3.png"</td><td>_HUF</td><td>101, 0</td><td>1/2 Circle Forward Up</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097048-80e98a00-166c-11eb-89d2-3afe589b057b.png"</td><td>_HCF</td><td>102, 0</td><td>1/2 Circle Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097049-80e98a00-166c-11eb-899c-a96b326f9c82.png"</td><td>_HUB</td><td>103, 0</td><td>1/2 Circle Back Up</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097057-83e47a80-166c-11eb-882b-b3901aa7dd87.png"</td><td>_QFD</td><td>104, 0</td><td>1/4 Circle Forward Down</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097055-834be400-166c-11eb-8eb1-396f2b5dd305.png"</td><td>_QDB / _QCB</td><td>105, 0</td><td>1/4 Circle Down Back</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097054-82b34d80-166c-11eb-9aac-14eebe3d4389.png"</td><td>_QBU</td><td>106, 0</td><td>1/4 Circle Back Up</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097060-847d1100-166c-11eb-84ec-2ba41972a01a.png"</td><td>_QUF</td><td>107, 0</td><td>1/4 Circle Up Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097053-821ab700-166c-11eb-9cab-1c80c62ea663.png"</td><td>_QBD</td><td>108, 0</td><td>1/4 Circle Back Down</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097056-834be400-166c-11eb-857e-1b758aeb3a67.png"</td><td>_QDF / _QCF</td><td>109, 0</td><td>1/4 Circle Down Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097058-83e47a80-166c-11eb-9d18-484d3dd50add.png"</td><td>_QFU</td><td>110, 0</td><td>1/4 Circle Forward Up</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097059-847d1100-166c-11eb-8f9f-d8d6ffa2dac1.png"</td><td>_QUB</td><td>111, 0</td><td>1/4 Circle Up Back</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097044-7f1fc680-166c-11eb-83cf-d5239cf5d6c2.png"</td><td>_FDF</td><td>112, 0</td><td>Full Clock Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097045-7fb85d00-166c-11eb-95df-92ec09598052.png"</td><td>_FUB</td><td>113, 0</td><td>Full Clock Back</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097046-7fb85d00-166c-11eb-8144-025b1f7bf7a2.png"</td><td>_FUF</td><td>114, 0</td><td>Full Count Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097043-7f1fc680-166c-11eb-9f20-6fd1e428e6e3.png"</td><td>_FDB</td><td>115, 0</td><td>Full Count Back</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097066-86df6b00-166c-11eb-9a1f-8a37001430cf.png"</td><td>_XFF</td><td>116, 0</td><td>2x Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097065-8646d480-166c-11eb-8ebb-02fe4f5a01e7.png"</td><td>_XBB</td><td>117, 0</td><td>2x Back</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097039-7dee9980-166c-11eb-81e9-84194546e8e0.png"</td><td>_DSF</td><td>118, 0</td><td>Dragon Screw Forward</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097038-7d560300-166c-11eb-8d25-a45723c2c586.png"</td><td>_DSB</td><td>119, 0</td><td>Dragon Screw Back</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097033-7b8c3f80-166c-11eb-922b-cfa08f69ef26.png"</td><td>_AIR</td><td>121, 0</td><td>AIR</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097061-8515a780-166c-11eb-9e5f-0d9d54fc7865.png"</td><td>_TAP</td><td>122, 0</td><td>TAP</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097051-81822080-166c-11eb-8d91-42e296e1b99c.png"</td><td>_MAX</td><td>123, 0</td><td>MAX</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097040-7dee9980-166c-11eb-8790-8a02f686610f.png"</td><td>_EX</td><td>124, 0</td><td>EX</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097029-7a5b1280-166c-11eb-870e-c25120381cbd.png"</td><td>_^</td><td>127, 0</td><td>Air</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097032-7b8c3f80-166c-11eb-8215-c48b07d055c4.png"</td><td>_=</td><td>128, 0</td><td>Squatting</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097026-7929e580-166c-11eb-8e2c-47ca07b7a5e3.png"</td><td>_)</td><td>129, 0</td><td>Close</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097025-7929e580-166c-11eb-8b58-2bbdf717be18.png"</td><td>_(</td><td>130, 0</td><td>Away</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097030-7af3a900-166c-11eb-80d2-7ed42184f666.png"</td><td>_`</td><td>135, 0</td><td>Small Dot</td></tr>
 </table>
 
 ## <a name="misc_buttons">New buttons</a>
@@ -2877,7 +3826,17 @@ You can setup a [Hamachi LAN](https://www.vpn.net) which allows people in your H
 
 ## <a name="misc_rank">Rank system</a>
 
-TODO: write documentation once rank implementation in score.zss and lifebar.go is finalized.
+Ikemen GO offers common solution for Rank mechanics, often found in commercial games. The core of it is [RankAdd](#sctrlnew_rankadd) state controller used for gathering rank data during match. Default system distributed with engine has been adopted from add004 mechanics designed by Shiyo Kakuge (refer to *data/rank.zss* file for example rank system state controller implementation).
+
+Rank screen look is defined via screenpack `[Rank Info]` section (refer to system.def distributed with engine for a working example). If this screenpack group is missing, rank grade won't be displayed at all (enabled parameter defaults to 0).
+
+Different types of rank points (by default belonging to following groups: `tech`, `guard`, `attack`, `life`) can be displayed alongside overall grade as individual gauges showcasing ratio of points gathered in those groups. Rank screen can also display icons assigned by RankAdd sctrl and [score points](#misc_score) collected during match (score points are independent from rank points).
+
+Your overall performance during match is graded at the end of each round with one of 14 different rank grades (by default), calculated as follows:
+
+`Grade = RankScore / 8`
+
+RankScore is a sum of rank points gathered in different rank groups. Result value is floored and the corresponding grade art is displayed (as specified under screenpack `[Rank Info]` section). If you need to adjust this formula or other aspects of rank rendering that can't be changed by editing screenpack parameters, check out functions that starts with `f_rank` prefix in *external/script/start.lua* file.
 
 ## <a name="misc_ratio">Ratio Team mode</a>
 
@@ -2945,12 +3904,26 @@ The default score reward system is easy to edit (score.zss has self-explanatory 
 
 ## <a name="misc_tag">Tag Team mode</a>
 
-New team mode option meant to be used with CNS/ZSS code that implements Tag system. By default the engine is distributed with `data/tag.zss` file, which contains global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Tag` to 0 in character's `cns` file under [[Constants]](#char_cns_constants) section.
+New team mode option meant to be used with CNS/ZSS code that implements Tag system. By default the engine is distributed with zss file file, which contains global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Tag` to 0 in character's `cns` file under [[Constants]](#char_cns_constants) section.
 
 *TeamMode* trigger recognizes this team mode as "Tag". Unlike Simul mode, AI of the characters controlled by the player side is disabled.
 
 To enable Tag Mode option add following line to screenpack DEF file, under [Select Info]:
 `teammenu.itemname.tag = Tag` ;or other name that you want to display in team selection screen
+
+**Default tag implementation**
+
+`data/tag.zss` code contains default Ikemen GO tag system, inspired by [Marvel vs. Capcom: Infinite mechanics](https://www.youtube.com/watch?v=T4OxxLvUKKg). This implementation essentially lets players create their own manual assists, swapping in partners to continue combos, stringing together combinations of special attacks, or even perform team hyper attacks, while being in control of all actions, instead of relaying on a few pre-made options.
+
+The system consists of two core mechanics:
+- Active Switch: Tagging can be done any time in the middle of any move, giving you control of the entering character, while your current character exits the stage after finishing any move animations they may be performing. You can tag multiple times in one combo. The only limit to tagging is the amount of time it takes for a character that has been switched to leave the screen. Your character can be hit during tagging out, if not defended by your new point character.
+- Counter Switch: By pressing the tag button while being comboed by the opponent, you can spent 1000 power to call in your partner and attempt to escape the combo. You gain intimidate control over entering character, which gives you an opportunity to attack the opponent to prevent further damage on your teammate. Often the safest option for the opponent in such situation is switching too in an attempt to stop the upcoming player from harming the attacker (at the same time dropping ongoing combo).
+
+If not interrupted (by either registered input, being hit, or facing nearest enemy), entering character travels half the standard screen size by default, or further, up to the coordinates where active character has been switched out. Inputs are being regained as soon as the character crosses the place where switch was initiated (at that point you can interrupt further tag-in movement), or right away, in case of a Counter Switch. If point character dies teammate jumps in as soon as the defeated character touches ground (having control right away).
+
+The system may be refined in future based on feedback.
+
+In data directory there is also a second zss file named `tag_base.zss` with more basic tag mechanics that is meant to be used as a base for more traditional tag implementations.
 
 ## <a name="misc_zss">ZSS file format</a>
 
