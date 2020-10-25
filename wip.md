@@ -3601,7 +3601,7 @@ List of all glyphs assigned by default
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097021-77f8b880-166c-11eb-9588-7fd5f7287d99.png"</td><td>^Y</td><td>25, 0</td><td>Y</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097022-77f8b880-166c-11eb-937b-7f71baafc0f1.png"</td><td>^Z</td><td>26, 0</td><td>Z</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097031-7af3a900-166c-11eb-86d3-4b11a8c20379.png"</td><td>_+</td><td>39, 0</td><td>+ (press at the same time as previous button)</td></tr>
-	<tr><td><img src=""</td><td>_.</td><td>40, 0</td><td>...</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097302-53521000-166f-11eb-927f-f89fcd488aca.png"</td><td>_.</td><td>40, 0</td><td>...</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097036-7cbd6c80-166c-11eb-8d37-edd2eeb83e25.png"</td><td>_DB</td><td>41, 0</td><td>Down-Back</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097035-7c24d600-166c-11eb-9dd6-1f5db50e4fc5.png"</td><td>_D</td><td>42, 0</td><td>Down</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097037-7d560300-166c-11eb-91e9-40bfc0727e09.png"</td><td>_DF</td><td>43, 0</td><td>Down-Forward</td></tr>
