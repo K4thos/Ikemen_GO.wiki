@@ -187,6 +187,7 @@ Features documentation
 - [Lifebar features](#lifebar)
   * [Changes to existing sections](#lifebar_existing)
     + [*(all sections)*](#lifebar_existing_all)
+      - [layerno = -1](#lifebar_existing_all_layerno)
       - [PalFX](#lifebar_existing_all_palfx)
       - [Top layer](#lifebar_existing_all_top)
     + [[Combo]](#lifebar_existing_combo)
@@ -208,12 +209,14 @@ Features documentation
       - [Draw order](#lifebar_existing_powerbar_draworder)
       - [Multiple front elements](#lifebar_existing_powerbar_front)
       - [Power value](#lifebar_existing_powerbar_value)
+      - [Separate bar for each power level](#lifebar_existing_powerbar_levelbars)
     + [[Round]](#lifebar_existing_round)
       - [Default sound for round start](#lifebar_existing_round_defaultsound)
       - [Final round element](#lifebar_existing_round_final)
       - [Powerbar sound assignment for each player](#lifebar_existing_round_powerbarsound)
       - [Unhardcoded KO slowdown](#lifebar_existing_round_slowdown)
       - [Unhardcoded match fade](#lifebar_existing_round_fade)
+      - [Unhardcoded time before fight is called](#lifebar_existing_round_callfight)
       - [Win type events](#lifebar_existing_round_wintype)
     + [[Simul Face]](#lifebar_existing_simulface)
       - [Up to 8 faces for simul mode](#lifebar_existing_simulface_8)
@@ -2354,6 +2357,12 @@ Specify the display magnification of the portrait for screenpack rendering (over
 
 ### <a name="lifebar_existing_all">*(all sections)*</a>
 
+#### <a name="lifebar_existing_all_layerno">layerno = -1</a>
+
+`layerno` is element that lets you set the layer to which the display element will be drawn on. 0 is in front of the background, but behind the players. 1 is in front of the players, but behind the foreground. 2 is in front of the foreground. The default is 0 in most cases.
+
+Ikemen GO adds support for additional layerno = -1, which works just like layerno = 0, but is rendered before it. With proper usage of this layer you should be able to change rendering order of various lifebar groups and elements (for example rendering faces below life gauge), without affecting how the lifebar is drawn in relation to players.
+
 #### <a name="lifebar_existing_all_palfx">PalFX</a>
 
 Similarly to [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) lifebar `anim` and `spr` elements can have temporary or permanent effects applied to their palettes via `palfx` element types:
@@ -2472,6 +2481,10 @@ spr / anim added like this replaces default *front* element, if power value is h
 * `pX.value.text` element that adjusts the displayed string, accepts following variables:
 `%d` = power value, `%p` = percentage power value
 
+#### <a name="lifebar_existing_powerbar_levelbars">Separate bar for each power level</a>
+
+* `pX.levelbars`: 1 changes single bar design into separate bars for each power level (default: 0)
+
 ### <a name="lifebar_existing_round">[Round]</a>
 
 #### <a name="lifebar_existing_round_defaultsound">Default sound for round start</a>
@@ -2508,6 +2521,11 @@ It works as follows: KO slowdown starts as soon as the opponent team is defeated
 * `fadeout.col`: round end fade color (default: 0,0,0)
 * `shutter.time`: skip intro fade time (default: 15, whole anim is twice as long)
 * `shutter.col`: skip intro fade color (default: 0,0,0)
+
+#### <a name="lifebar_existing_round_callfight">Unhardcoded time before fight is called</a>
+
+In mugen time between `round` element is triggered and the `fight` is called is hardcoded to 60 frames. In Ikemen GO this value can be adjusted viafollowing parameter:
+* `callfight.time`: time to wait before starting fight (default: 60)
 
 #### <a name="lifebar_existing_round_wintype">Win type events</a>
 
@@ -3216,42 +3234,42 @@ You can specify exact .def files paths for both players and stage:
 Here is a list of all supported command-line options:
 
 Quick VS Options:
-- `-p<n> <playername>`: Loads player n, eg. -p3 kfm (if missing players are loaded in order ascending)
-- `-p<n>.ai <level>`: Sets player n's AI to <level>, eg. -p1.ai 8
-- `-p<n>.color <col>`: Sets player n's color to <col>
-- `-p<n>.power <power>`: Sets player n's power to <power>
-- `-p<n>.life <life>`: Sets player n's life to <life>
-- `-p<n>.lifeMax <lifeMax>`: Sets player n's max life to <lifeMax>
-- `-p<n>.lifeRatio <lifeRatio>`: Sets player n's [life ratio](#misc_ratio) to <lifeRatio>
-- `-p<n>.attackRatio <attackRatio>`: Sets player n's [attack ratio](#misc_ratio) to <attackRatio>
-- `-p<n>.dizzyPoints <dizzyPoints>`: Sets player n's [dizzy points](#misc_dizzy) to <dizzyPoints>
-- `-p<n>.guardPoints <guardPoints>`: Sets player n's [guard points](#misc_guardbreak) to <guardPoints>
-- `-p<n>.input <pn>`: Sets player n's controls to use <pn>'s input settings
-- `-tmode1 <tmode>`: Sets p1 team mode to <tmode>
-- `-tmode2 <tmode>`: Sets p2 team mode to <tmode>
-- `-time <num>`: Round time (-1 to disable)
-- `-rounds <num>`: Plays for <num> rounds, and then quits
-- `-s <stagename>`: Loads stage <stagename>. eg. -s stages/stage0.def
-- `-loadmotif`: Quick-VS started without skipping motif, chars and stage loading
+* `-p<n> <playername>`: Loads player n, eg. -p3 kfm (if missing players are loaded in order ascending)
+* `-p<n>.ai <level>`: Sets player n's AI to <level>, eg. -p1.ai 8
+* `-p<n>.color <col>`: Sets player n's color to <col>
+* `-p<n>.power <power>`: Sets player n's power to <power>
+* `-p<n>.life <life>`: Sets player n's life to <life>
+* `-p<n>.lifeMax <lifeMax>`: Sets player n's max life to <lifeMax>
+* `-p<n>.lifeRatio <lifeRatio>`: Sets player n's [life ratio](#misc_ratio) to <lifeRatio>
+* `-p<n>.attackRatio <attackRatio>`: Sets player n's [attack ratio](#misc_ratio) to <attackRatio>
+* `-p<n>.dizzyPoints <dizzyPoints>`: Sets player n's [dizzy points](#misc_dizzy) to <dizzyPoints>
+* `-p<n>.guardPoints <guardPoints>`: Sets player n's [guard points](#misc_guardbreak) to <guardPoints>
+* `-p<n>.input <pn>`: Sets player n's controls to use <pn>'s input settings
+* `-tmode1 <tmode>`: Sets p1 team mode to <tmode>
+* `-tmode2 <tmode>`: Sets p2 team mode to <tmode>
+* `-time <num>`: Round time (-1 to disable)
+* `-rounds <num>`: Plays for <num> rounds, and then quits
+* `-s <stagename>`: Loads stage <stagename>. eg. -s stages/stage0.def
+* `-loadmotif`: Quick-VS started without skipping motif, chars and stage loading
 
 General/Debug Options:
-- `-h` / `-?`: Displays help screen listing some of these parameters
-- `-log <logfile>`: Records match data to <logfile>
-- `-r <path>` / `-rubric <path>`: Loads motif <path>. eg. -r motifdir or -r motifdir/system.def
-- `-lifebar <path>`: Loads lifebar <path>. eg. -lifebar data/fight.def
-- `-storyboard <path>`: Loads storyboard <path>. eg. -storyboard chars/kfm/intro.def
-- `-config <path>`: Loads <path> config file. eg. -config save/config2.json
-- `-stats <path>`: Loads <path> stats file. eg. -stats save/stats2.json
-- `-debug`: Start the match with debug mode already enabled
-- `-nojoy`: Disables joysticks
-- `-nomusic`: Disables music
-- `-nosound`: Disables all sound effects and music
-- `-togglelifebars`: Disables display of the Life and Power bars
-- `-maxpowermode`: Enables auto-refill of Power bars
-- `-ailevel <level>`: Changes game difficulty setting to <level> (1-8)
-- `-speed <speed>`: Changes game speed setting to <speed> (10%-200%)
-- `-stresstest <frameskip>`: Stability test (AI matches at speed increased by <frameskip>)
-- `-speedtest`: Speed test (match speed x100)
+* `-h` / `-?`: Displays help screen listing some of these parameters
+* `-log <logfile>`: Records match data to <logfile>
+* `-r <path>` / `-rubric <path>`: Loads motif <path>. eg. -r motifdir or -r motifdir/system.def
+* `-lifebar <path>`: Loads lifebar <path>. eg. -lifebar data/fight.def
+* `-storyboard <path>`: Loads storyboard <path>. eg. -storyboard chars/kfm/intro.def
+* `-config <path>`: Loads <path> config file. eg. -config save/config2.json
+* `-stats <path>`: Loads <path> stats file. eg. -stats save/stats2.json
+* `-debug`: Start the match with debug mode already enabled
+* `-nojoy`: Disables joysticks
+* `-nomusic`: Disables music
+* `-nosound`: Disables all sound effects and music
+* `-togglelifebars`: Disables display of the Life and Power bars
+* `-maxpowermode`: Enables auto-refill of Power bars
+* `-ailevel <level>`: Changes game difficulty setting to <level> (1-8)
+* `-speed <speed>`: Changes game speed setting to <speed> (10%-200%)
+* `-stresstest <frameskip>`: Stability test (AI matches at speed increased by <frameskip>)
+* `-speedtest`: Speed test (match speed x100)
 
 ## <a name="misc_common">Common files</a>
 
