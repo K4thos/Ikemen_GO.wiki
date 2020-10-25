@@ -3608,7 +3608,7 @@ List of all glyphs assigned by default
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097034-7c24d600-166c-11eb-81ea-aec07d11d990.png"</td><td>_B</td><td>44, 0</td><td>Back</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097041-7e873000-166c-11eb-8738-24e20db460fc.png"</td><td>_F</td><td>46, 0</td><td>Forward</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097063-85ae3e00-166c-11eb-8df7-fa58976da5e4.png"</td><td>_UB</td><td>47, 0</td><td>Up-Back</td></tr>
-	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097062-85ae3e00-166c-11eb-8cc2-ee9f878ba8ce.png"</td><td>_U</td><td>48, 0</td><td>Up</td></tr>
+	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097585-23583c00-1672-11eb-920b-1f65b4361c62.png"</td><td>_U</td><td>48, 0</td><td>Up</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097064-8646d480-166c-11eb-91b4-84f97dd1e226.png"</td><td>_UF</td><td>49, 0</td><td>Up-Forward</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097017-76c78b80-166c-11eb-99ef-e6689994cb30.png"</td><td>^S</td><td>51, 0</td><td>Start</td></tr>
 	<tr><td><img src="https://user-images.githubusercontent.com/8928195/97097013-74fdc800-166c-11eb-9eb9-53470dbe3448.png"</td><td>^M</td><td>52, 0</td><td>Menu (Select/Back)</td></tr>
