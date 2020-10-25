@@ -3191,26 +3191,26 @@ Ikemen GO accepts optional command-line parameters for Quick-VS mode.
 The format is (optional parameters are enclosed in square brackets):
 
 ```ini
-  ./ikemen [player1 player2 [-s stage]]
+  ./Ikemen_GO [player1 player2 [-s stage]]
 ```
 
 For example, to start quick versus between players named *kfm* and *suave*, you can type:
 
 ```ini
-  ./ikemen kfm suave
+  ./Ikemen_GO kfm suave
 ```
 
 To play the same two characters in a stage named *temple*, type:
 
 
 ```ini
-  ./ikemen kfm suave -s temple
+  ./Ikemen_GO kfm suave -s temple
 ```
 
 You can specify exact .def files paths for both players and stage:
 
 ```ini
-  ./ikemen kfm/newkfm.def suave -s stages/temple.def
+  ./Ikemen_GO kfm/newkfm.def suave -s stages/temple.def
 ```
 
 Here is a list of all supported command-line options:
