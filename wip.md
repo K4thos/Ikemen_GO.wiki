@@ -61,7 +61,7 @@ Features documentation
     + [NoTurnTarget](#sctrlchanged_assertspecial_noturntarget)
     + [RoundNotSkip](#sctrlchanged_assertspecial_roundnotskip)
   * [Explod parameters](#sctrlchanged_explod)
-    + [Under](#sctrlchanged_explod_under)
+    + [under](#sctrlchanged_explod_under)
   * [Helper parameters](#sctrlchanged_helper)
     + [ExtendsMap](#sctrlchanged_helper_extendsmap)
     + [Immortal](#sctrlchanged_helper_immortal)
@@ -192,6 +192,7 @@ Features documentation
       - [Top layer](#lifebar_existing_all_top)
     + [[Combo]](#lifebar_existing_combo)
       - [Damage and percentage value](#lifebar_existing_combo_value)
+      - [Unhardcoded show/hide speed](#lifebar_existing_combo_speed)
     + [[Face] *(all variants)*](#lifebar_existing_face)
       - [Draw order](#lifebar_existing_face_draworder)
       - [KO overlay](#lifebar_existing_face_ko)
@@ -225,6 +226,7 @@ Features documentation
     + [[Time]](#lifebar_existing_time)
       - [Multiple fonts](#lifebar_existing_time_fonts)
   * [New lifebar DEF file sections](#lifebar_new)
+    + [[Action]](#lifebar_new_action)
     + [[AILevel]](#lifebar_new_ailevel)
     + [[Challenger]](#lifebar_new_challenger)
     + [[Guardbar]](#lifebar_new_guardbar)
@@ -1033,7 +1035,7 @@ Disables intro and victory pose skipping via button press
 
 ## <a name="sctrlchanged_explod">Explod parameters</a>
 
-### <a name="sctrlchanged_explod_under">Under</a>
+### <a name="sctrlchanged_explod_under">under</a>
 
 If set to 1, the explod will be drawn under lifebar. This parameter is overwritten by `ontop` parameter, if also assigned. Defaults to 0.
 
@@ -2398,6 +2400,11 @@ Combo percentage value can be formatted using following new parameters:
 * `format.decimal.places`: how many decimal places should the percentage damage be rounded to (0 means no decimal point will be shown at all)
 * `format.decimal.separator`: what symbol should be used to separate decimal points of the value
 
+#### <a name="lifebar_existing_combo_speed">Unhardcoded show/hide speed</a>
+
+* `teamX.showspeed`: text showing up speed (1 = instant)
+* `teamX.hidespeed`: text hiding speed (the larger value, the faster speed)
+
 ### <a name="lifebar_existing_face">[Face] *(all variants)*</a>
 
 #### <a name="lifebar_existing_face_draworder">Draw order</a>
@@ -2579,6 +2586,24 @@ Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Name
 font assigned like this replaces default *counter.font* element, if round time is higher or equals the *<time_value>*. For example *counter10.font* means that counter element will use this font if round time is equal or less than 10s, otherwise default *counter.font* element is used. There can be multiple font assignments with extra value (no hard limits). Use *counter-1.font* to assign font to display when round time is disabled.
 
 ## <a name="lifebar_new">New lifebar DEF file sections</a>
+
+### <a name="lifebar_new_action">[Action]</a>
+
+Definition parameters for displaying text/sprites/anims messages called by [LifebarAction](#sctrlnew_lifebaraction) state controller.
+
+Supported parameters: (in all cases *teamX* refers to team side - *team1* / *team2*)
+* `teamX.pos`: coords to show
+* `teamX.spacing`: spacing between messages
+* `teamX.start.x`: starting x-coords
+* `teamX.bg`: message background element spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `teamX.front.offset`: front element (image called via sctrl) offset
+* `teamX.front.scale`: front element scale
+* `teamX.text`: followed by usual suffixes to control font and layout settings
+* `teamX.displaytime`: time to show text
+* `teamX.showspeed`: message showing up speed (1 = instant)
+* `teamX.hidespeed`: message hiding speed (the larger value, the faster speed)
+
+Refer to *data/fight.def* file for a working example.
 
 ### <a name="lifebar_new_ailevel">[AILevel]</a>
 
