@@ -1368,7 +1368,7 @@ Returns the current game mode.
 trigger1 = GameMode = "arcade"
 ```
 
-Following game modes are detectable as of today: *arcade*, *versus*, *teamcoop*, *survival*, *survivalcoop*, *storymode*, *timeattack*, *training*, *watch*, *freebattle*, *timechallenge*, *scorechallenge*, *vs100kumite*, *bossrush*, *trials*, *randomtest*, *tournament*, *netplayversus*, *netplayteamcoop*, *netplaysurvivalcoop*, *demo* (and any other game mode added by external modules).
+Following game modes are detectable by default: *arcade*, *bonus*, *bossrush*, *demo*, *freebattle*, *netplaysurvivalcoop*, *netplayteamcoop*, *netplayversus*, *randomtest*, *scorechallenge*, *survival*, *survivalcoop*, *teamcoop*, *timeattack*, *timechallenge*, *training*, *versus*, *versuscoop*, *vs100kumite*, *watch*. The trigger can be also used to detect [story mode arcs](#misc_arcs) and modes added via [External modules](#misc_lua_modules).
 
 ## <a name="triggernew_getplayerid">GetPlayerID</a>
 
@@ -3372,7 +3372,7 @@ Lua code takes control of stuff that happens between matches. Among others scrip
 - Game modes logic: The engine is responsible for fighting. Who will enter the match and what to do with the match result is handled by external Lua scripts.
 - Game configuration
 
-Default Lua scripts are available within `external/script` directory. Due to the fact that scripts are often updated and expanded between versions, any changes made to them locally may not be forward compatible with future engine releases (at least until the engine stabilizes feature wise). For this reason editing scrips directly is not recommended for normal players that use the engine as a Mugen replacement, but for full game makers who decide to branch off to tailer the scripts to work exactly as they need (or don't mind extra work in case of code conflicts).
+Default Lua scripts are available within `external/script` directory. Due to the fact that scripts are often updated and expanded between versions, any changes made to them locally may not be forward compatible with future engine releases (at least until the engine stabilizes feature wise). For this reason editing scrips directly is not recommended for normal players that use the engine as a Mugen replacement, but for full game makers who decide to branch off to tailor the scripts to work exactly as they need (or don't mind extra work in case of code conflicts).
 
 Following sections briefly showcase some of the features that use Lua and at the same time don't require editing default Lua scripts directly. Article dedicated to [Arcade Paths / Story Mode arcs](#misc_arcs) also brings up the topic of external Lua scripts.
 
@@ -3480,7 +3480,6 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `authorname()`
 - `backedge()`
 - `backedgebodydist()`
-- `backedgedist()`
 - `bottomedge()`
 - `cameraposX()`
 - `cameraposY()`
@@ -3505,7 +3504,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `frontedge()`
 - `frontedgebodydist()`
 - `frontedgedist()`
-- `fvar(var_no)`
+- `fvar()`
 - `gameheight()`
 - `gamemode()`
 - `gametime()`
@@ -3519,12 +3518,14 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `hitdefattr()`: returns string starting with S, C or A, followed by hitdef attributes separated by commas e.g. *hitdefattr() == "S, HT"*
 - `hitfall()`
 - `hitover()`
+- `hitoverridden()`
 - `hitpausetime()`
 - `hitshakeover()`
 - `hitvelX()`
 - `hitvelY()`
 - `id()`
 - `incustomstate()`
+- `indialogue()`
 - `inguarddist()`
 - `ishelper(optional_id)`
 - `ishometeam()`
@@ -3547,7 +3548,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `movehit()`
 - `movereversed()`
 - `movetype()`
-- `name()`
+- `name(optional_playerno)`
 - `numenemy()`
 - `numexplod(optional_id)`
 - `numhelper(optional_id)`
@@ -3555,14 +3556,6 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `numproj()`
 - `numprojid(id)`
 - `numtarget(id)`
-- `p1name()`
-- `p2name()`
-- `p3name()`
-- `p4name()`
-- `p5name()`
-- `p6name()`
-- `p7name()`
-- `p8name()`
 - `p2bodydistX()`
 - `p2bodydistY()`
 - `p2distX()`
@@ -3587,6 +3580,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `projcontacttime(id)`
 - `projguardedtime(id)`
 - `projhittime(id)`
+- `rank()`
 - `ratiolevel()`
 - `receiveddamage()`
 - `receivedhits()`
@@ -3598,8 +3592,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `roundsexisted()`
 - `roundstate()`
 - `roundtype()`
-- `scorecurrent()`
-- `scoreround()`
+- `score()`
 - `scoretotal()`
 - `screenheight()`
 - `screenposX()`
@@ -3608,22 +3601,25 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `selfanimexist(anim_no)`
 - `selfstatenoexist(state_no)`
 - `stagebackedge()`
+- `stageconst()`
 - `stagefrontedge()`
+- `stagetime()`
 - `stagevar("param_name")`
 - `standby()`
 - `stateno()`
 - `statetype()`
 - `sysfvar(var_no)`
 - `sysvar(var_no)`
+- `teamleader()`
 - `teammode()`
 - `teamside()`
 - `teamsize()`
 - `tickspersecond()`
 - `time()`
-- `timeleft()`
+- `timeelapsed()`
 - `timemod(value)`
-- `timeround()`
-- `timetotal()`
+- `timeremaining()`
+- `timetotal`
 - `topedge()`
 - `uniqhitcount()`
 - `var(var_no)`
@@ -3642,7 +3638,10 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `animelemtimesum()`
 - `animtimesum()`
 - `animowner()`
+- `attack()`
 - `continue()`
+- `defence()`
+- `displayname()`
 - `gameend()`
 - `gamespeed()`
 - `localcoord()`
