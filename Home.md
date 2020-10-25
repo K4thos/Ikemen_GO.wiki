@@ -182,7 +182,9 @@ Features documentation
     + [bgmusic.alt](#stage_music_bgmusicalt)
     + [bgmusic.life](#stage_music_bgmusiclife)
     + [bgmusic.victory](#stage_music_bgmusicvictory)
-  * [[Stage Info]](#stage_stageinfo)
+  * [[PlayerInfo]](#stage_playerinfo)
+    + [p1p3dist](#stage_playerinfo_p1p3dist)
+  * [[StageInfo]](#stage_stageinfo)
     + [PortraitScale](#stage_stageinfo_portraitscale)
 - [Lifebar features](#lifebar)
   * [Changes to existing sections](#lifebar_existing)
@@ -2347,7 +2349,13 @@ Optional adjustments:
 * `bgmloopend.victory`
 * `bgmvalume.victory`
 
-## <a name="stage_stageinfo">[Stage Info]</a>
+## <a name="stage_playerinfo">[PlayerInfo]</a>
+
+### <a name="stage_playerinfo_p1p3dist">p1p3dist</a>
+
+* `p1p3dist`: specifies amount of pixels between team members at the round start (the value automatically takes stage localcoord into account) (default: 25)
+
+## <a name="stage_stageinfo">[StageInfo]</a>
 
 ### <a name="stage_stageinfo_portraitscale">PortraitScale</a>
 
