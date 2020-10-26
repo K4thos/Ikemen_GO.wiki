@@ -1312,7 +1312,7 @@ fvar(10) = Float(Life) / LifeMax
 
 ## <a name="triggernew_helpername">HelperName</a>
 
-Returns the helper's name (assigned via helper's name parameter, defaults to "<parent>'s helper" if unique name is not assigned).
+Returns the helper's name (assigned via helper's name parameter, defaults to "\<parent\>'s helper" if unique name is not assigned).
 
 >Format:  
 >HelperName [oper] "name"  
