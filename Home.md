@@ -202,6 +202,7 @@ Features documentation
       - [localcoord](#lifebar_existing_info_localcoord)
     + [[Lifebar] *(all variants)*](#lifebar_existing_lifebar)
       - [Draw order](#lifebar_existing_lifebar_draworder)
+      - [Front and mid element shifting](#lifebar_existing_lifebar_shift)
       - [Life value](#lifebar_existing_lifebar_value)
       - [Multiple front elements](#lifebar_existing_lifebar_front)
       - [Red Life](#lifebar_existing_lifebar_redlife)
@@ -210,6 +211,7 @@ Features documentation
       - [Draw order](#lifebar_existing_name_draworder)
     + [[Powerbar] *(all variants)*](#lifebar_existing_powerbar)
       - [Draw order](#lifebar_existing_powerbar_draworder)
+      - [Front and mid element shifting](#lifebar_existing_powerbar_shift)
       - [Multiple front elements](#lifebar_existing_powerbar_front)
       - [Power value](#lifebar_existing_powerbar_value)
       - [Separate bar for each power level](#lifebar_existing_powerbar_levelbars)
@@ -2438,6 +2440,13 @@ Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated
 
 `pX.draworder`: order in which pX elements are rendered (1-8)
 
+#### <a name="lifebar_existing_lifebar_shift">Front / mid element shifting</a>
+
+Parameters used for shifting from one spr/anim (*front* and *mid* element) into another spr/anim (*shift* element), depending on amount of life (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* and *mid* element)
+
+* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `mid.shift`: set to 1 to make the shift element also affect mid element (default: 0)
+
 #### <a name="lifebar_existing_lifebar_value">Life value</a>
 
 * `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
@@ -2482,6 +2491,13 @@ spr / anim added like this replaces default *red* element, if red life value is 
 #### <a name="lifebar_existing_powerbar_draworder">Draw order</a>
 
 `pX.draworder`: order in which pX elements are rendered (1-8)
+
+#### <a name="lifebar_existing_powerbar_shift">Front / mid element shifting</a>
+
+Parameters used for shifting from one spr/anim (*front* and *mid* element) into another spr/anim (*shift* element), depending on amount of power (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* and *mid* element)
+
+* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `mid.shift`: set to 1 to make the shift element also affect mid element (default: 0)
 
 #### <a name="lifebar_existing_powerbar_front">Multiple front elements</a>
 
@@ -2622,6 +2638,8 @@ Controls score counter element rendering (used by default in modes like Arcade, 
 * `pX.text`: followed by usual suffixes to control font, displayed string, and layout settings
   `pX.text.text` element that adjusts the displayed string, accepts following variables:
   `%s` = AI level value (from 1 to 8), `%p`= AI level displayed as percentage of the max value
+* `format.decimal.places`: to how many decimal places should the AI level be rounded to (0 means no decimal point will be shown at all)
+* `format.decimal.separator`: what symbol should be used to separate decimal points of the value
 
 where `pX` is p1 and/or p2, depending on which side should have AI Level value rendered.
 
@@ -2654,6 +2672,8 @@ spr / anim added like this replaces default *front* element, if guard points per
   `pX.value.text` element that adjusts the displayed string, accepts following variables:
    `%d` = guard points value, `%p` = percantage guard points
 * `pX.range.x`: range values
+* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+  *pX.shift* parameter is used for shifting from one spr/anim (*front* element) into another spr/anim (*shift* element), depending on amount of guard points (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* element)
 
 ### <a name="lifebar_new_match">[Match]</a>
 
@@ -2772,6 +2792,8 @@ spr / anim added like this replaces default *front* element, if dizzy points per
   `pX.value.text` element that adjusts the displayed string, accepts following variables:
    `%d` = dizzy points value, `%p` = percantage dizzy points
 * `pX.range.x`: range values
+* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+  *pX.shift* parameter is used for shifting from one spr/anim (*front* element) into another spr/anim (*shift* element), depending on amount of dizzy points (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* element)
 
 ### <a name="lifebar_new_tagface">[Tag Face]</a>
 
