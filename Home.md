@@ -3292,7 +3292,7 @@ Here is a list of all supported command line options:
 Quick VS Options:
 * `-p<n> <playername>`: Loads player n, eg. -p3 kfm (if missing players are loaded in order ascending)
 * `-p<n>.ai <level>`: Sets player n's AI to *<level>*, eg. -p1.ai 8
-* `-p<n>.color <col>` / `-p<n>.pal *<col>*`: Sets player n's palette to <col>
+* `-p<n>.color <col>` / `-p<n>.pal <col>`: Sets player n's palette to *<col>*
 * `-p<n>.power <power>`: Sets player n's power to *<power>*
 * `-p<n>.life <life>`: Sets player n's life to *<life>*
 * `-p<n>.lifeMax <lifeMax>`: Sets player n's max life to *<lifeMax>*
@@ -3311,7 +3311,7 @@ Quick VS Options:
 General/Debug Options:
 * `-h` / `-?`: Displays help screen listing some of these parameters
 * `-log <logfile>`: Records match data to *<logfile>*
-* `-r <path>` / `-rubric <path>`: Loads motif <path>. eg. -r motifdir or -r motifdir/system.def
+* `-r <path>` / `-rubric <path>`: Loads motif *<path>*. eg. -r motifdir or -r motifdir/system.def
 * `-lifebar <path>`: Loads lifebar *<path>*. eg. -lifebar data/fight.def
 * `-storyboard <path>`: Loads storyboard *<path>*. eg. -storyboard chars/kfm/intro.def
 * `-config <path>`: Loads *<path>* config file. eg. -config save/config2.json
