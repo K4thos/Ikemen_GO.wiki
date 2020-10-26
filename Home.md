@@ -2897,7 +2897,7 @@ where:
   * `teamcoop`: Team Cooperative
   * `versus`: Versus Mode  
   * `teamversus`: Team Versus
-  * `versuscoop`: Team Versus
+  * `versuscoop`: Versus Cooperative
   * `freebattle`: Quick Match
   * `storymode`: Story Mode
   * `serverhost`: Host Game
