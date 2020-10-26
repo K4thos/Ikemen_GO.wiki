@@ -2459,7 +2459,7 @@ Parameters used for shifting from one spr/anim (*front* and *mid* element) into 
 
 `front<life_percentage>`
 
-spr / anim added like this replaces default *front* element, if life percentage is higher or equals the *<life_percentage>*. For example *pX.front90.spr* means that lifebar will use sprite/animation assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+spr / anim added like this replaces default *front* element, if life percentage is higher or equals the *\<life_percentage\>*. For example *pX.front90.spr* means that lifebar will use sprite/animation assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
 #### <a name="lifebar_existing_lifebar_redlife">Red Life</a>
 
@@ -2471,7 +2471,7 @@ Controls Red Life bar visuals. If enabled, the bar is rendered at the bottom (be
 
 `red<redlife_value>`
 
-spr / anim added like this replaces default *red* element, if red life value is higher or equals the *<redlife_value>*. For example *pX.red100.spr* means that red life will use sprite/animation assigned by this element if player's red life reaches 100, otherwise default *pX.red* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+spr / anim added like this replaces default *red* element, if red life value is higher or equals the *\<redlife_value\>*. For example *pX.red100.spr* means that red life will use sprite/animation assigned by this element if player's red life reaches 100, otherwise default *pX.red* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
 #### <a name="lifebar_existing_lifebar_depleting">Unhardcoded Life depleting behavior</a>
 
@@ -2505,7 +2505,7 @@ Parameters used for shifting from one spr/anim (*front* and *mid* element) into 
 
 `front<power_value>`
 
-spr / anim added like this replaces default *front* element, if power value is higher or equals the *<power_value>*. For example *pX.front3000.spr* means that powerbar will use sprite/animation assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+spr / anim added like this replaces default *front* element, if power value is higher or equals the *\<power_value\>*. For example *pX.front3000.spr* means that powerbar will use sprite/animation assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
 
 #### <a name="lifebar_existing_powerbar_value">Power value</a>
 
@@ -2608,7 +2608,7 @@ Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Name
 
 `counter<time_value>.font`
 
-font assigned like this replaces default *counter.font* element, if round time is higher or equals the *<time_value>*. For example *counter10.font* means that counter element will use this font if round time is equal or less than 10s, otherwise default *counter.font* element is used. There can be multiple font assignments with extra value (no hard limits). Use *counter-1.font* to assign font to display when round time is disabled.
+font assigned like this replaces default *counter.font* element, if round time is higher or equals the *\<time_value\>*. For example *counter10.font* means that counter element will use this font if round time is equal or less than 10s, otherwise default *counter.font* element is used. There can be multiple font assignments with extra value (no hard limits). Use *counter-1.font* to assign font to display when round time is disabled.
 
 ## <a name="lifebar_new">New lifebar DEF file sections</a>
 
@@ -2667,7 +2667,7 @@ Controls guard bar rendering (needs to be enabled in options to show up). Suppor
 * `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
   *front* element can store additional value in its name, using following format: 
   `front<guardpoints_percentage>`
-spr / anim added like this replaces default *front* element, if guard points percentage is higher or equals the *<guardpoints_percentage>*
+spr / anim added like this replaces default *front* element, if guard points percentage is higher or equals the *\<guardpoints_percentage\>*
 * `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
   `pX.value.text` element that adjusts the displayed string, accepts following variables:
    `%d` = guard points value, `%p` = percantage guard points
@@ -2787,7 +2787,7 @@ Controls stun bar rendering (needs to be enabled in options to show up). Support
 * `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
   *front* element can store additional value in its name, using following format: 
   `front<dizzypoints_percentage>`
-spr / anim added like this replaces default *front* element, if dizzy points percentage is higher or equals the *<dizzypoints_percentage>*
+spr / anim added like this replaces default *front* element, if dizzy points percentage is higher or equals the *\<dizzypoints_percentage\>*
 * `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
   `pX.value.text` element that adjusts the displayed string, accepts following variables:
    `%d` = dizzy points value, `%p` = percantage dizzy points
@@ -3291,40 +3291,40 @@ Here is a list of all supported command line options:
 
 Quick VS Options:
 * `-p<n> <playername>`: Loads player n, eg. -p3 kfm (if missing players are loaded in order ascending)
-* `-p<n>.ai <level>`: Sets player n's AI to *<level>*, eg. -p1.ai 8
-* `-p<n>.color <col>` / `-p<n>.pal <col>`: Sets player n's palette to *<col>*
-* `-p<n>.power <power>`: Sets player n's power to *<power>*
-* `-p<n>.life <life>`: Sets player n's life to *<life>*
-* `-p<n>.lifeMax <lifeMax>`: Sets player n's max life to *<lifeMax>*
-* `-p<n>.lifeRatio <lifeRatio>`: Sets player n's [life ratio](#misc_ratio) to *<lifeRatio>*
-* `-p<n>.attackRatio <attackRatio>`: Sets player n's [attack ratio](#misc_ratio) to *<attackRatio>*
-* `-p<n>.dizzyPoints <dizzyPoints>`: Sets player n's [dizzy points](#misc_dizzy) to *<dizzyPoints>*
-* `-p<n>.guardPoints <guardPoints>`: Sets player n's [guard points](#misc_guardbreak) to *<guardPoints>*
-* `-p<n>.input <pn>`: Sets player n's controls to use *<pn>*'s input settings
-* `-tmode1 <tmode>`: Sets p1 team mode to *<tmode>*
-* `-tmode2 <tmode>`: Sets p2 team mode to *<tmode>*
+* `-p<n>.ai <level>`: Sets player n's AI to *\<level\>*, eg. -p1.ai 8
+* `-p<n>.color <col>` / `-p<n>.pal <col>`: Sets player n's palette to *\<col\>*
+* `-p<n>.power <power>`: Sets player n's power to *\<power\>*
+* `-p<n>.life <life>`: Sets player n's life to *\<life\>*
+* `-p<n>.lifeMax <lifeMax>`: Sets player n's max life to *\<lifeMax\>*
+* `-p<n>.lifeRatio <lifeRatio>`: Sets player n's [life ratio](#misc_ratio) to *\<lifeRatio\>*
+* `-p<n>.attackRatio <attackRatio>`: Sets player n's [attack ratio](#misc_ratio) to *\<attackRatio\>*
+* `-p<n>.dizzyPoints <dizzyPoints>`: Sets player n's [dizzy points](#misc_dizzy) to *\<dizzyPoints\>*
+* `-p<n>.guardPoints <guardPoints>`: Sets player n's [guard points](#misc_guardbreak) to *\<guardPoints\>*
+* `-p<n>.input <pn>`: Sets player n's controls to use *\<pn\>*'s input settings
+* `-tmode1 <tmode>`: Sets p1 team mode to *\<tmode\>*
+* `-tmode2 <tmode>`: Sets p2 team mode to *\<tmode\>*
 * `-time <num>`: Round time (-1 to disable)
-* `-rounds <num>`: Plays for *<num>* rounds, and then quits
-* `-s <stagename>`: Loads stage *<stagename>*. eg. -s stages/stage0.def
+* `-rounds <num>`: Plays for *\<num\>* rounds, and then quits
+* `-s <stagename>`: Loads stage *\<stagename\>*. eg. -s stages/stage0.def
 * `-loadmotif`: Quick-VS started without skipping motif, chars and stage loading
 
 General/Debug Options:
 * `-h` / `-?`: Displays help screen listing some of these parameters
-* `-log <logfile>`: Records match data to *<logfile>*
-* `-r <path>` / `-rubric <path>`: Loads motif *<path>*. eg. -r motifdir or -r motifdir/system.def
-* `-lifebar <path>`: Loads lifebar *<path>*. eg. -lifebar data/fight.def
-* `-storyboard <path>`: Loads storyboard *<path>*. eg. -storyboard chars/kfm/intro.def
-* `-config <path>`: Loads *<path>* config file. eg. -config save/config2.json
-* `-stats <path>`: Loads *<path>* stats file. eg. -stats save/stats2.json
+* `-log <logfile>`: Records match data to *\<logfile\>*
+* `-r <path>` / `-rubric <path>`: Loads motif *\<path\>*. eg. -r motifdir or -r motifdir/system.def
+* `-lifebar <path>`: Loads lifebar *\<path\>*. eg. -lifebar data/fight.def
+* `-storyboard <path>`: Loads storyboard *\<path\>*. eg. -storyboard chars/kfm/intro.def
+* `-config <path>`: Loads *\<path\>* config file. eg. -config save/config2.json
+* `-stats <path>`: Loads *\<path\>* stats file. eg. -stats save/stats2.json
 * `-debug`: Start the match with debug mode already enabled
 * `-nojoy`: Disables joysticks
 * `-nomusic`: Disables music
 * `-nosound`: Disables all sound effects and music
 * `-togglelifebars`: Disables display of the Life and Power bars
 * `-maxpowermode`: Enables auto-refill of Power bars
-* `-ailevel <level>`: Changes game difficulty setting to *<level>* (1-8)
-* `-speed <speed>`: Changes game speed setting to *<speed>* (10%-200%)
-* `-stresstest <frameskip>`: Stability test (AI matches at speed increased by *<frameskip>*)
+* `-ailevel <level>`: Changes game difficulty setting to *\<level\>* (1-8)
+* `-speed <speed>`: Changes game speed setting to *\<speed\>* (10%-200%)
+* `-stresstest <frameskip>`: Stability test (AI matches at speed increased by *\<frameskip\>*)
 * `-speedtest`: Speed test (match speed x100)
 
 ## <a name="misc_common">Common files</a>
@@ -3426,7 +3426,7 @@ As above but the select.def `unlock` parameter is assigned as stage parameter.
 
 **Game Mode unlocking**
 
-Game Modes can be locked in screenpack DEF file, under *[Title Info]* section, by using special `menu.unlock.<itemname>` parameter (where *<itemname>* should replaced with [itemname](#motif_submenus) parameter associated with particular mode in main menu). Text assigned to this parameter is read as a pure Lua code and works in similar fashion to character and stages unlocking (mode will be visible only if the parameter is missing or if it returns true, otherwise the mode is hidden)
+Game Modes can be locked in screenpack DEF file, under *[Title Info]* section, by using special `menu.unlock.<itemname>` parameter (where *\<itemname\>* should replaced with [itemname](#motif_submenus) parameter associated with particular mode in main menu). Text assigned to this parameter is read as a pure Lua code and works in similar fashion to character and stages unlocking (mode will be visible only if the parameter is missing or if it returns true, otherwise the mode is hidden)
 
 ### <a name="misc_lua_modules">External modules</a>
 
