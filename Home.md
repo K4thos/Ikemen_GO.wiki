@@ -484,10 +484,10 @@ Displays text/sprites/anims synchronized with each other, using [lifebar data](#
 >Specifies the number of the animation that should be used as a message (declared in lifebar DEF file).  
 >  
 >spr = *group_no*, *sprite_no* (int, int)  
->Values correspond to the identifying pair that you assigned each sprite in the lifebar sff file.  
+>Values correspond to the identifying pair assigned to sprite in the lifebar sff file.  
 >  
 >snd = *group_no*, *sound_no* (int, int)  
->Values correspond to the identifying pair that you assigned each sound in the lifebar snd file.  
+>Values correspond to the identifying pair assigned to sound in the lifebar snd file.  
 >  
 >text = *"message"* (string)  
 >Text to be rendered as a message.  
