@@ -288,7 +288,7 @@ Features documentation
     + [Functions](#misc_arcs_functions)
       - [LaunchFight](#misc_arcs_functions_launchfight)
       - [LaunchStoryboard](#misc_arcs_functions_launchstoryboard)
-  * [Command-line arguments](#misc_cmd)
+  * [Command line arguments](#misc_cmd)
   * [Common files](#misc_common)
   * [Dizzy mechanics](#misc_dizzy)
   * [Game Modes](#misc_modes)
@@ -338,12 +338,12 @@ Following redirection are supported:
 - `partner(X)`: redirects to partner X of the player that called the sctrl (defaults to 0, the first partner, if bracket is ommiteed)
 - `enemy(X)`: redirects to enemy X of the player that called the sctrl (defaults to 0, the first enemy, if bracket is ommiteed)
 - `playerID(ID)`: redirects to the player with unique ID equal to ID
-- `enemyname("name")`: redirects to the enemy with particular name (the internal name specified in the .DEF file)
-- `partnername("name")`: redirects to the partner with particular name (the internal name specified in the .DEF file)
+- `enemyname(name)`: redirects to the enemy with matching name (the internal `name` parameter specified in .DEF file)
+- `partnername(name)`: redirects to the partner with matching name (the internal `name` parameter specified in .DEF file)
 
 Token list:
 - `<pX>`: changes which dialogue box side (replace X with 1 or 2) should be used to render text. Defaults to p1 side.
-- `<pXname="name">`: changes pX side name displayed during dialogue to the string within quotation marks
+- `<pXname=name>`: changes pX side name displayed during dialogue to the string within quotation marks
 - `<pXname=redirection>`: changes pX side name displayed during dialogue to the redirected player displayname (as specified in displayname parameter within the .DEF file)
 - `<pXface=redirection,group_no,sprite_no>`: changes pX side sprite group and index that should be used to render face portrait. Defaults to sprite numbers assigned via screenpack (also defaults to these numbers if specified ones are missing, unless *group_no* is set to -1 - in such case face rendering is completely disabled).
 - `<sound=redirection,group_no,sound_no,volumscale>`: plays back a sound. *volumscale* argument is optional (defaults to 255).
@@ -375,7 +375,7 @@ type = Dialogue
 trigger1 = Win && enemy,Name="Demitri Maximoff"
 text1 = "<p2><p1face=self,9100,6><p2face=enemy,9100,3><sound=enemy,9200,0><anim=self,0><state=enemy,5500>How?<wait=120> How is that I have been so defeated?<wait=120>"
 text2 = "<p1><p1face=self,9100,3><sound=self,9200,0><displayname=enemy>, you have been doomed ever since you lost the ability to love.<wait=20>"
-text3 = "<p2><p2face=enemy,9100,0><sound=enemy,9200,1>Ah...<wait=90> sarcasm.<p1face=self,9100,5><wait=40><p1state=186>"
+text3 = "<p2><p2face=enemy,9100,0><sound=enemy,9200,1>Ah...<wait=90> sarcasm.<p1face=self,9100,5><wait=40><state=self,186>"
 ```
 
 ## <a name="sctrlnew_dizzyset">DizzySet</a>
@@ -3236,9 +3236,9 @@ LaunchFight{
 LaunchStoryboard('chars/kfm/intro.def')
 ```
 
-## <a name="misc_cmd">Command-line arguments</a>
+## <a name="misc_cmd">Command line arguments</a>
 
-Ikemen GO accepts optional command-line parameters for Quick-VS mode.
+Ikemen GO accepts optional command line parameters for Quick-VS mode.
 
 The format is (optional parameters are enclosed in square brackets):
 
@@ -3265,12 +3265,12 @@ You can specify exact .def files paths for both players and stage:
   ./Ikemen_GO kfm/newkfm.def suave -s stages/temple.def
 ```
 
-Here is a list of all supported command-line options:
+Here is a list of all supported command line options:
 
 Quick VS Options:
 * `-p<n> <playername>`: Loads player n, eg. -p3 kfm (if missing players are loaded in order ascending)
 * `-p<n>.ai <level>`: Sets player n's AI to <level>, eg. -p1.ai 8
-* `-p<n>.color <col>`: Sets player n's color to <col>
+* `-p<n>.color <col>` / `-p<n>.pal <col>`: Sets player n's palette to <col>
 * `-p<n>.power <power>`: Sets player n's power to <power>
 * `-p<n>.life <life>`: Sets player n's life to <life>
 * `-p<n>.lifeMax <lifeMax>`: Sets player n's max life to <lifeMax>
