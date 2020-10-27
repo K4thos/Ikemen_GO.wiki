@@ -3407,7 +3407,7 @@ Current iteration of Lua scripts support in-game unlocking of characters, stages
 
 **Character unlocking**
 
-Character unlocking can be implemented via select.def `unlock` character parameter. Everything that follows paramvalue is executed as Lua code condition, each time upon loading main menu. If it evaluates to boolean *true* the character locked via select.def `hidden` parameter becomes selectable. If the character has been unlocked, but later on the condition no longer returns *true*, such character becomes locked again.
+Character unlocking can be implemented via select.def `unlock` character parameter. Everything that follows paramvalue is executed as Lua code condition, right after the mode is initiated and upon returning to main menu. If it evaluates to boolean *true* the character locked via select.def `hidden` parameter becomes selectable. If the character has been unlocked, but later on the condition no longer returns *true*, such character becomes locked again.
 
 Due to parameter limitations (everything written in a single line) it's worth to consider preparing Lua function that could be used for checking more complicated conditions (loaded via [External modules](#misc_lua_modules) functionality).
 
