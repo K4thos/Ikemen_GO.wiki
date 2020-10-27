@@ -3431,7 +3431,7 @@ gamemode() ~= "bossrush"
 
 ***example 3***
 
-Due to how [online play](#misc_netplay_general) works (only inputs being sent over, which means both players essentially need the same game, including exactly the same looking and behaving select screens), having additional condition that ensures that the characters and stages are unlocked during netplay is recommended. `network()` function returns true only in online modes, so it can be used for this purpose, for example like this:
+Due to how [online play](#misc_netplay_general) works (only inputs being sent over, which means both players essentially need the same game, including exactly the same looking and behaving select screens), having additional condition that ensures that the characters and stages are unlocked during netplay is recommended. `network()` function returns *true* only in online modes, so it can be used for this purpose, for example like this:
 ```lua
 (--[[here goes normal condition for unlocking, like in example 1 and 2]]) or network()
 ```
