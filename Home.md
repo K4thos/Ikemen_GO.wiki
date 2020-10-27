@@ -3407,8 +3407,11 @@ Current iteration of Lua scripts support in-game unlocking of characters, stages
 
 **Character unlocking**
 
-Character unlocking can be implemented via select.def `unlock` character parameter. Everything that follows paramvalue is executed as Lua code condition, each time upon loading main menu. If it evaluates to boolean *true* the character locked via select.def `hidden` parameter becomes selectable.
+Character unlocking can be implemented via select.def `unlock` character parameter. Everything that follows paramvalue is executed as Lua code condition, each time upon loading main menu. If it evaluates to boolean *true* the character locked via select.def `hidden` parameter becomes selectable. If the character has been unlocked, but later on the condition no longer returns *true*, such character becomes locked again.
 
+Due to parameter limitations (everything written in a single line) it's worth to consider preparing Lua function that could be used for checking more complicated conditions (loaded via [External modules](#misc_lua_modules) functionality).
+
+`Example 1`
 Below is an example of unlocking SuaveDude character based on data gathered during matches (by default used for generating hiscores).
 
 When the game is started data present within *saves/stats.json* file is read into a Lua table called `stats` (table structure is the same as in json file since lua and json tables are declared pretty much the same way). Let's say you want to unlock the character only if player has finished arcade mode (made it to the end defeating final boss) at least once. In such case unlocking condition can look for example as follows:
@@ -3418,7 +3421,17 @@ stats.modes ~= nil and stats.modes.arcade ~= nil and stats.modes.arcade.clear >=
 ```
 Above code will return *true* if condition is met, unlocking SuaveDude as a result, or false if player has not finished arcade mode at least once or deleted old stats.json file. Appropriate table existence checks are needed before reading the value - otherwise script execution would crash if the subtable would be missing)
 
-Due to parameter limitations (everything written in a single line) it's worth to consider preparing Lua function that could be used for this purpose (loaded via [External modules](#misc_lua_modules) functionality).
+`Example 2`
+Let's say we want to make SuaveDude available in all modes, but not in "Boss Rush". In such case the unlock condition can look like this (using one of the [listed functions](#misc_lua_triggers) that returns the same data as [GameMode](#triggernew_gamemode) trigger)
+```lua
+gamemode() ~= "bossrush"
+```
+
+`Example 3`
+Due to how [online play](#misc_netplay_general) works (only inputs being sent over, which means both players essentially need the same game, including exactly the same looking and behaving select screens), having additional condition that ensures that the characters and stages are unlocked during netplay is recommended. `network()` function returns true only in online modes, so it can be used for this purpose, for example like this:
+```lua
+(--[[here is your normal condition for unlocking, like in example 1 and 2]]) or network()
+```
 
 **Stage unlocking**
 
@@ -3426,7 +3439,7 @@ As above but the select.def `unlock` parameter is assigned as stage parameter.
 
 **Game Mode unlocking**
 
-Game Modes can be locked in screenpack DEF file, under *[Title Info]* section, by using special `menu.unlock.<itemname>` parameter (where *\<itemname\>* should replaced with [itemname](#motif_submenus) parameter associated with particular mode in main menu). Text assigned to this parameter is read as a pure Lua code and works in similar fashion to character and stages unlocking (mode will be visible only if the parameter is missing or if it returns true, otherwise the mode is hidden)
+Game Modes can be locked in screenpack DEF file, under *[Title Info]* section, by using special `menu.unlock.<itemname>` parameter (where *\<itemname\>* should replaced with [itemname](#motif_submenus) parameter associated with particular mode in main menu). Text assigned to this parameter is read as a pure Lua code and works in similar fashion to character and stages unlocking (mode will be visible only if the parameter is missing or if it returns true, otherwise the mode is hidden). Unlike characters and stages, game modes unlocking is runtime permanent (as soon as the mode is unlocked, the condition won't be checked again, until the game is restarted).
 
 ### <a name="misc_lua_modules">External modules</a>
 
