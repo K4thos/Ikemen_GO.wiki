@@ -1704,7 +1704,7 @@ trigger1 = Physics != A
 
 ## <a name="triggernew_playerno">PlayerNo</a>
 
-Returns character's player number. Player 1 side uses odd numbers (1, 3, 5 (...)), player 2 side even numbers.
+Returns character's player number. Player 1 side uses odd numbers (1, 3, 5 (...)), player 2 side even numbers. Stage [AttachedChar](#stage_info_attachedchar) uses number outside maximum player range (65).
 
 >Format:  
 >PlayerNo  
