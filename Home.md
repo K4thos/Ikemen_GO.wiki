@@ -337,9 +337,9 @@ Tokens prefixed with *pX* (where X is 1 or 2) refers to screenpack `[Dialogue In
 
 Following redirection are supported:
 - `self`: redirects to player that called the sctrl
+- `playerno(X)`: redirects to the player with specified [playerno](#triggernew_playerno)
 - `partner(X)`: redirects to partner X of the player that called the sctrl (defaults to 0, the first partner, if bracket is ommiteed)
 - `enemy(X)`: redirects to enemy X of the player that called the sctrl (defaults to 0, the first enemy, if bracket is ommiteed)
-- `playerID(ID)`: redirects to the player with unique ID equal to ID
 - `enemyname(name)`: redirects to the enemy with matching name (the internal `name` parameter specified in .DEF file)
 - `partnername(name)`: redirects to the partner with matching name (the internal `name` parameter specified in .DEF file)
 
@@ -814,7 +814,7 @@ Makes the P1 and/or the specified partner exit Standby state. If no parameters a
 >Sets the P1 control flag.  
 >  
 >leader = *leader_playerno* (int)  
->Sets the player who is considered a [team leader](#triggernew_teamleader) to the specified playerno.  
+>Sets the player who is considered a [team leader](#triggernew_teamleader) to the specified [playerno](#triggernew_playerno).  
 >  
 >partnerctrl = *partnerctrl_flag* (int)  
 >Sets the *partner_no* control flag.  
