@@ -1375,7 +1375,7 @@ Following game modes are detectable by default: *arcade*, *bonus*, *bossrush*, *
 
 ## <a name="triggernew_getplayerid">GetPlayerID</a>
 
-Returns ID of the player with specified number. Returns 0 if the player doesn't exist.
+Returns ID of the player with specified [playerno](#triggernew_playerno). Returns 0 if the player doesn't exist.
 
 >Format:  
 >GetPlayerID(player_number)  
