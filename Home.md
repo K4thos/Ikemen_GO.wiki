@@ -288,8 +288,8 @@ Features documentation
   * [Arcade Paths / Story Mode](#misc_arcs)
     + [Basics](#misc_arcs_basics)
     + [Functions](#misc_arcs_functions)
-      - [LaunchFight](#misc_arcs_functions_launchfight)
-      - [LaunchStoryboard](#misc_arcs_functions_launchstoryboard)
+      - [launchFight](#misc_arcs_functions_launchfight)
+      - [launchStoryboard](#misc_arcs_functions_launchstoryboard)
   * [Command line arguments](#misc_cmd)
   * [Common files](#misc_common)
   * [Dizzy mechanics](#misc_dizzy)
@@ -3061,7 +3061,7 @@ This feature offers similar functionality but with much greater flexibility, tha
 - custom Arcade Paths (for e.g. with rival matches, Simul battles mixed alongside Single, hidden bosses, branching paths etc.)
 - Story Mode Arcs (selectable from main menu as part of Story Mode, e.g. cinematic stories where author decides exactly who the player fights as in each match, against who, with multiple storyboards displayed along the way) 
 
-Examples below discuss designing custom arcade paths, but the only practical difference between arcade paths and story mode arcs is the fact that the latter doesn't use select screen (so there is no default p1 character, team mode, team size and swapping character after continue - which means you need to assign `LaunchFight` arguments for p1 side, just like you do for p2, without relying on default values).
+Examples below discuss designing custom arcade paths, but the only practical difference between arcade paths and story mode arcs is the fact that the latter doesn't use select screen (so there is no default p1 character, team mode, team size and swapping character after continue - which means you need to assign `launchFight` arguments for p1 side, just like you do for p2, without relying on default values).
 
 In-game functionality wise, this feature makes front ends like [Mugen Story Mode](https://mugen.fandom.com/wiki/Mugen_Story_Mode) obsolete.
 
@@ -3079,53 +3079,53 @@ Story mode arcs can be assigned via select.def, under *[StoryMode]* section. Ref
 Let's start with a simple arcade path that replicates default mugen arcade *maxmatches* ordering priority system. If you're not already familiar with how arcade mode works in mugen, refer to comments in select.def distributed with the engine.
 
 ```lua
-LaunchStoryboard('chars/kfm/intro.def')
+launchStoryboard('chars/kfm/intro.def')
 for i = 1, 6 do
-	if not LaunchFight{} then return end
+	if not launchFight{} then return end
 end
-if not LaunchFight{order = 2} then return end
-if not LaunchFight{order = 3} then return end
-LaunchStoryboard('chars/kfm/ending.def')
+if not launchFight{order = 2} then return end
+if not launchFight{order = 3} then return end
+launchStoryboard('chars/kfm/ending.def')
 ```
 
-The example above works as follows. First we're starting intro storyboard via premade function called `LaunchStoryboard`, than we're fighting against 6 enemies with default settings (random selection from  characters pool with order 1, random stage and so forth), followed by matches against opponents with order = 2 and order = 3. The custom arcade path is concluded with ending storyboard.
+The example above works as follows. First we're starting intro storyboard via premade function called `launchStoryboard`, than we're fighting against 6 enemies with default settings (random selection from  characters pool with order 1, random stage and so forth), followed by matches against opponents with order = 2 and order = 3. The custom arcade path is concluded with ending storyboard.
 
 Let's say we want the final fight to be against secret boss, but only if player has not lose any round along the way (match against order = 3 character otherwise). In such case the code can look for example like this:
 ```lua
 if consecutivewins() == 7 then
-	if not LaunchFight{p2char = {"SuaveDude"}} then return end
+	if not launchFight{p2char = {"SuaveDude"}} then return end
 else
-	if not LaunchFight{order = 3} then return end
+	if not launchFight{order = 3} then return end
 end
 ```
 
-For more complicated conditions that can't be easily read post-match (like amount of perfect rounds etc.), you may need to either save this data during game to character variables/maps (so that it can be later read via `var` / `fvar` / `map` triggers) or run actual lua code during fight to dynamically store everything you need (see `lua` argument of LaunchFight function below).
+For more complicated conditions that can't be easily read post-match (like amount of perfect rounds etc.), you may need to either save this data during game to character variables/maps (so that it can be later read via `var` / `fvar` / `map` triggers) or run actual lua code during fight to dynamically store everything you need (see `lua` argument of launchFight function below).
 
 Above example implementation, while functional, still needs few more additions to make it work reliably in all situations.
-1. Let's say SuaveDude has the same order number as the rest of characters (which makes him valid for random selection like any other character with this order). Usually we don't want rival character to be a possible random opponent. This can be solved by using LaunchFight function `exclude = {list of characters to exclude}` argument.
+1. Let's say SuaveDude has the same order number as the rest of characters (which makes him valid for random selection like any other character with this order). Usually we don't want rival character to be a possible random opponent. This can be solved by using launchFight function `exclude = {list of characters to exclude}` argument.
 2. Another problem is a situation when character can be changed on continue (at the same time swapping current Lua arcade path with another one). Additional `matchno()` trigger precautions are needed to ensure that we won't display the intro storyboard or fights that we've cleared already, when the new Lua file associated with particular character is read from the beginning.
 3. `return` can be used at any point of the script execution, which ends the current script run. In order to mark that there are no more matches left (so that the mode should be considered "cleared") add `setMatchNo(-1)` call before returning (usually at the end of your script, since that's the natural place where basic path without branching is concluded). Only doing so will trigger end credits display as well as hiscores appending.
 
 As a reference here is an example of code that recreates Street Fighter Alpha 3 arcade path, where Karin fights against random enemies (that are not bosses or her rivals), 2 rival matches in fifth and ninth fight, forced simul match against 2 characters at the same time, and final battle against defined boss. It will work correctly regardless of what team mode we've selected for p1 and p2 at the start and we can continue arcade progress even if the previous character has been switched to Karin at the middle of arcade run. Rival stages are not assigned in this example since we're assuming that they are already associated with particular characters via select.def parameters.
 ```lua
 if matchno() == 1 and not continue() then
-	LaunchStoryboard('chars/Karin/intro.def')
+	launchStoryboard('chars/Karin/intro.def')
 end
 
 for i = matchno(), 4 do
-    if not LaunchFight{exclude = {"Blanka", "Sakura", "Juni", "Juli", "Final Bison"}} then return end
+    if not launchFight{exclude = {"Blanka", "Sakura", "Juni", "Juli", "Final Bison"}} then return end
 end
 
 if matchno() == 5 then
-	if not LaunchFight{p2char = {"Blanka"}} then return end
+	if not launchFight{p2char = {"Blanka"}} then return end
 end
 
 for i = matchno(), 8 do
-    if not LaunchFight{exclude = {"Sakura", "Juni", "Juli", "Final Bison"}} then return end
+    if not launchFight{exclude = {"Sakura", "Juni", "Juli", "Final Bison"}} then return end
 end
 
 if matchno() == 9 then
-	local ok = LaunchFight{
+	local ok = launchFight{
 		p2char = {"Sakura"},
 		exclude = {"Juni", "Juli", "Final Bison"}, --since we're not forcing single mode
 	}
@@ -3133,7 +3133,7 @@ if matchno() == 9 then
 end
 
 if matchno() == 10 then
-	local ok = LaunchFight{
+	local ok = launchFight{
 		p2char = {"Juni", "Juli"}
 		p2numchars = 2, --prevents appending additional chars in case of larger default team size
 		p2teammode = "simul",
@@ -3141,13 +3141,13 @@ if matchno() == 10 then
 	if not ok then return end
 end
 
-local ok = LaunchFight{
+local ok = launchFight{
 	p2char = {"Final Bison"},
 	p2teammode = "single",
 }
 if not ok then return end
 
-LaunchStoryboard('chars/Karin/ending.def')
+launchStoryboard('chars/Karin/ending.def')
 
 setMatchNo(-1)
 ```
@@ -3158,10 +3158,10 @@ Once you familiarize yourself with pre-made lua functions, as well as basic Lua 
 
 ### <a name="misc_arcs_functions">Functions</a>
 
-#### <a name="misc_arcs_functions_launchfight">LaunchFight</a>
+#### <a name="misc_arcs_functions_launchfight">launchFight</a>
 
 >Format:  
->LaunchFight{args}  
+>launchFight{args}  
 >  
 >Required arguments:  
 >none  
@@ -3232,7 +3232,7 @@ Once you familiarize yourself with pre-made lua functions, as well as basic Lua 
 >Lua code that will be executed each frame during match (e.g. call your custom function to store extra match data gathered via Lua version of CNS/ZSS style [triggers](#misc_lua_triggers))  
 
 ```ini
-LaunchFight{
+launchFight{
 	p2char = {"Juni", "Juli"},
 	p2numchars = 2,
 	p2teammode = "simul",
@@ -3242,10 +3242,10 @@ LaunchFight{
 }
 ```
 
-#### <a name="misc_arcs_functions_launchstoryboard">LaunchStoryboard</a>
+#### <a name="misc_arcs_functions_launchstoryboard">launchStoryboard</a>
 
 >Format:  
->LaunchStoryboard(path)  
+>launchStoryboard(path)  
 >  
 >Return:  
 >*bool*  
@@ -3255,7 +3255,7 @@ LaunchFight{
 >path of the storyboard to execute  
 
 ```ini
-LaunchStoryboard('chars/kfm/intro.def')
+launchStoryboard('chars/kfm/intro.def')
 ```
 
 ## <a name="misc_cmd">Command line arguments</a>
