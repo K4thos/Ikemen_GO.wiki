@@ -3367,30 +3367,30 @@ Dizzy Points can be optionally visualized by meter, via lifebar [StunBar] sectio
 
 By default Ikemen GO offers following game modes that [can be assigned](#motif_submenus) in screenpack.
 
-* `arcade`: Arcade Mode - fight against AI-controlled opponents in a customizable arcade ladder
-* `teamarcade`: Team Arcade - team of fighters fights against AI-controlled opponents in a customizable arcade ladder
-* `teamcoop`: Team Cooperative - team up with other player(s) against AI-controlled opponents in a customizable arcade ladder
-* `versus`: Versus Mode - choose a fighter to defeat a player controlled opponent
-* `teamversus`: Team Versus - choose a team of fighters to defeat team of player controlled opponents
-* `versuscoop`: Versus Cooperative - team up with other player(s) to defeat co-op team of player controlled opponents
-* `freebattle`: Quick Match - practice your skills against AI controlled CPU character(s) of your choice
-* `storymode`: Story Mode - follow story mode arcs designed for this mugen game
-* `netplayversus`: Online Versus - choose fighter(s) to defeat online player controlled opponent(s)
-* `netplayteamcoop`: Online Cooperative - team up with online player against AI-controlled opponents in a customizable arcade ladder
-* `netplaysurvivalcoop`: Online Survival - defeat as many opponents as you can in a row with an online player controlled teammate
-* `training`: Training Mode - practice special attacks and combos with training KFM by stupa
-* `timeattack`: Time Attack - fight against AI-controlled opponents in a customizable arcade ladder, beating previous time records
-* `survival`: Survival - defeat as many opponents as you can on a single Health Meter
-* `survivalcoop`: Survival Cooperative - defeat as many opponents as you can with a player controlled teammate, on a single Health Meter
-* `bossrush`: Boss Rush - defeat all bosses in a row
-* `vs100kumite`: VS 100 Kumite - see how many characters out of 100 you can take down
-* `timechallenge`: Time Challenge - defeat selected opponent beating previous time record
-* `scorechallenge`: Score Challenge - defeat selected opponent beating previous score record
-* `bonusgames`: Bonus Games (reserved submenu) - defeat selected bonus character
-* `watch`: Watch Mode - watch CPU controlled match of your choice
-* `randomtest`: Endless AI Battles - watch endless CPU controlled matches (unlike demo that triggers in main menu, this mode is not completely random, matches results are saved to *save/autolevel.save* file, which grades characters AI based on how they performed against each other)
-* `replay`: Replay - watch saved replays of your online matches
-* `options`: Options - adjust game settings
+* **Arcade Mode** (`arcade`) fight against AI-controlled opponents in a customizable arcade ladder
+* **Team Arcade** (`teamarcade`) team of fighters fights against AI-controlled opponents in a customizable arcade ladder
+* **Team Cooperative** (`teamcoop`) team up with other player(s) against AI-controlled opponents in a customizable arcade ladder
+* **Versus Mode** (`versus`) choose a fighter to defeat a player controlled opponent
+* **Team Versus** (`teamversus`) choose a team of fighters to defeat team of player controlled opponents
+* **Versus Cooperative** (`versuscoop`) team up with other player(s) to defeat co-op team of player controlled opponents
+* **Quick Match** (`freebattle`) practice your skills against AI controlled CPU character(s) of your choice
+* **Story Mode** (`storymode`) follow story mode arcs designed for this mugen game (for this mode to show up in main menu at least 1 arc needs to be assigned under [StoryMode] group in select.def)
+* **Online Versus** (`netplayversus`) choose fighter(s) to defeat online player controlled opponent(s)
+* **Online Cooperative** (`netplayteamcoop`) team up with online player against AI-controlled opponents in a customizable arcade ladder
+* **Online Survival** (`netplaysurvivalcoop`) defeat as many opponents as you can in a row with an online player controlled teammate
+* **Training Mode** (`training`) practice special attacks and combos with training KFM by stupa
+* **Time Attack** (`timeattack`) fight against AI-controlled opponents in a customizable arcade ladder, beating previous time records
+* **Survival** (`survival`) defeat as many opponents as you can on a single Health Meter
+* **Survival Cooperative** (`survivalcoop`) defeat as many opponents as you can with a player controlled teammate, on a single Health Meter
+* **Boss Rush** (`bossrush`) defeat all bosses in a row (for this mode to show up in main menu at least 1 character needs `boss = 1` parameter set in select.def)
+* **VS 100 Kumite** (`vs100kumite`) see how many characters out of 100 you can take down
+* **Time Challenge** (`timechallenge`) defeat selected opponent beating previous time record
+* **Score Challenge** (`scorechallenge`) defeat selected opponent beating previous score record
+* **Bonus Games** (`bonusgames`) - defeat selected bonus character (for this mode to show up in main menu at least 1 character needs `bonus = 1` parameter set in select.def)
+* **Watch Mode** (`watch`) watch CPU controlled match of your choice
+* **Endless AI Battles** (`randomtest`) watch endless CPU controlled matches (unlike demo that triggers in main menu, this mode is not completely random, matches results are saved to *save/autolevel.save* file, which grades characters AI based on how they performed against each other)
+* **Replay** (`replay`) watch saved replays of your online matches
+* **Options** (`options`) adjust game settings
 
 ## <a name="misc_guardbreak">Guard Break mechanics</a>
 
