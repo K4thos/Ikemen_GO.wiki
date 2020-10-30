@@ -2941,7 +2941,7 @@ where:
   * `scorechallenge`: Score Challenge
   * `bonusgames`: Bonus Games (reserved submenu)
   * `watch`: Watch Mode
-  * `randomtest`: Endless AI Battles
+  * `randomtest`: Endless Watch
   * `replay`: Replay
   * `options`: Options
   * `back`: Back to previous menu
@@ -3383,12 +3383,12 @@ By default Ikemen GO supports following game modes:
 * **Survival** (`survival`) defeat as many opponents as you can on a single Health Meter
 * **Survival Cooperative** (`survivalcoop`) defeat as many opponents as you can with a player controlled teammate, on a single Health Meter
 * **Boss Rush** (`bossrush`) defeat all bosses in a row (for this mode to show up in main menu at least 1 character needs `boss = 1` parameter set in select.def)
-* **VS 100 Kumite** (`vs100kumite`) see how many characters out of 100 you can take down
+* **VS 100 Kumite** (`vs100kumite`) defeat as many opponents as you can in 100 successive matches
 * **Time Challenge** (`timechallenge`) defeat selected opponent beating previous time record
 * **Score Challenge** (`scorechallenge`) defeat selected opponent beating previous score record
 * **Bonus Games** (`bonusgames`) - defeat selected bonus character (for this mode to show up in main menu at least 1 character needs `bonus = 1` parameter set in select.def)
 * **Watch Mode** (`watch`) watch CPU controlled match of your choice
-* **Endless AI Battles** (`randomtest`) watch endless CPU controlled matches (unlike demo that triggers in main menu, this mode is not completely random, matches results are saved to *save/autolevel.save* file, which grades characters AI based on how they performed against each other)
+* **Endless Watch** (`randomtest`) watch endless CPU controlled matches (unlike demo that triggers in main menu, this mode is not completely random, matches results are saved to *save/autolevel.save* file, which grades characters AI based on how they performed against each other)
 * **Replay** (`replay`) watch saved replays of your online matches
 * **Options** (`options`) adjust game settings
 
