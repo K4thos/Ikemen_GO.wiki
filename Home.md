@@ -3459,9 +3459,9 @@ In most cases using modules requires good understanding of scripts distributed w
 
 ```lua
 -- main.t_itemname is a table that stores game mode initialization functions. Each key of this table corresponds to itemname used in screenpack DEF file.
--- the table can be appended like any other Lua table. After doing so your new mode will work correctly with above mentioned screenpack menu system.
+-- The table can be appended like any other Lua table. After doing so your new mode will work correctly with screenpack menu system.
 -- Refer to external/script/main.lua to familiarize yourself with how this table looks like (selecting one of the existing modes as a base may be a good idea).
--- Check main.f_default() function that lists pre-made game mode flags that makes mode configuration easier (by default almost all flags that control pre-made functionalities withing start.lua are set to false, so they have to be enabled here, if you want to use them).
+-- Check main.f_default() function that lists pre-made game mode flags that makes mode configuration easier (by default almost all flags that control pre-made functionalities within start.lua are set to false, so they have to be enabled here, if you want to use them).
 -- Below code is just an example, not something that is meant to be used as it is.
 main.t_itemname.mynewmode = function()
 	main.f_playerInput(main.playerInput, 1) --keep this in all single player modes
