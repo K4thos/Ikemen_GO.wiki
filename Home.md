@@ -3365,7 +3365,7 @@ Dizzy Points can be optionally visualized by meter, via lifebar [StunBar] sectio
 
 ## <a name="misc_modes">Game Modes</a>
 
-By default Ikemen GO offers following game modes that [can be assigned](#motif_submenus) in screenpack.
+By default Ikemen GO supports following game modes:
 
 * **Arcade Mode** (`arcade`) fight against AI-controlled opponents in a customizable arcade ladder
 * **Team Arcade** (`teamarcade`) team of fighters fights against AI-controlled opponents in a customizable arcade ladder
@@ -3391,6 +3391,8 @@ By default Ikemen GO offers following game modes that [can be assigned](#motif_s
 * **Endless AI Battles** (`randomtest`) watch endless CPU controlled matches (unlike demo that triggers in main menu, this mode is not completely random, matches results are saved to *save/autolevel.save* file, which grades characters AI based on how they performed against each other)
 * **Replay** (`replay`) watch saved replays of your online matches
 * **Options** (`options`) adjust game settings
+
+Which modes are selectable in-game and how they are orginized is [adjustable](#motif_submenus) via screenpack.
 
 ## <a name="misc_guardbreak">Guard Break mechanics</a>
 
