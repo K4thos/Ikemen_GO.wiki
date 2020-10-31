@@ -3261,7 +3261,7 @@ launchStoryboard('chars/kfm/intro.def')
 
 ## <a name="misc_attract">Attract mode</a>
 
-Ikemen GO can be setup to be used in real coin-operated arcade cabinets. When the attract mode is enabled in screenpack by default the engine goes into following loop until coin is detected (coin key can be adjusted in *[Attract Mode]* group)
+Ikemen GO can be setup for use in real coin-operated arcade cabinets. When the attract mode is enabled in screenpack by default the engine goes into following loop until coin is detected (coin key can be adjusted in *[Attract Mode]* group)
 
 * Logo storyboard (using *logo.storyboard* parameter *[Files]* group)
 * Intro storyboard (using *intro.storyboard* parameter from *[Files]* group)
