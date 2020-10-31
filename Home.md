@@ -3268,7 +3268,7 @@ Ikemen GO can be setup for use in coin-operated arcade cabinets. When the attrac
 * Demo match (defined via *[Demo Mode]* group)
 * Hiscores screen (defined via *[Hiscore Info]* group)
 * Start screen (defined using parameters with *start.* prefix from *[Attract Mode]* group)
-* Demo match (defined via system.def [Demo Mode] group)
+* Demo match (defined via *[Demo Mode]* group)
 * Hiscores screen (defined via *[Hiscore Info]* group)
 
 Inserting coin during any of these screens (coin key is adjustable in *[Attract Mode]* group) moves us to Start screen, in which player has to press start button to move forward. After doing so, additional storyboard is displayed, if defined under *[Attract Mode]* group (this storyboard can be used for example to display "How to play" presentation). *[Attract Mode]* group also supports all *[Title Info]* menu related parameters, which optionally allows to define more than one mode for selection. The menu screen uses the same backgrounds as start screen and is skipped if there is only 1 [menu itemname](#motif_submenus) assigned for attract mode (*arcade* by default). After these steps player can select the character in standard select screen. During match second player can interrupt the fight (parameters that controls how it looks are defined via *[Challenger Info]* group).
