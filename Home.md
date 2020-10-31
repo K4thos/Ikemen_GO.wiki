@@ -3433,7 +3433,7 @@ Guard Points can be optionally visualized by meter, via lifebar [GuardBar] secti
 
 Ikemen GO engine is written in [golang](#https://golang.org/) programming language. On top of it the engine uses [Lua](#https://www.lua.org/) as an embedded scripting language, allowing the application functionality to be adjusted after it has been [built](#https://en.wikipedia.org/wiki/Software_build).
 
-Lua code takes control of stuff that happens between matches. Among others scripts are responsible for following tasks:
+Lua code takes control of stuff that happens between matches. Among others, scripts are responsible for following tasks:
 - Logic behind everything that is displayed outside fight (including screenpack parser, which parameters are used for interface rendering)
 - Features expanding match functionality: Stuff like continue screen, pause menu etc. are all coded in Lua too)
 - Game modes logic: The engine is responsible for fighting. Who will enter the match and what to do with the match result is handled by external Lua scripts.
