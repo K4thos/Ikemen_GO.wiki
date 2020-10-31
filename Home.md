@@ -3263,7 +3263,7 @@ launchStoryboard('chars/kfm/intro.def')
 
 Ikemen GO can be setup for use in coin-operated arcade cabinets. When the attract mode is enabled in screenpack, the engine goes into following loop until coin is detected:
 
-* Logo storyboard (using *logo.storyboard* parameter *[Files]* group)
+* Logo storyboard (using *logo.storyboard* parameter from *[Files]* group)
 * Intro storyboard (using *intro.storyboard* parameter from *[Files]* group)
 * Demo match (defined via *[Demo Mode]* group)
 * Hiscores screen (defined via *[Hiscore Info]* group)
