@@ -1212,7 +1212,7 @@ trigger1 = ComboCount > 8
 
 ## <a name="triggernew_consecutivewins">ConsecutiveWins</a>
 
-Returns number of matches won consecutively by this team side. The counter increases for the winning team at the same time MatchOver trigger starts returning 1. Losing a round resets the counter to 0 and prevents increment for this match. Debug keys usage also resets the counter to 0.
+Returns number of matches won consecutively by this team side. The counter increases for the winning team at the same time MatchOver trigger starts returning 1. Losing a round resets the counter to 0 and prevents increment for this match. Debug keys usage also resets the counter to 0 (updated post-match).
 
 >Format:  
 >ConsecutiveWins  
