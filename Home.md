@@ -3457,7 +3457,7 @@ Characters locked via *select.def* `hidden` parameter can be unlocked using `unl
 
 Below is an example of unlocking SuaveDude character based on data gathered during matches (by default used for generating hiscores).
 
-When the game is started, data present within *saves/stats.json* file is read into a Lua table called `stats` (table structure is the same as in json file since lua and json tables are declared pretty much the same way). Let's say you want to unlock the character only if player has finished arcade mode (made it to the end defeating final boss) at least once. In such case unlocking condition (pasted right after `unlock =` parameter in *select.def* line that adds hidden character) can look for example as follows:
+When the game is started, data present within *saves/stats.json* file is read into a Lua [functions](https://www.tutorialspoint.com/lua/lua_tables.htm) called `stats` (table structure is the same as in json file since lua and json tables are declared pretty much the same way). Let's say you want to unlock the character only if player has finished arcade mode (made it to the end defeating final boss) at least once. In such case unlocking condition (pasted right after `unlock =` parameter in *select.def* line that adds hidden character) can look for example as follows:
 
 ```lua
 stats.modes ~= nil and stats.modes.arcade ~= nil and stats.modes.arcade.clear >= 1
@@ -3480,7 +3480,7 @@ Due to how [online play](#misc_netplay_general) works (only inputs being sent ov
 
 ***example 4***
 
-As explained in *select.def*, character parameters are defined in the same line as the character itself, which limits complexity of code that can be written there. For this reason, for more complicated conditions, it's worth to prepare Lua function (loaded via [External modules](#misc_lua_modules) functionality) and call it instead.
+As explained in *select.def*, character parameters are defined in the same line as the character itself, which limits complexity of code that can be written there. For this reason, for more complicated conditions, it's worth to prepare Lua [functions](https://www.tutorialspoint.com/lua/lua_functions.htm) (loaded via [External modules](#misc_lua_modules) functionality) and call it instead.
 
 ```lua
 --function declared via external module
