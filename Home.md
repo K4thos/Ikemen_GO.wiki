@@ -3451,18 +3451,18 @@ Current iteration of Lua scripts support in-game unlocking of characters, stages
 
 **Character unlocking**
 
-Characters locked via *select.def* `hidden` parameter can be unlocked using `unlock` parameter assigned in the same line. Everything that follows `unlock` parameter is treated as pure Lua code (which means it has to be very last parameter in line). Lua code is executed each time the mode is initiated and upon returning to main menu. It should return boolean data type. If the code evaluates to boolean *true* the character locked via select.def *hidden* parameter becomes selectable. If the character has been unlocked, but later on the condition returns *false*, such character becomes locked again.
+Characters locked via *select.def* `hidden` parameter can be unlocked using `unlock` parameter assigned in the same line. Everything that follows *unlock* parameter is treated as pure Lua code (which means it has to be very last parameter in line). Lua code condition is executed each time the mode is initiated and upon returning to main menu. It should return boolean data type. If the code evaluates to boolean *true* the character locked via select.def *hidden* parameter becomes selectable. If the character has been unlocked, but later on the condition returns *false*, such character becomes locked again.
 
 ***example 1***
 
 Below is an example of unlocking SuaveDude character based on data gathered during matches (by default used for generating hiscores).
 
-When the game is started data present within *saves/stats.json* file is read into a Lua table called `stats` (table structure is the same as in json file since lua and json tables are declared pretty much the same way). Let's say you want to unlock the character only if player has finished arcade mode (made it to the end defeating final boss) at least once. In such case unlocking condition (pasted right after `unlock =` parameter in *select.def* line that adds hidden character) can look for example as follows:
+When the game is started, data present within *saves/stats.json* file is read into a Lua table called `stats` (table structure is the same as in json file since lua and json tables are declared pretty much the same way). Let's say you want to unlock the character only if player has finished arcade mode (made it to the end defeating final boss) at least once. In such case unlocking condition (pasted right after `unlock =` parameter in *select.def* line that adds hidden character) can look for example as follows:
 
 ```lua
 stats.modes ~= nil and stats.modes.arcade ~= nil and stats.modes.arcade.clear >= 1
 ```
-Above code will return *true* if condition is met, unlocking SuaveDude as a result, or false if player has not finished arcade mode at least once or deleted old stats.json file. Appropriate table existence checks are needed before reading the value - otherwise script execution would crash if the subtable would be missing)
+Above code will return *true* if condition is met, unlocking SuaveDude as a result, or *false* if player has not finished arcade mode at least once or deleted old *stats.json* file. Appropriate table existence checks are needed before reading the value - otherwise script execution would crash if the subtable is missing)
 
 ***example 2***
 
@@ -3473,7 +3473,7 @@ gamemode() ~= "bossrush"
 
 ***example 3***
 
-Due to how [online play](#misc_netplay_general) works (only inputs being sent over, which means both players essentially need the same game, including exactly the same looking and behaving select screens), having additional condition that ensures that the characters and stages are unlocked during netplay is recommended. `network()` function returns *true* only in online modes, so it can be used for this purpose, for example like this:
+Due to how [online play](#misc_netplay_general) works (only inputs being sent over, which means both players essentially need the same game, including exactly the same looking and behaving select screens), having additional condition that ensures that characters and stages are unlocked during netplay is recommended. `network()` function returns *true* only in online modes, so it can be used for this purpose, for example like this:
 ```lua
 (--[[here goes normal condition for unlocking, like in example 1 and 2]]) or network()
 ```
@@ -3485,7 +3485,7 @@ As explained in *select.def*, character parameters are defined in the same line 
 ```lua
 --function declared via external module
 function myFunction(myArgument)
-  --any Lua code goes here. The function should return return bool (true or false)
+  --any Lua code goes here. The function should return boolean data type (*true* or *false*)
 end
 ```
 
