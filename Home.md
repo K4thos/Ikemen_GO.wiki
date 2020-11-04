@@ -1372,7 +1372,7 @@ Returns the current game mode.
 trigger1 = GameMode = "arcade"
 ```
 
-Following game modes are detectable by default: *arcade*, *bonus*, *bossrush*, *demo*, *freebattle*, *netplaysurvivalcoop*, *netplayteamcoop*, *netplayversus*, *randomtest*, *scorechallenge*, *survival*, *survivalcoop*, *teamcoop*, *timeattack*, *timechallenge*, *training*, *versus*, *versuscoop*, *vs100kumite*, *watch*. The trigger can be also used to detect [story mode arcs](#misc_arcs) and modes added via [External modules](#misc_lua_modules).
+Following game modes are detectable by default: *arcade*, *bonus*, *bossrush*, *demo*, *freebattle*, *netplaysurvivalcoop*, *netplayteamcoop*, *netplayversus*, *randomtest*, *scorechallenge*, *survival*, *survivalcoop*, *teamcoop*, *timeattack*, *timechallenge*, *training*, *versus*, *versuscoop*, *vs100kumite*, *watch*. The trigger can be also used to detect [story mode arcs](#misc_arcs) and modes added via [external modules](#misc_lua_modules).
 
 ## <a name="triggernew_getplayerid">GetPlayerID</a>
 
@@ -3480,7 +3480,7 @@ Due to how [online play](#misc_netplay_general) works (only inputs being sent ov
 
 ***example 4***
 
-As explained in *select.def*, character parameters are defined in the same line as the character itself, which limits complexity of code that can be written there. For this reason, for more complicated conditions, it's worth to prepare Lua [functions](https://www.tutorialspoint.com/lua/lua_functions.htm) (loaded via [External modules](#misc_lua_modules) functionality) and call it instead.
+As explained in *select.def*, character parameters are defined in the same line as the character itself, which limits complexity of code that can be written there. For this reason, for more complicated conditions, it's worth to prepare Lua [function](https://www.tutorialspoint.com/lua/lua_functions.htm) (loaded via [external modules](#misc_lua_modules) functionality) and call it instead.
 
 ```lua
 --function declared via external module
