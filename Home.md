@@ -431,40 +431,35 @@ Sets the amount of guard points that the player has.
 
 ## <a name="sctrlnew_hitscaleset">HitScaleSet</a>
 
-Modifies damage and/or hittime (ground.hittime, air.hittime, down.hittime, guard.hittime) values applied by P1 HitDef (also TargetLifeAdd in case of damage parameters), against all enemies or specified player ID. The state controller remains active against specified IDs for as long as P2 is in hit state (MoveType = H), or until changed, if there is no ID specified. Values already set can be overwritten without affecting other assignments.
+Configures the damage scales based on the parameters provided.
+The damage scale activates on hit and stacks with himself.
+If there is a HitScale for a specific ID it takes priority over the default one.
 
->Required parameters:  
->none  
->  
->Optional parameters:  
->id = *id_no* (int)  
->Only player with ID number equal to id_no will be affected. Set ID to -1 to affect all players. The default value is -1.  
->  
->damagemul = *damage_mul* (float)  
->Specifies the desired damage multiplier. For instance, *damage_mul* of 0.5 halves the damage.  
->  
->damageadd = *damage_add* (int)  
->Specifies value to add to the damage (applied before *damage_mul* is used).  
->  
->damagemin = *damage_min* (int)  
->Specifies minimum damage value (adjusted after applying *damage_add* and *damage_mul*).  
->  
->damagemax = *damage_max* (int)  
->Specifies maximum damage value (adjusted after applying *damage_add* and *damage_mul*).  
->  
->hittimemul = *hittime_mul* (float)  
->Specifies the desired hittime multiplier. For instance, *hittime_mul* of 0.5 halves the hittime.  
->  
->hittimeadd = *hittime_add* (int)  
->Specifies value to add to the hittime (applied before *hittime_mul* is used).  
->  
->hittimemin = *hittime_min* (int)  
->Specifies minimum hittime value (adjusted after applying *hittime_add* and *hittime_mul*).  
->  
->hittimemax = *hittime_max* (int)  
->Specifies maximum hittime value (adjusted after applying *hittime_add* and *hittime_mul*).  
+The damage scale gets reset once a char leaves hit state.
 
-Additional notes: The main goal of this state controller is eliminating limitations that makes typical damage dampening and hitstun decay methods unreliable in Simul and Tag team modes, when 2 or more players are within the same red hitbox range (only 1 player using correct hit scaling values in such case, regardless if they are applied via HitDef or AttackMulSet sctrl).
+**Optional Parameters:**
+- **id** `int` Makes hitScale affect only the specified target.
+
+- **affects** `string array` damage, hitTime, pauseTime
+
+- **mul** `float` Damage multiplier. For example a **mul** of 0.5 halves the damage.
+- **add** `floar` Value to add to the damage.
+
+- **addType** `string` Specifies how **add** and **mul** interact. (Defaults to "MulFirst")
+  - `"AddFirst"` Applies **add** then multiplies the damage by **mul**.
+  - `"MulFirst"` Multiplies the damage by **mul** the adds **add**.
+
+- **min** `float` Minimum damage scale. (Percentage)
+- **max** `float` Maximum damage scale, takes into account both **mul** and 
+
+- **reset** `0|1|2`
+  - `0` Does nothing.
+  - `1` Ignores the active scale value for the next time a target is hit.
+  -  `2` Resets all the active damage scaling for your targets.
+
+- **time**  `int` 
+
+- **force** `bool` Apiles the damage scaling without waiting for the enemy to be hit.
 
 ## <a name="sctrlnew_lifebaraction">LifebarAction</a>
 
