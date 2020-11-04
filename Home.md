@@ -3480,7 +3480,7 @@ As explained in *select.def*, character parameters are defined in the same line 
 ```lua
 --function declared via external module
 function myFunction(myArgument)
-  --any Lua code goes here. The function should return boolean data type (*true* or *false*)
+  --any Lua code goes here. The function should return boolean data type (true or false)
 end
 ```
 
