@@ -2000,7 +2000,7 @@ trigger1 = !Standby
 
 ## <a name="triggernew_teamleader">TeamLeader</a>
 
-In *single*, *turns* and *ratio* team modes the trigger returns currently active [playerno](#sctrlnew_playerno); in *simul* and *tag* team leader is the first party member (TeamLeader = TeamSide). Who is considered team leader can be also manually adjusted via optional TagIn sctrl leader parameter. Swapping leader changes lifebar elements assignment (leader uses P1 lifebar elements, remaining players positions are moved accordingly, in ascending players order).
+In *single*, *turns* and *ratio* team modes the trigger returns currently active [playerno](#sctrlnew_playerno); in *simul* and *tag* team leader is the first party member (TeamLeader = TeamSide). Who is considered team leader can be also manually adjusted via optional [TagIn](#sctrlnew_tagin) sctrl leader parameter. Swapping leader changes lifebar elements assignment (leader uses P1 lifebar elements, remaining players positions are moved accordingly, in ascending players order).
 
 >Format:  
 >TeamLeader  
