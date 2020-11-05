@@ -1,1 +1,904 @@
-dummy
+- [New state controllers](State-controllers/#new)
+  * [Dialogue](State-controllers/#new_dialogue)
+  * [DizzySet](State-controllers/#new_dizzyset)
+  * [DizzyPointsAdd](State-controllers/#new_dizzypointsadd)
+  * [DizzyPointsSet](State-controllers/#new_dizzypointsset)
+  * [GuardBreakSet](State-controllers/#new_guardbreakset)
+  * [GuardPointsAdd](State-controllers/#new_guardpointsadd)
+  * [GuardPointsSet](State-controllers/#new_guardpointsset)
+  * [HitScaleSet](State-controllers/#new_hitscaleset)
+  * [LifebarAction](State-controllers/#new_lifebaraction)
+  * [LoadFile](State-controllers/#new_loadfile)
+  * [MapAdd](State-controllers/#new_mapadd)
+  * [MapSet](State-controllers/#new_mapset)
+  * [MatchRestart](State-controllers/#new_matchrestart)
+  * [ParentMapAdd](State-controllers/#new_parentmapadd)
+  * [ParentMapSet](State-controllers/#new_parentmapset)
+  * [PrintToConsole](State-controllers/#new_printtoconsole)
+  * [RankAdd](State-controllers/#new_rankadd)
+  * [RedLifeAdd](State-controllers/#new_redlifeadd)
+  * [RedLifeSet](State-controllers/#new_redlifeset)
+  * [RemapSprite](State-controllers/#new_remapsprite)
+  * [RootMapAdd](State-controllers/#new_rootmapadd)
+  * [RootMapSet](State-controllers/#new_rootmapset)
+  * [RootVarAdd](State-controllers/#new_rootvaradd)
+  * [RootVarSet](State-controllers/#new_rootvarset)
+  * [RoundTimeAdd](State-controllers/#new_roundtimeadd)
+  * [RoundTimeSet](State-controllers/#new_roundtimeset)
+  * [SaveFile](State-controllers/#new_savefile)
+  * [ScoreAdd](State-controllers/#new_scoreadd)
+  * [TagIn](State-controllers/#new_tagin)
+  * [TagOut](State-controllers/#new_tagout)
+  * [TargetDizzyPointsAdd](State-controllers/#new_targetdizzypointsadd)
+  * [TargetGuardPointsAdd](State-controllers/#new_targetguardpointsadd)
+  * [TargetRedLifeAdd](State-controllers/#new_targetredlifeadd)
+  * [TargetScoreAdd](State-controllers/#new_targetscoreadd)
+  * [TeamMapAdd](State-controllers/#new_teammapadd)
+  * [TeamMapSet](State-controllers/#new_teammapset)
+- [Changes to state controllers](State-controllers/#changed)
+  * [All states](State-controllers/#changed_all)
+    + [fightfx actions](State-controllers/#changed_all_fightfx)
+    + [RedirectID](State-controllers/#changed_all_redirectid)
+  * [AppendToClipboard, DisplayToClipboard](State-controllers/#changed_clipboard)
+  * [AssertSpecial parameters](State-controllers/#changed_assertspecial)
+    + [AutoGuard](State-controllers/#changed_assertspecial_autoguard)
+    + [NoAirJump](State-controllers/#changed_assertspecial_noairjump)
+    + [NoBrake](State-controllers/#changed_assertspecial_nobrake)
+    + [NoCrouch](State-controllers/#changed_assertspecial_nocrouch)
+    + [NoFastRecoverFromLieDown](State-controllers/#changed_assertspecial_nofastrecoverfromliedown)
+    + [NoFallCount](State-controllers/#changed_assertspecial_nofallcount)
+    + [NoFallDefenceUp](State-controllers/#changed_assertspecial_nofalldefenceup)
+    + [NoGetUpFromLieDown](State-controllers/#changed_assertspecial_nogetupfromliedown)
+    + [NoHardcodedKeys](State-controllers/#changed_assertspecial_nohardcodedkeys)
+    + [NoInput](State-controllers/#changed_assertspecial_noinput)
+    + [NoJump](State-controllers/#changed_assertspecial_nojump)
+    + [NoKoVelocity](State-controllers/#changed_assertspecial_nokovelocity)
+    + [NoPowerBarDisplay](State-controllers/#changed_assertspecial_nopowerbardisplay)
+    + [NoStand](State-controllers/#changed_assertspecial_nostand)
+    + [NoTurnTarget](State-controllers/#changed_assertspecial_noturntarget)
+    + [RoundNotSkip](State-controllers/#changed_assertspecial_roundnotskip)
+  * [Explod parameters](State-controllers/#changed_explod)
+    + [under](State-controllers/#changed_explod_under)
+  * [Helper parameters](State-controllers/#changed_helper)
+    + [ExtendsMap](State-controllers/#changed_helper_extendsmap)
+    + [Immortal](State-controllers/#changed_helper_immortal)
+    + [InheritJuggle](State-controllers/#changed_helper_inheritjuggle)
+    + [keyctrl](State-controllers/#changed_helper_keyctrl)
+  * [HitDef parameters](State-controllers/#changed_hitdef)
+    + [DizzyPoints](State-controllers/#changed_hitdef_dizzypoints)
+    + [GuardPoints](State-controllers/#changed_hitdef_guardpoints)
+    + [RedLife](State-controllers/#changed_hitdef_redlife)
+    + [Score](State-controllers/#changed_hitdef_score)
+    + [TeamSide](State-controllers/#changed_hitdef_teamside)
+  * [ModifyExplod parameters](State-controllers/#changed_modifyexplod)
+    + [anim](State-controllers/#changed_modifyexplod_anim)
+    + [ignorehitpause](State-controllers/#changed_modifyexplod_ignorehitpause)
+    + [ownpal](State-controllers/#changed_modifyexplod_ownpal)
+    + [space](State-controllers/#changed_modifyexplod_space)
+  * [Projectile parameters](State-controllers/#changed_projectile)
+    + [Platform](State-controllers/#changed_projectile_platform)
+    + [PlatformWidth](State-controllers/#changed_projectile_platformwidth)
+    + [PlatformHeight](State-controllers/#changed_projectile_platformheight)
+    + [PlatformAngle](State-controllers/#changed_projectile_platformangle)
+    + [PlatformFence](State-controllers/#changed_projectile_platformfence)
+    + [ProjAngle](State-controllers/#changed_projectile_projangle)
+  * [SelfState parameters](State-controllers/#changed_selfstate)
+    + [ReadPlayerID](State-controllers/#changed_selfstate_readplayerid)
+
+# <a name="new">New state controllers</a>
+
+## <a name="new_dialogue">Dialogue</a>
+
+Assigns a dialogue data to be displayed either right before lifebar calls fight during first round (last frame of  RoundState = 1) or at the last active frame of the final round (RoundState = 4, right before screen starts fading out). If more than 1 player calls this sctrl, who will end up initiating dialogue is chosen randomly.
+
+>Required parameters:  
+>textX = "*dialogue_info*" (string)  
+>String containing information needed for displaying dialogue. There can be multiple *text* parameters assigned, each suffixed with numbers in ascending order. The parameter stores both text, as well as optional tokens (enclosed in <> brackets) for controlling other aspects of dialogue (listed below).
+>  
+>Optional parameters:  
+>hidebars = *bars_flag* (int)  
+>Set to nonzero to hide lifebars as soon as the sctrl is called (by default lifebar is hidden only when actual dialogue starts).  
+
+How the rendered dialogue will look like (positioning, default face sprites, background definition, default time between text etc.) is controlled by `[Dialogue Info]` screenpack parameters (refer to system.def distributed with engine for a working example). With appropriate screenpack parameters it's also possible to skip to the next *text* parameter during dialogue via button press, without ending it all together. If this screenpack group is missing, dialogue won't be initiated at all (`enabled` parameter defaults to 0).
+
+**Optional text tokens**
+
+Tokens prefixed with *pX* (where X is 1 or 2) refers to screenpack `[Dialogue Info]` parameters prefixed the same way. Some tokens accepts *redirection* argument that points to which player assets (sprite, sound, anim, state) should be used.
+
+Following redirection are supported:
+- `self`: redirects to player that called the sctrl
+- `playerno(X)`: redirects to [playerno](Triggers/#new_playerno) X
+- `enemy(X)`: redirects to enemy X of the player that called the sctrl (defaults to 0, the first enemy, if bracket is ommiteed)
+- `partner(X)`: redirects to partner X of the player that called the sctrl (defaults to 0, the first partner, if bracket is ommiteed)
+- `enemyname(name)`: redirects to the enemy with matching name (the internal `name` parameter specified in .DEF file)
+- `partnername(name)`: redirects to the partner with matching name (the internal `name` parameter specified in .DEF file)
+
+Token list:
+- `<pX>`: changes which dialogue box side (replace X with 1 or 2) should be used to render text. Defaults to p1 side.
+- `<pXname=name>`: changes pX side name displayed during dialogue to the string within quotation marks
+- `<pXname=redirection>`: changes pX side name displayed during dialogue to the redirected player displayname (as specified in displayname parameter within the .DEF file)
+- `<pXface=redirection,group_no,sprite_no>`: changes pX side sprite group and index that should be used to render face portrait. Defaults to sprite numbers assigned via screenpack (also defaults to these numbers if specified ones are missing, unless *group_no* is set to -1 - in such case face rendering is completely disabled).
+- `<sound=redirection,group_no,sound_no,volumscale>`: plays back a sound. *volumscale* argument is optional (defaults to 255).
+- `<anim=redirection,anim_no>`: changes the action number of the player's animation
+- `<state=redirection,state_no>`: changes the state number of the player
+- `<displayname=redirection>`: part of the dialogue text replaced automatically with redirected player displayname (as specified in displayname parameter within the .DEF file)
+- `<wait=ticks>`: amount of ticks delay before sctrl resume further text parameter parsing
+
+As an example, below code showcases Symphony of the Night (in)famous cutscene recreated with Dialogue sctrl, using various advanced tokens (keep in mind that in most cases, when you don't have to switch face sprites, play voiceovers or adjust timings, the only commonly used *text* token is `<pX>`)
+
+Click on the image to watch the video corresponding to below code.
+
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/BbUnJT9KnnU/0.jpg)](http://www.youtube.com/watch?v=BbUnJT9KnnU "Ikemen GO SotN cutscene")
+
+```ini
+[State 191, Dialogue]
+type = Dialogue
+trigger1 = enemy,Name="Demitri Maximoff"
+hidebars = 1
+text1 = "<p1><p1face=self,9100,0><p2face=enemy,9100,4><sound=self,9100,0>Die monster.<wait=60> You don't belong in this world!"
+text2 = "<p2><sound=enemy,9100,0>It was not by my hand that I am once again given flesh.<wait=120> I was called here by humans, who wish to pay me tribute.<wait=170>"
+text3 = "<p1><p1face=self,9100,1><sound=self,9100,1>Tribute!?!<wait=30> You steal men's souls, and make them your slaves!<wait=90>"
+text4 = "<p2><p2face=enemy,9100,2><sound=enemy,9100,1>Perhaps the same could be said of all religions...<wait=30>"
+text5 = "<p1><p1face=self,9100,7><sound=self,9100,2>Your words are as empty as your soul!<wait=80><p1face=self,9100,4> Mankind ill needs a savior such as you!<wait=70>"
+text6 = "<p2><p2face=enemy,9100,5><sound=enemy,9100,2>What is a man?<wait=75><p1face=self,9100,2> A miserable little pile of secrets!<wait=75> But enough talk...<wait=30> Have at you!"
+
+[State 180, Dialogue]
+type = Dialogue
+trigger1 = Win && enemy,Name="Demitri Maximoff"
+text1 = "<p2><p1face=self,9100,6><p2face=enemy,9100,3><sound=enemy,9200,0><anim=self,0><state=enemy,5500>How?<wait=120> How is that I have been so defeated?<wait=120>"
+text2 = "<p1><p1face=self,9100,3><sound=self,9200,0><displayname=enemy>, you have been doomed ever since you lost the ability to love.<wait=20>"
+text3 = "<p2><p2face=enemy,9100,0><sound=enemy,9200,1>Ah...<wait=90> sarcasm.<p1face=self,9100,5><wait=40><state=self,186>"
+```
+
+## <a name="new_dizzyset">DizzySet</a>
+
+Sets the player's Dizzy flag. For the duration that this flag is set, combo hit counter does not reset and the combo count lifebar text will stay on screen. 
+
+>Required parameters:  
+>value = *dizzy_flag* (int)  
+>Set to nonzero to add Dizzy flag, or 0 to remove it.  
+
+## <a name="new_dizzypointsadd">DizzyPointsAdd</a>
+
+Adds the specified amount to the player's dizzy points.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is the number to add to the player's dizzy points.  
+
+## <a name="new_dizzypointsset">DizzyPointsSet</a>
+
+Sets the amount of dizzy points that the player has.
+
+>Required parameters:  
+>value = *set_amt* (int)  
+>*set_amt* is the new value to set the player's dizzy points to.  
+
+## <a name="new_guardbreakset">GuardBreakSet</a>
+
+Sets the player's Guard Break flag.
+
+>Required parameters:  
+>value = *break_flag* (int)  
+>Set to nonzero to add Guard Break flag, or 0 to remove it.  
+
+## <a name="new_guardpointsadd">GuardPointsAdd</a>
+
+Adds the specified amount to the player's guard points.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is the number to add to the player's guard points.  
+
+## <a name="new_guardpointsset">GuardPointsSet</a>
+
+Sets the amount of guard points that the player has.
+
+>Required parameters:  
+>value = *set_amt* (int)  
+>*set_amt* is the new value to set the player's guard points to.  
+
+## <a name="new_hitscaleset">HitScaleSet</a>
+
+Configures the damage scales based on the parameters provided.
+The damage scale activates on hit and stacks with himself.
+If there is a HitScale for a specific ID it takes priority over the default one.
+
+The damage scale gets reset once a char leaves hit state.
+
+**Optional Parameters:**
+- **id** `int` Makes hitScale affect only the specified target.
+
+- **affects** `string array` damage, hitTime, pauseTime
+
+- **mul** `float` Damage multiplier. For example a **mul** of 0.5 halves the damage.
+- **add** `floar` Value to add to the damage.
+
+- **addType** `string` Specifies how **add** and **mul** interact. (Defaults to "MulFirst")
+  - `"AddFirst"` Applies **add** then multiplies the damage by **mul**.
+  - `"MulFirst"` Multiplies the damage by **mul** the adds **add**.
+
+- **min** `float` Minimum damage scale. (Percentage)
+- **max** `float` Maximum damage scale, takes into account both **mul** and 
+
+- **reset** `0|1|2`
+  - `0` Does nothing.
+  - `1` Ignores the active scale value for the next time a target is hit.
+  -  `2` Resets all the active damage scaling for your targets.
+
+- **time**  `int` 
+
+- **force** `bool` Apiles the damage scaling without waiting for the enemy to be hit.
+
+## <a name="new_lifebaraction">LifebarAction</a>
+
+Displays text/sprites/anims synchronized with each other, using [lifebar data](Lifebar-features/#new_action). The intended use case is implementation of messages, often found in commercial fighting games.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>top = *top_flag* (int)  
+>Set to nonzero to move the message on top of the messages queue (by default new messages is appended as the end).  
+>  
+>time = *time_set* (int)  
+>Specifies how long in ticks the message should be displayed. Defaults to time assigned by lifebar DEF file.  
+>  
+>timemul = *time_mul* (float)  
+>Specifies the desired time multiplier. For instance, *time_mul* of 0.5 halves the time in which the message is displayed.
+>  
+>anim = *anim_no* (int)  
+>Specifies the number of the animation that should be used as a message (declared in lifebar DEF file).  
+>  
+>spr = *group_no*, *sprite_no* (int, int)  
+>Values correspond to the identifying pair assigned to sprite in the lifebar sff file.  
+>  
+>snd = *group_no*, *sound_no* (int, int)  
+>Values correspond to the identifying pair assigned to sound in the lifebar snd file.  
+>  
+>text = *"message"* (string)  
+>Text to be rendered as a message.  
+
+Refer to *data/action.zss* file and default lifebar distributed with engine for a working example.
+
+## <a name="new_loadfile">LoadFile</a>
+
+Loads the specified data and overrides the data of the execution character. Note that all the data before reading will disappear.
+
+>Required parameters:  
+>savedata = *var_type* (string)  
+>Specifies the data type to be read (var, fvar, or map).  
+>  
+>path = "*save_path*" (string)  
+>Specifies the path of the file to be read (relative to the character folder). An error occurs if you make a mistake in the path.  
+
+```ini
+[State Test]
+type = LoadFile
+trigger1 = time = 10
+savedata = var
+path = "kfm.gob"
+```
+
+## <a name="new_mapadd">MapAdd</a>
+
+Adds value to player's map.
+
+>Required parameters:  
+>map = "*map_name*" (string)  
+>Specifies a name of the map that we add value to.  
+>  
+>value = *expr* (int or float)  
+>*expr* is the value to add to the map.  
+
+## <a name="new_mapset">MapSet</a>
+
+Sets value to player's map. This state controller can be used to change a number that has already been set via character's DEF file or to set a new map.
+
+>Required parameters:  
+>map = "*map_name*" (string)  
+>Specifies a name of the map that we assign value to.  
+>  
+>value = *expr* (int or float)  
+>*expr* is the value to assign to the map.  
+
+## <a name="new_matchrestart">MatchRestart</a>
+
+Reset the round or match and resume. By default (when no optional parameters are set) has the same effect as F4 debug key (round restart). Optionally allows characters and stage reloading, which also changes the state controller functionality to work like shift+F4 debug key (match restart).
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>pXdef = "*char_path*" (string)  
+>Path of the def file to read when reloading player 1-8 (replace X with player number). *char_path* is relative to the folder of character that triggered MatchRestart.  
+>  
+>stagedef = "*stage_path*" (string)  
+>Path of the stage def file to read when reloading. *stage_path* is relative to the folder of character that triggered MatchRestart.  
+>  
+>reload = *p1, p2, p3, p4, p5, p6, p7, p8* (int)  
+>This parameter specifies whether to reload particular character. Defaults to 0 (round is reset without characters reloading)  
+
+```ini
+[State Test]
+type = MatchRestart
+trigger1 = time = 10
+p1def = "kfm.def"
+p2def = "../suavedude/suavedude.def"
+stagedef = "../../stages/stage0.def"
+reload = 1, 1
+```
+
+## <a name="new_parentmapadd">ParentMapAdd</a>
+
+If the player is a helper, adds value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
+
+>Required parameters:  
+>map = "*map_name*" (string)  
+>Specifies a name of the map that we add value to.  
+>  
+>value = *expr* (int or float)  
+>*expr* is the value to add to the map.  
+
+## <a name="new_parentmapset">ParentMapSet</a>
+
+If the player is a helper, sets value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
+
+>Required parameters:  
+>map = "*map_name*" (string)  
+>Specifies a name of the map that we assign value to.  
+>  
+>value = *expr* (int or float)  
+>*expr* is the value to assign to the map.  
+
+## <a name="new_printtoconsole">PrintToConsole</a>
+
+This controller is only useful for debugging. PrintToConsole prints a specified message to debug mode console, as well as terminal / command line window, if it's opened.
+
+The syntax is the same as DisplayToClipboard:
+
+>Required parameters:  
+>text = "*format_string*" (string)  
+>*format_string* must be encased in double-quotes. It is a printf format string, so if you know about printf, you can skip this description. The format string contains any text you wish to display. You can also use \n to generate a line break, and \t to generate a tab character (tab width is equivalent to 4 characters). To display the value of an arithmetic expression, you can put a %d (for ints) or a %f (for floats) in the format string, then specify the expression in the params list. To display a % character, you must put %% in the format string.  
+>  
+>Only signed integer and floating-point format specifiers are accepted: %d, %i, %f, %F, %e, %E, %g, or %G. Format specifiers (e.g., %0.2f, %v) are supported. Recognized escape sequences are \n, \t, \\, and \".  
+>  
+>Optional parameters:  
+>params = *exp_1, exp_2, (...)*  
+>Unlimited amount of numeric arguments can be specified in the format string. These should be listed under the params item, in order. The type of each parameter must match its format specifier. You cannot specify more or less parameters than are called for in the format string.  
+>  
+>If there is a type mismatch between the format specifier and the parameter actually provided, then the actual value of the parameter will be shown in an appropriate form for that type, using default formatting options.  
+
+```ini
+[State Test]
+type = PrintToConsole
+text = "The value of var(17) is %d, which is %f%% of 23.\n\t--Kiwi."
+params = var(17):=1,var(17)/.230
+
+; prints the following to console:
+;The value of var(17) is 1, which is 4.347826% of 23.
+;	--Kiwi.
+```
+
+## <a name="new_rankadd">RankAdd</a>
+
+State controller used during match to store rank data that results in match performance being graded at the end of each round (during RoundState = 4).
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>type = "*rank_prefix*" (string)  
+>Defines rank type (group). Points gathered within group are rendered as individual bars. If omitted rank points belong to general group (only used to display overall grade). Text typed here corresponds to screenpack parameters prefixed with this string (you don't have to use default prefixes)  
+>  
+>value = *add_amt* (float)  
+>*add_amt* is the number to add to the player's rank points. Rank points are stored independently for each *rank_prefix*  
+>  
+>max = *max_amt* (float)  
+>Sum of already stored rank points (of matching *rank_prefix* group, if specified) and points added by *add_amt* parameter, won't exceed this value.  
+>  
+>icon = "*icon_prefix*" (string)  
+>Assigns icon for displaying during rank screen. Text typed here corresponds to screenpack parameters prefixed with this string (you don't have to use default prefixes)  
+
+How the rank screen will look like is controlled by `[Rank Info]` screenpack parameters (refer to system.def distributed with engine for a working example). If this screenpack group is missing, rank grade won't be displayed at all (`enabled` parameter defaults to 0). Refer to *data/rank.zss* file for example rank system state controller implementation. More information about default Ikemen GO rank system is available [here](Miscellaneous-Info/#rank).
+
+## <a name="new_redlifeadd">RedLifeAdd</a>
+
+Adds the specified amount to the player's red life, scaled by the player's defense multiplier if necessary.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is the number to add to the player's red life.  
+>  
+>Optional parameters:  
+>absolute = *abs_flag* (int)  
+>If *abs_flag* is 1, then *add_amt* will not be scaled (i.e. attack and defense multipliers will be ignored). Defaults to 0.  
+
+## <a name="new_redlifeset">RedLifeSet</a>
+
+Sets the amount of red life that the player has.
+
+>Required parameters:  
+>value = *set_amt* (int)  
+>*set_amt* is the new value to set the player's red life to.  
+
+## <a name="new_remapsprite">RemapSprite</a>
+
+Remaps one sprite with another (or does this for multiple sprites at once, based on character's CNS [RemapPreset](Character-features/#cns_remappreset) data)
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>reset = *reset_flag* (int)  
+>Set to 1 to reset all existing sprite remaps. Defaults to 0.  
+>  
+>preset = "*preset_name*" (string)  
+>Name of the character's CNS `RemapPreset` data.  
+>  
+>source = *src_spr_grp, src_spr_item* (int, int)  
+>See below.  
+>  
+>dest = *dst_spr_grp, dst_spr_item* (int, int)  
+>Any animation that references source sprite will be drawn using the dest sprite instead. Note that the dest sprite group number and item refers to an unmapped sprite numbers.  
+
+```ini
+[State Test]
+type = RemapSprite
+trigger1 = var(10)=1
+preset = "MyTransformation"
+reset = 1
+```
+
+## <a name="new_rootmapadd">RootMapAdd</a>
+
+If the player is a helper, adds value to root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
+
+>Required parameters:  
+>map = "*map_name*" (string)  
+>Specifies a name of the map that we add value to.  
+>  
+>value = *expr* (int or float)  
+>*expr* is the value to add to the map.  
+
+## <a name="new_rootmapset">RootMapSet</a>
+
+If the player is a helper, sets value root's map. If the player is not a helper, this controller does nothing. Root refers to the main player.
+
+>Required parameters:  
+>map = "*map_name*" (string)  
+>Specifies a name of the map that we assign value to.  
+>  
+>value = *expr* (int or float)  
+>*expr* is the value to assign to the map.  
+
+## <a name="new_rootvaradd">RootVarAdd</a>
+
+If the player is a helper, adds value to root's working variables. Either a float variable or an int variable can be added by this controller. If the player is not a helper, this controller does nothing. Root refers to the main player.
+
+>Required parameters (int version):  
+>v = *var_no* (int)  
+>*var_no* should evaluate to an integer between 0 and 59.  
+>  
+>value = *int_expr* (int)  
+>*int_expr* is the value to add to the int variable indicated by var_no.  
+>  
+>Required parameters (float version):  
+>fv = *var_no* (int)  
+>*var_no* should evaluate to an integer between 0 and 39.  
+>  
+>value = *float_expr* (float)  
+>*float_expr* is the value to add to the float variable indicated by var_no.  
+>  
+>Alternate syntax:  
+>var(var_no) = *int_expr* (int version)  
+>fvar(var_no) = *float_expr* (float version)  
+
+## <a name="new_rootvarset">RootVarSet</a>
+
+If the player is a helper, sets value root's working variables. Either a float variable or an int variable can be set by this controller. If the player is not a helper, this controller does nothing. Root refers to the main player.
+
+>Required parameters (int version):  
+>v = *var_no* (int)  
+>*var_no* should evaluate to an integer between 0 and 59.  
+>  
+>value = *int_expr* (int)  
+>*int_expr* is the value to assign to the int variable indicated by var_no.  
+>  
+>Required parameters (float version):  
+>fv = *var_no* (int)  
+>*var_no* should evaluate to an integer between 0 and 39.  
+>  
+>value = *float_expr* (float)  
+>*float_expr* is the value to assign to the float variable indicated by var_no.  
+>  
+>Alternate syntax:  
+>var(var_no) = *int_expr* (int version)  
+>fvar(var_no) = *float_expr* (float version)  
+
+## <a name="new_roundtimeadd">RoundTimeAdd</a>
+
+Add specified amount of ticks into round time.
+
+>Required parameters:  
+>value = *add_ticks* (int)  
+>add_ticks specifies the number of ticks that should be added to round time.  
+
+## <a name="new_roundtimeset">RoundTimeSet</a>
+
+Set round time to specified amount of ticks.
+
+>Required parameters:  
+>value = *set_ticks* (int)  
+>set_ticks specifies the number of ticks that should be set as a current round time.  
+
+## <a name="new_savefile">SaveFile</a>
+
+Put specified data together and save it as binary. It uses gob, which is a serialized format for Go language, as the storage format. All characters specified by the character or helper who executed the function are stored at that time.
+
+>Required parameters:  
+>savedata = *var_type*  
+>Specifies the data type saved by savedata (var, fvar, or map).  
+>  
+>path = "*save_path*" (string)  
+>Specifies the save destination file path (relative to the character folder). Can use any extension (.gob is recommended)  
+
+```ini
+[State Test]
+type = SaveFile
+trigger1 = time = 10
+savedata = var
+path = "kfm.gob"
+```
+
+## <a name="new_scoreadd">ScoreAdd</a>
+
+Adds the specified amount of points to P1 current score counter.
+
+>Required parameters:  
+>value = *expr* (float)  
+>*expr* is the the number of score points to add to the P1 current score counter.  
+
+```ini
+[State Test]
+type = ScoreAdd
+trigger1 = AnimElem = 21
+value = 100
+```
+
+## <a name="new_tagin">TagIn</a>
+
+Makes the P1 and/or the specified partner exit Standby state. If no parameters are given it affects the player that called it. (Also affects helpers)
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+*All [TagOut](State-controllers/#new_tagout) parameters work with some extra ones specified bellow*  
+>ctrl = "*ctrl_flag*" (int)  
+>Sets the P1 control flag.  
+>  
+>leader = *leader_playerno* (int)  
+>Sets the player who is considered a [team leader](Triggers/#new_teamleader) to the specified [playerno](Triggers/#new_playerno).  
+>  
+>partnerctrl = *partnerctrl_flag* (int)  
+>Sets the *partner_no* control flag.  
+
+**Example:**
+```ini
+[State]
+type = TagIn
+trigger1 = Time = 0
+leader = PlayerNo
+stateno = 5600
+```
+
+## <a name="new_tagout">TagOut</a>
+
+Makes the P1 and/or the specified partner enter Standby state. If no parameters are given it affects the player that called it. (Also affects helpers)
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>self = *self_flag* (int)  
+>Set to 0 to not affect P1. Defaults to 1.  
+>  
+>partner = *partner_no* (int)  
+>Specifies what teammate is afected.  
+>  
+>stateno = *state_no* (int)  
+>The number of the state to change P1 to.  
+>  
+>partnerstateno = *partnerstate_no* (int)  
+>The number of the state to change *partner_no* to.  
+
+**Example:**
+```ini
+[State]
+type = TagOut
+trigger1 = Time = 0
+```
+
+## <a name="new_targetdizzypointsadd">TargetDizzyPointsAdd</a>
+
+Adds the specified amount to all targets' dizzy points.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is added to each target's dizzy points.  
+>  
+>Optional parameters:  
+>ID = *target_id* (int)  
+>Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+
+## <a name="new_targetguardpointsadd">TargetGuardPointsAdd</a>
+
+Adds the specified amount to all targets' guard points.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is added to each target's guard points.  
+>  
+>Optional parameters:  
+>ID = *target_id* (int)  
+>Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+
+## <a name="new_targetredlifeadd">TargetRedLifeAdd</a>
+
+Adds the specified amount to all targets' red life, scaled by the targets' defense multipliers if necessary.
+
+>Required parameters:  
+>value = *add_amt* (int)  
+>*add_amt* is added to each target's red life.  
+>  
+>Optional parameters:  
+>ID = *target_id* (int)  
+>Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+>  
+>absolute = *abs_flag* (int)  
+>If *abs_flag* is 1, then *add_amt* will not be scaled (i.e. attack and defense multipliers will be ignored). Defaults to 0.  
+
+
+## <a name="new_targetscoreadd">TargetScoreAdd</a>
+
+Adds the specified amount of points to targets' current score counter.
+
+>Required parameters:  
+>value = *expr* (float)  
+>*expr* is the the number of score points to add to the target's current score counter.  
+>  
+>Optional parameters:  
+>ID = *target_id* (int)  
+>Specifies the desired target ID to affect. Only targets with this target ID will be affected. Defaults to -1 (affects all targets.)  
+
+## <a name="new_teammapadd">TeamMapAdd</a>
+
+Adds value to all team members maps.
+
+>Required parameters:  
+>map = "*map_name*" (string)  
+>Specifies a name of the map that we add value to.  
+>  
+>value = *expr* (int or float)  
+>*expr* is the value to add to the map.  
+
+## <a name="new_teammapset">TeamMapSet</a>
+
+Sets value to all team members maps.
+
+>Required parameters:  
+>map = "*map_name*" (string)  
+>Specifies a name of the map that we assign value to.  
+>  
+>value = *expr* (int or float)  
+>*expr* is the value to assign to the map.  
+
+# <a name="changed">Changes to state controllers</a>
+
+## <a name="changed_all">All states</a>
+
+### <a name="changed_all_fightfx">fightfx actions</a>
+
+All the remaining CNS parameters used to assign character's actions, that didn't support `F` prefix (*[Statedef]*, *ChangeState*, *SelfState*, *ChangeAnim*, *ChangeAnim2*, *Projectile*) have access to loading animations from fightfx.air (same implementation as *Explod* anim parameter).
+
+### <a name="changed_all_redirectid">RedirectID</a>
+
+Can be used for all state controllers. An optional parameter that changes the executor of the statedef to a specified PlayerID character. It is possible to interfere with the target without taking the target. You can easily implement the behaviour of a so-called persistent target.
+
+Example of a poison effect that reduces life, applied without touching the opponent:
+
+```ini
+[State -2, Poison]
+type = LifeAdd
+trigger1 = <Is the enemy posioned? trigger>
+value = -1
+kill = 0
+RedirectID = <Enemy id here>
+```
+
+Example of increasing team leader's (P1 or P2) map, regardless of who is running it, if leader's map is < 10.
+
+```ini
+[State Test]
+type = MapAdd
+trigger1 = PlayerID(GetPlayerID(TeamSide)), Map(someMapName) < 10
+value = 1
+RedirectID = GetPlayerID(TeamSide)
+```
+
+The following SCTLs does not work for RedirectID because they are only active in the frame they are executed:
+
+* PosFreeze
+* Trans
+* Part of AssertSpecial (ScreenBound, PlayerPush, AngleDraw)
+
+## <a name="changed_clipboard">AppendToClipboard, DisplayToClipboard</a>
+
+Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it supports format specifiers, e.g. %0.2f (prints float value truncated to 2 digits), %v (prints the value in a default format and optimal formatting, regardless if it's int, float or string).
+
+## <a name="changed_assertspecial">AssertSpecial parameters</a>
+
+### <a name="changed_assertspecial_autoguard">AutoGuard</a>
+
+While asserted, makes the player guard automatically, without need to press back direction
+
+### <a name="changed_assertspecial_noairjump">NoAirJump</a>
+
+Disables the hard-coded state transitions to State 45 when `Ctrl=1 && StateType=A && Command="holdup"` and `AirJump.Num` allows
+
+### <a name="changed_assertspecial_nobrake">NoBrake</a>
+
+Disables the hard-coded state transitions to State 0 when `StateNo=20 && Command!="holdfwd" && Command!="holdback"`
+
+### <a name="changed_assertspecial_nocrouch">NoCrouch</a>
+
+Disables the hard-coded state transitions to State 10 when `Ctrl=1 && StateType=S && Command="holddown"`
+
+### <a name="changed_assertspecial_nofastrecoverfromliedown">NoFastRecoverFromLieDown</a>
+
+Disables the hard-coded faster recover from lie down on key input mashing when `StateType=L && GetHitVar(RecoverTime)>0`
+
+### <a name="changed_assertspecial_nofallcount">NoFallCount</a>
+
+Disables the hard-coded FallCount increment when `StateNo=5070 || StateNo=5100`
+
+### <a name="changed_assertspecial_nofalldefenceup">NoFallDefenceUp</a>
+
+Disables the hard-coded defence-up when `StateNo=5070 || StateNo=5100`
+
+### <a name="changed_assertspecial_nogetupfromliedown">NoGetUpFromLieDown</a>
+
+Disables the hard-coded state transitions to State 5120 when `StateNo=5110 && GetHitVar(RecoverTime)=0`
+
+### <a name="changed_assertspecial_nohardcodedkeys">NoHardcodedKeys</a>
+
+Disables the hard-coded state transitions when pressing directional keys (combination of `NoJump`, `NoAirJump`, `NoCrouch`, `NoStand`, `NoWalk`, `NoBrake`, `NoGuard`, `NoAirGuard`)
+
+### <a name="changed_assertspecial_noinput">NoInput</a>
+
+While asserted, makes the player ignore any player/cpu inputs
+
+### <a name="changed_assertspecial_nojump">NoJump</a>
+
+Disables the hard-coded state transitions to State 40 when `Ctrl=1 && StateType=S && Command="holdup"`
+
+### <a name="changed_assertspecial_nokovelocity">NoKoVelocity</a>
+
+While asserted, keeps engine from applying HitDef velocity adjustments upon KO
+
+### <a name="changed_assertspecial_nopowerbardisplay">NoPowerBarDisplay</a>
+
+While asserted, disables displaying powerbars by this playerno (with team power share option enabled and/or lifebar design with only 1 powerbar per side, the flag has to be asserted on team leader to disable powerbar rendering for whole team)
+
+### <a name="changed_assertspecial_nostand">NoStand</a>
+
+Disables the hard-coded state transitions to State 12 when `StateType=C && Command!="holddown"`
+
+### <a name="changed_assertspecial_noturntarget">NoTurnTarget</a>
+
+While asserted, keeps the opponent from automatically turning to face the player
+
+### <a name="changed_assertspecial_roundnotskip">RoundNotSkip</a>
+
+Disables intro and victory pose skipping via button press
+
+## <a name="changed_explod">Explod parameters</a>
+
+### <a name="changed_explod_under">under</a>
+
+If set to 1, the explod will be drawn under lifebar. This parameter is overwritten by `ontop` parameter, if also assigned. Defaults to 0.
+
+## <a name="changed_helper">Helper parameters</a>
+
+### <a name="changed_helper_extendsmap">ExtendsMap</a>
+
+If set to 1, the parent map is inherited by helper. Defaults to 0.
+
+### <a name="changed_helper_immortal">Immortal</a>
+
+If set to 1, the helper's life can't be reduced to 0. Defaults to 0.
+
+### <a name="changed_helper_inheritjuggle">InheritJuggle</a>
+
+If set to 1, helper's attacks also update parent's target list and add to the parent's juggle points. Also, the helper will inherit its parent's juggle points against attacked enemy. Setting it to 2 does the same thing but for root instead of parent. Defaults to 0.
+
+### <a name="changed_helper_keyctrl">keyctrl</a>
+
+In mugen this parameter accepts a single bollean int value that makes the helper being able to read command input and inherit its root's State -1. In Ikemen GO, on top of this functionality, the parameter optionally accepts more values that enable additional root's negative state inheritage (2 means that helper inherit its root's State -2 and so forth). 
+
+```ini
+keyctrl = 1, 3
+```
+
+## <a name="changed_hitdef">HitDef parameters</a>
+
+### <a name="changed_hitdef_dizzypoints">DizzyPoints</a>
+
+Specifies the amount of dizzy points to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` specified in data/common.const (0 by default), scaled by the targets' defense multipliers if necessary.
+
+### <a name="changed_hitdef_guardpoints">GuardPoints</a>
+
+Specifies the amount of guard points to give P2 if this HitDef is guarded. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToGuardPointsMul` specified in data/common.const, scaled by the targets' defense multipliers if necessary.
+
+### <a name="changed_hitdef_redlife">RedLife</a>
+
+Specifies the amount of red life to give P2 if this HitDef connects successfully. If omitted, it defaults to hit_damage (from "damage" parameter) multiplied by the value of `Default.LifeToRedLifeMul` specified in data/common.const (0 by default), scaled by the targets' defense multipliers if necessary.
+
+### <a name="changed_hitdef_score">Score</a>
+
+Specifies the score value added to P1 and P2 score count.
+
+### <a name="changed_hitdef_teamside">TeamSide</a>
+
+Makes the HitDef be treated as an attack from the TeamSide you specify (similar to the trigger of TeamSide).
+
+## <a name="changed_modifyexplod">ModifyExplod parameters</a>
+
+### <a name="changed_modifyexplod_anim">anim</a>
+
+Modifies the `anim` parameter of an existing Explod.
+
+### <a name="changed_modifyexplod_ignorehitpause">ignorehitpause</a>
+
+Modifies the `ignorehitpause` parameter of an existing Explod.
+
+### <a name="changed_modifyexplod_ownpal">ownpal</a>
+
+Modifies the `ownpal` parameter of an existing Explod.
+
+### <a name="changed_modifyexplod_space">space</a>
+
+Modifies the `space` parameter of an existing Explod.
+
+## <a name="changed_projectile">Projectile parameters</a>
+
+### <a name="changed_projectile_platform">Platform</a>
+
+TODO: ?
+
+### <a name="changed_projectile_platformwidth">PlatformWidth</a>
+
+TODO: ?
+
+### <a name="changed_projectile_platformheight">PlatformHeight</a>
+
+TODO: ?
+
+### <a name="changed_projectile_platformangle">PlatformAngle</a>
+
+TODO: ?
+
+### <a name="changed_projectile_platformfence">PlatformFence</a>
+
+TODO: ?
+
+### <a name="changed_projectile_projangle">ProjAngle</a>
+
+Specifies the angle to rotate the Projectile animation.
+
+## <a name="changed_selfstate">SelfState parameters</a>
+
+### <a name="changed_selfstate_readplayerid">ReadPlayerID</a>
+
+Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
