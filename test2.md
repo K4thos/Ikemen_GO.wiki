@@ -1,1 +1,1 @@
-[link](wiki/test#sctrlnew_dialogue)
+[link](test/sctrlnew_dialogue)
