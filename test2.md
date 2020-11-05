@@ -1,1 +1,1 @@
-[link](test/sctrlnew_printtoconsole)
+[link](test/#sctrlnew_printtoconsole)
