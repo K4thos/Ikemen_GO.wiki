@@ -1,1 +1,612 @@
-dummy
+- [Changes to existing sections](Lifebar-features/#existing)
+  * [*(all sections)*](Lifebar-features/#existing_all)
+    + [layerno = -1](Lifebar-features/#existing_all_layerno)
+    + [PalFX](Lifebar-features/#existing_all_palfx)
+    + [Top layer](Lifebar-features/#existing_all_top)
+  * [[Combo]](Lifebar-features/#existing_combo)
+    + [Damage and percentage value](Lifebar-features/#existing_combo_value)
+    + [Unhardcoded show/hide speed](Lifebar-features/#existing_combo_speed)
+  * [[Face] *(all variants)*](Lifebar-features/#existing_face)
+    + [Draw order](Lifebar-features/#existing_face_draworder)
+    + [KO overlay](Lifebar-features/#existing_face_ko)
+  * [[Info]](Lifebar-features/#existing_info)
+    + [localcoord](Lifebar-features/#existing_info_localcoord)
+  * [[Lifebar] *(all variants)*](Lifebar-features/#existing_lifebar)
+    + [Draw order](Lifebar-features/#existing_lifebar_draworder)
+    + [Front / mid element shifting](Lifebar-features/#existing_lifebar_shift)
+    + [Life value](Lifebar-features/#existing_lifebar_value)
+    + [Multiple front elements](Lifebar-features/#existing_lifebar_front)
+    + [Red Life](Lifebar-features/#existing_lifebar_redlife)
+    + [Unhardcoded Life depleting behavior](Lifebar-features/#existing_lifebar_depleting)
+  * [[Name] *(all variants)*](Lifebar-features/#existing_name)
+    + [Draw order](Lifebar-features/#existing_name_draworder)
+  * [[Powerbar] *(all variants)*](Lifebar-features/#existing_powerbar)
+    + [Draw order](Lifebar-features/#existing_powerbar_draworder)
+    + [Front / mid element shifting](Lifebar-features/#existing_powerbar_shift)
+    + [Multiple front elements](Lifebar-features/#existing_powerbar_front)
+    + [Power value](Lifebar-features/#existing_powerbar_value)
+    + [Separate bar for each power level](Lifebar-features/#existing_powerbar_levelbars)
+  * [[Round]](Lifebar-features/#existing_round)
+    + [Default sound for round start](Lifebar-features/#existing_round_defaultsound)
+    + [Final round element](Lifebar-features/#existing_round_final)
+    + [Powerbar sound assignment for each player](Lifebar-features/#existing_round_powerbarsound)
+    + [Unhardcoded KO slowdown](Lifebar-features/#existing_round_slowdown)
+    + [Unhardcoded match fade](Lifebar-features/#existing_round_fade)
+    + [Unhardcoded time before fight is called](Lifebar-features/#existing_round_callfight)
+    + [Win type events](Lifebar-features/#existing_round_wintype)
+  * [[Simul Face]](Lifebar-features/#existing_simulface)
+    + [Up to 8 faces for simul mode](Lifebar-features/#existing_simulface_8)
+  * [[Simul Name]](Lifebar-features/#existing_simulname)
+    + [Up to 8 names for simul mode](Lifebar-features/#existing_simulname_8)
+  * [[Time]](Lifebar-features/#existing_time)
+    + [Multiple fonts](Lifebar-features/#existing_time_fonts)
+- [New lifebar DEF file sections](Lifebar-features/#new)
+  * [[Action]](Lifebar-features/#new_action)
+  * [[AILevel]](Lifebar-features/#new_ailevel)
+  * [[Challenger]](Lifebar-features/#new_challenger)
+  * [[Guardbar]](Lifebar-features/#new_guardbar)
+  * [[Match]](Lifebar-features/#new_match)
+  * [[Mode]](Lifebar-features/#new_mode)
+  * [[Ratio]](Lifebar-features/#new_ratio)
+  * [[Score]](Lifebar-features/#new_score)
+  * [[Simul_3P Face]](Lifebar-features/#new_simul3pface)
+  * [[Simul_4P Face]](Lifebar-features/#new_simul4pface)
+  * [[Simul_3P Lifebar]](Lifebar-features/#new_simul3plifebar)
+  * [[Simul_4P Lifebar]](Lifebar-features/#new_simul4plifebar)
+  * [[Simul_3P Name]](Lifebar-features/#new_simul3pname)
+  * [[Simul_4P Name]](Lifebar-features/#new_simul4pname)
+  * [[Simul Powerbar]](Lifebar-features/#new_simulpowerbar)
+  * [[Simul_3P Powerbar]](Lifebar-features/#new_simul3ppowerbar)
+  * [[Simul_4P Powerbar]](Lifebar-features/#new_simul4ppowerbar)
+  * [[Simul Guardbar]](Lifebar-features/#new_simulguardbar)
+  * [[Simul_3P Guardbar]](Lifebar-features/#new_simul3pguardbar)
+  * [[Simul_4P Guardbar]](Lifebar-features/#new_simul4pguardbar)
+  * [[Simul Stunbar]](Lifebar-features/#new_simulstunbar)
+  * [[Simul_3P Stunbar]](Lifebar-features/#new_simul3pstunbar)
+  * [[Simul_4P Stunbar]](Lifebar-features/#new_simul4pstunbar)
+  * [[Stunbar]](Lifebar-features/#new_stunbar)
+  * [[Tag Face]](Lifebar-features/#new_tagface)
+  * [[Tag_3P Face]](Lifebar-features/#new_tag3pface)
+  * [[Tag_4P Face]](Lifebar-features/#new_tag4pface)
+  * [[Tag Lifebar]](Lifebar-features/#new_taglifebar)
+  * [[Tag_3P Lifebar]](Lifebar-features/#new_tag3plifebar)
+  * [[Tag_4P Lifebar]](Lifebar-features/#new_tag4plifebar)
+  * [[Tag Name]](Lifebar-features/#new_tagname)
+  * [[Tag_3P Name]](Lifebar-features/#new_tag3pname)
+  * [[Tag_4P Name]](Lifebar-features/#new_tag4pname)
+  * [[Tag Powerbar]](Lifebar-features/#new_tagpowerbar)
+  * [[Tag_3P Powerbar]](Lifebar-features/#new_tag3ppowerbar)
+  * [[Tag_4P Powerbar]](Lifebar-features/#new_tag4ppowerbar)
+  * [[Tag Guardbar]](Lifebar-features/#new_tagguardbar)
+  * [[Tag_3P Guardbar]](Lifebar-features/#new_tag3pguardbar)
+  * [[Tag_4P Guardbar]](Lifebar-features/#new_tag4pguardbar)
+  * [[Tag Stunbar]](Lifebar-features/#new_tagstunbar)
+  * [[Tag_3P Stunbar]](Lifebar-features/#new_tag3pstunbar)
+  * [[Tag_4P Stunbar]](Lifebar-features/#new_tag4pstunbar)
+  * [[Turns Powerbar]](Lifebar-features/#new_turnspowerbar)
+  * [[Turns Guardbar]](Lifebar-features/#new_turnsguardbar)
+  * [[Turns Stunbar]](Lifebar-features/#new_turnsstunbar)
+  * [[Timer]](Lifebar-features/#new_timer)
+
+# <a name="existing">Changes to existing sections</a>
+
+## <a name="existing_all">*(all sections)*</a>
+
+### <a name="existing_all_layerno">layerno = -1</a>
+
+`layerno` is element that lets you set the layer to which the display element will be drawn on. 0 is in front of the background, but behind the players. 1 is in front of the players, but behind the foreground. 2 is in front of the foreground. The default is 0 in most cases.
+
+Ikemen GO adds support for additional layerno = -1, which works just like layerno = 0, but is rendered before it. With proper usage of this layer you should be able to change rendering order of various lifebar groups and elements (for example rendering faces below life gauge), without affecting how the lifebar is drawn in relation to players.
+
+### <a name="existing_all_palfx">PalFX</a>
+
+Similarly to [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.html#palfx) lifebar `anim` and `spr` elements can have temporary or permanent effects applied to their palettes via `palfx` element types:
+* `palfx.time`: *duration*: specifies the number of ticks that the palette effects should last (default: -1 - infinite)
+* `palfx.add`: *add_r*, *add_g*, *add_b*: see below
+* `palfx.mul`: *mul_r*, *mul_g*, *mul_b*: each add component is added to the appropriate component of the palette, and the result is multiplied by the appropriate mul component divided by 256 (default: no change, i.e. add = 0,0,0 and mul = 256,256,256)
+* `palfx.sinadd`: *ampl_r*, *ampl_g*, *ampl_b*, *period*: creates an additional sine-wave palette addition effect (period specifies the period of the sine wave in game ticks, and the amplitude parameters control the amplitude of the sine wave for the respective components)
+* `palfx.invertall`: if non-zero, then the colors in the palette will be inverted (applied before effects of add and mul), creating a "film negative" effect (default: 0)
+* `palfx.color`: this affects the color level of the palette (applied before invertall, add and mul) - if value is 0, the palette will be greyscale; if value is 256, there is no change in palette; values in between will have an intermediate effect (default: 256, range 0 to 256)
+
+Hint: When it comes to lifebars the main use case of palfx is adjusting palette without need to duplicate sprites to do so.
+
+*Example:*
+
+```ini
+p1.front90.palfx.mul = 250,224,120
+```
+
+### <a name="existing_all_top">Top layer</a>
+
+All sections that have access to background elements rendering (`bg`, `bg0` etc.) also support additional `top` layer rendered on top of other elements from the same layerno.
+
+## <a name="existing_combo">[Combo]</a>
+
+### <a name="existing_combo_value">Damage and percentage value</a>
+
+`teamX.text.text` can display following data:
+* `%i`: combo count (already existed in mugen)
+* `%d`: combo damage (integer value returning total combo damage up to this point)
+* `%p`: combo damage percentage in relation to max life
+
+Combo percentage value can be formatted using following new parameters:
+* `format.decimal.places`: how many decimal places should the percentage damage be rounded to (0 means no decimal point will be shown at all)
+* `format.decimal.separator`: what symbol should be used to separate decimal points of the value
+
+### <a name="existing_combo_speed">Unhardcoded show/hide speed</a>
+
+* `teamX.showspeed`: text showing up speed (1 = instant)
+* `teamX.hidespeed`: text hiding speed (the larger value, the faster speed)
+
+## <a name="existing_face">[Face] *(all variants)*</a>
+
+### <a name="existing_face_draworder">Draw order</a>
+
+`pX.draworder`: order in which pX elements are rendered (1-8)
+
+### <a name="existing_face_ko">KO overlay</a>
+
+`pX.ko`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+
+Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated party member)
+
+## <a name="existing_info">[Info]</a>
+
+### <a name="existing_info_localcoord">localcoord</a>
+
+`localcoord`: local coordinate space width and height (default: same as screenpack localcoord)
+
+## <a name="existing_lifebar">[Lifebar] *(all variants)*</a>
+
+### <a name="existing_lifebar_draworder">Draw order</a>
+
+`pX.draworder`: order in which pX elements are rendered (1-8)
+
+### <a name="existing_lifebar_shift">Front / mid element shifting</a>
+
+Parameters used for shifting from one spr/anim (*front* and *mid* element) into another spr/anim (*shift* element), depending on amount of life (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* and *mid* element)
+
+* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `mid.shift`: set to 1 to make the shift element also affect mid element (default: 0)
+
+### <a name="existing_lifebar_value">Life value</a>
+
+* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+* `pX.value.text` element that adjusts the displayed string, accepts following variables:
+`%d` = life value, `%p` = percentage life value
+
+### <a name="existing_lifebar_front">Multiple front elements</a>
+
+*front* element can store additional value in its name, using following format:
+
+`front<life_percentage>`
+
+spr / anim added like this replaces default *front* element, if life percentage is higher or equals the *\<life_percentage\>*. For example *pX.front90.spr* means that lifebar will use sprite/animation assigned by this element if player's health ratio is between 90-100%, otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+
+### <a name="existing_lifebar_redlife">Red Life</a>
+
+`pX.red`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+
+Controls Red Life bar visuals. If enabled, the bar is rendered at the bottom (below `mid` and `front` elements)
+
+*red* element can store additional value in its name, using following format:
+
+`red<redlife_value>`
+
+spr / anim added like this replaces default *red* element, if red life value is higher or equals the *\<redlife_value\>*. For example *pX.red100.spr* means that red life will use sprite/animation assigned by this element if player's red life reaches 100, otherwise default *pX.red* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+
+### <a name="existing_lifebar_depleting">Unhardcoded Life depleting behavior</a>
+
+* `mid.freeze`: 0 disables mid element wait during gethit/combo (default: 1)
+* `mid.delay` frames before mid element starts decreasing (default: 30)
+* `mid.mult` moving relation between mid value and life (default: 1.0)
+* `mid.steps` mid value decreasing steps (default: 8)
+
+## <a name="existing_name">[Name] *(all variants)*</a>
+
+### <a name="existing_name_draworder">Draw order</a>
+
+`pX.draworder`: order in which pX elements are rendered (1-8)
+
+## <a name="existing_powerbar">[Powerbar] *(all variants)*</a>
+
+### <a name="existing_powerbar_draworder">Draw order</a>
+
+`pX.draworder`: order in which pX elements are rendered (1-8)
+
+### <a name="existing_powerbar_shift">Front / mid element shifting</a>
+
+Parameters used for shifting from one spr/anim (*front* and *mid* element) into another spr/anim (*shift* element), depending on amount of power (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* and *mid* element)
+
+* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `mid.shift`: set to 1 to make the shift element also affect mid element (default: 0)
+
+### <a name="existing_powerbar_front">Multiple front elements</a>
+
+*front* element can store additional value in its name, using following format:
+
+`front<power_value>`
+
+spr / anim added like this replaces default *front* element, if power value is higher or equals the *\<power_value\>*. For example *pX.front3000.spr* means that powerbar will use sprite/animation assigned by this element if player's power reaches level 3 (3000), otherwise default *pX.front* element is used. There can be multiple spr/anim assignments with extra value (no hard limits).
+
+### <a name="existing_powerbar_value">Power value</a>
+
+* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+* `pX.value.text` element that adjusts the displayed string, accepts following variables:
+`%d` = power value, `%p` = percentage power value
+
+### <a name="existing_powerbar_levelbars">Separate bar for each power level</a>
+
+* `pX.levelbars`: 1 changes single bar design into separate bars for each power level (default: 0)
+
+## <a name="existing_round">[Round]</a>
+
+### <a name="existing_round_defaultsound">Default sound for round start</a>
+
+In Mugen `round.default.snd` assignment didn't work at all. In Ikemen GO it will trigger once there are no more valid 'roundX.snd' sound assignments that match the current round number.
+
+### <a name="existing_round_final">Final round element</a>
+
+If exists, `round.final.` assignment will trigger in the final round instead of 'roundX.' assignment.
+
+### <a name="existing_round_powerbarsound"> Powerbar sound assignment for each player</a>
+
+`levelX.snd` parameter from [Powerbar] section now supports `pX.` prefix in order to optionally differentiate sounds among players (or to disable them for particular player) by assigning dummy sound entry).
+
+### <a name="existing_round_slowdown">Unhardcoded KO slowdown</a>
+
+* `slow.fadetime`: KO slowdown fade length (default: 75% of `slow.time`)
+* `slow.speed`: KO slowdown game speed adjustment (default: 0.25)
+
+Example:
+
+```ini
+slow.time = 60
+slow.speed = 0.25
+slow.fadetime = 45
+```
+It works as follows: KO slowdown starts as soon as the opponent team is defeated. Total KO slowdown duation is equal *slow.time* amount of frames (60). The game speed is multiplied by *slow.speed* value (25%), which in this example lasts for 15 frames (with default speed affected by *slow.speed* it ends up being 1s), and than is linearly restored to 100% of the original speed in the duration of *slow.fadetime* (45 frames).
+
+### <a name="existing_round_fade">Unhardcoded match fade</a>
+
+* `fadein.time`: round start fade time (default: 30)
+* `fadein.col`: round start fade color (default: 0,0,0)
+* `fadeout.time`: round end fade time (default: 30, extends `over.time` if `fadeout.time` is longer)
+* `fadeout.col`: round end fade color (default: 0,0,0)
+* `shutter.time`: skip intro fade time (default: 15, whole anim is twice as long)
+* `shutter.col`: skip intro fade color (default: 0,0,0)
+
+### <a name="existing_round_callfight">Unhardcoded time before fight is called</a>
+
+In mugen time between `round` element is triggered and the `fight` is called is hardcoded to 60 frames. In Ikemen GO this value can be adjusted viafollowing parameter:
+* `callfight.time`: time to wait before starting fight (default: 60)
+
+### <a name="existing_round_wintype">Win type events</a>
+
+Following win type events are supported:
+* `n`: win by normal attack
+* `s`: win by special attack
+* `h`: win by hyper attack
+* `c`: win by cheese (defeated when blocking)
+* `t`: win by time over
+* `throw`: win by normal throw
+* `suicide`: win by suicide
+* `teammate`: being defeated by your own teammate
+* `perfect`: perfect round
+
+Use p1 or p2 prefix, depending on winning team, followed by win type event name, followed by usual parameters:
+* `pos`
+* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `text`: followed by usual suffixes to control font, displayed string, and layout settings
+* `time`: how many ticks since KO until text/bg should be rendered
+* `displaytime`: how long to render text/bg
+* `snd`: sound to play
+* `sndtime`: how many ticks since KO until snd should play
+
+*Example assignments:*
+
+```ini
+p1.n.bg.offset = 160, 70
+p1.perfect.text.text = Perfect!
+```
+
+## <a name="existing_simulface">[Simul Face]</a>
+
+### <a name="existing_simulface_8">Up to 8 faces for simul mode</a>
+
+Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Face] section.
+
+## <a name="existing_simulname">[Simul Name]</a>
+
+### <a name="existing_simulname_8">Up to 8 names for simul mode</a>
+
+Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Name] section.
+
+## <a name="existing_time">[Time]</a>
+
+### <a name="existing_time_fonts">Multiple fonts</a>
+
+*counter.font* element can store additional value in its name, using following format:
+
+`counter<time_value>.font`
+
+font assigned like this replaces default *counter.font* element, if round time is higher or equals the *\<time_value\>*. For example *counter10.font* means that counter element will use this font if round time is equal or less than 10s, otherwise default *counter.font* element is used. There can be multiple font assignments with extra value (no hard limits). Use *counter-1.font* to assign font to display when round time is disabled.
+
+# <a name="new">New lifebar DEF file sections</a>
+
+## <a name="new_action">[Action]</a>
+
+Definition parameters for displaying text/sprites/anims messages called by [LifebarAction](State-controllers/#new_lifebaraction) state controller.
+
+Supported parameters: (in all cases *teamX* refers to team side - *team1* / *team2*)
+* `teamX.pos`: coords to show
+* `teamX.spacing`: spacing between messages
+* `teamX.start.x`: starting x-coords
+* `teamX.bg`: message background element spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `teamX.front.offset`: front element (image called via sctrl) offset
+* `teamX.front.scale`: front element scale
+* `teamX.text`: followed by usual suffixes to control font and layout settings
+* `teamX.displaytime`: time to show text
+* `teamX.showspeed`: message showing up speed (1 = instant)
+* `teamX.hidespeed`: message hiding speed (the larger value, the faster speed)
+
+Refer to *data/fight.def* file for a working example.
+
+## <a name="new_ailevel">[AILevel]</a>
+
+Controls score counter element rendering (used by default in modes like Arcade, Versus, Score Challenge). Supported parameters:
+* `pX.pos`
+* `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.text`: followed by usual suffixes to control font, displayed string, and layout settings
+  `pX.text.text` element that adjusts the displayed string, accepts following variables:
+  `%s` = AI level value (from 1 to 8), `%p`= AI level displayed as percentage of the max value
+* `format.decimal.places`: to how many decimal places should the AI level be rounded to (0 means no decimal point will be shown at all)
+* `format.decimal.separator`: what symbol should be used to separate decimal points of the value
+
+where `pX` is p1 and/or p2, depending on which side should have AI Level value rendered.
+
+## <a name="new_challenger">[Challenger]</a>
+
+"Here Comes A New Challenger"
+
+Controls what should happen when the current arcade match is interrupted by player 2 pressing start button. Supported parameters:
+* `pos`: x, y coordinates
+* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `text`: followed by usual suffixes to control font, displayed string, and layout settings
+* `time`: how many ticks since Challenger element is active until text/bg should be rendered
+* `displaytime`: how long to render text/bg
+* `snd`: sound to play
+* `sndtime`: how many ticks since Challenger element is active until snd should play
+* `over.pause` (ticks to wait before characters and background is paused)
+* `over.time` (ticks to wait before round ends)
+
+## <a name="new_guardbar">[Guardbar]</a>
+
+Controls guard bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
+
+* `pX.draworder`: order in which pX elements are rendered (1-8)
+* `pX.pos`: x, y coordinates
+* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+  *front* element can store additional value in its name, using following format: 
+  `front<guardpoints_percentage>`
+spr / anim added like this replaces default *front* element, if guard points percentage is higher or equals the *\<guardpoints_percentage\>*
+* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+  `pX.value.text` element that adjusts the displayed string, accepts following variables:
+   `%d` = guard points value, `%p` = percantage guard points
+* `pX.range.x`: range values
+* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+  *pX.shift* parameter is used for shifting from one spr/anim (*front* element) into another spr/anim (*shift* element), depending on amount of guard points (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* element)
+
+## <a name="new_match">[Match]</a>
+
+Controls match number element rendering (used by default in modes like Survival, VS 100 Kumite, Boss Rush). Supported parameters:
+* `pos`: x, y coordinates
+* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `text`: followed by usual suffixes to control font, displayed string, and layout settings
+`text.text` element that adjusts the displayed string, accepts following variables:
+  `%s` = match number
+
+## <a name="new_mode">[Mode]</a>
+
+Allows to render lifebar element that should be unique for particular game mode. Supported parameters:
+* `modeName.pos`: x, y coordinates
+* `modeName.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `modeName.text`: followed by usual suffixes to control font, displayed string, and layout settings
+
+where `modeName` is a game mode prefix - currently supported prefixes are listed below.
+
+## <a name="new_ratio">[Ratio]</a>
+
+Controls ratio mode icons rendering (visible only when ratio team mode is selected). Supported parameters:
+
+* `pX.pos`: x, y coordinates
+* `pX.levelY`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+
+where: `pX` is p1 or p2 and `levelY` refers to ratio level (level1, level2, level3, level4)
+
+## <a name="new_score">[Score]</a>
+
+Controls score counter element rendering (used by default in modes like Arcade, Versus, Score Challenge). Supported parameters:
+
+* `pX.pos`: x, y coordinates
+* `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.text`: followed by usual suffixes to control font, displayed string, and layout settings
+  `pX.text.text` element that adjusts the displayed string, accepts following variables:
+  `%s` = score value
+
+where `pX` is p1 and/or p2, depending on which side should have their score value rendered.
+
+* `format.integer.pad`: integer left padding (leading zeros)
+* `format.integer.separator`: what symbol should be used as thousands separator (none by default)
+* `format.decimal.places`: to how many decimal places should the score be rounded to (0 means no decimal point will be shown at all, even if score is added with floating point)
+* `format.decimal.separator`: what symbol should be used to separate decimal points of the value
+## <a name="new_simul3pface">[Simul_3P Face]</a>
+
+Face layout for simul team mode consisting of 3 players, replacing [Simul Face], if present.
+
+## <a name="new_simul4pface">[Simul_4P Face]</a>
+
+Face layout for simul team mode consisting of at least 4 players, replacing [Simul Face], if present.
+
+## <a name="new_simul3plifebar">[Simul_3P Lifebar]</a>
+
+Lifebar layout for simul team mode consisting of 3 players, replacing [Simul Lifebar], if present.
+
+## <a name="new_simul4plifebar">[Simul_4P Lifebar]</a>
+
+Lifebar layout for simul team mode consisting of at least 4 players, replacing [Simul Lifebar], if present.
+
+## <a name="new_simul3pname">[Simul_3P Name]</a>
+
+Name layout for simul team mode consisting of 3 players, replacing [Simul Name], if present.
+
+## <a name="new_simul4pname">[Simul_4P Name]</a>
+
+Name layout for simul team mode consisting of at least 4 players, replacing [Simul Name], if present.
+
+## <a name="new_simulpowerbar">[Simul Powerbar]</a>
+
+Powerbar layout for simul team mode, replacing [Powerbar], if present.
+
+## <a name="new_simul3ppowerbar">[Simul_3P Powerbar]</a>
+
+Powerbar layout for simul team mode consisting of 3 players, replacing [Simul Powerbar], if present.
+
+## <a name="new_simul4ppowerbar">[Simul_4P Powerbar]</a>
+
+Powerbar layout for simul team mode consisting of at least 4 players, replacing [Simul Powerbar], if present.
+
+## <a name="new_simulguardbar">[Simul Guardbar]</a>
+
+Guardbar layout for simul team mode, replacing [Guardbar], if present.
+
+## <a name="new_simul3pguardbar">[Simul_3P Guardbar]</a>
+
+Guardbar layout for simul team mode consisting of 3 players, replacing [Simul Guardbar], if present.
+
+## <a name="new_simul4pguardbar">[Simul_4P Guardbar]</a>
+
+Guardbar layout for simul team mode consisting of at least 4 players, replacing [Simul Guardbar], if present.
+
+## <a name="new_simulstunbar">[Simul Stunbar]</a>
+
+Stunbar layout for simul team mode, replacing [Stunbar], if present.
+
+## <a name="new_simul3pstunbar">[Simul_3P Stunbar]</a>
+
+Stunbar layout for simul team mode consisting of 3 players, replacing [Simul Stunbar], if present.
+
+## <a name="new_simul4pstunbar">[Simul_4P Stunbar]</a>
+
+Stunbar layout for simul team mode consisting of at least 4 players, replacing [Simul Stunbar], if present.
+
+## <a name="new_stunbar">[Stunbar]</a>
+
+Controls stun bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
+
+* `pX.draworder`: order in which pX elements are rendered (1-8)
+* `pX.pos`: x, y coordinates
+* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+  *front* element can store additional value in its name, using following format: 
+  `front<dizzypoints_percentage>`
+spr / anim added like this replaces default *front* element, if dizzy points percentage is higher or equals the *\<dizzypoints_percentage\>*
+* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+  `pX.value.text` element that adjusts the displayed string, accepts following variables:
+   `%d` = dizzy points value, `%p` = percantage dizzy points
+* `pX.range.x`: range values
+* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+  *pX.shift* parameter is used for shifting from one spr/anim (*front* element) into another spr/anim (*shift* element), depending on amount of dizzy points (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* element)
+
+## <a name="new_tagface">[Tag Face]</a>
+
+Face layout for tag team mode, replacing [Simul Face], if present.
+
+## <a name="new_tag3pface">[Tag_3P Face]</a>
+
+Face layout for tag team mode consisting of 3 players, replacing [Simul Face], if present.
+
+## <a name="new_tag4pface">[Tag_4P Face]</a>
+
+Face layout for tag team mode consisting of at least 4 players, replacing [Simul Face], if present.
+
+## <a name="new_taglifebar">[Tag Lifebar]</a>
+
+Lifebar layout for tag team mode, replacing [Simul Lifebar], if present.
+
+## <a name="new_tag3plifebar">[Tag_3P Lifebar]</a>
+
+Lifebar layout for tag team mode consisting of 3 players, replacing [Tag Lifebar], if present.
+
+## <a name="new_tag4plifebar">[Tag_4P Lifebar]</a>
+
+Lifebar layout for tag team mode consisting of at least 4 players, replacing [Tag Lifebar], if present.
+
+## <a name="new_tagname">[Tag Name]</a>
+
+Name layout for tag team mode, replacing [Simul Name], if present.
+
+## <a name="new_tag3pname">[Tag_3P Name]</a>
+
+Name layout for tag team mode consisting of 3 players, replacing [Tag Name], if present.
+
+## <a name="new_tag4pname">[Tag_4P Name]</a>
+
+Name layout for tag team mode consisting of at least 4 players, replacing [Tag Name], if present.
+
+## <a name="new_tagpowerbar">[Tag Powerbar]</a>
+
+Powerbar layout for tag team mode, replacing [Powerbar], if present.
+
+## <a name="new_tag3ppowerbar">[Tag_3P Powerbar]</a>
+
+Powerbar layout for tag team mode consisting of 3 players, replacing [Tag Powerbar], if present.
+
+## <a name="new_tag4ppowerbar">[Tag_4P Powerbar]</a>
+
+Powerbar layout for tag team mode consisting of at least 4 players, replacing [Tag Powerbar], if present.
+
+## <a name="new_tagguardbar">[Tag Guardbar]</a>
+
+Guardbar layout for tag team mode, replacing [Guardbar], if present.
+
+## <a name="new_tag3pguardbar">[Tag_3P Guardbar]</a>
+
+Guardbar layout for tag team mode consisting of 3 players, replacing [Tag Guardbar], if present.
+
+## <a name="new_tag4pguardbar">[Tag_4P Guardbar]</a>
+
+Guardbar layout for tag team mode consisting of at least 4 players, replacing [Tag Guardbar], if present.
+
+## <a name="new_tagstunbar">[Tag Stunbar]</a>
+
+Stunbar layout for tag team mode, replacing [Stunbar], if present.
+
+## <a name="new_tag3pstunbar">[Tag_3P Stunbar]</a>
+
+Stunbar layout for tag team mode consisting of 3 players, replacing [Tag Stunbar], if present.
+
+## <a name="new_tag4pstunbar">[Tag_4P Stunbar]</a>
+
+Stunbar layout for tag team mode consisting of at least 4 players, replacing [Tag Stunbar], if present.
+
+## <a name="new_turnspowerbar">[Turns Powerbar]</a>
+
+Powerbar layout for turns team mode, replacing [Powerbar], if present.
+
+## <a name="new_turnsguardbar">[Turns Guardbar]</a>
+
+Guardbar layout for turns team mode, replacing [Guardbar], if present.
+
+## <a name="new_turnsstunbar">[Turns Stunbar]</a>
+
+Stunbar layout for turns team mode, replacing [Stunbar], if present.
+
+## <a name="new_timer">[Timer]</a>
+
+Controls timer element rendering (used by default in modes like Time Attack and Time Challenge). Supported parameters:
+
+* `pos`: x, y coordinates
+* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `text`: followed by usual suffixes to control font, displayed string, and layout settings
+  `text.text` element that adjusts the displayed string, accepts following variables:
+   `%m` = minutes, `%s` = seconds, `%x` = milliseconds
