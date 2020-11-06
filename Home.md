@@ -296,6 +296,7 @@ Features documentation
   * [Dizzy mechanics](#misc_dizzy)
   * [Game Modes](#misc_modes)
   * [Guard Break mechanics](#misc_guardbreak)
+  * [Installing and distributing](#misc_installing)
   * [Lua](#misc_lua)
     + [General information](#misc_lua_general)
     + [Content unlocking](#misc_lua_unlock)
@@ -3407,6 +3408,44 @@ By default Ikemen GO supports following game modes:
 * **Options** (`options`) adjust game settings
 
 Which modes are selectable in-game and how they are orginized is [adjustable](#motif_submenus) via screenpack.
+
+## <a name="misc_installing">Installing and distributing</a>
+
+*Using motifs*
+
+A motif is a custom configuration of the graphics and sounds used in the game's interface, as well as other things such as the character roster. The base motif is found in the *data/* directory. Custom motifs are placed as subdirectories under *data/*. For example, the "kfm" motif is placed in *data/kfm/* directory and can be assigned as `motif` in *save/config.json* or called via [Command line arguments](#misc_cmd).
+
+Here's what a motif covers (and which files each is in):
+- character roster and stage list, character and stage parameters, basic modes settings (select.def)
+- screenpack definition file with parameters that control graphics, sounds and music interface, customization options (system.def)
+- storyboard files
+- lifebar definition file with parameters that control fight screen graphics and sounds (fight.def)
+
+To set the default motif, edit *save/config.json* file (equivalent to Mugen's *data/mugen.cfg*) with a text editor, and change "motif" setting to your motif path, e.g. *data/kfm/system.def*.
+
+To install a downloaded motif, first extract the file into a new directory. Open that directory to see if there are files in it; if so, move that directory into Ikemen's *data/* directory. If there is a single directory instead, move that bottom-level directory into the *data/* directory.
+
+*Customizing and distributing motifs*
+
+First things first, let's quote mugen system.def file:
+
+***DO NOT MODIFY OR OVERWRITE MOTIF FILES***
+
+Information like this is also present in mugen read me file. And yet most players and content creators ignore it and install / distributes content overwriting vanilla files. While not enforced, following this advice is even more important in Ikemen Go than it used to be in mugen, due to how often this engine is updated and how base files are meant to be used as a working example of new features. Keeping the content portable makes migration between versions much easier.
+
+To make your own motif, create a subdirectory under *data/* with the name of your motif, and copy system.def into the new directory. If you'd like to edit any other files besides system.def, make copies of them in your motif directory and change them there. Any data file that doesn't exist in your motif directory will default to the one in the *data/* directory, so if you did not copy *select.def* over, *data/select.def* will be used when you run with your motif selected.
+
+Fonts are search in directories in the following order:
+- motif subdirectory
+- *data/* directory (not recommended to keep custom fonts here)
+- *font/* directory (not recommended to keep custom fonts here)
+In other words the recommended place for custom fonts is inside your motif subdirectory, alongside all the other motif files (use relative paths to reference subdirectory, E.g. *font/myFont.def* referenced in *data/kfm/system.def* file will first check if the font is present in *data/kfm/font/myFont.def* path, before looking anywhere else)
+
+Unless you're making a fullgame/compilation, do NOT distribute your motif with Ikemen GO executable or files that are not related to motif. The engine is available on different operating systems, so for many users convince of having an executable included in the package is meaningless. Files unrelated to motif makes migration between engine version harder for people that want to install your motif.
+
+*Updating to new engine version*
+
+If you (and content creators) followed above guidance, updating to new version should be a matter of moving over your motif, *chars*, *sound*, *stage* folders and setting correct path in *save/config.json* `motif` setting. Less than a minute of work total.
 
 ## <a name="misc_guardbreak">Guard Break mechanics</a>
 
