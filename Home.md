@@ -3411,9 +3411,19 @@ Which modes are selectable in-game and how they are orginized is [adjustable](#m
 
 ## <a name="misc_installing">Installing and distributing</a>
 
-*Using motifs*
+**Installing the engine**
 
-A motif is a custom configuration of the graphics and sounds used in the game's interface, as well as other things such as the character roster. The base motif is found in the *data/* directory. Custom motifs are placed as subdirectories under *data/*. For example, the "kfm" motif is placed in *data/kfm/* directory and can be assigned as `motif` in *save/config.json* or called via [Command line arguments](#misc_cmd).
+Latest Ikemen GO release is available for download at [this location](https://ci.appveyor.com/project/Windblade-GR01/ikemen-go), under `Artifacts` tab. The engine comes with sample content, so it's ready to use right after extracting it.
+
+**Installing character and stages**
+
+Extract downloaded characters into `chars` directory and stages into `stages` directory. Character and stages also have to be added into *select.def* file (by default located in `data/select.def`, but the path can be changed by custom motifs, read below for more information)
+
+Refer to default *select.def* file distributed with engine for detailed information how to add character and stages.
+
+**Using motifs**
+
+A motif is a custom configuration of the graphics and sounds used in the game's interface, as well as other things such as the character roster. The base motif is found in the *data/* directory. Custom motifs are placed as subdirectories under *data/*. For example, the "kfm" motif is placed in *data/kfm/* directory and can be assigned as `motif` in *save/config.json* or called via `-r` [command line argument](#misc_cmd).
 
 Here's what a motif covers (and which files each is in):
 - character roster and stage list, character and stage parameters, basic modes settings (select.def)
@@ -3425,7 +3435,7 @@ To set the default motif, edit *save/config.json* file (equivalent to Mugen's *d
 
 To install a downloaded motif, first extract the file into a new directory. Open that directory to see if there are files in it; if so, move that directory into Ikemen's *data/* directory. If there is a single directory instead, move that bottom-level directory into the *data/* directory.
 
-*Customizing and distributing motifs*
+**Customizing and distributing motifs**
 
 First things first, let's quote mugen system.def file:
 
@@ -3439,13 +3449,14 @@ Fonts are search in directories in the following order:
 - motif subdirectory
 - *data/* directory (not recommended to keep custom fonts here)
 - *font/* directory (not recommended to keep custom fonts here)
+
 In other words the recommended place for custom fonts is inside your motif subdirectory, alongside all the other motif files (use relative paths to reference subdirectory, E.g. *font/myFont.def* referenced in *data/kfm/system.def* file will first check if the font is present in *data/kfm/font/myFont.def* path, before looking anywhere else)
 
 Unless you're making a fullgame/compilation, do NOT distribute your motif with Ikemen GO executable or files that are not related to motif. The engine is available on different operating systems, so for many users convince of having an executable included in the package is meaningless. Files unrelated to motif makes migration between engine version harder for people that want to install your motif.
 
-*Updating to new engine version*
+**Updating to new engine version**
 
-If you (and content creators) followed above guidance, updating to new version should be a matter of moving over your motif, *chars*, *sound*, *stage* folders and setting correct path in *save/config.json* `motif` setting. Less than a minute of work total.
+If you (and content creators) followed above guidance, updating to new version should be a matter of moving over your motif subdirectory, *chars*, *sound*, *stage* folders and setting correct path in *save/config.json* `motif` setting. Less than a minute of work total.
 
 ## <a name="misc_guardbreak">Guard Break mechanics</a>
 
