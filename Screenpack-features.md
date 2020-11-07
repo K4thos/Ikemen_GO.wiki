@@ -1,7 +1,7 @@
-- [New parameters](Motif-features/#parameters)
-- [Disabling elements, adjusting order](Motif-features/#order)
-- [Grouping elements, submenus](Motif-features/#submenus)
-- [select.def parameters and options](Motif-features/#select)
+- [New parameters](Screenpack-features/#parameters)
+- [Disabling elements, adjusting order](Screenpack-features/#order)
+- [Grouping elements, submenus](Screenpack-features/#submenus)
+- [select.def parameters and options](Screenpack-features/#select)
 
 # <a name="parameters">New parameters</a>
 
