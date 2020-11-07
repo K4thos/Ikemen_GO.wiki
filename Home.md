@@ -284,11 +284,11 @@ Features documentation
   * [[Turns Stunbar]](Lifebar-features/#new_turnsstunbar)
   * [[Timer]](Lifebar-features/#new_timer)
 
-**Motif features**
-- [New parameters](Motif-features/#parameters)
-- [Disabling elements, adjusting order](Motif-features/#order)
-- [Grouping elements, submenus](Motif-features/#submenus)
-- [select.def parameters and options](Motif-features/#select)
+**Screenpack features**
+- [New parameters](Screenpack-features/#parameters)
+- [Disabling elements, adjusting order](Screenpack-features/#order)
+- [Grouping elements, submenus](Screenpack-features-features/#submenus)
+- [select.def parameters and options](Screenpack-features-features/#select)
 
 **Miscellaneous info**
 - [About ZoomDelta on stage](Miscellaneous-Info/#zoomdelta)
