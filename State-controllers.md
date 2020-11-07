@@ -64,6 +64,7 @@
     + [Immortal](State-controllers/#changed_helper_immortal)
     + [InheritJuggle](State-controllers/#changed_helper_inheritjuggle)
     + [keyctrl](State-controllers/#changed_helper_keyctrl)
+    + [KOVelocity](State-controllers/#changed_helper_kovelocity)
   * [HitDef parameters](State-controllers/#changed_hitdef)
     + [DizzyPoints](State-controllers/#changed_hitdef_dizzypoints)
     + [GuardPoints](State-controllers/#changed_hitdef_guardpoints)
@@ -830,6 +831,10 @@ In mugen this parameter accepts a single bollean int value that makes the helper
 ```ini
 keyctrl = 1, 3
 ```
+
+### <a name="changed_helper_kovelocity">KOVelocity</a>
+
+If set to 1, the helper will be affected by increased KO Velocity (defeated character flying across the screen), just like normal player. Defaults to 0.
 
 ## <a name="changed_hitdef">HitDef parameters</a>
 
