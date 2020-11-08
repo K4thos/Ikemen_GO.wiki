@@ -847,7 +847,7 @@ trigger1 = !SelfStatenoExist(200)
 
 ## <a name="new_stageconst">StageConst</a>
 
-Returns the value of one of the stage's constants. Stage constant variables can be set under stage's DEF [Constants] section.
+Returns the value of one of the stage's constants. Stage constant variables can be set under stage's DEF [[Constants]](Stage-features/#constants) section.
 
 >Format:  
 >StageConst(param_name)  
