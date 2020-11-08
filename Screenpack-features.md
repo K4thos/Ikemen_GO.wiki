@@ -5,7 +5,7 @@
 
 # <a name="parameters">New parameters</a>
 
-There are MANY new motif parameters, but these won't be documented until the engine stabilize feature-wise. Until then everything related to these parameter may change without notice.
+There are MANY new screenpack parameters, but these won't be documented until the engine stabilize feature-wise. Until then everything related to these parameter may change without notice.
 
 # <a name="order">Disabling elements, adjusting order</a>
 
