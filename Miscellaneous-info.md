@@ -446,7 +446,7 @@ First things first, let's quote mugen system.def file:
 
 ***DO NOT MODIFY OR OVERWRITE MOTIF FILES***
 
-Information like this is also present in mugen read me file. And yet most players and content creators ignore it and install / distributes content overwriting vanilla files. While not enforced, following this advice is even more important in Ikemen Go than it used to be in mugen, due to how often this engine is updated and how base files are meant to be used as a working example of new features. Keeping the content portable makes migration between versions much easier.
+Information like this is also present in mugen read me file. While not enforced, following this advice is even more important in Ikemen Go than it used to be in mugen, due to how often this engine is updated and how base files are meant to be used as a working example of new features. Keeping the content portable makes migration between versions much easier.
 
 To make your own motif, create a subdirectory under *data/* with the name of your motif, and copy system.def into the new directory. If you'd like to edit any other files besides system.def, make copies of them in your motif directory and change them there. Any data file that doesn't exist in your motif directory will default to the one in the *data/* directory, so if you did not copy *select.def* over, *data/select.def* will be used when you run with your motif selected.
 
