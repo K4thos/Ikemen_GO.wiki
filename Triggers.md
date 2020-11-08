@@ -1030,7 +1030,7 @@ In Ikemen GO the AI level assigned by AI Ramping can be a float value.
 
 ## <a name="changed_const">Const(constants)</a>
 
-Returns the value of one of the player's constants. Additional float type constant variables can be set under character's CNS [Constants] section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters.
+Returns the value of one of the player's constants. Additional float type constant variables can be set under character's CNS [[Constants]](Character-features/#cns_constants) section. The engine also comes with `data/common.const` file used to assign default constant variables for all characters.
 
 Hint: New constant variables can be used to make your code easier to read by replacing confusing numbers (like helper ID, states etc.) with Const trigger.
 
