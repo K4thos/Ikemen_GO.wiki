@@ -1,7 +1,7 @@
 - [New triggers](Triggers/#new)
+  * [AiLevelF](Triggers/#new_ailevelf)
   * [AnimElemLength](Triggers/#new_animelemlength)
   * [AnimLength](Triggers/#new_animlength)
-  * [Cheated](Triggers/#new_cheated)
   * [ComboCount](Triggers/#new_combocount)
   * [ConsecutiveWins](Triggers/#new_consecutivewins)
   * [Dizzy](Triggers/#new_dizzy)
@@ -52,8 +52,9 @@
   * [TimeElapsed](Triggers/#new_timeelapsed)
   * [TimeRemaining](Triggers/#new_timeremaining)
   * [TimeTotal](Triggers/#new_timetotal)
+  * [WinHyper](Triggers/#new_winhyper)
+  * [WinSpecial](Triggers/#new_winspecial)
 - [Changes to triggers](Triggers/#changed)
-  * [AiLevelF](Triggers/#changed_ailevelf)
   * [Const(constants)](Triggers/#changed_const)
   * [GetHitVar](Triggers/#changed_gethitvar)
     + [attr](Triggers/#changed_gethitvar_attr)
@@ -65,9 +66,25 @@
     + [score](Triggers/#changed_gethitvar_score)
   * [RoundState = -1](Triggers/#changed_roundstate)
   * [TeamMode = Tag](Triggers/#changed_teammode)
-  * [Win *(more win types support)*](Triggers/#changed_win)
 
 # <a name="new">New triggers</a>
+
+## <a name="new_ailevelf">AiLevelF</a>
+
+Returns the difficulty level of the player's AI as float value (unlike *AILevel* trigger, which is still floored for compatibility reasons). If AI is enabled on the player, the value ranges from 1 (easiest) to 8 (most difficult). If AI is not enabled on the player, the return value is 0. AI difficulty level with floating point is a result of AI Ramping system (refer to select.def distributed with engine for more information)
+
+>Format:  
+>AILevelF  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>float  
+
+```ini
+trigger1 = Random < (500 * (AILevelF ** 2 / 64.0))
+```
 
 ## <a name="new_animelemlength">AnimElemLength</a>
 
@@ -104,23 +121,6 @@ trigger1 = Time = AnimTime - AnimLength
 trigger1 = Time = GetHitVar(hittime) - AnimLength
 ```
 
-## <a name="new_cheated">Cheated</a>
-
-Returns 1 if character has been under one of the following debug key effects in the current round: instant K.O. (F1, ctrl+F1); life set to 1 (F2, ctrl+F2); maxed power bars (F3, ctrl+F3); time set to 0 (F5). Otherwise returns 0.
-
->Format:  
->Cheated  
->  
->Arguments:  
->none  
->  
->Return type:  
->boolean int (1 or 0)  
-
-```ini
-trigger1 = !Cheated
-```
-
 ## <a name="new_combocount">ComboCount</a>
 
 Returns the total number of hits done by the player's side in the currently ongoing combo. This value is valid as long as the opposite team combo count stays above 0, otherwise it returns 0 too. Returned value always matches current combo counter tracked by lifebar.
@@ -140,7 +140,7 @@ trigger1 = ComboCount > 8
 
 ## <a name="new_consecutivewins">ConsecutiveWins</a>
 
-Returns number of matches won consecutively by this team side. The counter increases for the winning team at the same time MatchOver trigger starts returning 1. Losing a round resets the counter to 0 and prevents increment for this match. Debug keys usage also resets the counter to 0 (updated post-match).
+Returns number of matches won consecutively by this team side. The counter increases for the winning team at the same time MatchOver trigger starts returning 1. Losing a round resets the counter to 0 and prevents increment for this match.
 
 >Format:  
 >ConsecutiveWins  
@@ -1018,15 +1018,41 @@ Returns the total number of clock ticks that have elapsed so far. Takes into acc
 trigger1 = TimeTotal > 5940
 ```
 
+## <a name="new_winhyper">WinHyper</a>
+
+Returns true if the player (or the player's team, in team mode) has won the round with the finishing blow being a hyper attack.
+
+>Format:  
+>WinHyper  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !WinHyper
+```
+
+## <a name="new_winhyper">WinSpecial</a>
+
+Returns true if the player (or the player's team, in team mode) has won the round with the finishing blow being a special attack.
+
+>Format:  
+>WinSpecial  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = !WinSpecial
+```
+
 # <a name="changed">Changes to triggers</a>
-
-## <a name="changed_ailevelf">AiLevelF</a>
-
-In Ikemen GO the AI level assigned by AI Ramping can be a float value.
-
-``AiLevel`` still returns an integer (for compatibility reasons)
-
-``AiLevelF`` returns the full float32 number
 
 ## <a name="changed_const">Const(constants)</a>
 
@@ -1110,7 +1136,3 @@ Now TeamMode can also return "Tag".
 ```ini
 trigger1 = TeamMode = Tag
 ```
-
-## <a name="changed_win">Win *(more win types support)*</a>
-
-Win sctrl can be now suffixed also with "Special" and "Hyper" to return true only when the round has been won by a special or hyper attack, respectively.
