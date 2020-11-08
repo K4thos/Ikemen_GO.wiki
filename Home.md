@@ -93,9 +93,9 @@ Features documentation
 
 **Triggers**
 - [New triggers](Triggers/#new)
+  * [AiLevelF](Triggers/#new_ailevelf)
   * [AnimElemLength](Triggers/#new_animelemlength)
   * [AnimLength](Triggers/#new_animlength)
-  * [Cheated](Triggers/#new_cheated)
   * [ComboCount](Triggers/#new_combocount)
   * [ConsecutiveWins](Triggers/#new_consecutivewins)
   * [Dizzy](Triggers/#new_dizzy)
@@ -146,8 +146,9 @@ Features documentation
   * [TimeElapsed](Triggers/#new_timeelapsed)
   * [TimeRemaining](Triggers/#new_timeremaining)
   * [TimeTotal](Triggers/#new_timetotal)
+  * [WinHyper](Triggers/#new_winhyper)
+  * [WinSpecial](Triggers/#new_winspecial)
 - [Changes to triggers](Triggers/#changed)
-  * [AiLevelF](Triggers/#changed_ailevelf)
   * [Const(constants)](Triggers/#changed_const)
   * [GetHitVar](Triggers/#changed_gethitvar)
     + [attr](Triggers/#changed_gethitvar_attr)
@@ -159,7 +160,6 @@ Features documentation
     + [score](Triggers/#changed_gethitvar_score)
   * [RoundState = -1](Triggers/#changed_roundstate)
   * [TeamMode = Tag](Triggers/#changed_teammode)
-  * [Win *(more win types support)*](Triggers/#changed_win)
 
 **Character features**
 - [Character CNS](Character-features/#cns)
