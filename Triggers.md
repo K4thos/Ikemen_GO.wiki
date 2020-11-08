@@ -944,7 +944,7 @@ Manually swapping leader changes lifebar elements assignment - leader always use
 >none  
 >  
 >Return type:  
->boolean int (1 or 0)  
+>int  
 
 ```ini
 trigger1 = TeamLeader = PlayerNo
