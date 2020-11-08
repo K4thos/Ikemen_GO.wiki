@@ -13,6 +13,12 @@
 - [Game Modes](Miscellaneous-Info/#modes)
 - [Guard Break mechanics](Miscellaneous-Info/#guardbreak)
 - [Installing and distributing](Miscellaneous-Info/#installing)
+  * [Installing the engine](Miscellaneous-Info/#installing_engine)
+  * [Installing characters and stages](Miscellaneous-Info/#installing_chars)
+  * [Using motifs](Miscellaneous-Info/#installing_motifs)
+  * [Customizing and distributing motifs](Miscellaneous-Info/#installing_customizing)
+  * [Updating mugen content](Miscellaneous-Info/#installing_mugen)
+  * [Updating to new engine version](Miscellaneous-Info/#installing_updating)
 - [Lua](Miscellaneous-Info/#lua)
   * [General information](Miscellaneous-Info/#lua_general)
   * [Content unlocking](Miscellaneous-Info/#lua_unlock)
@@ -408,19 +414,19 @@ By default Ikemen GO supports following game modes:
 
 Which modes are selectable in-game and how they are orginized is [adjustable](Screenpack-features/#submenus) via screenpack.
 
-## <a name="installing">Installing and distributing</a>
+# <a name="installing">Installing and distributing</a>
 
-**Installing the engine**
+## <a name="installing_engine">Installing the engine</a>
 
 Latest Ikemen GO release is available for download at [this location](https://ci.appveyor.com/project/Windblade-GR01/ikemen-go), under `Artifacts` tab. The engine comes with sample content, so it's ready to use right after extracting it.
 
-**Installing character and stages**
+## <a name="installing_chars">Installing characters and stages</a>
 
 Extract downloaded characters into `chars` directory and stages into `stages` directory. Character and stages also have to be added into *select.def* file (by default located in `data/select.def`, but the path can be changed by custom motifs, read below for more information)
 
 Refer to default *select.def* file distributed with engine for detailed information how to add character and stages.
 
-**Using motifs**
+## <a name="installing_motifs">Using motifs</a>
 
 A motif is a custom configuration of the graphics and sounds used in the game's interface, as well as other things such as the character roster. The base motif is found in the *data/* directory. Custom motifs are placed as subdirectories under *data/*. For example, the "kfm" motif is placed in *data/kfm/* directory and can be assigned as `motif` in *save/config.json* or called via `-r` [command line argument](Miscellaneous-Info/#cmd).
 
@@ -434,7 +440,7 @@ To set the default motif, edit *save/config.json* file (equivalent to Mugen's *d
 
 To install a downloaded motif, first extract the file into a new directory. Open that directory to see if there are files in it; if so, move that directory into Ikemen's *data/* directory. If there is a single directory instead, move that bottom-level directory into the *data/* directory.
 
-**Customizing and distributing motifs**
+## <a name="installing_customizing">Customizing and distributing motifs</a>
 
 First things first, let's quote mugen system.def file:
 
@@ -453,9 +459,31 @@ In other words the recommended place for custom fonts is inside your motif subdi
 
 Unless you're making a fullgame/compilation, do NOT distribute your motif with Ikemen GO executable or files that are not related to motif. The engine is available on different operating systems, so for many users convince of having an executable included in the package is meaningless. Files unrelated to motif makes migration between engine version harder for people that want to install your motif.
 
-**Updating to new engine version**
+## <a name="installing_mugen">Updating mugen content</a>
 
-If you (and content creators) followed above guidance, updating to new version should be a matter of moving over your motif subdirectory, *chars*, *sound*, *stage* folders and setting correct path in *save/config.json* `motif` setting. Less than a minute of work total.
+Ikemen GO aims for full compatibility with characters, stages, lifebars and screenpacks released for Winmugen, Mugen 1.0 and Mugen 1.1. If something doesn't work it means that either the content itself is buggy (Ikemen Go engine and scripts are less tolerant for wrong syntax compared to mugen) or it's a compatibility issue that should be [reported here](https://github.com/Windblade-GR01/Ikemen-GO/issues).
+
+Characters and stages can use any of the new Ikemen GO features, regardless of `mugenversion` parameter set in their DEF files.
+
+To maintain backward compatibility with mugen content, almost all screenpack and lifebar features are disabled by default - after installing mugen motif you will get pretty much the same functionality as in vanilla mugen, with almost none of the Ikemen GO additions, such as [submenus](Screenpack-features/#submenus), new [game modes](Miscellaneous-Info/#modes), [tag](Miscellaneous-Info/#tag) and [ratio](Miscellaneous-Info/#ratio) team modes, [score](Miscellaneous-Info/#score), [rank](Miscellaneous-Info/#rank) systems, and many other features unique to Ikemen GO.
+
+In order to update mugen motifs start by testing the default engine, without replacing default screenpack and lifebar, to familiarize yourself with new functionalities. The engine comes with default motif files that can be used as a base for updating mugen screenpack and lifebars:
+- *data/select.def*: character roster and stage list with comments explaining all the new character and stage parameters, as well as basic modes settings
+- *data/system.def*: winmugen 240p screenpack definition file
+- *data/mugen1/system.def*: mugen 1.0 720p screenpack definition file
+- *data/big/system.def*: a version of mugen 1.0 720p screenpack with more slots
+- *data/fight.def*: winmugen 240p lifebar definition file
+- *data/mugen1/system.def*: mugen 1.0 720p lifebar definition file
+
+Updating mugen motif is a matter of copying new motif sections and parameters over from one of the default Ikemen GO motif DEF files to your screenpack and/or lifebar DEF files and adjusting their values as needed. You don't need any special knowledge unique to Ikemen to do so - any mugen screenpack or lifebar tutorial will teach you how to work with motifs.
+
+As of today only new [lifebar features](Lifebar-features) have been fully documented. As mentioned in the [screenpack](Screenpack-features) section of the wiki, screenpack parameters won't be documented until the engine stabilize feature-wise. Until then everything related to these parameter may change without notice. Most of the new screenpack parameters have self-explanatory names, so it should be fairly easy to use them despite lack of documentation.
+
+`data/work` directory contains art and sound assets that cab be easily imported to your custom screenpack and lifebar files using [Fighter Factory(http://fighterfactory.virtualltek.com/) program (*import.ffe* files can be used to automate assets importing)
+
+## <a name="installing_updating">Updating to new engine version</a>
+
+Updating to new version (if you use content that follows guidance present in this article) is a matter of moving over your motif subdirectory, *chars*, *sound*, *stage* folders and setting correct path in *save/config.json* `motif` setting. About a minute of work total.
 
 # <a name="guardbreak">Guard Break mechanics</a>
 
