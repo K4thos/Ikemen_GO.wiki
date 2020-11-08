@@ -181,6 +181,7 @@ Features documentation
   * [AutoResizeParallax](Stage-features/#background_autoresizeparallax)
   * [ZoomScaleDelta](Stage-features/#background_zoomscaledelta)
   * [XBottomZoomDelta](Stage-features/#background_xbottomzoomdelta)
+- [[Constants]](Stage-features/#constants)
 - [[Info]](Stage-features/#info)
   * [AttachedChar](Stage-features/#info_attachedchar)
   * [RoundXDef](Stage-features/#info_roundxdef)
