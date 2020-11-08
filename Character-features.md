@@ -16,7 +16,7 @@
 
 ## <a name="cns_constants">[Constants]</a>
 
-Ikemen GO allows to set unlimited amount of new constant variables that are detectable by `Const` trigger. They can be declared in character's CNS (file referenced as `cns` in character's DEF file), under optional [Constants] section. Character's constant variables overwrite default constant variables assigned via `data/common.const` file. Constant variable names should not have spaces and brackets.
+Ikemen GO allows to set unlimited amount of new float type constant variables that are detectable by `Const` trigger. They can be declared in character's CNS (file referenced as `cns` in character's DEF file), under optional [Constants] section. Character's constant variables overwrite default constant variables assigned via `data/common.const` file. Constant variable names should not have spaces and brackets.
 
 ```ini
 [Constants]
