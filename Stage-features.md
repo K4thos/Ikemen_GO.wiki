@@ -2,6 +2,7 @@
   * [AutoResizeParallax](Stage-features/#background_autoresizeparallax)
   * [ZoomScaleDelta](Stage-features/#background_zoomscaledelta)
   * [XBottomZoomDelta](Stage-features/#background_xbottomzoomdelta)
+- [[Constants]](Stage-features/#constants)
 - [[Info]](Stage-features/#info)
   * [AttachedChar](Stage-features/#info_attachedchar)
   * [RoundXDef](Stage-features/#info_roundxdef)
@@ -33,6 +34,15 @@ BG layer parameter. Specifies the X scale reduction ratio of the bottom of the i
 Does not work unless AutoResizeParallax is 1.
 Measures against the phenomenon where the X scale on the bottom becomes abnormally small and freezes when it is severely zoomed out on a stage using 3D parallax.
 Since this phenomenon is a correct operation in the specification, a new parameter has been added to enable countermeasures by description.
+
+# <a name="constants">[Constants]</a>
+
+Stages in Ikemen GO can have constant variables set under stage's DEF *[Constants]* section. In-game these constant variables are detectable by all characters via [StageConst](Triggers/#new_stageconst) trigger. Constant variable names should not have spaces and brackets.
+
+```ini
+[Constants]
+WaterGround = 1
+```
 
 # <a name="info">[Info]</a>
 
