@@ -30,6 +30,7 @@
 - [Netplay](Miscellaneous-Info/#netplay)
   * [General information](Miscellaneous-Info/#netplay_general)
   * [Hamachi LAN](Miscellaneous-Info/#netplay_hamachi)
+- [Rankings](Miscellaneous-Info/#rankings)
 - [Rank system](Miscellaneous-Info/#rank)
 - [Ratio Team mode](Miscellaneous-Info/#ratio)
 - [Reasons for not handling BoundHigh fluctuation processing by ZoomOut](Miscellaneous-Info/#boundhigh)
@@ -996,6 +997,17 @@ You can setup a [Hamachi LAN](https://www.vpn.net) which allows people in your H
 3. Enter the opponent name into IKEMEN. Press Enter.
 4. Type in virtual IPv4 (IP) address that you've received from your oppoent. Press Enter. You are now done adding in your opponent to your list of names to connect to.
 5. The network game will start after selecting the player's name that is currently hosting a game.
+
+# <a name="rankings">Rankings</a>
+
+Game modes that have certain goal to achieve log data of your achievements forming high score tables (rankings). Depending on game mode goal, different data is displayed in ranking tables: total score, time to clear the mode, amount of enemies beaten. By default there are 10 logged results rendered in ranking. Scoring better than the worst logged result allows player to enter his or her name during ranking screen and the result is being logged in the `save/stats.json` file. Playthrough assisted with debug keys makes the data not being logged.
+
+How rankings look like can be adjusted via `[Hiscore Info]` screenpack section (refer to default system.def distributed with engine for a working example).
+
+Rankings are displayed in following situations:
+- in modes that can be "cleared" when there are no more matches left (either due to losing and not having any credits left, or finishing whole mode), after results screen
+- as part of the [attract mode](Miscellaneous-Info/#attract) loop
+- by pressing start button when any of the modes that produces rankings is higlighted in main menu
 
 # <a name="rank">Rank system</a>
 
