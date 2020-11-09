@@ -5,7 +5,7 @@
 
 # <a name="parameters">New parameters</a>
 
-There are many new screenpack parameters, but these won't be documented until the engine stabilize feature-wise. Until then everything related to these parameter may change without notice. Refer to [this article](Miscellaneous-Info#installing_mugen) for information how to update mugen screenpacks to use Ikemen GO features.
+There are many new screenpack parameters, but these won't be documented until the engine stabilize feature-wise. Until then everything related to these parameters may change without notice. Refer to [this article](Miscellaneous-Info#installing_mugen) for information how to update mugen screenpacks to use Ikemen GO features.
 
 # <a name="order">Disabling elements, adjusting order</a>
 
