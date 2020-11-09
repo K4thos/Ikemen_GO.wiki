@@ -325,6 +325,7 @@ Features documentation
 - [Netplay](Miscellaneous-Info/#netplay)
   * [General information](Miscellaneous-Info/#netplay_general)
   * [Hamachi LAN](Miscellaneous-Info/#netplay_hamachi)
+- [Rankings](Miscellaneous-Info/#rankings)
 - [Rank system](Miscellaneous-Info/#rank)
 - [Ratio Team mode](Miscellaneous-Info/#ratio)
 - [Reasons for not handling BoundHigh fluctuation processing by ZoomOut](Miscellaneous-Info/#boundhigh)
