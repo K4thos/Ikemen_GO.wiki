@@ -1007,7 +1007,7 @@ How rankings look like can be adjusted via `[Hiscore Info]` screenpack section (
 Rankings are displayed in following situations:
 - in modes that can be "cleared" when there are no more matches left (either due to losing and not having any credits left, or finishing whole mode), after results screen
 - as part of the [attract mode](Miscellaneous-Info/#attract) loop
-- by pressing start button when any of the modes that produces rankings is higlighted in main menu
+- by pressing start button when any of the modes that produces rankings is higlighted in main menu (only if there is at least 1 rank data already logged)
 
 # <a name="rank">Rank system</a>
 
