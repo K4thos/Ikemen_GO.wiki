@@ -467,7 +467,7 @@ Characters and stages can use any of the new Ikemen GO features, regardless of `
 
 To maintain backward compatibility with mugen content, almost all Ikemen GO specific screenpack and lifebar features are disabled by default - after installing mugen motif you will get pretty much the same functionality as in vanilla mugen, with almost none of the Ikemen GO additions, such as [submenus](Screenpack-features/#submenus), new [game modes](Miscellaneous-Info/#modes), [tag](Miscellaneous-Info/#tag) and [ratio](Miscellaneous-Info/#ratio) team modes, [score](Miscellaneous-Info/#score), [rank](Miscellaneous-Info/#rank) systems, and many other features unique to Ikemen GO.
 
-In order to update mugen motifs start by testing the default engine, without replacing default screenpack and lifebar, to familiarize yourself with new functionalities. The engine comes with default motif files that can be used as a base for updating mugen screenpack and lifebars:
+In order to update mugen motifs start by testing the engine, without replacing default screenpack and lifebar, to familiarize yourself with new functionalities. Ikemen GO comes with default motif files that can be used as a base for updating mugen screenpack and lifebars:
 - *data/select.def*: character roster and stage list with comments explaining all the new character and stage parameters, as well as basic modes settings
 - *data/system.def*: winmugen 240p screenpack definition file
 - *data/mugen1/system.def*: mugen 1.0 720p screenpack definition file
@@ -475,9 +475,9 @@ In order to update mugen motifs start by testing the default engine, without rep
 - *data/fight.def*: winmugen 240p lifebar definition file
 - *data/mugen1/system.def*: mugen 1.0 720p lifebar definition file
 
-Updating mugen motif is a matter of copying new motif sections and parameters over from one of the default Ikemen GO motif DEF files to your screenpack and/or lifebar DEF files, and adjusting their values as needed. They are all marked with *Ikemen feature* comment, for easier recognizing which parameters are unique to Ikemen GO. You don't need any special knowledge to do so - any mugen screenpack or lifebar tutorial will teach you how to work with motifs.
+Updating mugen motif is a matter of copying new motif sections and parameters over from one of the default Ikemen GO motif DEF files to your screenpack and/or lifebar DEF files, and adjusting their values as needed. They are all marked with *Ikemen feature* comment, for easier recognizing which parameters are unique to Ikemen GO. You don't need special knowledge to do so - any mugen screenpack or lifebar tutorial will teach you how to work with motifs.
 
-As of today only new [lifebar features](Lifebar-features) have been fully documented. As mentioned in the [screenpack](Screenpack-features) section of the wiki, screenpack parameters won't be documented until the engine stabilize feature-wise. Until then everything related to these parameter may change without notice. Most of the new screenpack parameters have self-explanatory names, so it should be fairly easy to use them despite lack of documentation.
+As of today only new [lifebar features](Lifebar-features) have been fully documented. As mentioned in the [screenpack section](Screenpack-features), screenpack parameters won't be documented until the engine stabilize feature-wise. Until then everything related to these parameters may change without notice. Most of the new screenpack parameters have self-explanatory names though, so it should be fairly easy to use them despite lack of documentation.
 
 `data/work` directory contains art and sound assets that cab be easily imported to your custom screenpack and lifebar files using [Fighter Factory(http://fighterfactory.virtualltek.com/) program (*import.ffe* files can be used to automate assets importing).
 
