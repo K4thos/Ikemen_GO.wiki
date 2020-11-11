@@ -480,7 +480,7 @@ Updating mugen motif is a matter of copying new motif sections and parameters ov
 
 As of today only new [lifebar features](Lifebar-features) have been fully documented. As mentioned in the [screenpack page](Screenpack-features), screenpack parameters won't be documented until the engine stabilize feature-wise. Until then everything related to these parameters may change without notice. Most of the new screenpack parameters have self-explanatory names though, so it should be fairly easy to use them despite lack of documentation.
 
-`data/work` directory contains art and sound assets that cab be easily imported to your custom screenpack and lifebar files using [Fighter Factory(http://fighterfactory.virtualltek.com/) program (*import.ffe* files can be used to automate assets importing).
+`data/work` directory contains art and sound assets that can be easily imported to your custom screenpack and lifebar files using [Fighter Factory](http://fighterfactory.virtualltek.com/) program (*import.ffe* files can be used to automate assets importing).
 
 ## <a name="installing_updating">Updating to new engine version</a>
 
