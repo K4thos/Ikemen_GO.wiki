@@ -19,6 +19,7 @@
   * [GetPlayerID](Triggers/#new_getplayerid)
   * [InCustomState](Triggers/#new_incustomstate)
   * [InDialogue](Triggers/#new_indialogue)
+  * [IsAsserted](Triggers/#new_isasserted)
   * [IsHost](Triggers/#new_ishost)
   * [LocalScale](Triggers/#new_localscale)
   * [MajorVersion](Triggers/#new_majorversion)
@@ -420,6 +421,24 @@ Returns 1 during ongoing dialogue initiated by [Dialogue](State-controllers/#new
 
 ```ini
 trigger1 = InDialogue
+```
+
+## <a name="new_isasserted">IsAsserted</a>
+
+Returns 1 if specified AssertSpecial state controller flag is currently asserted on character.
+
+>Format:  
+>IsAsserted(flag_name)  
+>  
+>Arguments:  
+>flag_name  
+>The name of the AssertSpecial state controller flag to check (string).  
+>  
+>Return type:  
+>boolean int (1 or 0)  
+
+```ini
+trigger1 = IsAsserted(noBG)
 ```
 
 ## <a name="new_ishost">IsHost</a>
