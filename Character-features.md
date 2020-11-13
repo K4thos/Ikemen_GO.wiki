@@ -20,7 +20,13 @@ Ikemen GO allows to set unlimited amount of new float type constant variables th
 
 ```ini
 [Constants]
-AnimCrouchToStand = 12
+Default.Attack.LifeToPowerMul = 0.7
+Default.GetHit.LifeToPowerMul = 0.6
+Super.TargetDefenceMul = 1.5
+Default.LifeToGuardPointsMul = -1.5
+Default.LifeToDizzyPointsMul = 0
+Default.LifeToRedLifeMul = 0.25
+Input.PauseOnHitPause = 1
 ```
 
 ## <a name="cns_data">[Data]</a>
