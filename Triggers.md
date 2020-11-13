@@ -425,7 +425,7 @@ trigger1 = InDialogue
 
 ## <a name="new_isasserted">IsAsserted</a>
 
-Returns 1 if specified AssertSpecial state controller flag is currently asserted.
+Returns 1 if specified AssertSpecial state controller flag is asserted (globally for flags that affect all players, or locally on character for others).
 
 >Format:  
 >IsAsserted(flag_name)  
