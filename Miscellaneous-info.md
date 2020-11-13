@@ -41,9 +41,7 @@
 
 # <a name="sin">About BGctrl SinY and SinX</a>
 
-MUGEN1.1 has a bug that BGctrl's SinY and SinX ignore the looptime of BGCtrlDef.
-Therefore, in IKEMEN GO, the movement of SinY and SinX on the stage assuming MUGEN 1.1 may be strange.
-This can be dealt with by combining the BGCtrlDef looptime and the SinY or SinX Value 2 items (cycle).
+Mugen 1.1 has a bug that *BGctrl*'s *SinY* and *SinX* parameters ignore the `looptime` of *BGCtrlDef*. Therefore, in Ikemen GO, the sinusoidal motions applied by *SinY* and *SinX* may look strange if the stage has been created with bugged mugen behaviour in mind. This can be dealt with by combining the *BGCtrlDef* `looptime` and the *SinY*/*SinX* `Value` with 2 items (period).
 
 # <a name="boundhigh">About BoundHigh fluctuation</a>
 
