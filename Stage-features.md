@@ -1,3 +1,5 @@
+- [Changes to background parameters](Stage-features/#parameters)
+  * [zoomdelta](Stage-features/#parameters_zoomdelta)
 - [Background definition](Stage-features/#background)
   * [AutoResizeParallax](Stage-features/#background_autoresizeparallax)
   * [ZoomScaleDelta](Stage-features/#background_zoomscaledelta)
@@ -15,6 +17,19 @@
   * [p1p3dist](Stage-features/#playerinfo_p1p3dist)
 - [[StageInfo]](Stage-features/#stageinfo)
   * [PortraitScale](Stage-features/#stageinfo_portraitscale)
+
+# <a name="parameters">Changes to background parameters</a>
+
+## <a name="parameters_zoomdelta">zoomdelta</a>
+
+In [mugen 1.1](http://www.elecbyte.com/mugendocs-11b1/bgs.html) `zoomdelta` accepts single value. In Ikemen GO this parameter optionally accepts 2 values.
+
+```ini
+zoomdelta = dzoom_x, dzoom_y ; (float, float)
+    Specifies the amount that the camera zoom affects the scale of the element. Defaults to 1,1.
+```
+
+If *dzoom_y* is not specified it defaults to *dzoom_x*.
 
 # <a name="background">Background definition</a>
 
