@@ -425,7 +425,7 @@ trigger1 = InDialogue
 
 ## <a name="new_isasserted">IsAsserted</a>
 
-Returns 1 if specified AssertSpecial state controller flag is currently asserted on character.
+Returns 1 if specified AssertSpecial state controller flag is currently asserted.
 
 >Format:  
 >IsAsserted(flag_name)  
