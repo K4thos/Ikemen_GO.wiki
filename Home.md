@@ -178,6 +178,8 @@ Features documentation
   * [[Map]](Character-features/#def_map)
 
 **Stage features**
+- [Changes to background parameters](Stage-features/#parameters)
+  * [zoomdelta](Stage-features/#parameters_zoomdelta)
 - [Background definition](Stage-features/#background)
   * [AutoResizeParallax](Stage-features/#background_autoresizeparallax)
   * [ZoomScaleDelta](Stage-features/#background_zoomscaledelta)
@@ -294,7 +296,6 @@ Features documentation
 - [select.def parameters and options](Screenpack-features-features/#select)
 
 **Miscellaneous info**
-- [About ZoomDelta on stage](Miscellaneous-Info/#zoomdelta)
 - [About BGctrl SinY and SinX](Miscellaneous-Info/#sin)
 - [About Explod XAngle and YAngle](Miscellaneous-Info/#angle)
 - [Arcade Paths / Story Mode](Miscellaneous-Info/#arcs)
