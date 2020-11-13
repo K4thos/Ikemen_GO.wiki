@@ -1,4 +1,5 @@
 - [About BGctrl SinY and SinX](Miscellaneous-Info/#sin)
+- [About BoundHigh fluctuation](Miscellaneous-Info/#boundhigh)
 - [About Explod XAngle and YAngle](Miscellaneous-Info/#angle)
 - [Arcade Paths / Story Mode](Miscellaneous-Info/#arcs)
   * [Basics](Miscellaneous-Info/#arcs_basics)
@@ -32,7 +33,6 @@
 - [Rankings](Miscellaneous-Info/#rankings)
 - [Rank system](Miscellaneous-Info/#rank)
 - [Ratio Team mode](Miscellaneous-Info/#ratio)
-- [Reasons for not handling BoundHigh fluctuation processing by ZoomOut](Miscellaneous-Info/#boundhigh)
 - [Red Life mechanics](Miscellaneous-Info/#redlife)
 - [Save files](Miscellaneous-Info/#save)
 - [Score system](Miscellaneous-Info/#score)
@@ -44,6 +44,19 @@
 MUGEN1.1 has a bug that BGctrl's SinY and SinX ignore the looptime of BGCtrlDef.
 Therefore, in IKEMEN GO, the movement of SinY and SinX on the stage assuming MUGEN 1.1 may be strange.
 This can be dealt with by combining the BGCtrlDef looptime and the SinY or SinX Value 2 items (cycle).
+
+# <a name="boundhigh">About BoundHigh fluctuation</a>
+
+***Reasons for not handling BoundHigh fluctuation processing by ZoomOut***
+
+In MUGEN 1.1, BoundRight and BoundLeft fluctuate depending on the value of ZoomOut, so Ikemen GO also has a corresponding process. Similarly, the BoundHigh also changes depending on the ZoomOut value. However, in the case of the BoundHigh, the correction process is not performed because the value to be corrected is not constant depending on the stage (ZoomDelta of the background layer that determines the BoundHigh of the stage may differ).
+
+In BoundRight and BoundLeft, there is almost always a background layer with a reference ZoomDelta of 1, so the value that shifts due to the ZoomOut is constant regardless of the stage. On the other hand, BoundHigh has a ZoomDelta of the layer corresponding to the upper limit of the background that determines it: 0.2 if it does not scroll so much, or 1 in the case of a single picture stage.
+
+In this case, the correction value is smaller in the stage where the ZoomDelta is 0.2 compared to stage where the ZoomDelta is 1. And just read def to determine which layer determines the BoundHigh (ZoomDelta is not necessarily the smallest layer). Therefore, the BoundHigh gap cannot be corrected automatically.
+This is not a problem in MUGEN 1.1 because there is a bug that will not reach the stage display limit unless zoomed out maximum. And since BoundHigh may be set according to this, the value to be corrected by the stage is not constant.
+
+There are also a number of stage creators who ignore the 1.1 zoom-out bug and set BoundHigh. In this case, no correction is performed as intended by the author.
 
 # <a name="angle">About Explod XAngle and YAngle</a>
 
@@ -1040,21 +1053,6 @@ To enable Ratio Mode option add following line to screenpack DEF file, under [Se
 You will also need to assign icon elements for all possible ratio combinations to be displayed in the team selection screen (refer to default system.def file distributed with the engine for a reference)
 
 In order to display ratio level during match lifebar needs to be updated, as explained in lifebar [[Ratio]](Lifebar-features/#new_ratio) section documentation.
-
-# <a name="boundhigh">Reasons for not handling BoundHigh fluctuation processing by ZoomOut</a>
-
-In MUGEN 1.1, BoundRight and BoundLeft fluctuate depending on the value of ZoomOut, so IkemenGO also has a corresponding process.
-
-Similarly, the BoundHigh also changes depending on the ZoomOut value. However, in the case of the BoundHigh, the correction process is not performed because the value to be corrected is not constant depending on the stage. The reason why this value to be corrected is not constant is because the ZoomDelta of the background layer that determines the BoundHigh of the stage differs depending on the stage.
-
-In BoundRight and BoundLeft, there is almost always a background layer with a reference ZoomDelta of 1,
-so the value that shifts due to the ZoomOut is constant regardless of the stage. On the other hand, BoundHigh has a ZoomDelta of the layer corresponding to the upper limit of the background that determines it 0.2 if it does not scroll so much, or 1 in the case of a single picture stage.
-
-In this case, the correction value is smaller in the stage where the ZoomDelta is 0.2 than in the stage where the ZoomDelta is 1. And just read def to determine which layer determines the BoundHigh (ZoomDelta is not necessarily the smallest layer). Therefore, the BoundHigh gap cannot be corrected automatically.
-This is not a problem in MUGEN 1.1 because there is a bug that will not reach the stage display limit unless zoomed out maximum. And since BoundHigh may be set according to this, the value to be corrected by the stage is not constant.
-
-There are also a number of producers who ignore the 1.1 zoom-out bug and set BoundHigh.
-In this case, no correction is performed as intended by the author.
 
 # <a name="redlife">Red Life mechanics</a>
 
