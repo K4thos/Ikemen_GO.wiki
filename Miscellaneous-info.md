@@ -694,6 +694,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `incustomstate()`
 - `indialogue()`
 - `inguarddist()`
+- `isasserted("flag_name")`
 - `ishelper(optional_id)`
 - `ishometeam()`
 - `ishost()`
