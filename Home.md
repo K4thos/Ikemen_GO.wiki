@@ -113,6 +113,7 @@ Features documentation
   * [GetPlayerID](Triggers/#new_getplayerid)
   * [InCustomState](Triggers/#new_incustomstate)
   * [InDialogue](Triggers/#new_indialogue)
+  * [IsAsserted](Triggers/#new_isasserted)
   * [IsHost](Triggers/#new_ishost)
   * [LocalScale](Triggers/#new_localscale)
   * [MajorVersion](Triggers/#new_majorversion)
