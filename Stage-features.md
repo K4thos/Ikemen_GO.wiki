@@ -35,20 +35,30 @@ If *dzoom_y* is not specified it defaults to *dzoom_x*.
 
 ## <a name="background_autoresizeparallax">AutoResizeParallax</a>
 
-BG layer parameter. Specifies whether to automatically correct the parallax size by IKEMEN when zooming out. 1 if omitted.
-By specifying ZoomDelta after setting this to 0, you can reproduce the same behavior as when parallax zoomed out with MUGEN 1.1.
+```ini
+AutoResizeParallax = resize_flag ; (boolean)
+    Set to 1 to auto correct the parallax size when zooming out. Defaults to 0.
+```
+
+If this BG layer parameter is set to 0, specifying *ZoomDelta* allows to reproduce the Mugen 1.1 parallax zoomed out behaviour.
 
 ## <a name="background_zoomscaledelta">ZoomScaleDelta</a>
 
-BG layer parameter. ZoomDelta can be reverse-corrected. The main use is to reverse the correction of the image ratio when zooming out.
-It is also possible to read two values, x and y, and omit each and apply reverse correction to only one of them.
+```ini
+ZoomScaleDelta = zscale_dx, zscale_dy ; (float, float)
+    Reverse-correction of ZoomDelta. Defaults to 0,0.
+```
+
+The main use of this BG layer parameter is to reverse the correction of the image ratio when zooming out.
 
 ## <a name="background_xbottomzoomdelta">XBottomZoomDelta</a>
 
-BG layer parameter. Specifies the X scale reduction ratio of the bottom of the image when zooming out. 1 if omitted.
-Does not work unless AutoResizeParallax is 1.
-Measures against the phenomenon where the X scale on the bottom becomes abnormally small and freezes when it is severely zoomed out on a stage using 3D parallax.
-Since this phenomenon is a correct operation in the specification, a new parameter has been added to enable countermeasures by description.
+```ini
+XBottomZoomDelta = xzoom ; (float)
+    Specifies the X scale reduction ratio of the bottom of the image when zooming out. Not taken into account, if omitted.
+```
+
+This BG layer parameter is meant to be used as a counter measure against phenomenon where the X scale on the bottom becomes abnormally small and freezes when it is severely zoomed out on a stage using 3D parallax (this behaviour is according to specification, not a bug). The parameter works only if [AutoResizeParallax](Stage-features/#background_autoresizeparallax) is set to 1.
 
 # <a name="constants">[Constants]</a>
 
