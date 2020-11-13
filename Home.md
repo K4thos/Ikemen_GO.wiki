@@ -297,6 +297,7 @@ Features documentation
 
 **Miscellaneous info**
 - [About BGctrl SinY and SinX](Miscellaneous-Info/#sin)
+- [About BoundHigh fluctuation](Miscellaneous-Info/#boundhigh)
 - [About Explod XAngle and YAngle](Miscellaneous-Info/#angle)
 - [Arcade Paths / Story Mode](Miscellaneous-Info/#arcs)
   * [Basics](Miscellaneous-Info/#arcs_basics)
@@ -330,7 +331,6 @@ Features documentation
 - [Rankings](Miscellaneous-Info/#rankings)
 - [Rank system](Miscellaneous-Info/#rank)
 - [Ratio Team mode](Miscellaneous-Info/#ratio)
-- [Reasons for not handling BoundHigh fluctuation processing by ZoomOut](Miscellaneous-Info/#boundhigh)
 - [Red Life mechanics](Miscellaneous-Info/#redlife)
 - [Save files](Miscellaneous-Info/#save)
 - [Score system](Miscellaneous-Info/#score)
