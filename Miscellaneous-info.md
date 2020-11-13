@@ -1,4 +1,3 @@
-- [About ZoomDelta on stage](Miscellaneous-Info/#zoomdelta)
 - [About BGctrl SinY and SinX](Miscellaneous-Info/#sin)
 - [About Explod XAngle and YAngle](Miscellaneous-Info/#angle)
 - [Arcade Paths / Story Mode](Miscellaneous-Info/#arcs)
@@ -39,11 +38,6 @@
 - [Score system](Miscellaneous-Info/#score)
 - [Tag Team mode](Miscellaneous-Info/#tag)
 - [ZSS file format](Miscellaneous-Info/#zss)
-
-# <a name="zoomdelta">About ZoomDelta on stage</a>
-
-Two items of Zoomdelta are not read by MUGEN1.1, but here they are processed as Zoomdelta in the Y direction.
-If omitted, the same value as 1 item is entered and the same processing as MUGEN1.1 is performed.
 
 # <a name="sin">About BGctrl SinY and SinX</a>
 
