@@ -5,8 +5,8 @@
     + [Top layer](Lifebar-features/#existing_all_top)
   * [[Combo]](Lifebar-features/#existing_combo)
     + [Damage and percentage value](Lifebar-features/#existing_combo_value)
-    + [Unhardcoded show/hide speed](Lifebar-features/#existing_combo_speed)
     + [Unhardcoded counter shake intensity](Lifebar-features/#existing_combo_shake)
+    + [Unhardcoded show/hide speed](Lifebar-features/#existing_combo_speed)
   * [[Face] *(all variants)*](Lifebar-features/#existing_face)
     + [Draw order](Lifebar-features/#existing_face_draworder)
     + [KO overlay](Lifebar-features/#existing_face_ko)
@@ -134,15 +134,15 @@ Combo percentage value can be formatted using following new parameters:
 * `format.decimal.places`: how many decimal places should the percentage damage be rounded to (0 means no decimal point will be shown at all)
 * `format.decimal.separator`: what symbol should be used to separate decimal points of the value
 
-### <a name="existing_combo_speed">Unhardcoded show/hide speed</a>
-
-* `teamX.showspeed`: text showing up speed (1 = instant; default = 8)
-* `teamX.hidespeed`: text hiding speed (the larger value, the faster speed; default = 4)
-
 ### <a name="existing_combo_shake">Unhardcoded counter shake intensity</a>
 
 * `teamX.counter.time`: length of the counter shake (default: 7)
 * `teamX.counter.mult`: counter shake intensity multiplier (default: 0.05)
+
+### <a name="existing_combo_speed">Unhardcoded show/hide speed</a>
+
+* `teamX.showspeed`: text showing up speed (1 = instant; default = 8)
+* `teamX.hidespeed`: text hiding speed (the larger value, the faster speed; default = 4)
 
 ## <a name="existing_face">[Face] *(all variants)*</a>
 
