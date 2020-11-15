@@ -343,8 +343,8 @@ Supported parameters: (in all cases *teamX* refers to team side - *team1* / *tea
 * `teamX.spacing`: spacing between messages
 * `teamX.start.x`: starting x-coords
 * `teamX.bg`: message background element spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
-* `teamX.front.offset`: front element (image called via sctrl) offset
-* `teamX.front.scale`: front element scale
+* `teamX.front.offset`: offset used by spr/anim called via sctrl
+* `teamX.front.scale`: scale used  by spr/anim called via sctrl
 * `teamX.text`: followed by usual suffixes to control font and layout settings
 * `teamX.displaytime`: time to show text
 * `teamX.showspeed`: message showing up speed (1 = instant)
