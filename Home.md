@@ -206,6 +206,7 @@ Features documentation
     + [Top layer](Lifebar-features/#existing_all_top)
   * [[Combo]](Lifebar-features/#existing_combo)
     + [Damage and percentage value](Lifebar-features/#existing_combo_value)
+    + [Unhardcoded counter shake intensity](Lifebar-features/#existing_combo_shake)
     + [Unhardcoded show/hide speed](Lifebar-features/#existing_combo_speed)
   * [[Face] *(all variants)*](Lifebar-features/#existing_face)
     + [Draw order](Lifebar-features/#existing_face_draworder)
