@@ -8,21 +8,16 @@
     + [Unhardcoded counter shake intensity](Lifebar-features/#existing_combo_shake)
     + [Unhardcoded show/hide speed](Lifebar-features/#existing_combo_speed)
   * [[Face] *(all variants)*](Lifebar-features/#existing_face)
-    + [Draw order](Lifebar-features/#existing_face_draworder)
     + [KO overlay](Lifebar-features/#existing_face_ko)
   * [[Info]](Lifebar-features/#existing_info)
     + [localcoord](Lifebar-features/#existing_info_localcoord)
   * [[Lifebar] *(all variants)*](Lifebar-features/#existing_lifebar)
-    + [Draw order](Lifebar-features/#existing_lifebar_draworder)
     + [Front / mid element shifting](Lifebar-features/#existing_lifebar_shift)
     + [Life value](Lifebar-features/#existing_lifebar_value)
     + [Multiple front elements](Lifebar-features/#existing_lifebar_front)
     + [Red Life](Lifebar-features/#existing_lifebar_redlife)
     + [Unhardcoded Life depleting behavior](Lifebar-features/#existing_lifebar_depleting)
-  * [[Name] *(all variants)*](Lifebar-features/#existing_name)
-    + [Draw order](Lifebar-features/#existing_name_draworder)
   * [[Powerbar] *(all variants)*](Lifebar-features/#existing_powerbar)
-    + [Draw order](Lifebar-features/#existing_powerbar_draworder)
     + [Front / mid element shifting](Lifebar-features/#existing_powerbar_shift)
     + [Multiple front elements](Lifebar-features/#existing_powerbar_front)
     + [Power value](Lifebar-features/#existing_powerbar_value)
@@ -146,10 +141,6 @@ Combo percentage value can be formatted using following new parameters:
 
 ## <a name="existing_face">[Face] *(all variants)*</a>
 
-### <a name="existing_face_draworder">Draw order</a>
-
-`pX.draworder`: order in which pX elements are rendered (1-8)
-
 ### <a name="existing_face_ko">KO overlay</a>
 
 `pX.ko`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
@@ -163,10 +154,6 @@ Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated
 `localcoord`: local coordinate space width and height (default: same as screenpack localcoord)
 
 ## <a name="existing_lifebar">[Lifebar] *(all variants)*</a>
-
-### <a name="existing_lifebar_draworder">Draw order</a>
-
-`pX.draworder`: order in which pX elements are rendered (1-8)
 
 ### <a name="existing_lifebar_shift">Front / mid element shifting</a>
 
@@ -208,17 +195,7 @@ spr / anim added like this replaces default *red* element, if red life value is 
 * `mid.mult` moving relation between mid value and life (default: 1.0)
 * `mid.steps` mid value decreasing steps (default: 8)
 
-## <a name="existing_name">[Name] *(all variants)*</a>
-
-### <a name="existing_name_draworder">Draw order</a>
-
-`pX.draworder`: order in which pX elements are rendered (1-8)
-
 ## <a name="existing_powerbar">[Powerbar] *(all variants)*</a>
-
-### <a name="existing_powerbar_draworder">Draw order</a>
-
-`pX.draworder`: order in which pX elements are rendered (1-8)
 
 ### <a name="existing_powerbar_shift">Front / mid element shifting</a>
 
@@ -390,7 +367,6 @@ Controls what should happen when the current arcade match is interrupted by play
 
 Controls guard bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
 
-* `pX.draworder`: order in which pX elements are rendered (1-8)
 * `pX.pos`: x, y coordinates
 * `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
   *front* element can store additional value in its name, using following format: 
@@ -510,7 +486,6 @@ Stunbar layout for simul team mode consisting of at least 4 players, replacing [
 
 Controls stun bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
 
-* `pX.draworder`: order in which pX elements are rendered (1-8)
 * `pX.pos`: x, y coordinates
 * `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
   *front* element can store additional value in its name, using following format: 
