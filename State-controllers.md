@@ -202,24 +202,29 @@ Sets the amount of guard points that the player has.
 ## <a name="new_hitscaleset">HitScaleSet</a>
 
 Configures the damage scales based on the parameters provided.
-The damage scale activates on hit and stacks with himself.
+Hitscale effects stacks multiplicatively (being applied on each hit and the cumulative effect can be calculated by multiplying the effects together)
 If there is a HitScale for a specific ID it takes priority over the default one.
 
 The damage scale gets reset once a char leaves hit state.
 
-**Optional Parameters:**
-- **id** `int` Makes hitScale affect only the specified target.
-
+**Required Parameters:**
 - **affects** `string array` damage, hitTime, pauseTime
 
+(Only 1 `mul` or `add` is required, but both can be used)
+
 - **mul** `float` Damage multiplier. For example a **mul** of 0.5 halves the damage.
+
 - **add** `floar` Value to add to the damage.
+
+**Optional Parameters:**
+- **id** `int` Makes hitScale affect only the specified target.
 
 - **addType** `string` Specifies how **add** and **mul** interact. (Defaults to "MulFirst")
   - `"AddFirst"` Applies **add** then multiplies the damage by **mul**.
   - `"MulFirst"` Multiplies the damage by **mul** the adds **add**.
 
 - **min** `float` Minimum damage scale. (Percentage)
+
 - **max** `float` Maximum damage scale, takes into account both **mul** and 
 
 - **reset** `0|1|2`
