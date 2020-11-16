@@ -70,6 +70,7 @@ Features documentation
     + [InheritJuggle](State-controllers/#changed_helper_inheritjuggle)
     + [keyctrl](State-controllers/#changed_helper_keyctrl)
     + [KOVelocity](State-controllers/#changed_helper_kovelocity)
+    + [Preserve](State-controllers/#changed_helper_preserve)
   * [HitDef parameters](State-controllers/#changed_hitdef)
     + [DizzyPoints](State-controllers/#changed_hitdef_dizzypoints)
     + [GuardPoints](State-controllers/#changed_hitdef_guardpoints)
