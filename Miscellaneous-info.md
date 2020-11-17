@@ -461,7 +461,7 @@ Unless you're making a fullgame/compilation, do NOT distribute your motif with I
 
 ## <a name="installing_mugen">Updating mugen content</a>
 
-Ikemen GO aims for full compatibility with characters, stages, storyboards, lifebars and screenpacks released for Winmugen, Mugen 1.0 and Mugen 1.1. If something doesn't work it means that either the content itself is buggy (Ikemen Go engine and scripts are less tolerant for wrong syntax compared to mugen) or it's a compatibility issue that should be [reported here](https://github.com/Windblade-GR01/Ikemen-GO/issues) (if ticket for particular issue doesn't exist yet).
+Ikemen GO aims for full compatibility with characters, stages, storyboards, lifebars and screenpacks released for Mugen 1.0 and Mugen 1.1 (official engine releases). When it comes to Winmugen content the compatibility is meant to be at the same level as Mugen 1.1 (we're not aiming for better backward compatibility than mugen itself does). If something doesn't work it means that either the content itself is buggy (Ikemen Go engine and scripts are less tolerant for wrong syntax compared to mugen) or it's a compatibility issue that should be [reported here](https://github.com/Windblade-GR01/Ikemen-GO/issues) (if ticket for particular issue doesn't exist yet).
 
 Characters and stages can use any of the new Ikemen GO features, regardless of `mugenversion` parameter set in their DEF files.
 
