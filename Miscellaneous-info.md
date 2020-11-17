@@ -266,15 +266,15 @@ launchStoryboard('chars/kfm/intro.def')
 
 Ikemen GO can be setup for use in coin-operated arcade cabinets. When the attract mode is enabled in screenpack, the engine goes into following loop until credit is detected:
 
-* Logo storyboard (using *logo.storyboard* parameter from *[Files]* group)
-* Intro storyboard (using *intro.storyboard* parameter from *[Files]* group)
+* Logo storyboard (*logo.storyboard* parameter from *[Attract Mode]* group)
+* Intro storyboard (*intro.storyboard* parameter from *[Attract Mode]* group)
 * Demo match (defined via *[Demo Mode]* group)
 * Hiscores screen (defined via *[Hiscore Info]* group)
 * Start screen (defined using parameters with *start.* prefix from *[Attract Mode]* group)
 * Demo match (defined via *[Demo Mode]* group)
 * Hiscores screen (defined via *[Hiscore Info]* group)
 
-Receiving credit during any of these screens (credit key is adjustable in *[Attract Mode]* group) moves us to Start screen, in which player has to press start button to exit it. At this step additional storyboard may be displayed, if it's defined under *[Attract Mode]* group (this storyboard can be used for example to display "How to play" presentation). *[Attract Mode]* group also supports all *[Title Info]* menu related parameters, which optionally allows to define more than one mode for selection. The menu screen uses the same backgrounds as start screen and is skipped if there is only 1 [menu itemname](Screenpack-features/#submenus) assigned for attract mode (*arcade* by default). After these steps player can select the character in standard select screen. During match second player may interrupt the fight (parameters defined via *[Challenger Info]* group). After game over screen (either by finishing the mode or not having enough credits to continue) the engine goes back into main attract mode loop. Esc key in attract mode loop skips between screens and resets credits, instead of exiting the program.
+Receiving credit during any of these screens (credit key is adjustable in *[Attract Mode]* group) moves us to Start screen, in which player has to press start button to exit it. At this step additional storyboard may be displayed (if assigned to *start.storyboard* parameter from *[Attract Mode]* group) - this storyboard can be used for example to show "How to play" presentation. *[Attract Mode]* group also supports all *[Title Info]* menu related parameters, which optionally allows to define more than one mode for selection. The menu screen uses the same backgrounds as start screen and is skipped if there is only 1 [menu itemname](Screenpack-features/#submenus) assigned for attract mode (*arcade* by default). After these steps player can select the character in standard select screen. During match second player may interrupt the fight (parameters defined via *[Challenger Info]* group). After game over screen (either by finishing the mode or not having enough credits to continue) the engine goes back into main attract mode loop. Esc key in attract mode loop skips between screens and resets credits, instead of exiting the program.
 
 Refer to screenpack distributed with engine for a working example of fully functional attract mode.
 
