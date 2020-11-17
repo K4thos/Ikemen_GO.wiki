@@ -138,7 +138,7 @@ end
 
 if matchno() == 10 then
 	local ok = launchFight{
-		p2char = {"Juni", "Juli"}
+		p2char = {"Juni", "Juli"},
 		p2numchars = 2, --prevents appending additional chars in case of larger default team size
 		p2teammode = "simul",
 	}
