@@ -424,13 +424,13 @@ Latest Ikemen GO release is available for download at [this location](https://ci
 
 Extract downloaded characters into `chars` directory and stages into `stages` directory. Character and stages also have to be added into *select.def* file (by default located in `data/select.def`, but the path can be changed by custom motifs, read below for more information)
 
-Refer to default *select.def* file distributed with engine for detailed information how to add character and stages.
+Refer to default *select.def* file distributed with engine for detailed information how to add characters and stages.
 
 ## <a name="installing_motifs">Using motifs</a>
 
 A motif is a custom configuration of the graphics and sounds used in the game's interface, as well as other things such as the character roster. The base motif is found in the *data/* directory. Custom motifs are placed as subdirectories under *data/*. For example, the "kfm" motif is placed in *data/kfm/* directory and can be assigned as `motif` in *save/config.json* or called via `-r` [command line argument](Miscellaneous-Info/#cmd).
 
-Here's what a motif covers (and which files each is in):
+Here's what a motif covers:
 - character roster and stage list, character and stage parameters, basic modes settings (select.def)
 - screenpack definition file with parameters that control graphics, sounds and music interface, customization options (system.def)
 - storyboard files
