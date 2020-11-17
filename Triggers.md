@@ -1146,7 +1146,7 @@ Returns last HitDef `score` value. (float)
 
 ## <a name="changed_roundstate">RoundState = -1</a>
 
-RoundState returns -1 during victory and continue screens.
+RoundState returns -1 during victory, win/results and continue screens.
 
 ## <a name="changed_teammode">TeamMode = Tag</a>
 
