@@ -103,7 +103,7 @@ else
 end
 ```
 
-For more complicated conditions that can't be easily read post-match (like amount of perfect rounds etc.), you may need to either save this data during game to character variables/maps (so that it can be later read via `var` / `fvar` / `map` triggers) or run actual lua code during fight to dynamically store everything you need (see `lua` argument of launchFight function below).
+For more complicated conditions that can't be easily read post-match (like amount of perfect rounds etc.), you may need to either save this data during game to character variables/maps (so that it can be later read via `var` / `fvar` / `map` [triggers](Miscellaneous-Info/#lua_triggers)) or run actual lua code during fight to dynamically store everything you need (see `lua` argument of launchFight function below).
 
 Above example implementation, while functional, still needs few more additions to make it work reliably in all situations.
 1. Let's say SuaveDude has the same order number as the rest of characters (which makes him valid for random selection like any other character with this order). Usually we don't want rival character to be a possible random opponent. This can be solved by using launchFight function `exclude = {list of characters to exclude}` argument.
