@@ -651,7 +651,6 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `cameraposY()`
 - `camerazoom()`
 - `canrecover()`
-- `cheated()`
 - `combocount()`
 - `command("command_name")`
 - `consecutivewins()`
