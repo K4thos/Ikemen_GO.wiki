@@ -619,7 +619,7 @@ Full list of functions externalized by engine into Lua is not documented at this
 
 **Trigger Redirection**
 
-Redirection returns *true* if it successfully finds *n-th* player, or *false* otherwise. Lua code that follows after redirection will be executed via matched player/helper. If no redirection has been used, triggers are executed via Player 1.
+Redirection returns *true* if it successfully finds *n-th* player, or *false* otherwise. Lua "trigger" functions code used after redirection will be executed via matched player/helper, as long as new redirection is not used.
 
 - `player(n)`
 - `parent(n)`
