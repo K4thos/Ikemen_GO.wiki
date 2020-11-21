@@ -139,4 +139,8 @@ Optional adjustments:
 
 ## <a name="stageinfo_portraitscale">PortraitScale</a>
 
-Specify the display scale of the portrait for screenpack rendering. This value overwrites localcoord-compliant display scale.
+Specifies the display scale of the portrait for screenpack rendering. This value overwrites localcoord-compliant display scale.
+
+```ini
+portraitscale = 1.0 ; renders portrait at sprite resolution
+```
