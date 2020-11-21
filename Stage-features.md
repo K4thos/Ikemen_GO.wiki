@@ -139,4 +139,4 @@ Optional adjustments:
 
 ## <a name="stageinfo_portraitscale">PortraitScale</a>
 
-Specify the display magnification of the portrait for screenpack rendering (overwrittes localcoord-compliant display magnification)
+Specify the display scale of the portrait for screenpack rendering. This value overwrites localcoord-compliant display scale.
