@@ -100,6 +100,9 @@ Assigns a dialogue data to be displayed either right before lifebar calls fight 
 >Optional parameters:  
 >hidebars = *bars_flag* (int)  
 >Set to nonzero to hide lifebars as soon as the sctrl is called (by default lifebar is hidden only when actual dialogue starts).  
+>  
+>force = *force_flag* (int)  
+>Set to nonzero to force dialogue start immediately, ignoring normal rules.  
 
 How the rendered dialogue will look like (positioning, default face sprites, background definition, default time between text etc.) is controlled by `[Dialogue Info]` screenpack parameters (refer to system.def distributed with engine for a working example). By default player who called the state controller will use screenpack parameters prefixed with *p1* and his *enemy(0)* will be assigned to use *p2* parameters (this is adjustable via text tokens).
 
