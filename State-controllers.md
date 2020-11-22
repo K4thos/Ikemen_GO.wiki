@@ -125,6 +125,7 @@ Token list:
 - `<sound=redirection,group_no,sound_no,volumscale>`: plays back a sound. *volumscale* argument is optional (defaults to 255).
 - `<anim=redirection,anim_no>`: changes the action number of the player's animation
 - `<state=redirection,state_no>`: changes the state number of the player
+- `<map=redirection,map_name,value,map_type>`: modifies player's map. *map_type* argument is optional and controls what kind of operation on map should be performed (0: [MapSet](State-controllers/#new_mapset), 1: [MapAdd](State-controllers/#new_mapadd), 2: [ParentMapSet](State-controllers/#new_parentmapset), 3: [ParentMapAdd](State-controllers/#new_parentmapadd), 4: [RootMapSet](State-controllers/#new_rootmapset), 5: [RootMapAdd](State-controllers/#new_rootmapadd), 6: [TeamMapSet](State-controllers/#new_teammapset), 7: [TeamMapAdd](State-controllers/#new_teammapadd); 0 by default)
 - `<displayname=redirection>`: part of the dialogue text replaced automatically with redirected player displayname (as specified in displayname parameter within the .DEF file)
 - `<wait=ticks>`: amount of ticks delay before sctrl resume further text parameter parsing
 
