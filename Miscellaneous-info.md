@@ -517,7 +517,7 @@ Default Lua scripts are available within `external/script` directory. Due to the
 
 Following sections briefly showcase some of the features that use Lua and at the same time don't require editing default Lua scripts directly. Article dedicated to [Arcade Paths / Story Mode arcs](Miscellaneous-Info/#arcs) also brings up the topic of external Lua scripts.
 
-Explanation how Lua language works or how to edit default scripts to your liking is outside scope of this article - refer to [dedicated sites](https://www.tutorialspoint.com/lua/) that specialize in teaching programming languages.
+Explanation how Lua language works or how to edit default scripts to your liking is outside scope of this article. Refer to [Lua 5.1 reference manual](http://www.lua.org/manual/5.1/) and [dedicated sites](https://www.tutorialspoint.com/lua/) that specialize in teaching programming languages instead.
 
 ## <a name="lua_unlock">Content unlocking</a>
 
