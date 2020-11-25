@@ -26,6 +26,7 @@ Super.TargetDefenceMul = 1.5
 Default.LifeToGuardPointsMul = -1.5
 Default.LifeToDizzyPointsMul = 0
 Default.LifeToRedLifeMul = 0.25
+Default.IgnoreDefeatedEnemies = 1
 Input.PauseOnHitPause = 1
 ```
 
