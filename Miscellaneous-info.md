@@ -71,7 +71,7 @@ In-game functionality wise, this feature makes front ends like [Mugen Story Mode
 
 ## <a name="arcs_basics">Basics</a>
 
-Custom arcade paths can be assigned via character's DEF file [Arcade] section (path file relative to older of character) and/or as select.def character's parameter (path file relative to game folder), using this format:
+Custom arcade paths can be assigned via character's DEF file [Arcade] section (path file relative to folder of character) and/or as select.def character's parameter (path file relative to game folder), using this format:
 ```ini
 arcadepath = path_to_lua_file
 ratiopath = path_to_lua_file
