@@ -71,12 +71,13 @@ In-game functionality wise, this feature makes front ends like [Mugen Story Mode
 
 ## <a name="arcs_basics">Basics</a>
 
-Custom arcade paths can be assigned via character's DEF file [Arcade] section and/or as select.def character's parameter, using this format:
+Custom arcade paths can be assigned via character's DEF file [Arcade] section (path file relative to older of character) and/or as select.def character's parameter (path file relative to game folder), using this format:
 ```ini
 arcadepath = path_to_lua_file
 ratiopath = path_to_lua_file
 ```
-Path to lua file is relative to the folder of character. `ratiopath` parameter is assigned if p2 team mode has been set to *ratio* (select.def *arcade.ratiomatches* settings, if not set), for other p2 team modes `arcadepath` parameter is used instead (or select.def *arcade.maxmatches* / *team.maxmatches* settings, if parameter is not set).
+
+`ratiopath` parameter is assigned if p2 team mode has been set to *ratio* (select.def *arcade.ratiomatches* settings, if not set), for other p2 team modes `arcadepath` parameter is used instead (or select.def *arcade.maxmatches* / *team.maxmatches* settings, if parameter is not set).
 
 Story mode arcs can be assigned via select.def, under *[StoryMode]* section. Refer to select.def distributed with engine for more information.
 
