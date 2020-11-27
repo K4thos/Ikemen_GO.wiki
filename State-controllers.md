@@ -41,6 +41,7 @@
     + [RedirectID](State-controllers/#changed_all_redirectid)
   * [AppendToClipboard, DisplayToClipboard](State-controllers/#changed_clipboard)
   * [AssertSpecial parameters](State-controllers/#changed_assertspecial)
+    + [AnimFreeze](State-controllers/#changed_assertspecial_animfreeze)
     + [AutoGuard](State-controllers/#changed_assertspecial_autoguard)
     + [NoAirJump](State-controllers/#changed_assertspecial_noairjump)
     + [NoBrake](State-controllers/#changed_assertspecial_nobrake)
@@ -751,6 +752,10 @@ The following SCTLs does not work for RedirectID because they are only active in
 Unlike Mugen, Ikemen GO can use unlimited amount of numeric arguments. Also it supports format specifiers, e.g. %0.2f (prints float value truncated to 2 digits), %v (prints the value in a default format and optimal formatting, regardless if it's int, float or string).
 
 ## <a name="changed_assertspecial">AssertSpecial parameters</a>
+
+### <a name="changed_assertspecial_animfreeze">AnimFreeze</a>
+
+While asserted, the player's animation will be frozen on the current frame
 
 ### <a name="changed_assertspecial_autoguard">AutoGuard</a>
 
