@@ -46,6 +46,7 @@ Features documentation
     + [RedirectID](State-controllers/#changed_all_redirectid)
   * [AppendToClipboard, DisplayToClipboard](State-controllers/#changed_clipboard)
   * [AssertSpecial parameters](State-controllers/#changed_assertspecial)
+    + [AnimFreeze](State-controllers/#changed_assertspecial_animfreeze)
     + [AutoGuard](State-controllers/#changed_assertspecial_autoguard)
     + [NoAirJump](State-controllers/#changed_assertspecial_noairjump)
     + [NoBrake](State-controllers/#changed_assertspecial_nobrake)
