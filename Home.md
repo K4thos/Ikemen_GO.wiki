@@ -290,8 +290,8 @@ Features documentation
 **Screenpack features**
 - [New parameters](Screenpack-features/#parameters)
 - [Disabling elements, adjusting order](Screenpack-features/#order)
-- [Grouping elements, submenus](Screenpack-features-features/#submenus)
-- [select.def parameters and options](Screenpack-features-features/#select)
+- [Grouping elements, submenus](Screenpack-features/#submenus)
+- [select.def parameters and options](Screenpack-features/#select)
 
 **Miscellaneous info**
 - [About BGctrl SinY and SinX](Miscellaneous-Info/#sin)
