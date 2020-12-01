@@ -395,7 +395,7 @@ Allows to render lifebar element that should be unique for particular game mode.
 * `modeName.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
 * `modeName.text`: followed by usual suffixes to control font, displayed string, and layout settings
 
-where `modeName` is a game mode prefix - currently supported prefixes are listed below.
+`modeName` prefix uses the same strings as those returned by [GameMode trigger](Triggers/#new_gamemode).
 
 ## <a name="new_ratio">[Ratio]</a>
 
