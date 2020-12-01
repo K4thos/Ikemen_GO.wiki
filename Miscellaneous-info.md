@@ -233,6 +233,15 @@ Once you familiarize yourself with pre-made lua functions, as well as basic Lua 
 >time = *num* (int)  
 >Overwrites round time (in seconds) for this match (default: value heritage from options, adjusted by tag team size)  
 >  
+>vsscreen = *bool* (true or false)  
+>Decides if versus screen should be shown before fight (default: true)  
+>  
+>victoryscreen = *bool* (true or false)  
+>Decides if victory screen should be shown after fight (default: true)  
+>  
+>rankdisplay = *bool* (true or false)  
+>Decides if rank grading should be shown during roundstate = 4 (default: true)  
+>  
 >lua = "*code*" (string)  
 >Lua code that will be executed each frame during match (e.g. call your custom function to store extra match data gathered via Lua version of CNS/ZSS style [triggers](Miscellaneous-Info/#lua_triggers))  
 
