@@ -669,7 +669,7 @@ trigger1 = PlayerNo < 3
 
 ## <a name="new_rand">Rand (math)</a>
 
-Generates pseudo-random numbers uniformly distributed between given range. Its functionality depricates the `VarRandom` state controller.
+Generates pseudo-random numbers uniformly distributed between given range (both bounds inclusive). Its functionality depricates the `VarRandom` state controller.
 
 >Format:  
 >Rand(lower,upper)  
