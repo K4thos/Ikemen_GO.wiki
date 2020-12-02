@@ -18,6 +18,7 @@
     + [Red Life](Lifebar-features/#existing_lifebar_redlife)
     + [Unhardcoded Life depleting behavior](Lifebar-features/#existing_lifebar_depleting)
   * [[Powerbar] *(all variants)*](Lifebar-features/#existing_powerbar)
+    + [Counter text](Lifebar-features/#existing_powerbar_counter)
     + [Front / mid element shifting](Lifebar-features/#existing_powerbar_shift)
     + [Multiple front elements](Lifebar-features/#existing_powerbar_front)
     + [Power value](Lifebar-features/#existing_powerbar_value)
@@ -36,6 +37,8 @@
     + [Up to 8 names for simul mode](Lifebar-features/#existing_simulname_8)
   * [[Time]](Lifebar-features/#existing_time)
     + [Multiple fonts](Lifebar-features/#existing_time_fonts)
+  * [[WinIcon]](Lifebar-features/#existing_winicon)
+    + [Counter text](Lifebar-features/#existing_winicon_counter)
 - [New lifebar DEF file sections](Lifebar-features/#new)
   * [[Action]](Lifebar-features/#new_action)
   * [[AILevel]](Lifebar-features/#new_ailevel)
@@ -165,7 +168,7 @@ Parameters used for shifting from one spr/anim (*front* and *mid* element) into 
 ### <a name="existing_lifebar_value">Life value</a>
 
 * `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
-* `pX.value.text` element that adjusts the displayed string, accepts following variables:
+* `pX.value.text`: element that adjusts the displayed string, accepts following variables:
 `%d` = life value, `%p` = percentage life value
 
 ### <a name="existing_lifebar_front">Multiple front elements</a>
@@ -191,11 +194,15 @@ spr / anim added like this replaces default *red* element, if red life value is 
 ### <a name="existing_lifebar_depleting">Unhardcoded Life depleting behavior</a>
 
 * `mid.freeze`: 0 disables mid element wait during gethit/combo (default: 1)
-* `mid.delay` frames before mid element starts decreasing (default: 30)
-* `mid.mult` moving relation between mid value and life (default: 1.0)
-* `mid.steps` mid value decreasing steps (default: 8)
+* `mid.delay`: frames before mid element starts decreasing (default: 30)
+* `mid.mult`: moving relation between mid value and life (default: 1.0)
+* `mid.steps`: mid value decreasing steps (default: 8)
 
 ## <a name="existing_powerbar">[Powerbar] *(all variants)*</a>
+
+### <a name="existing_powerbar_counter">Counter text</a>
+
+`pX.counter.text`: element that adjusts the displayed string, accepts `%i` variable (replaced with power level)
 
 ### <a name="existing_powerbar_shift">Front / mid element shifting</a>
 
@@ -215,7 +222,7 @@ spr / anim added like this replaces default *front* element, if power value is h
 ### <a name="existing_powerbar_value">Power value</a>
 
 * `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
-* `pX.value.text` element that adjusts the displayed string, accepts following variables:
+* `pX.value.text`: element that adjusts the displayed string, accepts following variables:
 `%d` = power value, `%p` = percentage power value
 
 ### <a name="existing_powerbar_levelbars">Separate bar for each power level</a>
@@ -314,6 +321,12 @@ Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Name
 `counter<time_value>.font`
 
 font assigned like this replaces default *counter.font* element, if round time is higher or equals the *\<time_value\>*. For example *counter10.font* means that counter element will use this font if round time is equal or less than 10s, otherwise default *counter.font* element is used. There can be multiple font assignments with extra value (no hard limits). Use *counter-1.font* to assign font to display when round time is disabled.
+
+## <a name="existing_winicon">[WinIcon]</a>
+
+### <a name="existing_winicon_counter">Counter text</a>
+
+`pX.counter.text`: element that adjusts the displayed string, accepts `%i` variable (replaced with win count)
 
 # <a name="new">New lifebar DEF file sections</a>
 
