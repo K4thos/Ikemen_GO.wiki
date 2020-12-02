@@ -245,7 +245,6 @@ Features documentation
 - [New lifebar DEF file sections](Lifebar-features/#new)
   * [[Action]](Lifebar-features/#new_action)
   * [[AILevel]](Lifebar-features/#new_ailevel)
-  * [[Challenger]](Lifebar-features/#new_challenger)
   * [[Guardbar]](Lifebar-features/#new_guardbar)
   * [[Match]](Lifebar-features/#new_match)
   * [[Mode]](Lifebar-features/#new_mode)
