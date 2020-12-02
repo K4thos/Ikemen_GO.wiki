@@ -42,7 +42,6 @@
 - [New lifebar DEF file sections](Lifebar-features/#new)
   * [[Action]](Lifebar-features/#new_action)
   * [[AILevel]](Lifebar-features/#new_ailevel)
-  * [[Challenger]](Lifebar-features/#new_challenger)
   * [[Guardbar]](Lifebar-features/#new_guardbar)
   * [[Match]](Lifebar-features/#new_match)
   * [[Mode]](Lifebar-features/#new_mode)
@@ -360,21 +359,6 @@ Controls score counter element rendering (used by default in modes like Arcade, 
 * `format.decimal.separator`: what symbol should be used to separate decimal points of the value
 
 where `pX` is p1 and/or p2, depending on which side should have AI Level value rendered.
-
-## <a name="new_challenger">[Challenger]</a>
-
-"Here Comes A New Challenger"
-
-Controls what should happen when the current arcade match is interrupted by player 2 pressing start button. Supported parameters:
-* `pos`: x, y coordinates
-* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
-* `text`: followed by usual suffixes to control font, displayed string, and layout settings
-* `time`: how many ticks since Challenger element is active until text/bg should be rendered
-* `displaytime`: how long to render text/bg
-* `snd`: sound to play
-* `sndtime`: how many ticks since Challenger element is active until snd should play
-* `over.pause`: (ticks to wait before characters and background is paused)
-* `over.time`: (ticks to wait before round ends)
 
 ## <a name="new_guardbar">[Guardbar]</a>
 
