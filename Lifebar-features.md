@@ -373,8 +373,8 @@ Controls what should happen when the current arcade match is interrupted by play
 * `displaytime`: how long to render text/bg
 * `snd`: sound to play
 * `sndtime`: how many ticks since Challenger element is active until snd should play
-* `over.pause` (ticks to wait before characters and background is paused)
-* `over.time` (ticks to wait before round ends)
+* `over.pause`: (ticks to wait before characters and background is paused)
+* `over.time`: (ticks to wait before round ends)
 
 ## <a name="new_guardbar">[Guardbar]</a>
 
