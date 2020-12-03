@@ -37,6 +37,8 @@
     + [Up to 8 names for simul mode](Lifebar-features/#existing_simulname_8)
   * [[Time]](Lifebar-features/#existing_time)
     + [Multiple fonts](Lifebar-features/#existing_time_fonts)
+  * [[Turns Name]](Lifebar-features/#existing_turnsname)
+    + [Teammates names](Lifebar-features/#existing_turnsname_teammates)
   * [[WinIcon]](Lifebar-features/#existing_winicon)
     + [Counter text](Lifebar-features/#existing_winicon_counter)
 - [New lifebar DEF file sections](Lifebar-features/#new)
@@ -321,6 +323,17 @@ Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Name
 
 font assigned like this replaces default *counter.font* element, if round time is higher or equals the *\<time_value\>*. For example *counter10.font* means that counter element will use this font if round time is equal or less than 10s, otherwise default *counter.font* element is used. There can be multiple font assignments with extra value (no hard limits). Use *counter-1.font* to assign font to display when round time is disabled.
 
+## <a name="existing_turnsname">[Turns Name]</a>
+
+### <a name="existing_turnsname_teammates">Teammates names</a>
+
+Additional parameters for displaying turns mode teammates names. Defeated teammates names are not rendered.
+
+* `pX.teammate.pos`
+* `pX.teammate.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.teammate.name`: followed by usual suffixes to control font and layout settings
+* `pX.teammate.spacing`: x, y spacing between teammate names
+
 ## <a name="existing_winicon">[WinIcon]</a>
 
 ### <a name="existing_winicon_counter">Counter text</a>
@@ -335,7 +348,7 @@ Definition parameters for displaying text/sprites/anims messages called by [Life
 
 Supported parameters: (in all cases *teamX* refers to team side - *team1* / *team2*)
 * `teamX.pos`: coords to show
-* `teamX.spacing`: spacing between messages
+* `teamX.spacing`: x, y spacing between messages
 * `teamX.start.x`: starting x-coords
 * `teamX.bg`: message background element spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
 * `teamX.front.offset`: offset used by spr/anim called via sctrl
