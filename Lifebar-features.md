@@ -269,7 +269,7 @@ It works as follows: KO slowdown starts as soon as the opponent team is defeated
 
 ### <a name="existing_round_callfight">Unhardcoded time before fight is called</a>
 
-In mugen time between `round` element is triggered and the `fight` is called is hardcoded to 60 frames. In Ikemen GO this value can be adjusted viafollowing parameter:
+In mugen time between `round` element is triggered and the `fight` is called is hardcoded to 60 frames. In Ikemen GO this value can be adjusted via following parameter:
 * `callfight.time`: time to wait before starting fight (default: 60)
 
 ### <a name="existing_round_wintype">Win type events</a>
