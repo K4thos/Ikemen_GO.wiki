@@ -240,6 +240,8 @@ Features documentation
     + [Up to 8 names for simul mode](Lifebar-features/#existing_simulname_8)
   * [[Time]](Lifebar-features/#existing_time)
     + [Multiple fonts](Lifebar-features/#existing_time_fonts)
+  * [[Turns Name]](Lifebar-features/#existing_turnsname)
+    + [Teammates names](Lifebar-features/#existing_turnsname_teammates)
   * [[WinIcon]](Lifebar-features/#existing_winicon)
     + [Counter text](Lifebar-features/#existing_winicon_counter)
 - [New lifebar DEF file sections](Lifebar-features/#new)
