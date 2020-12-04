@@ -21,10 +21,10 @@
   * [Updating to new engine version](Miscellaneous-Info/#installing_updating)
 - [Lua](Miscellaneous-Info/#lua)
   * [General information](Miscellaneous-Info/#lua_general)
-  * [Troubleshoot scripts](Miscellaneous-Info/#lua_troubleshoot)
   * [Content unlocking](Miscellaneous-Info/#lua_unlock)
   * [External modules](Miscellaneous-Info/#lua_modules)
   * [Triggers](Miscellaneous-Info/#lua_triggers)
+  * [Troubleshooting scripts](Miscellaneous-Info/#lua_troubleshooting)
 - [Movelists](Miscellaneous-Info/#movelists)
 - [New buttons](Miscellaneous-Info/#buttons)
 - [Negative states](Miscellaneous-Info/#states)
@@ -162,7 +162,7 @@ While this may seem overwhelming at first, keep in mind that usually your code c
 
 Once you familiarize yourself with pre-made lua functions, as well as basic Lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm), [arrays](https://www.tutorialspoint.com/lua/lua_arrays.htm), [tables](https://www.tutorialspoint.com/lua/lua_tables.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you should be able to create both simple and more complicated, branching storylines with different story routes, secret bosses, multiple endings etc.
 
-If you experienced problems refer to [this article](Miscellaneous-Info/#lua_troubleshoot) for information how to troubleshoot Lua scripts.
+If you experienced problems refer to [this article](Miscellaneous-Info/#lua_troubleshooting) for information how to troubleshoot Lua scripts.
 
 ## <a name="arcs_functions">Functions</a>
 
@@ -626,25 +626,6 @@ This is enough to make your external mode functional within engine. Don't forget
 
 Since external modules code is loaded after default lua scripts, while having access to everything initiated before it, it's also possible to overwrite any function or table present in default script, without touching the file directly. The more intrusive the change is the higher chance that it won't be forward compatible though.
 
-## <a name="lua_troubleshoot">Troubleshoot scripts</a>
-
-Regardless of what kind of Lua code you're working on it's useful to have a way to dynamically troubleshoot it by printing the result of it on screen. In order to do so start Ikemen Go with any command-line interpreter ([Command Prompt](https://en.wikipedia.org/wiki/Cmd.exe) on Windows, Terminal on unix, etc.).
-
-On Windows the easiest way to do it is enabling window mode in video options and creating [batch file](https://en.wikipedia.org/wiki/Batch_file) containing following lines:
-```ini
-Ikemen_GO.exe
-pause
-```
-Starting the executable with it will open additional console window that can be used to troubleshoot Lua scripts.
-
-Use `print()` function to print out values or calculations on those values. Basic information how to use `print()` function can be found in [this tutorial](https://somedudesays.com/2019/07/lua-tutorial-basics/).
-
-Tables content in lua can't be printed all at once. In order to do so you need to write a loop that will iterate through its keys to print the stored values or for example use following existinng function that can print whole table content to a file (no matter how nested the table is)
-```lua
-main.f_printTable(t, path)
---where t is the name of the table and path is filename path
-```
-
 ## <a name="lua_triggers">Lua "triggers"</a>
 
 Full list of functions externalized by engine into Lua is not documented at this point (you will have to dive into existing scripts to learn their names and how to use them for now). Instead the below list is limited only to Lua functions that works pretty much the same way as CNS/ZSS triggers (useful for implementing more advanced [Arcade Paths / Story Mode arcs](Miscellaneous-Info/#arcs)). Functions without additional comment either work like CNS/ZSS trigger equivalents or are self explanatory. Triggers that in CNS return so called *boolean int* here returns *true* or *false* instead of 1 or 0. All functions are case sensitive. They work from within Lua both in-match and after match.
@@ -857,6 +838,25 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `tickcount()`
 - `vsync()`
 - `winnerteam()`
+
+## <a name="lua_troubleshooting">Troubleshooting scripts</a>
+
+Regardless of what kind of Lua code you're working on it's useful to have a way to dynamically troubleshoot it by printing the result of it on screen. In order to do so start Ikemen Go with any command-line interpreter ([Command Prompt](https://en.wikipedia.org/wiki/Cmd.exe) on Windows, Terminal on unix, etc.).
+
+On Windows the easiest way to do it is enabling window mode in video options and creating [batch file](https://en.wikipedia.org/wiki/Batch_file) containing following lines:
+```ini
+Ikemen_GO.exe
+pause
+```
+Starting the executable with it will open additional console window that can be used to troubleshoot Lua scripts.
+
+Use `print()` function to print out values or calculations on those values. Basic information how to use `print()` function can be found in [this tutorial](https://somedudesays.com/2019/07/lua-tutorial-basics/).
+
+Tables content in lua can't be printed all at once. In order to do so you need to write a loop that will iterate through its keys to print the stored values or for example use following existinng function that can print whole table content to a file (no matter how nested the table is)
+```lua
+main.f_printTable(t, path)
+--where t is the name of the table and path is filename path
+```
 
 # <a name="movelists">Movelists</a>
 
