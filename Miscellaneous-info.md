@@ -854,8 +854,7 @@ Use Lua `print()` function to print out values or calculations on those values. 
 
 Tables content in lua can't be printed all at once. In order to do so you need to write a loop that will iterate through its keys to print the stored values or for example use following existinng function that can print whole table content to a file (no matter how nested the table is)
 ```lua
-main.f_printTable(t, path)
---where t is the name of the table and path is filename path
+main.f_printTable(tablename, filename)
 ```
 
 # <a name="movelists">Movelists</a>
