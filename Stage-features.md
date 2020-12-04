@@ -142,5 +142,5 @@ Optional adjustments:
 Specifies the display scale of the portrait for screenpack rendering. This value overwrites localcoord-compliant display scale.
 
 ```ini
-portraitscale = 1.0 ; renders portrait at sprite resolution
+portraitscale = 1.0
 ```
