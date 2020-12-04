@@ -62,7 +62,7 @@ In Mugen 1.1, if *XAngle* and *YAngle* [Explod](http://www.elecbyte.com/mugendoc
 
 By default mugen and ikemen go offers rather simplistic classic arcade mode. While this system allows one to recreate more traditional fighting game arcade mode paths like SF2's, Mugen's flexibility isn't really reflected in this - arcade mode restricts you to either only single opponent, simul/tag teams or turn-based teams and allows very limited customization via select.def character parameters and maxmatches settings.
 
-This feature offers similar functionality but with much greater flexibility, allowing you to write arcade/story mode logic yourself, using ["Lua"](Miscellaneous-Info/#lua) programming language. This section explains how to implement:
+This feature offers similar functionality but with much greater flexibility, allowing you to write arcade/story mode logic yourself, using [Lua](Miscellaneous-Info/#lua) programming language. This section explains how to implement:
 - Arcade Paths (Arcade/Team Arcade mode customized on per character basis, for e.g. with rival matches, Simul battles mixed alongside Single, more storyboards, hidden bosses, branching paths etc.)
 - Story Mode Arcs (selectable from main menu as part of Story Mode, e.g. cinematic stories where author decides exactly who the player fights as in each match, against who, with multiple storyboards displayed along the way) 
 
