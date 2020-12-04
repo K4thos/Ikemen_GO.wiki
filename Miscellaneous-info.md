@@ -21,6 +21,7 @@
   * [Updating to new engine version](Miscellaneous-Info/#installing_updating)
 - [Lua](Miscellaneous-Info/#lua)
   * [General information](Miscellaneous-Info/#lua_general)
+  * [Troubleshoot scripts](Miscellaneous-Info/#lua_troubleshoot)
   * [Content unlocking](Miscellaneous-Info/#lua_unlock)
   * [External modules](Miscellaneous-Info/#lua_modules)
   * [Triggers](Miscellaneous-Info/#lua_triggers)
@@ -61,11 +62,11 @@ In Mugen 1.1, if *XAngle* and *YAngle* [Explod](http://www.elecbyte.com/mugendoc
 
 By default mugen and ikemen go offers rather simplistic classic arcade mode. While this system allows one to recreate more traditional fighting game arcade mode paths like SF2's, Mugen's flexibility isn't really reflected in this - arcade mode restricts you to either only single opponent, simul/tag teams or turn-based teams and allows very limited customization via select.def character parameters and maxmatches settings.
 
-This feature offers similar functionality but with much greater flexibility, thanks to premade Lua [functions](Miscellaneous-Info/#arcs_functions) and access to Lua version of CNS/ZSS style [triggers](Miscellaneous-Info/#lua_triggers). This section explains how to implement:
+This feature offers similar functionality but with much greater flexibility, allowing you to write arcade/story mode logic yourself, using ["Lua"](Miscellaneous-Info/#lua) programming language. This section explains how to implement:
 - Arcade Paths (Arcade/Team Arcade mode customized on per character basis, for e.g. with rival matches, Simul battles mixed alongside Single, more storyboards, hidden bosses, branching paths etc.)
 - Story Mode Arcs (selectable from main menu as part of Story Mode, e.g. cinematic stories where author decides exactly who the player fights as in each match, against who, with multiple storyboards displayed along the way) 
 
-Examples below discuss designing custom arcade paths, but the only practical difference between arcade paths and story mode arcs is the fact that the latter doesn't use select screen (so there is no default p1 character, team mode, team size and swapping character after continue - which means you need to assign `launchFight` arguments for p1 side, just like you do for p2, without relying on default values).
+Examples below discuss designing custom arcade paths, but the only practical difference between arcade paths and story mode arcs is the fact that the latter doesn't use select screen (so there is no default p1 character, team mode, team size and swapping character after continue - which means you need to assign `launchFight` (which is [pre-made Lua function](Miscellaneous-Info/#arcs_functions) that simplifies mode logic implementation) arguments for p1 side, just like you do for p2, without relying on default values).
 
 In-game functionality wise, this feature makes front ends like [Mugen Story Mode](https://mugen.fandom.com/wiki/Mugen_Story_Mode) obsolete.
 
@@ -160,6 +161,8 @@ setMatchNo(-1)
 While this may seem overwhelming at first, keep in mind that usually your code can be reused among different characters with very little changes. For example adopting above Karin arcade path to [every other SFA3 character](https://streetfighter.fandom.com/wiki/List_of_rival_battles#Street_Fighter_Alpha_3) is a matter of changing rival names and in some cases removing or swapping Juni/Juli fight with Balrog (so it's not much work at all)
 
 Once you familiarize yourself with pre-made lua functions, as well as basic Lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm), [arrays](https://www.tutorialspoint.com/lua/lua_arrays.htm), [tables](https://www.tutorialspoint.com/lua/lua_tables.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you should be able to create both simple and more complicated, branching storylines with different story routes, secret bosses, multiple endings etc.
+
+If you experienced problems refer to [this article](Miscellaneous-Info/#lua_troubleshoot) for information how to troubleshoot Lua scripts.
 
 ## <a name="arcs_functions">Functions</a>
 
@@ -527,7 +530,7 @@ Default Lua scripts are available within `external/script` directory. Due to the
 
 Following sections briefly showcase some of the features that use Lua and at the same time don't require editing default Lua scripts directly. Article dedicated to [Arcade Paths / Story Mode arcs](Miscellaneous-Info/#arcs) also brings up the topic of external Lua scripts.
 
-Explanation how Lua language works or how to edit default scripts to your liking is outside scope of this article. Refer to [Lua 5.1 reference manual](http://www.lua.org/manual/5.1/) and [dedicated sites](https://www.tutorialspoint.com/lua/) that specialize in teaching programming languages instead.
+Explanation how Lua language works or how to edit default scripts to your liking is outside scope of this article. Refer to [Lua 5.1 reference manual](http://www.lua.org/manual/5.1/) and dedicated sites specializing in teaching programming languages instead (e.g. [1](https://somedudesays.com/2019/07/lua-tutorial-basics/), [2](https://www.tutorialspoint.com/lua/)).
 
 ## <a name="lua_unlock">Content unlocking</a>
 
@@ -622,6 +625,25 @@ end
 This is enough to make your external mode functional within engine. Don't forget to also add it to your screenpack DEF file, as explained in [this article](Screenpack-features/#submenus).
 
 Since external modules code is loaded after default lua scripts, while having access to everything initiated before it, it's also possible to overwrite any function or table present in default script, without touching the file directly. The more intrusive the change is the higher chance that it won't be forward compatible though.
+
+## <a name="lua_troubleshoot">Troubleshoot scripts</a>
+
+Regardless of what kind of Lua code you're working on it's useful to have a way to dynamically troubleshoot it by printing the result of it on screen. In order to do so start Ikemen Go with any command-line interpreter ([Command Prompt](https://en.wikipedia.org/wiki/Cmd.exe) on Windows, Terminal on unix, etc.).
+
+On Windows the easiest way to do it is enabling window mode in video options and creating [batch file](https://en.wikipedia.org/wiki/Batch_file) containing following lines:
+```ini
+Ikemen_GO.exe
+pause
+```
+Starting the executable with it will open additional console window that can be used to troubleshoot Lua scripts.
+
+Use `print()` function to print out values or calculations on those values. Basic information how to use `print()` function can be found in [this tutorial](https://somedudesays.com/2019/07/lua-tutorial-basics/).
+
+Tables content in lua can't be printed all at once. In order to do so you need to write a loop that will iterate through its keys to print the stored values or for example use following existinng function that can print whole table content to a file (no matter how nested the table is)
+```lua
+main.f_printTable(t, path)
+--where t is the name of the table and path is filename path
+```
 
 ## <a name="lua_triggers">Lua "triggers"</a>
 
@@ -724,7 +746,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `movehit()`
 - `movereversed()`
 - `movetype()`
-- `name(optional_playerno)`
+- `name(optional_playerno)`: optional argument value changes the trigger to work as equivalent of CNS *P1Name*, *P2Name*, *P3Name*, *P4Name* (relative to currently redirected player)
 - `numenemy()`
 - `numexplod(optional_id)`
 - `numhelper(optional_id)`
