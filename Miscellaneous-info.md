@@ -843,7 +843,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 
 Regardless of what kind of Lua code you're working on it's useful to have a way to dynamically print the result of it on screen. In order to do so start Ikemen Go with any command-line interpreter ([Command Prompt](https://en.wikipedia.org/wiki/Cmd.exe) on Windows, Terminal on unix, etc.). On Windows the easiest way to do it is creating a [batch file](https://en.wikipedia.org/wiki/Batch_file).
 
-Use Lua `print()` function to print out values or calculations on those values to command-line window. Basic information how to use `print()` function can be found in [this tutorial](https://somedudesays.com/2019/07/lua-tutorial-basics/).
+Use Lua `print()` function to print out values or calculations on those values to command-line window. Basic information how to use it can be found in [this tutorial](https://somedudesays.com/2019/07/lua-tutorial-basics/).
 
 # <a name="movelists">Movelists</a>
 
