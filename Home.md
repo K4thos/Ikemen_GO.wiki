@@ -324,7 +324,7 @@ Features documentation
   * [Content unlocking](Miscellaneous-Info/#lua_unlock)
   * [External modules](Miscellaneous-Info/#lua_modules)
   * [Triggers](Miscellaneous-Info/#lua_triggers)
-  * [Troubleshooting scripts](Miscellaneous-Info/#lua_troubleshooting)
+  * [Troubleshooting](Miscellaneous-Info/#lua_troubleshooting)
 - [Movelists](Miscellaneous-Info/#movelists)
 - [New buttons](Miscellaneous-Info/#buttons)
 - [Negative states](Miscellaneous-Info/#states)
