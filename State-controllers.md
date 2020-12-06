@@ -126,7 +126,7 @@ Token list:
 - `<pXname=name>`: changes pX side name displayed during dialogue to the string within quotation marks
 - `<pXname=redirection>`: changes pX side name displayed during dialogue to the redirected player displayname (as specified in displayname parameter within the .DEF file)
 - `<pXface=redirection,group_no,sprite_no>`: changes pX side sprite group and index that should be used to render face portrait. Defaults to sprite numbers assigned via screenpack (also defaults to these numbers if specified ones are missing, unless *group_no* is set to -1 - in such case face rendering is completely disabled).
-- `<sound=redirection,group_no,sound_no,volumscale>`: plays back a sound. *volumscale* argument is optional (defaults to 100).
+- `<sound=redirection,group_no,sound_no,volumescale>`: plays back a sound. *volumescale* argument is optional (defaults to 100).
 - `<anim=redirection,anim_no>`: changes the action number of the player's animation
 - `<state=redirection,state_no>`: changes the state number of the player
 - `<map=redirection,map_name,value,map_type>`: modifies player's map. *map_type* controls what kind of operation on map should be performed (`set`: equivalent of [MapSet](State-controllers/#new_mapset), `add`: equivalent of [MapAdd](State-controllers/#new_mapadd)), 
