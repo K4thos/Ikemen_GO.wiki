@@ -1103,9 +1103,9 @@ To enable Tag Mode option add following line to screenpack DEF file, under [Sele
 teammenu.itemname.tag = Tag ;or other name that you want to display in team selection screen
 ```
 
-The engine is distributed with 2 different tag systems. Which one is used can be configured via *save/config.json* CommonStates array.
+The engine is distributed with 2 tag systems. Which one is used can be configured via *save/config.json* CommonStates array.
 - `data/tag.zss`: default Ikemen GO tag system, inspired by [Marvel vs. Capcom: Infinite mechanics](https://www.youtube.com/watch?v=T4OxxLvUKKg). This implementation essentially lets players create their own manual assists, swapping in partners to continue combos, stringing together combinations of special attacks, or even perform team hyper attacks, while being in control of all actions, instead of relaying on a few pre-made options.
-- `data/tag_base.zss`: basic implementation of tag system with players switchable only when point character is having control, staying on the ground, not being hit. This version is meant to be used as a base (expanded with additional custom written code) for more traditional tag implementations.
+- `data/tag_base.zss`: basic implementation of tag system with (by default) players switchable only when point character is having control, staying on the ground, not being hit. This version is meant to be used as a base code for more traditional tag implementations.
 
 **Default tag system**
 
