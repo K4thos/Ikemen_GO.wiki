@@ -1094,7 +1094,7 @@ The default score reward system is easy to edit (score.zss has self-explanatory 
 
 # <a name="tag">Tag Team mode</a>
 
-New team mode option meant to be used with CNS/ZSS code that implements Tag system. By default the engine is distributed with zss file file, which contains global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Tag` to 0 in character's `cns` file under [[Constants]](Character-features/#cns_constants) section.
+New team mode option meant to be used with CNS/ZSS code that implements Tag system. The engine is distributed with zss file, containing global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Tag` to 0 in character's `cns` file under [[Constants]](Character-features/#cns_constants) section.
 
 *TeamMode* trigger recognizes this team mode as "Tag". Unlike Simul mode, AI of the characters controlled by the player side is disabled.
 
@@ -1105,7 +1105,7 @@ teammenu.itemname.tag = Tag ;or other name that you want to display in team sele
 
 The engine is distributed with 2 tag systems. Which one is used can be configured via *save/config.json* CommonStates array.
 - `data/tag.zss`: default Ikemen GO tag system, inspired by [Marvel vs. Capcom: Infinite mechanics](https://www.youtube.com/watch?v=T4OxxLvUKKg). This implementation essentially lets players create their own manual assists, swapping in partners to continue combos, stringing together combinations of special attacks, or even perform team hyper attacks, while being in control of all actions, instead of relaying on a few pre-made options.
-- `data/tag_base.zss`: basic implementation of tag system with (by default) players switchable only when point character is having control, staying on the ground, not being hit. This version is meant to be used as a base code for more traditional tag implementations.
+- `data/tag_base.zss`: basic implementation of tag system with (by default) players switchable only when point character is having control, staying on the ground, not being hit. This version is meant to be used as a base code for more traditional custom tag implementations.
 
 **Default tag system**
 
