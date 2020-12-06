@@ -1058,7 +1058,9 @@ New team mode option that works exactly the same as Ratio Battle team mode in Ca
 *TeamMode* trigger recognizes this mode as "Turns". *RatioLevel* trigger can be used to return the character's ratio level (from 1 to 4, if the ratio level is set, otherwise it returns 0).
 
 To enable Ratio Mode option add following line to screenpack DEF file, under [Select Info]:
-`teammenu.itemname.ratio = Ratio` or other name that you want to display in team selection screen
+```ini
+teammenu.itemname.ratio = Ratio ;or other name that you want to display in team selection screen
+```
 
 You will also need to assign icon elements for all possible ratio combinations to be displayed in the team selection screen (refer to default system.def file distributed with the engine for a reference)
 
@@ -1097,21 +1099,23 @@ New team mode option meant to be used with CNS/ZSS code that implements Tag syst
 *TeamMode* trigger recognizes this team mode as "Tag". Unlike Simul mode, AI of the characters controlled by the player side is disabled.
 
 To enable Tag Mode option add following line to screenpack DEF file, under [Select Info]:
-`teammenu.itemname.tag = Tag` ;or other name that you want to display in team selection screen
+```ini
+teammenu.itemname.tag = Tag ;or other name that you want to display in team selection screen
+```
 
-**Default tag implementation**
+The engine is distributed with 2 different tag systems. Which one is used can be configured via *save/config.json* CommonStates array.
+- `data/tag.zss`: default Ikemen GO tag system, inspired by [Marvel vs. Capcom: Infinite mechanics](https://www.youtube.com/watch?v=T4OxxLvUKKg). This implementation essentially lets players create their own manual assists, swapping in partners to continue combos, stringing together combinations of special attacks, or even perform team hyper attacks, while being in control of all actions, instead of relaying on a few pre-made options.
+- `data/tag_base.zss`: basic implementation of tag system with players switchable only when point character is having control, staying on the ground, not being hit. This version is meant to be used as a base (expanded with additional custom written code) for more traditional tag implementations.
 
-`data/tag.zss` code contains default Ikemen GO tag system, inspired by [Marvel vs. Capcom: Infinite mechanics](https://www.youtube.com/watch?v=T4OxxLvUKKg). This implementation essentially lets players create their own manual assists, swapping in partners to continue combos, stringing together combinations of special attacks, or even perform team hyper attacks, while being in control of all actions, instead of relaying on a few pre-made options.
+**Default tag system**
 
-The system consists of two core mechanics:
-- Active Switch: Tagging can be done any time in the middle of any move, giving you control of the entering character, while your current character exits the stage after finishing any move animations they may be performing. You can tag multiple times in one combo. The only limit to tagging is the amount of time it takes for a character that has been switched to leave the screen. Your character can be hit during tagging out, if not defended by your new point character.
-- Counter Switch: By pressing the tag button while being comboed by the opponent, you can spent 1000 power to call in your partner and attempt to escape the combo. You gain intimidate control over entering character, which gives you an opportunity to attack the opponent to prevent further damage on your teammate. Often the safest option for the opponent in such situation is switching too in an attempt to stop the upcoming player from harming the attacker (at the same time dropping ongoing combo).
+The default tag system consists of two core mechanics:
+  * Active Switch: Tagging can be done any time in the middle of any move, giving you control of the entering character, while your current character exits the stage after finishing any move animations they may be performing. You can tag multiple times in one combo. The only limit to tagging is the amount of time it takes for a character that has been switched to leave the screen. Your character can be hit during tagging out, if not defended by your new point character.
+  * Counter Switch: By pressing the tag button while being comboed by the opponent, you can spent 1000 power to call in your partner and attempt to escape the combo. You gain intimidate control over entering character, which gives you an opportunity to attack the opponent to prevent further damage on your teammate. Often the safest option for the opponent in such situation is switching too in an attempt to stop the upcoming player from harming the attacker (at the same time dropping ongoing combo).
 
 If not interrupted (by either registered input, being hit, or facing nearest enemy), entering character travels half the standard screen size by default, or further, up to the coordinates where active character has been switched out. Inputs are being regained as soon as the character crosses the place where switch was initiated (at that point you can interrupt further tag-in movement), or right away, in case of a Counter Switch. If point character dies teammate jumps in as soon as the defeated character touches ground (having control right away).
 
 The system may be refined in future based on feedback.
-
-In data directory there is also a second zss file named `tag_base.zss` with more basic tag mechanics that is meant to be used as a base for more traditional tag implementations.
 
 # <a name="zss">ZSS file format</a>
 
@@ -1123,6 +1127,6 @@ Almost all CNS descriptions can be replaced with ZSS, and local variables and fu
 * Don't like to describe complicated processes many times.
 * Have programming experience.
 
-For a reference check out default score.zss, tag.zss (containing beginners friendly code), and common1.cns.zss distributed with the engine, located in data directory.
+For a reference check out kfmZ character and default zss files distributed with the engine, located in data directory.
 
 Full ZSS documentation is available here: https://github.com/Windblade-GR01/Ikemen_GO/wiki/ZSS
