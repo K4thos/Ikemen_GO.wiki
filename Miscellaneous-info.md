@@ -1109,7 +1109,7 @@ The engine is distributed with 2 tag systems. Which one is used can be configure
 
 If you're using some other tag system, default zss file assignment should be removed from config.json (or replaced with another CNS/ZSS file that handles this task, if the external tag system is meant to be installed this way - refer to readme file distributed with tag system of your choice)
 
-**Default tag system**
+**Default tag system details**
 
 The default tag system consists of two core mechanics:
   * Active Switch: Tagging can be done any time in the middle of any move, giving you control of the entering character, while your current character exits the stage after finishing any move animations they may be performing. You can tag multiple times in one combo. The only limit to tagging is the amount of time it takes for a character that has been switched to leave the screen. Your character can be hit during tagging out, if not defended by your new point character.
