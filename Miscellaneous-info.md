@@ -1107,6 +1107,8 @@ The engine is distributed with 2 tag systems. Which one is used can be configure
 - `data/tag.zss`: default Ikemen GO tag system, inspired by [Marvel vs. Capcom: Infinite mechanics](https://www.youtube.com/watch?v=T4OxxLvUKKg). This implementation essentially lets players create their own manual assists, swapping in partners to continue combos, stringing together combinations of special attacks, or even perform team hyper attacks, while being in control of all actions, instead of relaying on a few pre-made options.
 - `data/tag_base.zss`: basic implementation of tag system with (by default) players switchable only when point character is having control, staying on the ground, not being hit. This version is meant to be used as a base code for more traditional custom tag implementations.
 
+If you're using some other tag system, default zss file assignment should be removed from config.json (or replaced with another CNS/ZSS file that handles this task, if the external tag system is meant to be installed this way - refer to readme file distributed with tag system of your choice)
+
 **Default tag system**
 
 The default tag system consists of two core mechanics:
