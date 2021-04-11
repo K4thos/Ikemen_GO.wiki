@@ -216,9 +216,9 @@ If there is a HitScale for a specific ID it takes priority over the default one.
 The damage scale gets reset once the enemy char leaves hit state.
 
 **Required Parameters:**
-- **affects** `string array` damage, hitTime, pauseTime
+- **affects** `string array` Valid values are: "damage", "hitTime" and "pauseTime"
 
-(Only 1 `mul` or `add` is required, but both can be used)
+(Only 1, `mul` or `add` is required, but both can be used)
 
 - **mul** `float` Damage multiplier. For example a **mul** of 0.5 halves the damage.
 
