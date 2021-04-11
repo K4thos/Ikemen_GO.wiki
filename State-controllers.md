@@ -213,7 +213,7 @@ Configures the damage scales based on the parameters provided.
 Hitscale effects stacks multiplicatively (being applied on each hit and the cumulative effect can be calculated by multiplying the effects together)
 If there is a HitScale for a specific ID it takes priority over the default one.
 
-The damage scale gets reset once a char leaves hit state.
+The damage scale gets reset once the enemy char leaves hit state.
 
 **Required Parameters:**
 - **affects** `string array` damage, hitTime, pauseTime
