@@ -240,8 +240,6 @@ The damage scale gets reset once the enemy char leaves hit state.
   - `1` Ignores the active scale value for the next time a target is hit.
   -  `2` Resets all the active damage scaling for your targets.
 
-- **time**  `int` 
-
 - **force** `bool` Apiles the damage scaling without waiting for the enemy to be hit.
 
 ## <a name="new_lifebaraction">LifebarAction</a>
