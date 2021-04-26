@@ -178,12 +178,14 @@ Specifying a warning percentage range and an element will draw a sprite or anima
 
 For example, for p1 to display animation 6 when the bar is between 20% and 1% (i.e. nearly depleted for life or guard):
 
-```p1.warn.range = 20,1
+```ini
+p1.warn.range = 20,1
 p1.warn.anim = 6
 p1.warn.offfset = 0,0
 p1.warn.layerno = 0
 p1.warn.facing = 1
-p1.warn.vfacing = 1```
+p1.warn.vfacing = 1
+```
 
 ### <a name="existing_lifebar_value">Life value</a>
 
@@ -270,7 +272,8 @@ Optional background and top layer functionality was added to the `round_default,
 These layers do not support the `displaytime` argument: for example, the `round.default.bgX` layers are erased when `round.default` and `roundX` (as applicable) have reached their `displaytime`, or when `callfight` is triggered.
 
 Background and top layer functionality is available for these parent elements:
-```round.default.bgX
+```ini
+round.default.bgX
 round.default.top
 round.final.bgX
 round.final.top
@@ -291,23 +294,28 @@ win2.top
 win3.bgX
 win3.top
 win4.bgX
-win4.top```
+win4.top
+```
 
 The rendering order for `round.default` is now as follows:
-```round.default.bg0
+```ini
+round.default.bg0
 ...
 round.default.bg32
 round.default
 roundX
-round.default.top```
+round.default.top
+```
 
 The rendering order for parent elements other than `round.default` are as follows (example granted with `fight` element):
 
-```fight.bg0
+```ini
+fight.bg0
 ...
 fight.bg32
 fight
-fight.top```
+fight.top
+```
 
 ### <a name="existing_round_powerbarsound"> Powerbar sound assignment for each player</a>
 
