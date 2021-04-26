@@ -13,6 +13,7 @@
     + [localcoord](Lifebar-features/#existing_info_localcoord)
   * [[Lifebar] *(all variants)*](Lifebar-features/#existing_lifebar)
     + [Front / mid element shifting](Lifebar-features/#existing_lifebar_shift)
+    + [Warning range / element](Lifebar-features/#existing_lifebar_warn)
     + [Life value](Lifebar-features/#existing_lifebar_value)
     + [Multiple front elements](Lifebar-features/#existing_lifebar_front)
     + [Red Life](Lifebar-features/#existing_lifebar_redlife)
@@ -20,12 +21,14 @@
   * [[Powerbar] *(all variants)*](Lifebar-features/#existing_powerbar)
     + [Counter text](Lifebar-features/#existing_powerbar_counter)
     + [Front / mid element shifting](Lifebar-features/#existing_powerbar_shift)
+    + [Warning range / element](Lifebar-features/#existing_powerbar_warn)
     + [Multiple front elements](Lifebar-features/#existing_powerbar_front)
     + [Power value](Lifebar-features/#existing_powerbar_value)
     + [Separate bar for each power level](Lifebar-features/#existing_powerbar_levelbars)
   * [[Round]](Lifebar-features/#existing_round)
     + [Default sound for round start](Lifebar-features/#existing_round_defaultsound)
     + [Final round element](Lifebar-features/#existing_round_final)
+    + [Background and top layers for all round animations](Lifebar-features/#bg_top_layers_roundanims)
     + [Powerbar sound assignment for each player](Lifebar-features/#existing_round_powerbarsound)
     + [Unhardcoded KO slowdown](Lifebar-features/#existing_round_slowdown)
     + [Unhardcoded match fade](Lifebar-features/#existing_round_fade)
@@ -166,6 +169,22 @@ Parameters used for shifting from one spr/anim (*front* and *mid* element) into 
 * `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
 * `mid.shift`: set to 1 to make the shift element also affect mid element (default: 0)
 
+### <a name="existing_lifebar_warn">Lifebar warning range and element</a>
+
+Specifying a warning percentage range and an element will draw a sprite or animation when life values are within range (*\pX.warn.range*\ and *\pX.warn*\, respectively). Displays the 'warn' layer once the life, guard points or stun points are within `pX.warn.range`.
+
+* `pX.warn.range`: integer pair interpreted as percentages of the bar, for example `pX.warn.range = 20,1` will trigger the `pX.warn` element when lifebar percentage is between 20% and 1% (nearly depleted for life or guard).
+* `pX.warn`: sprite or animation layer with all the standard elements such as *\offset, layerno, facing, vfacing,*\ and *\spr*\ or *\anim*\.
+
+For example, for p1 to display animation 6 when the bar is between 20% and 1% (i.e. nearly depleted for life or guard):
+
+```p1.warn.range = 20,1
+p1.warn.anim = 6
+p1.warn.offfset = 0,0
+p1.warn.layerno = 0
+p1.warn.facing = 1
+p1.warn.vfacing = 1```
+
 ### <a name="existing_lifebar_value">Life value</a>
 
 * `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
@@ -239,6 +258,56 @@ In Mugen `round.default.snd` assignment didn't work at all. In Ikemen GO it will
 ### <a name="existing_round_final">Final round element</a>
 
 If exists, `round.final.` assignment will trigger in the final round instead of 'roundX.' assignment.
+
+### <a name="existing_bg_top_layers_roundanims">Background and top layers for all round animations</a>
+
+Optional background and top layer functionality was added to the `round_default, round_final, fight, ko, dko, to, draw, win, win2, win3` and `win4` elements:
+
+
+* `.top`: top layer feature; allows sprite or animation displayed on top of all other layers. layerno is enabled for this layer but is always rendered last in its respective stack.
+* `.bgX`: where X is a number 0-32. Allows a sprite or animation layer to be displayed under the parent layers (see list of supported parent layers below). Additionally, layerno is enabled for these layers, enabling rendering of animations/sprites in the background or foreground to achieve complex effects (i.e. wrapping around characters).
+
+These layers do not support the `displaytime` argument: for example, the `round.default.bgX` layers are erased when `round.default` and `roundX` (as applicable) have reached their `displaytime`, or when `callfight` is triggered.
+
+Background and top layer functionality is available for these parent elements:
+```round.default.bgX
+round.default.top
+round.final.bgX
+round.final.top
+fight.bgX
+fight.top
+ko.bgX
+ko.top
+dko.bgX
+dko.top
+to.bgX
+to.top
+draw.bgX
+draw.top
+win.bgX
+win.top
+win2.bgX
+win2.top
+win3.bgX
+win3.top
+win4.bgX
+win4.top```
+
+The rendering order for `round.default` is now as follows:
+```round.default.bg0
+...
+round.default.bg32
+round.default
+roundX
+round.default.top```
+
+The rendering order for parent elements other than `round.default` are as follows (example granted with `fight` element):
+
+```fight.bg0
+...
+fight.bg32
+fight
+fight.top```
 
 ### <a name="existing_round_powerbarsound"> Powerbar sound assignment for each player</a>
 
@@ -378,7 +447,7 @@ where `pX` is p1 and/or p2, depending on which side should have AI Level value r
 Controls guard bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
 
 * `pX.pos`: x, y coordinates
-* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`, `pX.warn`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
   *front* element can store additional value in its name, using following format: 
   `front<guardpoints_percentage>`
 spr / anim added like this replaces default *front* element, if guard points percentage is higher or equals the *\<guardpoints_percentage\>*
@@ -388,6 +457,7 @@ spr / anim added like this replaces default *front* element, if guard points per
 * `pX.range.x`: range values
 * `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
   *pX.shift* parameter is used for shifting from one spr/anim (*front* element) into another spr/anim (*shift* element), depending on amount of guard points (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* element)
+* `pX.warn.range`: stunbar percentage range used to display warning layer (refer to Lifebar comments for detailed example) 
 
 ## <a name="new_match">[Match]</a>
 
@@ -497,7 +567,7 @@ Stunbar layout for simul team mode consisting of at least 4 players, replacing [
 Controls stun bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
 
 * `pX.pos`: x, y coordinates
-* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`, `pX.warn`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
   *front* element can store additional value in its name, using following format: 
   `front<dizzypoints_percentage>`
 spr / anim added like this replaces default *front* element, if dizzy points percentage is higher or equals the *\<dizzypoints_percentage\>*
@@ -507,6 +577,7 @@ spr / anim added like this replaces default *front* element, if dizzy points per
 * `pX.range.x`: range values
 * `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
   *pX.shift* parameter is used for shifting from one spr/anim (*front* element) into another spr/anim (*shift* element), depending on amount of dizzy points (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* element)
+* `pX.warn.range`: stunbar percentage range used to display warning layer (refer to Lifebar comments for detailed example) 
 
 ## <a name="new_tagface">[Tag Face]</a>
 
