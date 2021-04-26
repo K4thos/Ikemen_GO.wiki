@@ -465,7 +465,7 @@ spr / anim added like this replaces default *front* element, if guard points per
 * `pX.range.x`: range values
 * `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
   *pX.shift* parameter is used for shifting from one spr/anim (*front* element) into another spr/anim (*shift* element), depending on amount of guard points (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* element)
-* `pX.warn.range`: stunbar percentage range used to display warning layer (refer to Lifebar comments for detailed example) 
+* `pX.warn.range`: guardbar percentage range used to display warning layer (refer to Lifebar comments for detailed example) 
 
 ## <a name="new_match">[Match]</a>
 
