@@ -28,7 +28,7 @@
   * [[Round]](Lifebar-features/#existing_round)
     + [Default sound for round start](Lifebar-features/#existing_round_defaultsound)
     + [Final round element](Lifebar-features/#existing_round_final)
-    + [Background and top layers for all round animations](Lifebar-features/#bg_top_layers_roundanims)
+    + [Background and top layers for all round animations](Lifebar-features/#existing_bg_top_layers_roundanims)
     + [Powerbar sound assignment for each player](Lifebar-features/#existing_round_powerbarsound)
     + [Unhardcoded KO slowdown](Lifebar-features/#existing_round_slowdown)
     + [Unhardcoded match fade](Lifebar-features/#existing_round_fade)
