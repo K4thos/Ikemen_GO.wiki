@@ -171,12 +171,12 @@ Parameters used for shifting from one spr/anim (*front* and *mid* element) into 
 
 ### <a name="existing_lifebar_warn">Lifebar warning range and element</a>
 
-Specifying a warning percentage range and an element will draw a sprite or animation when life values are within range (*\pX.warn.range*\ and *\pX.warn*\, respectively). Displays the 'warn' layer once the life, guard points or stun points are within `pX.warn.range`.
+Specifying a warning percentage range and an element will draw a sprite or animation when life values are within range (*pX.warn.range* and *pX.warn*, respectively). Displays the 'warn' layer once the life, guard points or stun points are within `pX.warn.range`. Note: the `pX.warn.range` and `pX.warn` elements are also available for [Guardbar] and [Stunbar].
 
-* `pX.warn.range`: integer pair interpreted as percentages of the bar, for example `pX.warn.range = 20,1` will trigger the `pX.warn` element when lifebar percentage is between 20% and 1% (nearly depleted for life or guard).
-* `pX.warn`: sprite or animation layer with all the standard elements such as *\offset, layerno, facing, vfacing,*\ and *\spr*\ or *\anim*\.
+* `pX.warn.range`: integer pair interpreted as percentages of the bar, for example `pX.warn.range = 20,1` will trigger the `pX.warn` element when lifebar percentage is between 20% and 1% (nearly depleted for lifebar).
+* `pX.warn`: sprite or animation layer with all the standard elements such as *offset, layerno, facing, vfacing,* and *spr* or *anim*.
 
-For example, for p1 to display animation 6 when the bar is between 20% and 1% (i.e. nearly depleted for life or guard):
+For example, for p1 to display animation 6 when the bar is between 20% and 1% (i.e. nearly depleted for lifebar):
 
 ```ini
 p1.warn.range = 20,1
