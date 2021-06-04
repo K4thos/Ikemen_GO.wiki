@@ -77,12 +77,12 @@ The character with the specified path appears as the character on the stage side
 
 This extra character is not taken into account for anything match related (not rendering lifebar, doesn't have to be beaten to finish the round, is not killable, is not part of P1 or P2 team). `TeamSide` trigger returns 0 for this character.
 
-Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisible and/or make it not affecting the camera/pushboxes.
+Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisible and/or make it not affecting the camera/pushboxes. [RedirectID](State-controllers/#changed_all_redirectid) may be useful for creating stage interactions.
 
 *Example:*
 
 ```ini
-AttachedChar = stages/myStage/stageInteractionChar.def
+AttachedChar = stages/myStage/stageInteraction.def
 ```
 
 ## <a name="info_roundxdef">RoundXDef</a>
