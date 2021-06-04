@@ -114,6 +114,7 @@ where:
   * `players`: Max Players
   * `inputdefault`: Resets Key/Joystick settings
   * `debugkeys`: Debug Keys
+  * `debugmode`: Debug Mode
   * `helpermax`: HelperMax
   * `projectilemax`: PlayerProjectileMax
   * `explodmax`: ExplodMax
