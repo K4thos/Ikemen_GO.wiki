@@ -79,6 +79,12 @@ This extra character is not taken into account for anything match related (not r
 
 Hint: Use `AssertSpecial` sctrl in order to turn the attached character invisible and/or make it not affecting the camera/pushboxes.
 
+*Example:*
+
+```ini
+AttachedChar = stages/myStage/stageInteractionChar.def
+```
+
 ## <a name="info_roundxdef">RoundXDef</a>
 
 `RoundXDef` parameters can be used to preload more than 1 stage before match and swap to it at particular round. *X* in parameter name refers to round number and the parameter points to stage DEF file. Data read from `RoundXDef`, `AttachedChar` and music parameters is not read again by stages preloaded via `RoundXDef` parameter - they use parameter values from the main stage instead. Last loaded stage remains if next round doesn't have `RoundXDef` parameter assigned.
