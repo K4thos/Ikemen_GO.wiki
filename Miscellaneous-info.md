@@ -823,6 +823,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `displayname()`
 - `gameend()`
 - `gamespeed()`
+- `lasthitter(team_side)`
 - `localcoord()`
 - `matchtime()`
 - `network()`
