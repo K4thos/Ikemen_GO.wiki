@@ -32,11 +32,11 @@
 
 ## <a name="scene_fontscale">layerX.font.scale</a>
 
-* `layerX.font.scale`: scale used by `layerX.font`
+`layerX.font.scale`: scale used by `layerX.font`
 
 ## <a name="scene_fontheight">layerX.font.height</a>
 
-* `layerX.font.height`: TTF font height overriding of `layerX.font`
+`layerX.font.height`: TTF font height overriding of `layerX.font`
 
 ## <a name="scene_palfx">layerX.palfx</a>
 
