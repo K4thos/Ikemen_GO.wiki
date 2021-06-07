@@ -300,6 +300,19 @@ Features documentation
 - [Grouping elements, submenus](Screenpack-features/#submenus)
 - [select.def parameters and options](Screenpack-features/#select)
 
+**Storyboard features**
+- [[Scenedef]](Storyboard-features/#scenedef)
+  * [skipbutton](Storyboard-features/#scenedef_skipbutton)
+- [[Scene X]](Storyboard-features/#scene)
+  * [bgm.volume](Storyboard-features/#scene_bgmvolume)
+  * [bgm.loopstart](Storyboard-features/#scene_bgmloopstart)
+  * [bgm.loopend](Storyboard-features/#scene_bgmloopend)
+  * [layerX.font.scale](Storyboard-features/#scene_fontscale)
+  * [layerX.font.height](Storyboard-features/#scene_fontheight)
+  * [layerX.palfx](Storyboard-features/#scene_palfx)
+  * [layerX.spacing](Storyboard-features/#scene_spacing)
+  * [layerX.textwindow](Storyboard-features/#scene_textwindow)
+
 **Miscellaneous info**
 - [About BGctrl SinY and SinX](Miscellaneous-Info/#sin)
 - [About BoundHigh fluctuation](Miscellaneous-Info/#boundhigh)
