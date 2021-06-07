@@ -44,8 +44,8 @@ Similarly to [PalFX state controller](http://www.elecbyte.com/mugendocs/sctrls.h
 
 ## <a name="scene_spacing">layerX.spacing</a>
 
-* `layerX.spacing`: x, y additional spacing between rendered letters (default: 0, 0)
+`layerX.spacing`: x, y additional spacing between rendered letters (default: 0, 0)
 
 ## <a name="scene_textwindow">layerX.textwindow</a>
 
-* `layerX.spacing`: x1, y1, x2, y2 dimensions of the text rendering area. If set, text will automatically wrap, like in victory screen text field.
+`layerX.spacing`: x1, y1, x2, y2 dimensions of the text rendering area. If set, text will automatically wrap, like in victory screen text field.
