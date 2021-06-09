@@ -9,8 +9,8 @@
     + [Unhardcoded show/hide speed](Lifebar-features/#existing_combo_speed)
   * [[Face] *(all variants)*](Lifebar-features/#existing_face)
     + [KO overlay](Lifebar-features/#existing_face_ko)
-    + [PalFX share](Lifebar-features/#existing_face_palfxshare)
     + [Palette share](Lifebar-features/#existing_face_palshare)
+    + [PalFX share](Lifebar-features/#existing_face_palfxshare)
   * [[Info]](Lifebar-features/#existing_info)
     + [localcoord](Lifebar-features/#existing_info_localcoord)
   * [[Lifebar] *(all variants)*](Lifebar-features/#existing_lifebar)
@@ -156,13 +156,13 @@ Combo percentage value can be formatted using following new parameters:
 
 Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated party member)
 
-### <a name="existing_face_palfxshare">PalFX share</a>
-
-`pX.face.palfxshare`: set to 1 to allow PalFX affecting character to also affect face portrait (default: 0, mugen 1.1 behaviour)
-
 ### <a name="existing_face_palshare">Palette share</a>
 
 `pX.face.palshare`: set to 0 to disable face portrait palette sharing with character sprites (default: 1, winmugen and mugen 1.0 behaviour)
+
+### <a name="existing_face_palfxshare">PalFX share</a>
+
+`pX.face.palfxshare`: set to 1 to allow PalFX affecting character to also affect face portrait (default: 0, mugen 1.1 behaviour)
 
 ## <a name="existing_info">[Info]</a>
 
