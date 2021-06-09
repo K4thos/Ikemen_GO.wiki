@@ -158,11 +158,11 @@ Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated
 
 ### <a name="existing_face_palfxshare">PalFX share</a>
 
-`pX.face.palfxshare`: set to 1 to allow PalFX affecting character to also affect face portrait (default: 0)
+`pX.face.palfxshare`: set to 1 to allow PalFX affecting character to also affect face portrait (default: 0, mugen 1.1 behaviour)
 
 ### <a name="existing_face_paletteshare">Palette share</a>
 
-`pX.face.paletteshare`: set to 0 to disable face portrait palette sharing with character sprites (default: 1)
+`pX.face.paletteshare`: set to 0 to disable face portrait palette sharing with character sprites (default: 1, winmugen and mugen 1.0 behaviour)
 
 ## <a name="existing_info">[Info]</a>
 
