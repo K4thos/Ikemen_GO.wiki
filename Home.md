@@ -213,7 +213,7 @@ Features documentation
   * [[Face] *(all variants)*](Lifebar-features/#existing_face)
     + [KO overlay](Lifebar-features/#existing_face_ko)
     + [PalFX share](Lifebar-features/#existing_face_palfxshare)
-    + [Palette share](Lifebar-features/#existing_face_paletteshare)
+    + [Palette share](Lifebar-features/#existing_face_palshare)
   * [[Info]](Lifebar-features/#existing_info)
     + [localcoord](Lifebar-features/#existing_info_localcoord)
   * [[Lifebar] *(all variants)*](Lifebar-features/#existing_lifebar)
