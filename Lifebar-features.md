@@ -162,7 +162,7 @@ Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated
 
 ### <a name="existing_face_paletteshare">Palette share</a>
 
-`pX.face.paletteshare`: set to 0 to disable face portrait palette sharing with character sprites (default: 1, winmugen and mugen 1.0 behaviour)
+`pX.face.palshare`: set to 0 to disable face portrait palette sharing with character sprites (default: 1, winmugen and mugen 1.0 behaviour)
 
 ## <a name="existing_info">[Info]</a>
 
