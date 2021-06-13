@@ -62,6 +62,7 @@ Features documentation
     + [NoPowerBarDisplay](State-controllers/#changed_assertspecial_nopowerbardisplay)
     + [NoStand](State-controllers/#changed_assertspecial_nostand)
     + [NoTurnTarget](State-controllers/#changed_assertspecial_noturntarget)
+    + [PostRoundInput](State-controllers/#changed_assertspecial_postroundinput)
     + [RoundNotSkip](State-controllers/#changed_assertspecial_roundnotskip)
   * [Explod parameters](State-controllers/#changed_explod)
     + [under](State-controllers/#changed_explod_under)
