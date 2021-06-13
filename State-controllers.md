@@ -57,6 +57,7 @@
     + [NoPowerBarDisplay](State-controllers/#changed_assertspecial_nopowerbardisplay)
     + [NoStand](State-controllers/#changed_assertspecial_nostand)
     + [NoTurnTarget](State-controllers/#changed_assertspecial_noturntarget)
+    + [PostRoundInput](State-controllers/#changed_assertspecial_postroundinput)
     + [RoundNotSkip](State-controllers/#changed_assertspecial_roundnotskip)
   * [Explod parameters](State-controllers/#changed_explod)
     + [under](State-controllers/#changed_explod_under)
@@ -814,6 +815,10 @@ Disables the hard-coded state transitions to State 12 when `StateType=C && Comma
 ### <a name="changed_assertspecial_noturntarget">NoTurnTarget</a>
 
 While asserted, keeps the opponent from automatically turning to face the player
+
+### <a name="changed_assertspecial_postroundinput">PostRoundInput</a>
+
+While asserted, player's inputs are not disabled post-match (`RoundState>2 || RoundState=-1`)
 
 ### <a name="changed_assertspecial_roundnotskip">RoundNotSkip</a>
 
