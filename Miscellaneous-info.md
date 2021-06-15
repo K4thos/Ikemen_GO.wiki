@@ -588,7 +588,7 @@ Game Modes can be locked in screenpack DEF file, under *[Title Info]* section, b
 
 External lua scripts (let's call them *modules*) are meant to implement features coded in Lua without directly modifying scripts distributed with engine.
 
-They are loaded after all default scripts in following order:
+There are 3 alternative ways to load external modules and they will be loaded after all default scripts in following order:
 - any file with `lua` extension placed in `external/mods` directory will be loaded automatically (alphabetical order)
 - paths to lua files can be added into *save/config.json* `Modules` table (in the same way as files are added to config.json `CommonStates`)
 - screenpack can be distributed with its own lua file, referenced in DEF file, under `[Files]` section, via `module = path_to_lua_file` parameter
