@@ -589,9 +589,9 @@ Game Modes can be locked in screenpack DEF file, under *[Title Info]* section, b
 External lua scripts (let's call them *modules*) are meant to implement features coded in Lua without directly modifying scripts distributed with engine.
 
 There are 3 alternative ways to load external modules. Modules are loaded after all default scripts in following order:
-1. any file with `lua` extension placed in `external/mods` directory will be loaded automatically (alphabetical order)
-2. paths to lua files can be added into *save/config.json* `Modules` table (in the same way as files are added to config.json `CommonStates`)
-3. screenpack can be distributed with its own lua file, referenced in DEF file, under `[Files]` section, via `module = path_to_lua_file` parameter
+1. Any file with `lua` extension placed in `external/mods` directory will be loaded automatically (alphabetical order)
+2. Paths to lua files can be added into *save/config.json* `Modules` table (in the same way as files are added to config.json `CommonStates`)
+3. Screenpack can be distributed with its own lua file, referenced in DEF file, under `[Files]` section, via `module = path_to_lua_file` parameter
 
 Keep in mind that despite external modules making your script changes portable (easy to share and not being overwritten by the engine itself upon update), we can't promise that these files will be always compatible with future engine iterations. For example functions overwritten by a module may be changed in a way that your code is not ready for. Ikemen GO Lua code itself could also benefit from a major refactoring effort, so if anyone will ever bother to do it, it could lead to major changes to the scripts flow and logic.
 
