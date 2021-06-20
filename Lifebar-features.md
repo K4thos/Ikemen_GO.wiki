@@ -92,6 +92,7 @@
   * [[Turns Guardbar]](Lifebar-features/#new_turnsguardbar)
   * [[Turns Stunbar]](Lifebar-features/#new_turnsstunbar)
   * [[Timer]](Lifebar-features/#new_timer)
+  * [[WinCount]](Lifebar-features/#new_wincount)
 
 # <a name="existing">Changes to existing sections</a>
 
@@ -449,7 +450,7 @@ Refer to *data/fight.def* file for a working example.
 
 ## <a name="new_ailevel">[AILevel]</a>
 
-Controls score counter element rendering (used by default in modes like Arcade, Versus, Score Challenge). Supported parameters:
+Controls score counter element rendering (used by default in modes like Arcade, Score Challenge). Supported parameters:
 * `pX.pos`
 * `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
 * `pX.text`: followed by usual suffixes to control font, displayed string, and layout settings
@@ -506,7 +507,7 @@ where: `pX` is p1 or p2 and `levelY` refers to ratio level (level1, level2, leve
 
 ## <a name="new_score">[Score]</a>
 
-Controls score counter element rendering (used by default in modes like Arcade, Versus, Score Challenge). Supported parameters:
+Controls score counter element rendering (used by default in modes like Arcade, Score Challenge). Supported parameters:
 
 * `pX.pos`: x, y coordinates
 * `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
@@ -690,3 +691,15 @@ Controls timer element rendering (used by default in modes like Time Attack and 
 * `text`: followed by usual suffixes to control font, displayed string, and layout settings
   `text.text` element that adjusts the displayed string, accepts following variables:
    `%m` = minutes, `%s` = seconds, `%x` = milliseconds
+
+## <a name="new_wincount">[WinCount]</a>
+
+Controls win counter element rendering (used by default in Versus type modes). Supported parameters:
+
+* `pX.pos`: x, y coordinates
+* `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.text`: followed by usual suffixes to control font, displayed string, and layout settings
+  `pX.text.text` element that adjusts the displayed string, accepts following variables:
+  `%s` = win value
+
+where `pX` is p1 and/or p2, depending on which side should have their win counter value rendered.
