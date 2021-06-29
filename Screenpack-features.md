@@ -109,6 +109,8 @@ where:
   * `bgmvolume`: BGM Volume
   * `sfxvolume`: SFX Volume
   * `audioducking`: Audio Ducking
+  * `stereoeffects`: Stereo Effects
+  * `panningrange`: Panning Range
   * `keyboard`: Key Config
   * `gamepad`: Joystick Config
   * `players`: Max Players
