@@ -296,6 +296,7 @@ Features documentation
   * [[Turns Guardbar]](Lifebar-features/#new_turnsguardbar)
   * [[Turns Stunbar]](Lifebar-features/#new_turnsstunbar)
   * [[Timer]](Lifebar-features/#new_timer)
+  * [[WinCount]](Lifebar-features/#new_wincount)
 
 **Screenpack features**
 - [New parameters](Screenpack-features/#parameters)
