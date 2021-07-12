@@ -460,8 +460,7 @@ Controls score counter element rendering (used by default in modes like Arcade, 
 * `format.decimal.separator`: what symbol should be used to separate decimal points of the value
 * `enabled.modeName.pX`: set to 1 to enable rendering this element in particular game mode (default: 0)
 
-where `pX` is p1 and/or p2, depending on team side.
-`modeName` should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
+Where `pX` is p1 and/or p2, depending on team side. `modeName` should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
 
 ## <a name="new_guardbar">[Guardbar]</a>
 
@@ -490,7 +489,7 @@ Controls match number element rendering (used by default in modes like Survival,
   `%s` = match number
 * `enabled.modeName`: set to 1 to enable rendering this element in particular game mode (default: 0)
 
-where `modeName` should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
+Where `modeName` should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
 
 ## <a name="new_mode">[Mode]</a>
 
@@ -499,7 +498,7 @@ Allows to render lifebar element that should be unique for particular game mode.
 * `modeName.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
 * `modeName.text`: followed by usual suffixes to control font, displayed string, and layout settings
 
-where `modeName` prefix should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
+Where `modeName` prefix should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
 
 ## <a name="new_ratio">[Ratio]</a>
 
@@ -521,8 +520,7 @@ Controls score counter element rendering (used by default in modes like Arcade, 
   `%s` = score value
 * `enabled.modeName.pX`: set to 1 to enable rendering this element in particular game mode (default: 0)
 
-where `pX` is p1 and/or p2, depending on team side.
-`modeName` should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
+Where `pX` is p1 and/or p2, depending on team side. `modeName` should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
 
 * `format.integer.pad`: integer left padding (leading zeros)
 * `format.integer.separator`: what symbol should be used as thousands separator (none by default)
@@ -713,5 +711,4 @@ Controls win counter element rendering (used by default in Versus type modes). S
   `%s` = win value
 * `enabled.modeName.pX`: set to 1 to enable rendering this element in particular game mode (default: 0)
 
-where `pX` is p1 and/or p2, depending on team side.
-`modeName` should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
+Where `pX` is p1 and/or p2, depending on team side. `modeName` should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
