@@ -458,7 +458,7 @@ Controls score counter element rendering (used by default in modes like Arcade, 
   `%s` = AI level value (from 1 to 8), `%p`= AI level displayed as percentage of the max value
 * `format.decimal.places`: to how many decimal places should the AI level be rounded to (0 means no decimal point will be shown at all)
 * `format.decimal.separator`: what symbol should be used to separate decimal points of the value
-* `enabled.modeName.pX`: set to 1 to enable rendering this element in particular game mode (default: 0)
+* `pX.enabled.modeName`: set to 1 to enable rendering this element in particular game mode (default: 0)
 
 Where `pX` is p1 and/or p2, depending on team side. `modeName` should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
 
@@ -518,7 +518,7 @@ Controls score counter element rendering (used by default in modes like Arcade, 
 * `pX.text`: followed by usual suffixes to control font, displayed string, and layout settings
   `pX.text.text` element that adjusts the displayed string, accepts following variables:
   `%s` = score value
-* `enabled.modeName.pX`: set to 1 to enable rendering this element in particular game mode (default: 0)
+* `pX.enabled.modeName`: set to 1 to enable rendering this element in particular game mode (default: 0)
 
 Where `pX` is p1 and/or p2, depending on team side. `modeName` should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
 
@@ -709,6 +709,6 @@ Controls win counter element rendering (used by default in Versus type modes). S
 * `pX.text`: followed by usual suffixes to control font, displayed string, and layout settings
   `pX.text.text` element that adjusts the displayed string, accepts following variables:
   `%s` = win value
-* `enabled.modeName.pX`: set to 1 to enable rendering this element in particular game mode (default: 0)
+* `pX.enabled.modeName`: set to 1 to enable rendering this element in particular game mode (default: 0)
 
 Where `pX` is p1 and/or p2, depending on team side. `modeName` should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
