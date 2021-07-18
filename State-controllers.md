@@ -358,9 +358,6 @@ Modifies the parameters of an existing stage [background controllers](http://www
 >value = *value_1*, *value_2*, *value_3* (int)  
 >values that should modify background controller value parameter (used by following BGCtrl types: *Visible*, *Enabled*, *Anim*, *SinX*, *SinY*; only SinX and SinY use more than 1 value).  
 >  
->value = *value_1*, *value_2*, *value_3* (int)  
->values that should modify background controller *value* parameter (used by following BGCtrl types: *Visible*, *Enabled*, *Anim*, *SinX*, *SinY*; only SinX and SinY use more than 1 value).  
->  
 >x = *value_x* (float)  
 >x value that should modify background controller *x* parameter (used by following BGCtrl types: *VelSet*, *VelAdd*, *PosSet*, *PosAdd*).  
 >  
