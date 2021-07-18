@@ -12,6 +12,7 @@
   * [MapAdd](State-controllers/#new_mapadd)
   * [MapSet](State-controllers/#new_mapset)
   * [MatchRestart](State-controllers/#new_matchrestart)
+  * [ModifyBGCtrl](State-controllers/#new_modifybgctrl)
   * [ParentMapAdd](State-controllers/#new_parentmapadd)
   * [ParentMapSet](State-controllers/#new_parentmapset)
   * [PrintToConsole](State-controllers/#new_printtoconsole)
@@ -341,6 +342,33 @@ p2def = "../suavedude/suavedude.def"
 stagedef = "../../stages/stage0.def"
 reload = 1, 1
 ```
+
+## <a name="new_modifybgctrl">ModifyBGCtrl</a>
+
+Modifies the parameters of an existing stage [background controllers](http://www.elecbyte.com/mugendocs/bgs.html#background-controllers).
+
+>Required parameters:  
+>id = "*sctrlid*" (string)  
+>Specifies which controllers should be modified (all BGCtrl marked with [sctrlid](Stage-features/#bgctrl_sctrlid) will be affected)  
+>  
+>Optional parameters:  
+>time = *start_time*, *end_time*, *looptime* (int)  
+>time values that should modify background controller time parameter.  
+>  
+>value = *value_1*, *value_2*, *value_3* (int)  
+>values that should modify background controller value parameter (used by following BGCtrl types: *Visible*, *Enabled*, *Anim*, *SinX*, *SinY*; only SinX and SinY use more than 1 value).  
+>  
+>value = *value_1*, *value_2*, *value_3* (int)  
+>values that should modify background controller *value* parameter (used by following BGCtrl types: *Visible*, *Enabled*, *Anim*, *SinX*, *SinY*; only SinX and SinY use more than 1 value).  
+>  
+>x = *value_x* (float)  
+>x value that should modify background controller *x* parameter (used by following BGCtrl types: *VelSet*, *VelAdd*, *PosSet*, *PosAdd*).  
+>  
+>y = *value_y* (float)  
+>y value that should modify background controller *y* parameter (used by following BGCtrl types: *VelSet*, *VelAdd*, *PosSet*, *PosAdd*).  
+>  
+>Notes:  
+>This state controller affects background controllers marked with [sctrlid](Stage-features/#bgctrl_sctrlid), which is normally not known by individual characters. For this reason the best way to use this sctrl is through [AttachedChar](Stage-features#info_attachedchar) associated with particular stage.
 
 ## <a name="new_parentmapadd">ParentMapAdd</a>
 
