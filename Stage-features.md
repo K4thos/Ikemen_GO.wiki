@@ -26,10 +26,8 @@
 
 In [mugen 1.1](http://www.elecbyte.com/mugendocs-11b1/bgs.html) `zoomdelta` accepts single value. In Ikemen GO this parameter optionally accepts 2 values.
 
-```ini
-zoomdelta = dzoom_x, dzoom_y ; (float, float)
-    Specifies the amount that the camera zoom affects the scale of the element. Defaults to 1,1.
-```
+>zoomdelta = *dzoom_x*, *dzoom_y* (float, float)  
+>Specifies the amount that the camera zoom affects the scale of the element. Defaults to 1,1.  
 
 If *dzoom_y* is not specified it defaults to *dzoom_x*.
 
@@ -37,37 +35,29 @@ If *dzoom_y* is not specified it defaults to *dzoom_x*.
 
 ## <a name="bgctrl_sctrlid">sctrlid</a>
 
-```ini
-sctrlid = ID ; (int)
-    Specifies an ID number to refer to this background controller element by. This is used to allow [ModifyBGCtrl](State-controllers#new_modifybgctrl) state controller to specify which background controller should be affected. Different background controller elements can share the same ID number if necessary.
-```
+>sctrlid = *ID* (int)  
+>Specifies an ID number to refer to this background controller element by. This is used to allow [ModifyBGCtrl](State-controllers#new_modifybgctrl) state controller to specify which background controller should be affected. Different background controller elements can share the same ID number if necessary.  
 
 # <a name="background">Background definition</a>
 
 ## <a name="background_autoresizeparallax">AutoResizeParallax</a>
 
-```ini
-AutoResizeParallax = resize_flag ; (boolean)
-    Set to 1 to auto correct the parallax size when zooming out. Defaults to 0.
-```
+>AutoResizeParallax = resize_flag (boolean)  
+>Set to 1 to auto correct the parallax size when zooming out. Defaults to 0.  
 
 If this BG layer parameter is set to 0, specifying *ZoomDelta* allows to reproduce the Mugen 1.1 parallax zoomed out behaviour.
 
 ## <a name="background_zoomscaledelta">ZoomScaleDelta</a>
 
-```ini
-ZoomScaleDelta = zscale_dx, zscale_dy ; (float, float)
-    Reverse-correction of ZoomDelta. Defaults to 0,0.
-```
+>ZoomScaleDelta = zscale_dx, zscale_dy (float, float)  
+>Reverse-correction of ZoomDelta. Defaults to 0,0.  
 
 The main use of this BG layer parameter is to reverse the correction of the image ratio when zooming out.
 
 ## <a name="background_xbottomzoomdelta">XBottomZoomDelta</a>
 
-```ini
-XBottomZoomDelta = xzoom ; (float)
-    Specifies the X scale reduction ratio of the bottom of the image when zooming out. Not taken into account, if omitted.
-```
+>XBottomZoomDelta = xzoom (float)  
+>Specifies the X scale reduction ratio of the bottom of the image when zooming out. Not taken into account, if omitted.  
 
 This BG layer parameter is meant to be used as a counter measure against phenomenon where the X scale on the bottom becomes abnormally small and freezes when it is severely zoomed out on a stage using 3D parallax (this behaviour is according to specification, not a bug). The parameter works only if [AutoResizeParallax](Stage-features/#background_autoresizeparallax) is set to 1.
 
