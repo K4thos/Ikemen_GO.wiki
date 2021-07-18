@@ -371,7 +371,7 @@ Modifies the parameters of an existing stage [background controller](http://www.
 [State Test]
 trigger1 = 1
 type = ModifyBGCtrl
-sctrlID = 666
+sctrlID = 1
 value = 0
 ```
 
