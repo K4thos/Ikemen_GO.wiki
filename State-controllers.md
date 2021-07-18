@@ -345,7 +345,7 @@ reload = 1, 1
 
 ## <a name="new_modifybgctrl">ModifyBGCtrl</a>
 
-Modifies the parameters of an existing stage [background controllers](http://www.elecbyte.com/mugendocs/bgs.html#background-controllers).
+Modifies the parameters of an existing stage [background controller](http://www.elecbyte.com/mugendocs/bgs.html#background-controllers).
 
 >Required parameters:  
 >id = "*sctrlid*" (string)  
