@@ -184,6 +184,8 @@ Features documentation
 **Stage features**
 - [Changes to background parameters](Stage-features/#parameters)
   * [zoomdelta](Stage-features/#parameters_zoomdelta)
+- [Background controllers](Stage-features/#bgctrl)
+  * [sctrlid](Stage-features/#bgctrl_sctrlid)
 - [Background definition](Stage-features/#background)
   * [AutoResizeParallax](Stage-features/#background_autoresizeparallax)
   * [ZoomScaleDelta](Stage-features/#background_zoomscaledelta)
