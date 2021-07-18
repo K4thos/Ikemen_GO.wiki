@@ -348,7 +348,7 @@ reload = 1, 1
 Modifies the parameters of an existing stage [background controller](http://www.elecbyte.com/mugendocs/bgs.html#background-controllers).
 
 >Required parameters:  
->id = "*sctrlid*" (string)  
+>id = *sctrlid* (int)  
 >Specifies which controllers should be modified (all BGCtrl marked with [sctrlid](Stage-features/#bgctrl_sctrlid) will be affected)  
 >  
 >Optional parameters:  
