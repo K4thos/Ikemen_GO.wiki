@@ -17,6 +17,7 @@ Features documentation
   * [MapAdd](State-controllers/#new_mapadd)
   * [MapSet](State-controllers/#new_mapset)
   * [MatchRestart](State-controllers/#new_matchrestart)
+  * [ModifyBGCtrl](State-controllers/#new_modifybgctrl)
   * [ParentMapAdd](State-controllers/#new_parentmapadd)
   * [ParentMapSet](State-controllers/#new_parentmapset)
   * [PrintToConsole](State-controllers/#new_printtoconsole)
