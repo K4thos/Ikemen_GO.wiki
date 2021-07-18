@@ -1,5 +1,7 @@
 - [Changes to background parameters](Stage-features/#parameters)
   * [zoomdelta](Stage-features/#parameters_zoomdelta)
+- [Background controllers](Stage-features/#bgctrl)
+  * [sctrlid](Stage-features/#bgctrl_sctrlid)
 - [Background definition](Stage-features/#background)
   * [AutoResizeParallax](Stage-features/#background_autoresizeparallax)
   * [ZoomScaleDelta](Stage-features/#background_zoomscaledelta)
@@ -30,6 +32,15 @@ zoomdelta = dzoom_x, dzoom_y ; (float, float)
 ```
 
 If *dzoom_y* is not specified it defaults to *dzoom_x*.
+
+# <a name="bgctrl">Background controllers</a>
+
+## <a name="bgctrl_sctrlid">sctrlid</a>
+
+```ini
+sctrlid = ID ; (int)
+    Specifies an ID number to refer to this background controller element by. This is used to allow [ModifyBGCtrl](State-controllers#new_modifybgctrl) state controller to specify which background controller should be affected. Different background controller elements can share the same ID number if necessary.
+```
 
 # <a name="background">Background definition</a>
 
