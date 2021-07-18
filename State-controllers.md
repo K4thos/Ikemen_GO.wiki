@@ -367,6 +367,14 @@ Modifies the parameters of an existing stage [background controller](http://www.
 >Notes:  
 >This state controller affects background controllers marked with [sctrlid](Stage-features/#bgctrl_sctrlid), which is normally not known by individual characters. For this reason the best way to use this sctrl is through [AttachedChar](Stage-features#info_attachedchar) associated with particular stage.
 
+```ini
+[State Test]
+trigger1 = 1
+type = ModifyBGCtrl
+sctrlID = 666
+value = 0
+```
+
 ## <a name="new_parentmapadd">ParentMapAdd</a>
 
 If the player is a helper, adds value to parent's map. If the player is not a helper, this controller does nothing. Parent refers to the instance that spawned the helper.
