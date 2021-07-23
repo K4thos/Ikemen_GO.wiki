@@ -373,6 +373,8 @@ Following win type events are supported:
 * `teammate`: being defeated by your own teammate
 * `perfect`: perfect round
 
+`perfect` win type always happens upon round won without taking any damage. Remaining win types are mutually exclusive.
+
 Use p1 or p2 prefix, depending on winning team, followed by win type event name, followed by usual parameters:
 * `pos`
 * `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
