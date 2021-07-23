@@ -35,6 +35,9 @@
     + [Unhardcoded KO slowdown](Lifebar-features/#existing_round_slowdown)
     + [Unhardcoded match fade](Lifebar-features/#existing_round_fade)
     + [Unhardcoded time before fight is called](Lifebar-features/#existing_round_callfight)
+    + [Win element team side variants](Lifebar-features/#existing_round_winside)
+    + [Win element team size variants](Lifebar-features/#existing_round_winsize)
+    + [Win element sound support](Lifebar-features/#existing_round_winsound)
     + [Win type events](Lifebar-features/#existing_round_wintype)
   * [[Simul Face]](Lifebar-features/#existing_simulface)
     + [Up to 8 faces for simul mode](Lifebar-features/#existing_simulface_8)
@@ -276,7 +279,6 @@ If exists, `round.final.` assignment will trigger in the final round instead of 
 
 Optional background and top layer functionality was added to the `round_default, round_final, fight, ko, dko, to, draw, win, win2, win3` and `win4` elements:
 
-
 * `.top`: top layer feature; allows sprite or animation displayed on top of all other layers. layerno is enabled for this layer but is always rendered last in its respective stack.
 * `.bgX`: where X is a number 0-32. Allows a sprite or animation layer to be displayed under the parent layers (see list of supported parent layers below). Additionally, layerno is enabled for these layers, enabling rendering of animations/sprites in the background or foreground to achieve complex effects (i.e. wrapping around characters).
 
@@ -359,6 +361,22 @@ It works as follows: KO slowdown starts as soon as the opponent team is defeated
 
 In mugen time between `round` element is triggered and the `fight` is called is hardcoded to 60 frames. In Ikemen GO this value can be adjusted via following parameter:
 * `callfight.time`: time to wait before starting fight (default: 60)
+
+### <a name="existing_round_winside">Win element team side variants</a>
+
+`win` elements (`win1`, `win2`, `win3`, `win4`) can be prefixed with `p1.` and/or `p2.` allowing lifebar to render different win text/animations for team 1 and team 2.
+
+### <a name="existing_round_winsize">Win element team size variants</a>
+
+Ikemen GO supports 2 more team size dependant `win` elements:
+* `win3`: for matches with 3 players
+* `win4`: for matches with 4 and more players
+
+If not specified lifebar uses `win2` element.
+
+### <a name="existing_round_winsound">Win element sound support</a>
+
+If parameter with `.snd` suffix is specified, `win` elements also triggers sound.
 
 ### <a name="existing_round_wintype">Win type events</a>
 
