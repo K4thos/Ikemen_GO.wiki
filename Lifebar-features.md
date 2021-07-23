@@ -364,7 +364,7 @@ In mugen time between `round` element is triggered and the `fight` is called is 
 
 ### <a name="existing_round_winside">Win element team side variants</a>
 
-`win` elements (`win1`, `win2`, `win3`, `win4`) can be prefixed with `p1.` and/or `p2.` allowing lifebar to render different win text/animations for team 1 and team 2.
+`win` elements (`win1`, `win2`, `win3`, `win4`) can be prefixed with `p1.` and/or `p2.`, allowing lifebar to render different win text/spr/anim for team 1 and team 2.
 
 ### <a name="existing_round_winsize">Win element team size variants</a>
 
