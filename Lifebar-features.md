@@ -385,8 +385,16 @@ Use p1 or p2 prefix, depending on winning team, followed by win type event name,
 *Example assignments:*
 
 ```ini
-p1.n.bg.offset = 160, 70
+p1.perfect.pos = 0, 0
+p1.perfect.bg.offset = 60, 170
+p1.perfect.bg.anim = 80
+p1.perfect.text.offset = 60, 170
+p1.perfect.text.font = 1,0
 p1.perfect.text.text = Perfect!
+p1.perfect.time = 100
+p1.perfect.displaytime = 200
+p1.perfect.snd = 1,0
+p1.perfect.sndtime = 100
 ```
 
 ## <a name="existing_simulface">[Simul Face]</a>
