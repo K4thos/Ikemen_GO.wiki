@@ -376,7 +376,7 @@ If not specified lifebar uses `win2` element.
 
 ### <a name="existing_round_winsound">Win element sound support</a>
 
-If parameter with `.snd` suffix is specified, `win` elements also triggers sound.
+If parameter with `.snd` suffix is specified, `win` element also triggers sound.
 
 ### <a name="existing_round_wintype">Win type events</a>
 
