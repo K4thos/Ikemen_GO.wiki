@@ -35,9 +35,9 @@
     + [Unhardcoded KO slowdown](Lifebar-features/#existing_round_slowdown)
     + [Unhardcoded match fade](Lifebar-features/#existing_round_fade)
     + [Unhardcoded time before fight is called](Lifebar-features/#existing_round_callfight)
+    + [Win and drawn elements sound support](Lifebar-features/#existing_round_winsound)
     + [Win element team side variants](Lifebar-features/#existing_round_winside)
     + [Win element team size variants](Lifebar-features/#existing_round_winsize)
-    + [Win element sound support](Lifebar-features/#existing_round_winsound)
     + [Win type events](Lifebar-features/#existing_round_wintype)
   * [[Simul Face]](Lifebar-features/#existing_simulface)
     + [Up to 8 faces for simul mode](Lifebar-features/#existing_simulface_8)
@@ -362,6 +362,10 @@ It works as follows: KO slowdown starts as soon as the opponent team is defeated
 In mugen time between `round` element is triggered and the `fight` is called is hardcoded to 60 frames. In Ikemen GO this value can be adjusted via following parameter:
 * `callfight.time`: time to wait before starting fight (default: 60)
 
+### <a name="existing_round_winsound">Win and drawn elements sound support</a>
+
+If parameter with `.snd` suffix is specified, `win` elements (`win1`, `win2`, `win3`, `win4`) and/or `drawn` element also trigger sound.
+
 ### <a name="existing_round_winside">Win element team side variants</a>
 
 `win` elements (`win1`, `win2`, `win3`, `win4`) can be prefixed with `p1.` and/or `p2.`, allowing lifebar to render different win text/spr/anim for team 1 and team 2.
@@ -373,10 +377,6 @@ Ikemen GO supports 2 more team size dependant `win` elements:
 * `win4`: for matches with 4 and more players
 
 If not specified lifebar uses `win2` element.
-
-### <a name="existing_round_winsound">Win element sound support</a>
-
-If parameter with `.snd` suffix is specified, `win` element also triggers sound.
 
 ### <a name="existing_round_wintype">Win type events</a>
 
