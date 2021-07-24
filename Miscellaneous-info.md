@@ -679,6 +679,7 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `drawgame()`
 - `facing()`
 - `firstattack()`
+- `framespercount()`
 - `frontedge()`
 - `frontedgebodydist()`
 - `frontedgedist()`
