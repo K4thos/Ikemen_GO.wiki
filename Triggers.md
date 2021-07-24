@@ -12,6 +12,7 @@
   * [GuardPoints](Triggers/#new_guardpoints)
   * [GuardPointsMax](Triggers/#new_guardpointsmax)
   * [FirstAttack](Triggers/#new_firstattack)
+  * [FramesPerCount](Triggers/#new_framespercount)
   * [Float (math)](Triggers/#new_float)
   * [HelperName](Triggers/#new_helpername)
   * [HitOverridden](Triggers/#new_hitoverridden)
@@ -222,6 +223,23 @@ Returns 1 if this character has landed the first attack (before any of the oppon
 
 ```ini
 trigger1 = FirstAttack
+```
+
+## <a name="new_framespercount">FramesPerCount</a>
+
+Returns the `framespercount` value set under lifebar fight.def [Time] group. Can be divided by [TimeRemaining](Triggers/#new_timeremaining), [TimeTotal](Triggers/#new_timetotal), or [TimeElapsed ](Triggers/#new_timeelapsed) to get the representative value of the lifebar timer.
+
+>Format:  
+>FramesPerCount  
+>  
+>Arguments:  
+>none  
+>  
+>Return type:  
+>int  
+
+```ini
+trigger1 = (TimeRemaining / FramesPerCount) = 999
 ```
 
 ## <a name="new_float">Float (math)</a>
