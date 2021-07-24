@@ -110,6 +110,7 @@ Features documentation
   * [GuardPoints](Triggers/#new_guardpoints)
   * [GuardPointsMax](Triggers/#new_guardpointsmax)
   * [FirstAttack](Triggers/#new_firstattack)
+  * [FramesPerCount](Triggers/#new_framespercount)
   * [Float (math)](Triggers/#new_float)
   * [HelperName](Triggers/#new_helpername)
   * [HitOverridden](Triggers/#new_hitoverridden)
