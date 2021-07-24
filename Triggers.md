@@ -239,7 +239,7 @@ Returns the `framespercount` value set under lifebar fight.def [Time] group. Can
 >int  
 
 ```ini
-trigger1 = (TimeRemaining / FramesPerCount) = 999
+trigger1 = (TimeRemaining / FramesPerCount) + 1 = 300
 ```
 
 ## <a name="new_float">Float (math)</a>
