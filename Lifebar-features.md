@@ -364,11 +364,11 @@ In mugen time between `round` element is triggered and the `fight` is called is 
 
 ### <a name="existing_round_winsound">Win and drawn elements sound support</a>
 
-If parameter with `.snd` suffix is specified, `win` elements (`win1`, `win2`, `win3`, `win4`) and/or `drawn` element also trigger sound.
+If parameter with `.snd` suffix is specified, `win` elements (`win`, `win2`, `win3`, `win4`) and/or `drawn` element also trigger sound.
 
 ### <a name="existing_round_winside">Win element team side variants</a>
 
-`win` elements (`win1`, `win2`, `win3`, `win4`) can be prefixed with `p1.` and/or `p2.`, allowing lifebar to render different win text/spr/anim for team 1 and team 2.
+`win` elements (`win`, `win2`, `win3`, `win4`) can be prefixed with `p1.` and/or `p2.`, allowing lifebar to render different win text/spr/anim for team 1 and team 2.
 
 ### <a name="existing_round_winsize">Win element team size variants</a>
 
