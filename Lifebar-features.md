@@ -12,6 +12,7 @@
     + [Palette share](Lifebar-features/#existing_face_palshare)
     + [PalFX share](Lifebar-features/#existing_face_palfxshare)
   * [[Info]](Lifebar-features/#existing_info)
+    + [doubleres](Lifebar-features/#existing_info_doubleres)
     + [localcoord](Lifebar-features/#existing_info_localcoord)
   * [[Lifebar] *(all variants)*](Lifebar-features/#existing_lifebar)
     + [Front / mid element shifting](Lifebar-features/#existing_lifebar_shift)
@@ -169,6 +170,10 @@ Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated
 `pX.face.palfxshare`: set to 1 to allow PalFX affecting character to also affect face portrait (default: 0, mugen 1.1 behaviour)
 
 ## <a name="existing_info">[Info]</a>
+
+### <a name="existing_info_doubleres">doubleres</a>
+
+There are some "D4" (hi-res) lifebars made for the 2002 version of MUGEN that require the Doubleres = 4 parameter in mugen.cfg. Mugen 1.0 deprecated the Doubleres functionality in favor of coordinate spaces. Setting this option to 1 replicates Doubleres = 4 lifebar behaviour (all fonts scaled down 50%). Defaults to 0.
 
 ### <a name="existing_info_localcoord">localcoord</a>
 
