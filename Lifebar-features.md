@@ -437,7 +437,7 @@ Support for `p5`, `p6`, `p7`, `p8` parameters assignment in existing [Simul Name
 
 `counter<time_value>.font`
 
-font assigned like this replaces default *counter.font* element, if round time is higher or equals the *\<time_value\>*. For example *counter10.font* means that counter element will use this font if round time is equal or less than 10s, otherwise default *counter.font* element is used. There can be multiple font assignments with extra value (no hard limits). Use *counter-1.font* to assign font to display when round time is disabled.
+font assigned like this replaces default *counter.font* element, if round time is higher or equals the *\<time_value\>*. For example *counter10.font* means that counter element will use this font if round time is equal or greater than 10s, otherwise default *counter.font* element is used. There can be multiple font assignments with extra value (no hard limits).
 
 ## <a name="existing_turnsname">[Turns Name]</a>
 
