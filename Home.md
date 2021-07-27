@@ -220,6 +220,7 @@ Features documentation
     + [Palette share](Lifebar-features/#existing_face_palshare)
     + [PalFX share](Lifebar-features/#existing_face_palfxshare)
   * [[Info]](Lifebar-features/#existing_info)
+    + [doubleres](Lifebar-features/#existing_info_doubleres)
     + [localcoord](Lifebar-features/#existing_info_localcoord)
   * [[Lifebar] *(all variants)*](Lifebar-features/#existing_lifebar)
     + [Front / mid element shifting](Lifebar-features/#existing_lifebar_shift)
