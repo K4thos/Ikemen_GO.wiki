@@ -281,7 +281,7 @@ Loads the specified data and overrides the data of the execution character. Note
 
 >Required parameters:  
 >savedata = *var_type* (string)  
->Specifies the data type to be read (var, fvar, or map).  
+>Specifies the data type that should be read. Valid values for var_type are "var", "fvar", and "map".  
 >  
 >path = "*save_path*" (string)  
 >Specifies the path of the file to be read (relative to the character folder). An error occurs if you make a mistake in the path.  
@@ -583,8 +583,8 @@ Set round time to specified amount of ticks.
 Put specified data together and save it as binary. It uses gob, which is a serialized format for Go language, as the storage format. All characters specified by the character or helper who executed the function are stored at that time.
 
 >Required parameters:  
->savedata = *var_type*  
->Specifies the data type saved by savedata (var, fvar, or map).  
+>savedata = *var_type* (string)  
+>Specifies the data type that should be saved. Valid values for var_type are "var", "fvar", and "map".  
 >  
 >path = "*save_path*" (string)  
 >Specifies the save destination file path (relative to the character folder). Can use any extension (.gob is recommended)  
