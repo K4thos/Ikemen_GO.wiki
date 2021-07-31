@@ -162,7 +162,7 @@ While this may seem overwhelming at first, keep in mind that usually your code c
 
 Once you familiarize yourself with pre-made lua functions, as well as basic Lua syntax (at least read how to declare [variables](https://www.tutorialspoint.com/lua/lua_variables.htm), use [if statements](https://www.tutorialspoint.com/lua/if_statement_in_lua.htm), [loops](https://www.tutorialspoint.com/lua/lua_loops.htm), [arrays](https://www.tutorialspoint.com/lua/lua_arrays.htm), [tables](https://www.tutorialspoint.com/lua/lua_tables.htm) and [functions](https://www.tutorialspoint.com/lua/lua_functions.htm)) you should be able to create both simple and more complicated, branching storylines with different story routes, secret bosses, multiple endings etc.
 
-If you experienced problems refer to [this article](Miscellaneous-Info/#lua_debugging) for information how to troubleshoot Lua scripts.
+If you experienced problems refer to [this article](Miscellaneous-Info/#lua_troubleshooting) for information how to troubleshoot Lua scripts.
 
 ## <a name="arcs_functions">Functions</a>
 
