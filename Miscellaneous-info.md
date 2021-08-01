@@ -1105,21 +1105,7 @@ To enable Tag Mode option add following line to screenpack DEF file, under [Sele
 teammenu.itemname.tag = Tag ;or other name that you want to display in team selection screen
 ```
 
-The engine is distributed with 2 different tag systems. Which one is used can be configured via *save/config.json* CommonStates array.
-- `data/tag.zss`: default Ikemen GO tag system, inspired by [Marvel vs. Capcom: Infinite mechanics](https://www.youtube.com/watch?v=T4OxxLvUKKg). This implementation essentially lets players create their own manual assists, swapping in partners to continue combos, stringing together combinations of special attacks, or even perform team hyper attacks, while being in control of all actions, instead of relaying on a few pre-made options.
-- `data/tag_base.zss`: basic implementation of tag system with (by default) players switchable only when point character is having control, staying on the ground, not being hit. This version is meant to be used as a base code for more traditional custom tag implementations.
-
-If you're using some other tag system, default zss file assignment should be removed from config.json (or replaced with another CNS/ZSS file that handles this task, if the external tag system is meant to be installed this way - refer to readme file distributed with tag system of your choice)
-
-**Default tag system details**
-
-The default tag system (*data/tag.zss*) consists of two core mechanics:
-  * Active Switch: Tagging can be done any time in the middle of any move, giving you control of the entering character, while your current character exits the stage after finishing any move animations they may be performing. You can tag multiple times in one combo. The only limit to tagging is the amount of time it takes for a character that has been switched to leave the screen. Your character can be hit during tagging out, if not defended by your new point character.
-  * Counter Switch: By pressing the tag button while being comboed by the opponent, you can spent 1000 power to call in your partner and attempt to escape the combo. You gain intimidate control over entering character, which gives you an opportunity to attack the opponent to prevent further damage on your teammate. Often the safest option for the opponent in such situation is switching too in an attempt to stop the upcoming player from harming the attacker (at the same time dropping ongoing combo).
-
-If not interrupted (by either registered input, being hit, or facing nearest enemy), entering character travels half the standard screen size by default, or further, up to the coordinates where active character has been switched out. Inputs are being regained as soon as the character crosses the place where switch was initiated (at that point you can interrupt further tag-in movement), or right away, in case of a Counter Switch. If point character dies teammate jumps in as soon as the defeated character touches ground (having control right away).
-
-The system may be refined in future based on feedback.
+The engine is distributed with barebones implementation of tag system, coded in `data/tag.zss` file. By default it allows players to switch only when point character is having control, staying on the ground, and is not being hit. This code can be used as a base code for custom tag implementations.
 
 # <a name="zss">ZSS file format</a>
 
