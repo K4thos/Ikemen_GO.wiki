@@ -1107,6 +1107,8 @@ teammenu.itemname.tag = Tag ;or other name that you want to display in team sele
 
 The engine is distributed with barebones implementation of tag system, coded in `data/tag.zss` file. By default it allows players to switch only when point character is having control, staying on the ground, and is not being hit. This code can be used as a base code for custom tag implementations.
 
+If you're using some other tag system, default zss file assignment in CommonStates should be removed from config.json (or replaced with another CNS/ZSS file that handles this task, if the external tag system is meant to be installed this way - refer to readme file distributed with tag system of your choice)
+
 # <a name="zss">ZSS file format</a>
 
 ZSS (Zantei State Script), added in IKEMEN GO, is a state description format that can be used instead of CNS. The basic structure is the same as CNS, but the syntax is significantly different.
