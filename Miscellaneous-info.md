@@ -364,21 +364,21 @@ General/Debug Options:
 
 Ikemen GO uses following common files, that works globally and are loaded from data directory:
 
-* `common1.cns`: common states (already existed in mugen, but in Ikemen GO, thanks to the negative states appending feature, can have global code assign that will be used by all characters that reference this file)
+* <a name="common1.cns">`common1.cns`</a>: common states (already existed in mugen, but in Ikemen GO, thanks to the negative states appending feature, can have global code assigned that will be used by all characters that reference this file)
 
-* `common1.cns.zss`: the same functionality as common1.cns, but written in a ZSS language, unique to Ikemen GO (will be used by default if common1.cns is missing in data directory)
+* <a name="common1.cns.zss">`common1.cns.zss`</a>: the same functionality as common1.cns, but written in a ZSS language, unique to Ikemen GO (will be used by default if common1.cns is missing in data directory)
 
-* `common.const`: common constant variable declaration (constant variables assigned via character's CNS file have priority over values assigned in this file)
+* <a name="common.const">`common.const`</a>: common constant variable declaration (constant variables assigned via character's CNS file have priority over values assigned in this file)
 
-* `common.snd`: common sounds (already existed in mugen, path is assigned via lifebar DEF file)
+* <a name="common.snd">`common.snd`</a>: common sounds (already existed in mugen, path is assigned via lifebar DEF file)
 
-* `common.cmd`: common commands (path is adjustable via *save/config.json*)
+* <a name="common.cmd">`common.cmd`</a>: common commands (path is adjustable via *save/config.json*)
 
-* `common.air`: common animations using local sprites (path is adjustable via *save/config.json*)
+* <a name="common.air">`common.air`</a>: common animations using local sprites (path is adjustable via *save/config.json*)
 
-* `fightfx.sff` and `fightfx.air`: common animations using common sprites (already existed in mugen, but here working [without limitations](State-controllers/#changed_all_fightfx))
+* <a name="fightfx">`fightfx.sff` and `fightfx.air`</a>: common animations using common sprites (already existed in mugen, but here working [without limitations](State-controllers/#changed_all_fightfx))
 
-* any cns/zss file referenced in *save/config.json* `CommonStates` array: by default the engine is distributed with `action.zss`, `dizzy.zss`, `guardbreak.zss`, `rank.zss`, `score.zss`, `tag.zss` files containing global implementations of mechanics.
+* any cns/zss file referenced in *save/config.json* <a name="CommonStates">`CommonStates`</a> array: by default the engine is distributed with `action.zss`, `dizzy.zss`, `guardbreak.zss`, `rank.zss`, `score.zss`, `tag.zss` files containing global implementations of mechanics.
 
 # <a name="dizzy">Dizzy mechanics</a>
 
