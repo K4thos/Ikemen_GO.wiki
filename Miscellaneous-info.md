@@ -376,7 +376,7 @@ Ikemen GO uses following common files, that works globally and are loaded from d
 
 * <a name="fightfx">`fightfx.sff` and `fightfx.air`</a>: common animations using common sprites (already existed in mugen, but here working [without limitations](State-controllers/#changed_all_fightfx))
 
-* <a name="stCommon">`stCommon`</a>: [common states](https://mugenguild.com/forum/topics/common-states-common1-cns-cns-169597.0.html) with basic parts of the game engine, assigned via character's DEF file `stCommon` parameter. By default Ikemen GO is distributed with zss version of `common1.cns` file, normally assigned to this parameter, named `common1.cns.zss` (engine always tries to load file with extra ZSS extension if referenced CNS file is not found)
+* <a name="stCommon">`stCommon`</a>: [common states](https://mugenguild.com/forum/topics/common-states-common1-cns-cns-169597.0.html) with basic parts of the game engine, assigned via character's DEF file `stCommon` parameter. By default Ikemen GO is distributed with zss version of `common1.cns` file, normally assigned to this parameter, named `common1.cns.zss` (engine always tries to load file with extra ZSS extension, if referenced CNS file is not found)
 
 # <a name="dizzy">Dizzy mechanics</a>
 
