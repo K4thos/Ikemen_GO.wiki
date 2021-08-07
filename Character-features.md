@@ -84,7 +84,7 @@ portraitscale = 1.0
 
 ## <a name="def_map">[Map]</a>
 
-So-called associative array. A character string and an integer value can be linked and set for each character. In addition to being used as a variable, you can refer to the opponent, so you can set an attribute name and use it as a tag, or use it as a flag for a specific technique. Note that spaces cannot be used in map names.
+So-called associative array. A character string and a float value can be linked and set for each character. In addition to being used as a variable, you can refer to the opponent, so you can set an attribute name and use it as a tag, or use it as a flag for a specific technique. Note that spaces cannot be used in map names.
 
 As an example, a map can be set by adding the following description to the character def file.
 
@@ -98,16 +98,7 @@ Japan = 1
 Ansatsuken = 1
 ```
 
-Set an integer value with = to the name of the key map (string). If you have this map, from top to bottom
-
-* Is Ryu
-* Is from Street fighter
-* Is a man
-* Was born in 1964
-* Is from Japan
-* Uses Ansatsuken
-
-The map can be recognized by a `Map` trigger and its value can be modified or set by `MapSet` and `MapAdd` state controllers.
+The map can be recognized by a [Map](Triggers/#new_map) trigger and its value can be modified or set by [MapSet](State-controllers/#new_mapset) and [MapAdd](State-controllers/#new_mapadd) state controllers.
 
 # <a name="preload">SFF preloading</a>
 
