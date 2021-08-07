@@ -396,6 +396,16 @@ Amount of Dizzy Points to start with can be set via `dizzypoints` parameter unde
 
 Dizzy Points can be optionally visualized by meter, via lifebar [StunBar] section. Being strucked increases the meter (full stun meter means that the character has no Dizzy Points left and is forced to Dizzy state)
 
+State numbers reserved by Ikemen GO Dizzy implementation, as defined in [common.const](Miscellaneous-Info/#common.const):
+```ini
+; dizzy.zss states
+StateDizzy = 5300
+StateDizzyFallDown_standCrouch = 5301
+StateDizzyFallDown_air = 5302
+StateDizzyLyingDown = 5303
+StateDizzyBirdsHelper = 5310
+```
+
 # <a name="modes">Game Modes</a>
 
 By default Ikemen GO supports following game modes:
@@ -513,6 +523,13 @@ Guard Points will start to recover, if character menages to avoid pressure (bloc
 Amount of Guard Points to start with can be set via `guardpoints` parameter under character's cns [Data] section. If omitted, it defaults to Life parameter.
 
 Guard Points can be optionally visualized by meter, via lifebar [GuardBar] section. Blocking attacks decreases the meter (empty guard meter means that the character has no Guard Points left and is forced to Guard Break state)
+
+State numbers reserved by Ikemen GO Guard Break implementation, as defined in [common.const](Miscellaneous-Info/#common.const):
+```ini
+; guardbreak.zss states
+StateGuardBreakHit = 5400
+StateGuardBreakRecover = 5401
+```
 
 # <a name="lua">Lua</a>
 
@@ -1108,6 +1125,16 @@ teammenu.itemname.tag = Tag ;or other name that you want to display in team sele
 The engine is distributed with barebones implementation of tag system, coded in `data/tag.zss` file. By default it allows players to switch only when point character is having control, staying on the ground, and is not being hit. This code can be used as a base code for custom tag implementations.
 
 If you're using some other tag system, default zss file assignment in CommonStates should be removed from config.json (or replaced with another CNS/ZSS file that handles this task, if the external tag system is meant to be installed this way - refer to readme file distributed with tag system of your choice)
+
+State numbers reserved by Ikemen GO tag implementation, as defined in [common.const](Miscellaneous-Info/#common.const):
+```ini
+; tag.zss states
+StateTagEnteringScreen = 5600
+StateTagLeavingScreen = 5610
+StateTagWaitingOutside = 5611
+StateTagJumpingIn = 5620
+StateTagLanding = 5621
+```
 
 # <a name="zss">ZSS file format</a>
 
