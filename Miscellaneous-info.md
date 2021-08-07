@@ -1122,7 +1122,7 @@ teammenu.itemname.tag = Tag ;or other name that you want to display in team sele
 
 The engine is distributed with barebones implementation of tag system, coded in `data/tag.zss` file. By default it allows players to switch only when point character is having control, staying on the ground, and is not being hit. This code can be used as a base code for custom tag implementations.
 
-If you're using some other tag system, default zss file assignment in CommonStates should be removed from config.json (or replaced with another CNS/ZSS file that handles this task, if the external tag system is meant to be installed this way - refer to readme file distributed with tag system of your choice)
+If you're using some other tag system, default zss file assignment in [CommonStates](Miscellaneous-Info/#CommonStates) should be removed from config.json (or replaced with another CNS/ZSS file that handles this task, if the external tag system is meant to be installed this way - refer to readme file distributed with tag system of your choice)
 
 State numbers reserved by Ikemen GO tag implementation, as defined in [common.const](Miscellaneous-Info/#common.const):
 ```ini
