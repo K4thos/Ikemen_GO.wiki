@@ -181,6 +181,7 @@ Features documentation
     + [LifebarName](Character-features/#def_info_lifebarname)
     + [PortraitScale](Character-features/#def_info_portraitscale)
   * [[Map]](Character-features/#def_map)
+- [SFF preloading](Character-features/#preload)
 
 **Stage features**
 - [Changes to background parameters](Stage-features/#parameters)
