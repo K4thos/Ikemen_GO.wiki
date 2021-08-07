@@ -106,6 +106,6 @@ Ikemen GO, just like Mugen, preloads portion of character's SFF file during engi
 
 `<defname>_preload.sff`
 
-where `<defname>` matches character's DEF filename.
+where `<defname>` matches character's DEF filename (without extension).
 
 Another benefit of using dedicated SFF files for portraits is faster initial engine loading time.
