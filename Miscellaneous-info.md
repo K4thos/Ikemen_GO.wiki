@@ -1113,7 +1113,7 @@ The default score reward system is easy to edit (score.zss has self-explanatory 
 
 New team mode option meant to be used with CNS/ZSS code that implements Tag system. The engine is distributed with zss file, containing global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Tag` to 0 in character's `cns` file under [[Constants]](Character-features/#cns_constants) section.
 
-*TeamMode* trigger recognizes this team mode as "Tag". Unlike Simul mode, AI of the characters controlled by the player side is disabled.
+[TeamMode](Triggers/#changed_teammode) trigger recognizes this team mode as `Tag`. Unlike Simul mode, AI of the characters controlled by the player side is disabled.
 
 To enable Tag Mode option add following line to screenpack DEF file, under [Select Info]:
 ```ini
