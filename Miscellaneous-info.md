@@ -1111,7 +1111,7 @@ The default score reward system is easy to edit (score.zss has self-explanatory 
 
 # <a name="tag">Tag Team mode</a>
 
-New team mode option meant to be used with CNS/ZSS code that implements Tag system. The engine is distributed with zss file, containing global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Tag` to 0 in character's `cns` file under [[Constants]](Character-features/#cns_constants) section.
+New team mode option meant to be used with CNS/ZSS code that implements Tag system. The engine is distributed with `data/tag.zss` file, containing global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Tag` to 0 in character's `cns` file under [[Constants]](Character-features/#cns_constants) section.
 
 [TeamMode](Triggers/#changed_teammode) trigger recognizes this team mode as `Tag`. Unlike Simul mode, AI of the characters controlled by the player side is disabled.
 
@@ -1120,7 +1120,7 @@ To enable Tag Mode option add following line to screenpack DEF file, under [Sele
 teammenu.itemname.tag = Tag ;or other name that you want to display in team selection screen
 ```
 
-The engine is distributed with barebones implementation of tag system, coded in `data/tag.zss` file. By default it allows players to switch only when point character is having control, staying on the ground, and is not being hit. This code can be used as a base code for custom tag implementations.
+Ikemen GO is distributed with barebones implementation of tag system that by default allows players to switch only when point character is having control, staying on the ground, and is not being hit. This code can be used as a base code for custom tag implementations.
 
 If you're using some other tag system, default zss file assignment in [CommonStates](Miscellaneous-Info/#CommonStates) should be removed from config.json (or replaced with another CNS/ZSS file that handles this task, if the external tag system is meant to be installed this way - refer to readme file distributed with tag system of your choice)
 
