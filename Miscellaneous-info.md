@@ -364,21 +364,19 @@ General/Debug Options:
 
 Ikemen GO uses following common files, that works globally and are loaded from data directory:
 
-* <a name="common1.cns">`common1.cns`</a>: common states (already existed in mugen, but in Ikemen GO, thanks to the negative states appending feature, can have global code assigned that will be used by all characters that reference this file)
-
-* <a name="common1.cns.zss">`common1.cns.zss`</a>: the same functionality as common1.cns, but written in a ZSS language, unique to Ikemen GO (will be used by default if common1.cns is missing in data directory)
-
-* <a name="common.const">`common.const`</a>: common constant variable declaration (constant variables assigned via character's CNS file have priority over values assigned in this file)
-
-* <a name="common.snd">`common.snd`</a>: common sounds (already existed in mugen, path is assigned via lifebar DEF file)
+* <a name="common.air">`common.air`</a>: common animations using local sprites (path is adjustable via *save/config.json*)
 
 * <a name="common.cmd">`common.cmd`</a>: common commands (path is adjustable via *save/config.json*)
 
-* <a name="common.air">`common.air`</a>: common animations using local sprites (path is adjustable via *save/config.json*)
+* <a name="common.const">`common.const`</a>: common constant variable declaration (constant variables assigned via character's CNS [[Constants]](Character-features/#cns_constants) section have priority over values assigned in this file, path is adjustable via *save/config.json*)
+
+* <a name="stCommon">`stCommon`</a>: [common character's states](https://mugenguild.com/forum/topics/common-states-common1-cns-cns-169597.0.html) with basic parts of the game engine, assigned via character's DEF file `stCommon` parameter. By default Ikemen GO is distributed with zss version of `common1.cns` file, normally assigned to this parameter, named `common1.cns.zss` (engine always tries to load file with extra ZSS extension if referenced CNS file is not found)
+
+* <a name="CommonStates">`CommonStates`</a>: cns/zss files referenced in *save/config.json* CommonStates array work globally for all characters without patching, similarly to common1.cns. By default engine is distributed with following files containing global common states code: `action.zss`, `dizzy.zss`, `guardbreak.zss`, `rank.zss`, `score.zss`, `tag.zss`. Unlike mugen, Ikemen GO doesn't restrict [negative states](Miscellaneous-Info/#states) assignment just to one file.
+
+* <a name="common.snd">`common.snd`</a>: common sounds (already existed in mugen, path is assigned via lifebar DEF file)
 
 * <a name="fightfx">`fightfx.sff` and `fightfx.air`</a>: common animations using common sprites (already existed in mugen, but here working [without limitations](State-controllers/#changed_all_fightfx))
-
-* any cns/zss file referenced in *save/config.json* <a name="CommonStates">`CommonStates`</a> array: by default the engine is distributed with `action.zss`, `dizzy.zss`, `guardbreak.zss`, `rank.zss`, `score.zss`, `tag.zss` files containing global implementations of mechanics.
 
 # <a name="dizzy">Dizzy mechanics</a>
 
