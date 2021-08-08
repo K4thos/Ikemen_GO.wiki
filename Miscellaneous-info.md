@@ -364,7 +364,7 @@ General/Debug Options:
 
 Ikemen GO uses following common files, that works globally and are loaded from data directory:
 
-* <a name="common.air">`common.air`</a>: common animations using local sprites (path is adjustable via *save/config.json*)
+* <a name="common.air">`common.air`</a>: common animations using character's local sprites (path is adjustable via *save/config.json*)
 
 * <a name="common.cmd">`common.cmd`</a>: common commands (path is adjustable via *save/config.json*)
 
