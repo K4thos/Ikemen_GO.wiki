@@ -386,13 +386,13 @@ When this feature is enabled in options, character looses Dizzy Points by receiv
 
 Dizzy functionality can be adjusted via `data/dizzy.zss` file. Individual states listed there can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Dizzy` to 0 in character's CNS file under [[Constants]](Character-features/#cns_constants) section.
 
-Exact Dizzy Points damage value can be assigned directly in HitDef, via optional `dizzypoints` parameter. If omitted, it defaults to hit_damage (from HitDef `damage` parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` specified in `data/common.const` (0 in stock file since all auto damage to Dizzy Points calculations are done from within `data/dizzy.zss` file by default, taking more factors into account)
+Exact Dizzy Points damage value can be assigned directly in HitDef, via optional [dizzypoints](State-controllers/#changed_hitdef_dizzypoints) parameter. If omitted, it defaults to hit_damage (from HitDef `damage` parameter) multiplied by the value of `Default.LifeToDizzyPointsMul` specified in `data/common.const` (0 in stock file since all auto damage to Dizzy Points calculations are done from within `data/dizzy.zss` file by default, taking more factors into account)
 
 Dizzy Points will start to recover, if character menages to avoid pressure (blocking and receiving damage) for a while.
 
-Amount of Dizzy Points to start with can be set via `dizzypoints` parameter under character's cns [Data] section. If omitted, it defaults to Life parameter.
+Amount of Dizzy Points to start with can be set via [dizzypoints](Character-features#cns_data_dizzypoints) parameter under character's cns [Data] section. If omitted, it defaults to Life parameter.
 
-Dizzy Points can be optionally visualized by meter, via lifebar [StunBar] section. Being strucked increases the meter (full stun meter means that the character has no Dizzy Points left and is forced to Dizzy state)
+Dizzy Points can be optionally visualized by meter, via lifebar [[StunBar]](Lifebar-features#new_stunbar) section. Being strucked increases the meter (full stun meter means that the character has no Dizzy Points left and is forced to Dizzy state)
 
 State numbers reserved by Ikemen GO Dizzy implementation, as defined in [common.const](Miscellaneous-Info/#common.const):
 ```ini
@@ -514,13 +514,13 @@ When this feature is enabled in options, character looses Guard Points by blocki
 
 Guard Break functionality can be adjusted via `data/guardbreak.zss` file. Individual states listed there can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.GuardBreak` to 0 in character's CNS file under [[Constants]](Character-features/#cns_constants) section.
 
-Exact Guard Points damage value can be assigned directly in HitDef, via optional `guardpoints` parameter. If omitted, it defaults to hit_damage (from HitDef `damage` parameter) multiplied by the value of `Default.LifeToGuardPointsMul` specified in `data/common.const`.
+Exact Guard Points damage value can be assigned directly in HitDef, via optional [guardpoints](State-controllers/#changed_hitdef_guardpoints) parameter. If omitted, it defaults to hit_damage (from HitDef `damage` parameter) multiplied by the value of `Default.LifeToGuardPointsMul` specified in `data/common.const`.
 
 Guard Points will start to recover, if character menages to avoid pressure (blocking and receiving damage) for a while.
 
-Amount of Guard Points to start with can be set via `guardpoints` parameter under character's cns [Data] section. If omitted, it defaults to Life parameter.
+Amount of Guard Points to start with can be set via [guardpoints](Character-features#cns_data_guardpoints) parameter under character's cns [Data] section. If omitted, it defaults to Life parameter.
 
-Guard Points can be optionally visualized by meter, via lifebar [GuardBar] section. Blocking attacks decreases the meter (empty guard meter means that the character has no Guard Points left and is forced to Guard Break state)
+Guard Points can be optionally visualized by meter, via lifebar [[GuardBar]](Lifebar-features#new_guardbar) section. Blocking attacks decreases the meter (empty guard meter means that the character has no Guard Points left and is forced to Guard Break state)
 
 State numbers reserved by Ikemen GO Guard Break implementation, as defined in [common.const](Miscellaneous-Info/#common.const):
 ```ini
@@ -1091,11 +1091,11 @@ When this feature is enabled in options, percentage of the amount of damage char
 
 Exact Red Life value can be assigned directly in HitDef, via optional [redlife](State-controllers/#changed_hitdef_redlife) parameter. If omitted, it defaults to hit_damage (from HitDef damage parameter) multiplied by the value of `Default.LifeToRedLifeMul` specified in `data/common.const`. TargetLifeAdd damage also adds into Red Life and is multiplied by this constant.
 
-Red Life will start to recover, if character is tagged out (has `Standby` flag assigned by `TagOut` sctrl). Character's normal Life is recovered alongside Red Life. Life regeneration implementation can be adjusted via `data/tag.zss` file.
+Red Life will start to recover, if character is tagged out (has `Standby` flag assigned by [TagOut](State-controllers/#new_tagout) sctrl). Character's normal Life is recovered alongside Red Life. Life regeneration implementation can be adjusted via `data/tag.zss` file.
 
 Dedicated state controllers can be used to manually control red life value: [TargetRedLifeAdd](State-controllers/#new_targetredlifeadd), [RedLifeAdd](State-controllers/#new_redlifeadd), [RedLifeSet](State-controllers/#new_redlifeset).
 
-Red Life can be optionally visualized under [LifeBar] section, via [pX.red](Lifebar-features/#existing_lifebar_redlife) element. Since life recovery happens (by default) only when character is tagged out, visualizing Red Life only makes sense for [Tag LifeBar] section and its variants.
+Red Life can be optionally visualized under [LifeBar] section, via [pX.red](Lifebar-features/#existing_lifebar_redlife) element. Since life recovery happens (by default) only when character is tagged out, visualizing Red Life only makes sense for [[Tag LifeBar]](Lifebar-features#new_taglifebar) section and its variants.
 
 # <a name="save">Save files</a>
 
