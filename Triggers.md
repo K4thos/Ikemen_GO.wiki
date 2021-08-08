@@ -478,7 +478,7 @@ trigger1 = IsHost
 
 ## <a name="new_localscale">LocalScale</a>
 
-Scale ratio between 240p coordinate space and state owner's coordinate space. The scale ratio between coordinate spaces is the ratio of their widths e.g. for character with 1280x720 localcoord LocalScale = 0.25.
+Character's scale ratio in relation to screen apsect ratio and state owner coordinate space.
 
 >Format:  
 >LocalScale  
@@ -489,10 +489,8 @@ Scale ratio between 240p coordinate space and state owner's coordinate space. Th
 >Return type:  
 >float  
 
-Hint: Can be used for calculating custom ConstXp values or the other way around - converting the value from the player's coordinate space to different coordinate space.
-
 ```ini
-trigger1 = BackEdgeDist * LocalScale >= Map(_iksys_tagSwitchDist)
+trigger1 = floor(screenWidth * localScale) = 426
 ```
 
 ## <a name="new_majorversion">MajorVersion</a>
