@@ -479,7 +479,7 @@ Supported parameters: (in all cases *teamX* refers to team side - *team1* / *tea
 * `teamX.showspeed`: message showing up speed (1 = instant)
 * `teamX.hidespeed`: message hiding speed (the larger value, the faster speed)
 
-Refer to *data/fight.def* file for a working example.
+Refer to *data/fight.def* (240p) and *data/mugen1/fight.def* (720p) files for a working example.
 
 ## <a name="new_ailevel">[AILevel]</a>
 
