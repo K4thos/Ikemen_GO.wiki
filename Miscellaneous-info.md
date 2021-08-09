@@ -198,7 +198,7 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >Forces particular team size (default: team size chosen during select screen in arcade, or *1* in story mode, but not less than p1char count).  
 >  
 >p1numratio = {*numlist*} (int)  
->List of ratio settings (1-4) to assign to p1 team side characters if turns team mode is selected (default: fsame as the ratio chosen during select screen in arcade, if selected, 0 for each player otherwise). Example for 3 players: *p1numratio = {1, 1, 2}*  
+>List of ratio settings (1-4) to assign to p1 team side characters if turns team mode is selected (default: same as the ratio chosen during select screen in arcade, if selected, not assigned otherwise). Example for 3 players: *p1numratio = {1, 1, 2}*  
 >  
 >p1teammode = "*mode*" (string)  
 >Assigns p1 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
@@ -213,7 +213,7 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >Forces particular team size (default: team size chosen during select screen in arcade, or *1* in story mode, but not less than p2char count).  
 >  
 >p2numratio = {*numlist*} (int)  
->List of ratio settings (1-4) to assign to p2 team side characters if turns team mode is selected (default: follows *arcade.ratiomatches* select.def settings in arcade, if selected, 0 for each player otherwise). Example for 3 players: *p2numratio = {1, 1, 2}*  
+>List of ratio settings (1-4) to assign to p2 team side characters if turns team mode is selected (default: follows *arcade.ratiomatches* select.def settings in arcade, if selected, not assigned otherwise). Example for 3 players: *p2numratio = {1, 1, 2}*  
 >  
 >p2teammode = "*mode*" (string)  
 >Assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
