@@ -194,10 +194,10 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >p1char = {*list*} (table)  
 >List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side (default: previously assigned chars). To overwrite a single slot you can also use *p1char[slotNum]* syntax.    
 >  
->p1numchars = "*num*" (int)  
+>p1numchars = *num* (int)  
 >Forces particular team size (default: team size chosen during select screen in arcade, or *1* in story mode, but not less than p1char count).  
 >  
->p1numratio = "*num*" (int)  
+>p1numratio = *num* (int)  
 >Forces particular ratio setting (1-4) if turns team mode is selected (default: same as the ratio chosen during select screen in arcade, if selected, 0 otherwise).  
 >  
 >p1teammode = "*mode*" (string)  
@@ -209,10 +209,10 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >p2char = {*list*} (table)  
 >List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side (default: random characters with the particular order, up to the team size chosen in the select screen in arcade or at least 1 in story mode)    
 >  
->p2numchars = "*num*" (int)  
+>p2numchars = *num* (int)  
 >Forces particular team size (default: team size chosen during select screen in arcade, or *1* in story mode, but not less than p2char count).  
 >  
->p2numratio = "*num*" (int)  
+>p2numratio = *num* (int)  
 >Forces particular ratio setting (1-4) if turns team mode is selected (default: follows *arcade.ratiomatches* select.def settings in arcade, if selected, 0 otherwise).  
 >  
 >p2teammode = "*mode*" (string)  
