@@ -212,7 +212,7 @@ Features documentation
     + [layerno = -1](Lifebar-features/#existing_all_layerno)
     + [PalFX](Lifebar-features/#existing_all_palfx)
     + [Top layer](Lifebar-features/#existing_all_top)
-    + [window parameter](Lifebar-features/#existing_all_window)
+    + [window setting](Lifebar-features/#existing_all_window)
   * [[Combo]](Lifebar-features/#existing_combo)
     + [Damage and percentage value](Lifebar-features/#existing_combo_value)
     + [Unhardcoded counter shake intensity](Lifebar-features/#existing_combo_shake)
