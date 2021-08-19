@@ -133,7 +133,7 @@ All sections that have access to background elements rendering (`bg`, `bg0` etc.
 
 ### <a name="existing_all_window">window setting</a>
 
-Additional layout setting that can be used with *spr* / *anim* display element types.
+Additional layout setting that can be used with display element types (*spr*, *anim*, *text*).
 
 `window`: specify window with four coordinates x1, y1, x2, and y2 respectively. Considering the upper left corner of the screen as (0,0), these coordinates are taken to form a rectangular box with (x1,y1) and (x2,y2) at opposite corners. Only the part of the display element type that comes within this box (the "window") will be drawn. If you do not need the windowing effect, omit this line entirely.
 
