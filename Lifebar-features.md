@@ -3,6 +3,7 @@
     + [layerno = -1](Lifebar-features/#existing_all_layerno)
     + [PalFX](Lifebar-features/#existing_all_palfx)
     + [Top layer](Lifebar-features/#existing_all_top)
+    + [window setting](Lifebar-features/#existing_all_window)
   * [[Combo]](Lifebar-features/#existing_combo)
     + [Damage and percentage value](Lifebar-features/#existing_combo_value)
     + [Unhardcoded counter shake intensity](Lifebar-features/#existing_combo_shake)
@@ -130,6 +131,12 @@ p1.front90.palfx.mul = 250,224,120
 
 All sections that have access to background elements rendering (`bg`, `bg0` etc.) also support additional `top` layer rendered on top of other elements from the same layerno.
 
+### <a name="existing_all_window">window setting</a>
+
+Additional layout setting that can be used with *spr* / *anim* display element types.
+
+`window`: specify window with four coordinates x1, y1, x2, and y2 respectively. Considering the upper left corner of the screen as (0,0), these coordinates are taken to form a rectangular box with (x1,y1) and (x2,y2) at opposite corners. Only the part of the display element type that comes within this box (the "window") will be drawn. If you do not need the windowing effect, omit this line entirely.
+
 ## <a name="existing_combo">[Combo]</a>
 
 ### <a name="existing_combo_value">Damage and percentage value</a>
@@ -157,7 +164,7 @@ Combo percentage value can be formatted using following new parameters:
 
 ### <a name="existing_face_ko">KO overlay</a>
 
-`pX.ko`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+`pX.ko`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
 
 Works just like turns mode *pX.teammate.ko* (overlay rendered on top of defeated party member)
 
@@ -185,7 +192,7 @@ There are some "D4" (hi-res) lifebars made for the 2002 version of MUGEN that re
 
 Parameters used for shifting from one spr/anim (*front* and *mid* element) into another spr/anim (*shift* element), depending on amount of life (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* and *mid* element)
 
-* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
 * `mid.shift`: set to 1 to make the shift element also affect mid element (default: 0)
 
 ### <a name="existing_lifebar_warn">Lifebar warning range and element</a>
@@ -208,7 +215,7 @@ p1.warn.vfacing = 1
 
 ### <a name="existing_lifebar_value">Life value</a>
 
-* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+* `pX.value`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
 * `pX.value.text`: element that adjusts the displayed string, accepts following variables:
 `%d` = life value, `%p` = percentage life value
 
@@ -222,7 +229,7 @@ spr / anim added like this replaces default *front* element, if life percentage 
 
 ### <a name="existing_lifebar_redlife">Red Life</a>
 
-`pX.red`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+`pX.red`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
 
 Controls Red Life bar visuals. If enabled, the bar is rendered at the bottom (below `mid` and `front` elements)
 
@@ -249,7 +256,7 @@ spr / anim added like this replaces default *red* element, if red life value is 
 
 Parameters used for shifting from one spr/anim (*front* and *mid* element) into another spr/anim (*shift* element), depending on amount of power (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* and *mid* element)
 
-* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
 * `mid.shift`: set to 1 to make the shift element also affect mid element (default: 0)
 
 ### <a name="existing_powerbar_front">Multiple front elements</a>
@@ -262,7 +269,7 @@ spr / anim added like this replaces default *front* element, if power value is h
 
 ### <a name="existing_powerbar_value">Power value</a>
 
-* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+* `pX.value`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
 * `pX.value.text`: element that adjusts the displayed string, accepts following variables:
 `%d` = power value, `%p` = percentage power value
 
@@ -400,8 +407,8 @@ Following win type events are supported:
 
 Use p1 or p2 prefix, depending on winning team, followed by win type event name, followed by usual parameters:
 * `pos`
-* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
-* `text`: followed by usual suffixes to control font, displayed string, and layout settings
+* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
+* `text`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
 * `time`: how many ticks since KO until text/bg should be rendered
 * `displaytime`: how long to render text/bg
 * `snd`: sound to play
@@ -451,8 +458,8 @@ font assigned like this replaces default *counter.font* element, if round time i
 Additional parameters for displaying turns mode teammates names. Defeated teammates names are not rendered.
 
 * `pX.teammate.pos`
-* `pX.teammate.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
-* `pX.teammate.name`: followed by usual suffixes to control font and layout settings
+* `pX.teammate.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
+* `pX.teammate.name`: followed by usual suffixes to control font and text layout settings (offset, facing, layerno, scale, window)
 * `pX.teammate.spacing`: x, y spacing between teammate names
 
 ## <a name="existing_winicon">[WinIcon]</a>
@@ -471,10 +478,10 @@ Supported parameters: (in all cases *teamX* refers to team side - *team1* / *tea
 * `teamX.pos`: coords to show
 * `teamX.spacing`: x, y spacing between messages
 * `teamX.start.x`: starting x-coords
-* `teamX.bg`: message background element spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `teamX.bg`: message background element spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
 * `teamX.front.offset`: offset used by spr/anim called via sctrl
 * `teamX.front.scale`: scale used  by spr/anim called via sctrl
-* `teamX.text`: followed by usual suffixes to control font and layout settings
+* `teamX.text`: followed by usual suffixes to control font and text layout settings (offset, facing, layerno, scale, window)
 * `teamX.displaytime`: time to show text
 * `teamX.showspeed`: message showing up speed (1 = instant)
 * `teamX.hidespeed`: message hiding speed (the larger value, the faster speed)
@@ -485,8 +492,8 @@ Refer to *data/fight.def* (240p) and *data/mugen1/fight.def* (720p) files for a 
 
 Controls score counter element rendering (used by default in modes like Arcade, Score Challenge). Supported parameters:
 * `pX.pos`
-* `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
-* `pX.text`: followed by usual suffixes to control font, displayed string, and layout settings
+* `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
+* `pX.text`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
   `pX.text.text` element that adjusts the displayed string, accepts following variables:
   `%s` = AI level value (from 1 to 8), `%p`= AI level displayed as percentage of the max value
 * `format.decimal.places`: to how many decimal places should the AI level be rounded to (0 means no decimal point will be shown at all)
@@ -500,15 +507,15 @@ Where `pX` is p1 and/or p2, depending on team side. `modeName` should be changed
 Controls guard bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
 
 * `pX.pos`: x, y coordinates
-* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`, `pX.warn`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`, `pX.warn`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
   *front* element can store additional value in its name, using following format: 
   `front<guardpoints_percentage>`
 spr / anim added like this replaces default *front* element, if guard points percentage is higher or equals the *\<guardpoints_percentage\>*
-* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+* `pX.value`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
   `pX.value.text` element that adjusts the displayed string, accepts following variables:
    `%d` = guard points value, `%p` = percantage guard points
 * `pX.range.x`: range values
-* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
   *pX.shift* parameter is used for shifting from one spr/anim (*front* element) into another spr/anim (*shift* element), depending on amount of guard points (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* element)
 * `pX.warn.range`: guardbar percentage range used to display warning layer (refer to Lifebar comments for detailed example) 
 
@@ -516,8 +523,8 @@ spr / anim added like this replaces default *front* element, if guard points per
 
 Controls match number element rendering (used by default in modes like Survival, VS 100 Kumite, Boss Rush). Supported parameters:
 * `pos`: x, y coordinates
-* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
-* `text`: followed by usual suffixes to control font, displayed string, and layout settings
+* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
+* `text`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
 `text.text` element that adjusts the displayed string, accepts following variables:
   `%s` = match number
 * `enabled.modeName`: set to 1 to enable rendering this element in particular game mode (default: 0)
@@ -528,8 +535,8 @@ Where `modeName` should be changed to one of the strings returned by [GameMode](
 
 Allows to render lifebar element that should be unique for particular game mode. Supported parameters:
 * `modeName.pos`: x, y coordinates
-* `modeName.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
-* `modeName.text`: followed by usual suffixes to control font, displayed string, and layout settings
+* `modeName.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
+* `modeName.text`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
 
 Where `modeName` prefix should be changed to one of the strings returned by [GameMode](Triggers/#new_gamemode) trigger.
 
@@ -538,7 +545,7 @@ Where `modeName` prefix should be changed to one of the strings returned by [Gam
 Controls ratio mode icons rendering (visible only when ratio team mode is selected). Supported parameters:
 
 * `pX.pos`: x, y coordinates
-* `pX.levelY`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.levelY`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
 
 where: `pX` is p1 or p2 and `levelY` refers to ratio level (level1, level2, level3, level4)
 
@@ -547,8 +554,8 @@ where: `pX` is p1 or p2 and `levelY` refers to ratio level (level1, level2, leve
 Controls score counter element rendering (used by default in modes like Arcade, Score Challenge). Supported parameters:
 
 * `pX.pos`: x, y coordinates
-* `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
-* `pX.text`: followed by usual suffixes to control font, displayed string, and layout settings
+* `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
+* `pX.text`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
   `pX.text.text` element that adjusts the displayed string, accepts following variables:
   `%s` = score value
 * `pX.enabled.modeName`: set to 1 to enable rendering this element in particular game mode (default: 0)
@@ -624,15 +631,15 @@ Stunbar layout for simul team mode consisting of at least 4 players, replacing [
 Controls stun bar rendering (needs to be enabled in options to show up). Supported parameters: (refer to PowerBar comments for details)
 
 * `pX.pos`: x, y coordinates
-* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`, `pX.warn`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.bg0`, `pX.bg1`, `pX.bg2`, `pX.mid`, `pX.front`, `pX.warn`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
   *front* element can store additional value in its name, using following format: 
   `front<dizzypoints_percentage>`
 spr / anim added like this replaces default *front* element, if dizzy points percentage is higher or equals the *\<dizzypoints_percentage\>*
-* `pX.value`: followed by usual suffixes to control font, displayed string, and layout settings
+* `pX.value`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
   `pX.value.text` element that adjusts the displayed string, accepts following variables:
    `%d` = dizzy points value, `%p` = percantage dizzy points
 * `pX.range.x`: range values
-* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
+* `pX.shift`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
   *pX.shift* parameter is used for shifting from one spr/anim (*front* element) into another spr/anim (*shift* element), depending on amount of dizzy points (done by automatically adjusting trans addalpha values of *shift* element rendered on top of *front* element)
 * `pX.warn.range`: stunbar percentage range used to display warning layer (refer to Lifebar comments for detailed example) 
 
@@ -725,8 +732,8 @@ Stunbar layout for turns team mode, replacing [Stunbar], if present.
 Controls timer element rendering (used by default in modes like Time Attack and Time Challenge). Supported parameters:
 
 * `pos`: x, y coordinates
-* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
-* `text`: followed by usual suffixes to control font, displayed string, and layout settings
+* `bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
+* `text`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
   `text.text` element that adjusts the displayed string, accepts following variables:
    `%m` = minutes, `%s` = seconds, `%x` = milliseconds
 * `enabled.modeName`: set to 1 to enable rendering this element in particular game mode (default: 0)
@@ -738,8 +745,8 @@ where `modeName` should be changed to one of the strings returned by [GameMode](
 Controls win counter element rendering (used by default in Versus type modes). Supported parameters:
 
 * `pX.pos`: x, y coordinates
-* `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale)
-* `pX.text`: followed by usual suffixes to control font, displayed string, and layout settings
+* `pX.bg`: spr/anim assignment, layout settings (offset, facing, vfacing, layerno, scale, angle, window)
+* `pX.text`: followed by usual suffixes to control font, displayed string, and text layout settings (offset, facing, layerno, scale, window)
   `pX.text.text` element that adjusts the displayed string, accepts following variables:
   `%s` = win value
 * `pX.enabled.modeName`: set to 1 to enable rendering this element in particular game mode (default: 0)
