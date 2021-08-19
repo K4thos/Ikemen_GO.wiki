@@ -88,7 +88,7 @@ AttachedChar = stages/myStage/stageInteraction.def
 
 ## <a name="info_roundxdef">RoundXDef</a>
 
-`RoundXDef` parameters can be used to preload more than 1 stage before match and swap to it at particular round. *X* in parameter name refers to round number and the parameter points to stage DEF file. Data read from `RoundXDef`, `AttachedChar` and music parameters are not read again in stages preloaded via `RoundXDef` parameter - they use parameter values from the main stage instead. Last loaded stage remains if next round doesn't have `RoundXDef` parameter assigned.
+`RoundXDef` parameters can be used to preload more than 1 stage before match and swap to it at particular round. *X* in parameter name refers to round number and the parameter points to stage DEF file. Data read from `RoundXDef`, `AttachedChar` and music parameters are not read again in stages preloaded via `RoundXDef` parameter - they use parameter values from the main stage instead. Last loaded stage remains if next round doesn't have `RoundXDef` parameter assigned. Specified path can be relative to the main stage DEF file, *data* directory, or top ikemen directory.
 
 Hint: The main stage itself can be either normal stage (in such case assigning `round1def` parameter doesn't make much sense) or a shell for example only with *[Info]* and *[Music]* sections, if it's meant to be used just to load particular `RoundXDef` parameters combination.
 
