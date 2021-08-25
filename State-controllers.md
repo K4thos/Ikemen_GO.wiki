@@ -325,10 +325,10 @@ Reset the round or match and resume. By default (when no optional parameters are
 >  
 >Optional parameters:  
 >pXdef = "*char_path*" (string)  
->Path of the def file to read when reloading player 1-8 (replace X with player number). *char_path* can be relative to the folder of character that triggered MatchRestart, *data* directory, or top ikemen directory.  
+>Path of the def file to read when reloading player 1-8 (replace X with player number). *char_path* can be relative to the folder of character that triggered MatchRestart or top ikemen directory.  
 >  
 >stagedef = "*stage_path*" (string)  
->Path of the stage def file to read when reloading. *stage_path* can be relative to the folder of character that triggered MatchRestart, *data* directory, or top ikemen directory.  
+>Path of the stage def file to read when reloading. *stage_path* can be relative to the folder of character that triggered MatchRestart or top ikemen directory.  
 >  
 >reload = *p1, p2, p3, p4, p5, p6, p7, p8* (int)  
 >This parameter specifies whether to reload particular character. Defaults to 0 (round is reset without characters reloading)  
