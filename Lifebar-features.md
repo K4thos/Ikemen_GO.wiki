@@ -250,6 +250,8 @@ spr / anim added like this replaces default *red* element, if red life value is 
 
 ### <a name="existing_powerbar_counter">Counter text</a>
 
+In mugen `counter` element is used for printing current powerbar level. Ikemen GO unhardcodes string used by this element.
+
 `pX.counter.text`: element that adjusts the displayed string, accepts `%i` variable (replaced with power level)
 
 ### <a name="existing_powerbar_shift">Front / mid element shifting</a>
@@ -465,6 +467,8 @@ Additional parameters for displaying turns mode teammates names. Defeated teamma
 ## <a name="existing_winicon">[WinIcon]</a>
 
 ### <a name="existing_winicon_counter">Counter text</a>
+
+In mugen `counter` element is used for printing how many matches have been won (once internal counter exceeds `useiconupto` parameter value). Ikemen GO unhardcodes string used by this element.
 
 `pX.counter.text`: element that adjusts the displayed string, accepts `%i` variable (replaced with win count)
 
