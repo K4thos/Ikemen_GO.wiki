@@ -56,7 +56,6 @@ Features documentation
     + [NoFallCount](State-controllers/#changed_assertspecial_nofallcount)
     + [NoFallDefenceUp](State-controllers/#changed_assertspecial_nofalldefenceup)
     + [NoGetUpFromLieDown](State-controllers/#changed_assertspecial_nogetupfromliedown)
-    + [NoGuard](State-controllers/#changed_assertspecial_noguard)
     + [NoHardcodedKeys](State-controllers/#changed_assertspecial_nohardcodedkeys)
     + [NoInput](State-controllers/#changed_assertspecial_noinput)
     + [NoJump](State-controllers/#changed_assertspecial_nojump)
