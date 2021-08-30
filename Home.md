@@ -4,6 +4,7 @@ Features documentation
 
 **State controllers**
 - [New state controllers](State-controllers/#new)
+  * [AssertInput](State-controllers/#new_assertinput)
   * [Dialogue](State-controllers/#new_dialogue)
   * [DizzySet](State-controllers/#new_dizzyset)
   * [DizzyPointsAdd](State-controllers/#new_dizzypointsadd)
