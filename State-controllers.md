@@ -95,7 +95,7 @@
 
 ## <a name="new_assertinput">AssertInput</a>
 
-This controller allows you to assert up to three input flags simultaneously. Each flag will be automatically "de-asserted" at every game tick, so you must assert a flag for each tick that you want it to be active. Ikemen interprets input flags the same was as if input keys were pressed.
+This controller allows you to assert up to three input flags simultaneously via single sctrl. Similarly to AssertSpecial, there is no limit how many times this controller is called. Each flag will be automatically "de-asserted" at every game tick, so you must assert a flag for each tick that you want it to be active. Ikemen interprets input flags the same was as if corresponding input keys were pressed.
 
 >Required parameters:  
 >flag = *flag_name* (string)  
