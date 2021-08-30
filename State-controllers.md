@@ -1,4 +1,5 @@
 - [New state controllers](State-controllers/#new)
+  * [AssertInput](State-controllers/#new_assertinput)
   * [Dialogue](State-controllers/#new_dialogue)
   * [DizzySet](State-controllers/#new_dizzyset)
   * [DizzyPointsAdd](State-controllers/#new_dizzypointsadd)
@@ -91,6 +92,25 @@
     + [ReadPlayerID](State-controllers/#changed_selfstate_readplayerid)
 
 # <a name="new">New state controllers</a>
+
+## <a name="new_assertinput">AssertInput</a>
+
+This controller allows you to assert up to three input flags simultaneously. Each flag will be automatically "de-asserted" at every game tick, so you must assert a flag for each tick that you want it to be active. Ikemen interprets input flags the same was as if input keys were pressed.
+
+>Required parameters:  
+>flag = *flag_name* (string)  
+>String specifying the flag to assert.  
+>  
+>Optional parameters:  
+>flag2 = *flag2_name* (string)  
+>An optional flag to assert.  
+>  
+>flag3 = *flag3_name* (string)  
+>Another optional flag to assert.  
+>  
+>Details:  
+>The flag name can be one of the following input keys (case sensitive):  
+>U, D, L, R, a, b, c, x, y, z, s, d, w, m  
 
 ## <a name="new_dialogue">Dialogue</a>
 
