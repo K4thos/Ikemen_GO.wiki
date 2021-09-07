@@ -176,7 +176,7 @@ trigger1 = !Dizzy
 
 ## <a name="new_dizzypoints">DizzyPoints</a>
 
-Returns the amount of [dizzy points](Miscellaneous-Info/#dizzy) the player has.
+Returns the amount of [dizzy points](Character-features/#dizzypoints) the player has.
 
 >Format:  
 >DizzyPoints  
@@ -193,7 +193,7 @@ trigger1 = DizzyPoints = 0
 
 ## <a name="new_dizzypointsmax">DizzyPointsMax</a>
 
-Returns the maximum amount of [dizzy points](Miscellaneous-Info/#dizzy) the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
+Returns the maximum amount of [dizzy points](Character-features/#dizzypoints) the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
 
 >Format:  
 >DizzyPointsMax  
@@ -375,7 +375,7 @@ trigger1 = !GuardBreak
 
 ## <a name="new_guardpoints">GuardPoints</a>
 
-Returns the amount of [guard points](Miscellaneous-Info/#guardbreak) the player has.
+Returns the amount of [guard points](Character-features/#guardpoints) the player has.
 
 >Format:  
 >GuardPoints  
@@ -392,7 +392,7 @@ trigger1 = GuardPoints = 0
 
 ## <a name="new_guardpointsmax">GuardPointsMax</a>
 
-Returns the maximum amount of [guard points](Miscellaneous-Info/#guardbreak) the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
+Returns the maximum amount of [guard points](Character-features/#guardpoints) the player can have. This is normally the same value as LifeMax (adjustable in character's CNS `[Data]` section).
 
 >Format:  
 >GuardPointsMax  
