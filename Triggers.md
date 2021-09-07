@@ -159,7 +159,7 @@ trigger1 = ConsecutiveWins > 0
 
 ## <a name="new_dizzy">Dizzy</a>
 
-Returns 1 if character is under dizzy effect (assigned by DizzySet sctrl).
+Returns 1 if character is under [dizzy effect](Miscellaneous-Info/#dizzy) (assigned by [DizzySet](State-controllers/#new_dizzyset) sctrl).
 
 >Format:  
 >Dizzy  
@@ -358,7 +358,7 @@ trigger1 = GroundAngle != 0
 
 ## <a name="new_guardbreak">GuardBreak</a>
 
-Returns 1 if character is under guard break effect (assigned by GuardBreakSet sctrl).
+Returns 1 if character is under [guard break](Miscellaneous-Info/#guardbreak) (assigned by [GuardBreakSet](State-controllers/#new_guardbreakset) sctrl).
 
 >Format:  
 >GuardBreak  
@@ -951,7 +951,7 @@ trigger1 = StageTime > 600
 
 ## <a name="new_standby">Standby</a>
 
-Returns 1 if character is under standby effect (assigned by TagOut sctrl).
+Returns 1 if character is under standby effect (assigned by [TagOut](State-controllers/#new_tagout) sctrl).
 
 >Format:  
 >Standby  
