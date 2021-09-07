@@ -35,11 +35,11 @@ Input.PauseOnHitPause = 1
 
 ### <a name="cns_data_dizzypoints">dizzypoints</a>
 
-Amount of Dizzy Points to start with (defaults to Life)
+Amount of [Dizzy](Miscellaneous-Info/#dizzy) Points to start with (defaults to Life)
 
 ### <a name="cns_data_guardpoints">guardpoints</a>
 
-Amount of Guard Points to start with (defaults to Life)
+Amount of [Guard](Miscellaneous-Info/#guardbreak) Points to start with (defaults to Life)
 
 ## <a name="cns_remappreset">[RemapPreset X]</a>
 
