@@ -189,9 +189,6 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >order = *num* (int)  
 >Random selection limited to characters with this order (default: 1)  
 >  
->orderskip = *bool* (true or false)  
->Decides if match should be skipped if there is at least 1 character of particular order, but not enough to form unique team. If *false* remaining team members will be chosen randomly from the available pool of characters with this order (default: true)  
->  
 >p1char = {*list*} (table)  
 >List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side (default: previously assigned chars). To overwrite a single slot you can also use *p1char[slotNum]* syntax.    
 >  
@@ -207,6 +204,9 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >p1rounds = *num* (int)  
 >Number of rounds p1 has to lose to be considered defeated (default: value heritage from options).  
 >  
+>p1orderselect = *bool* (true or false)  
+>Decides if p1 is allowed to switch [team order](Miscellaneous-Info/#orderselect) (default: true for arcade paths, false in story mode)  
+>  
 >p2char = {*list*} (table)  
 >List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side (default: random characters with the particular order, up to the team size chosen in the select screen in arcade or at least 1 in story mode)    
 >  
@@ -221,6 +221,9 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >  
 >p2rounds = *num* (int)  
 >Number of rounds p2 has to lose to be considered defeated (default: assigned as character parameter or value heritage from options).  
+>  
+>p2orderselect = *bool* (true or false)  
+>Decides if p2 is allowed to switch [team order](Miscellaneous-Info/#orderselect) (default: true for arcade paths, false in story mode)  
 >  
 >exclude = {*list*} (table)  
 >List of characters (names/paths enclosed in quotation, separated by commas) to exclude from random selection (affects only this match, characters are still available during next function call). Characters that we've already fight against in the current aracde run with this character are automatically excluded (default: empty list)  
