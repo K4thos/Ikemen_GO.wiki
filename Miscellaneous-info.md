@@ -1036,6 +1036,8 @@ You can setup a [Hamachi LAN](https://www.vpn.net) which allows people in your H
 
 # <a name="orderselect">Order Select</a>
 
+*(until v0.98 is released, this feature is available only by manually compiling the engine)*
+
 Ikemen GO expands Mugen versus screen order switching system with a more advanced implementation inspired by commercial games, such as King of Fighters and Capcom vs SNK 2.
 
 To maintain backward compatibility with Mugen screenpacks, by default the new system visually doesn't differ from normal versus screen, with all action buttons being set to confirm currently selected order. To enable full order select functionality, appropriate parameters needs to be added into your screenpack *system.def* file. Refer to *data/system.base.def* `[VS Info]` section for a full list of available order parameters.
