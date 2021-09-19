@@ -362,6 +362,7 @@ Features documentation
 - [Netplay](Miscellaneous-Info/#netplay)
   * [General information](Miscellaneous-Info/#netplay_general)
   * [Hamachi LAN](Miscellaneous-Info/#netplay_hamachi)
+- [Order Select](Miscellaneous-Info/#orderselect)
 - [Rankings](Miscellaneous-Info/#rankings)
 - [Rank system](Miscellaneous-Info/#rank)
 - [Ratio Team mode](Miscellaneous-Info/#ratio)
