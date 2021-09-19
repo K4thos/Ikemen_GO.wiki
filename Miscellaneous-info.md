@@ -205,7 +205,7 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >Number of rounds p1 has to lose to be considered defeated (default: value heritage from options).  
 >  
 >p1orderselect = *bool* (true or false)  
->Decides if p1 is allowed to switch [team order](Miscellaneous-Info/#orderselect) (default: true for arcade paths, false in story mode)  
+>Decides if p1 is allowed to switch [team order](Miscellaneous-Info/#orderselect) (default: *true* for arcade paths, *false* in story mode)  
 >  
 >p2char = {*list*} (table)  
 >List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side (default: random characters with the particular order, up to the team size chosen in the select screen in arcade or at least 1 in story mode)    
