@@ -955,26 +955,6 @@ Modifies the `space` parameter of an existing Explod.
 
 ## <a name="changed_projectile">Projectile parameters</a>
 
-### <a name="changed_projectile_platform">Platform</a>
-
-TODO: ?
-
-### <a name="changed_projectile_platformwidth">PlatformWidth</a>
-
-TODO: ?
-
-### <a name="changed_projectile_platformheight">PlatformHeight</a>
-
-TODO: ?
-
-### <a name="changed_projectile_platformangle">PlatformAngle</a>
-
-TODO: ?
-
-### <a name="changed_projectile_platformfence">PlatformFence</a>
-
-TODO: ?
-
 ### <a name="changed_projectile_projangle">ProjAngle</a>
 
 Specifies the angle to rotate the Projectile animation.
