@@ -425,7 +425,7 @@ Plays back a BGM. Supported file formats: *mp3*, *ogg*, *wav*.
 
 >Required parameters:  
 >bgm = "*bgm_path*" (string)  
->Path of the music file to play. Leave it blank if you want to stop current music. *bgm_path* file lookup starts relative to character's triggering directory, followed by checking path relative to top ikemen directory, finally the file existance is checked in *sound* directory.  
+>Path of the music file to play. Leave it blank if you want to stop current music. *bgm_path* file lookup starts relative to character's directory, followed by checking path relative to top ikemen directory, finally the file existance is checked in *sound* directory.  
 >  
 >Optional parameters:  
 >loop = *loop_flag* (int)  
