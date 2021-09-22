@@ -421,7 +421,9 @@ If the player is a helper, sets value to parent's map. If the player is not a he
 
 ## <a name="new_playbgm">PlayBgm</a>
 
-Plays back a BGM. Supported file formats: *mp3*, *ogg*, *wav*. 
+*(until v0.98 is released, this feature is available only by manually compiling the engine)*
+
+Plays back a music. Supported file formats: *mp3*, *ogg*, *wav*. 
 
 >Required parameters:  
 >bgm = "*bgm_path*" (string)  
