@@ -16,6 +16,7 @@
   * [ModifyBGCtrl](State-controllers/#new_modifybgctrl)
   * [ParentMapAdd](State-controllers/#new_parentmapadd)
   * [ParentMapSet](State-controllers/#new_parentmapset)
+  * [PlayBgm](State-controllers/#new_playbgm)
   * [PrintToConsole](State-controllers/#new_printtoconsole)
   * [RankAdd](State-controllers/#new_rankadd)
   * [RedLifeAdd](State-controllers/#new_redlifeadd)
@@ -417,6 +418,27 @@ If the player is a helper, sets value to parent's map. If the player is not a he
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
+
+## <a name="new_playbgm">PlayBgm</a>
+
+Plays back a BGM. Supported file formats: *mp3*, *ogg*, *wav*. 
+
+>Required parameters:  
+>bgm = "*bgm_path*" (string)  
+>Path of the music file to play. Leave it blank if you want to stop current music. *bgm_path* file lookup starts relative to character's triggering directory, followed by checking path relative to top ikemen directory, finally the file existance is checked in *sound* directory.  
+>  
+>Optional parameters:  
+>loop = *loop_flag* (int)  
+>Set *loop_flag* to a nonzero value to have the bgm loop over and over, or 0 to diable looping. Defaults to 1.
+>  
+>volume = *volume_scale* (int)
+>Adjust the volume. 100 is for 100%. Defaults to 100.  
+>  
+>loopstart = *volume_scale* (int)
+>Loop start position sample number.  
+>  
+>loopend = *volume_scale* (int)
+>Loop end position sample number.  
 
 ## <a name="new_printtoconsole">PrintToConsole</a>
 
