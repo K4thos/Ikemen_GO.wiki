@@ -72,7 +72,8 @@ Up to 10 fonts can be specified, the same way as it's done in motif definition f
 ```ini
 font0 = font/jg.fnt
 font1 = font/num1.fnt
-font2 = font/name1.fnt
+font2 = mssansserif-tt36.def
+font2.height = 36
 ```
 
 ### <a name="def_files_movelist">Movelist</a>
