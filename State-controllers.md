@@ -436,10 +436,10 @@ Plays back a music. Supported file formats: *mp3*, *ogg*, *wav*.
 >volume = *volume_scale* (int)  
 >Adjust the volume. 100 is for 100%. Defaults to 100.  
 >  
->loopstart = *volume_scale* (int)  
+>loopstart = *start_sample* (int)  
 >Loop start position sample number.  
 >  
->loopend = *volume_scale* (int)  
+>loopend = *end_sample* (int)  
 >Loop end position sample number.  
 
 ## <a name="new_printtoconsole">PrintToConsole</a>
