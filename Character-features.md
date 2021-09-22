@@ -67,7 +67,7 @@ Notice the lack of whitespace between *src_spr_grp* and *src_spr_item*.
 
 ### <a name="def_files_font">Font</a>
 
-Up to 10 fonts can be specified, the same way as it's done in motif definition files (*fight.def* and *system.def*). These font can be used with [TextRender](State-controllers/#new_textrender) controller. Fonts are search in directories in the following order: character's DEF file directory, motif directory, mugen program directory, *data/*, *font/*. Currently [AttachedChar](Stage-features#info_attachedchar) font loading is not supported.
+Up to 10 fonts can be specified, the same way as it's done in motif definition files (*fight.def* and *system.def*). These fonts can be used with [TextRender](State-controllers/#new_textrender) controller. Fonts are searched in directories in the following order: character's DEF file directory, motif directory, mugen program directory, *data/*, *font/*. Currently [AttachedChar](Stage-features#info_attachedchar) font loading is not supported.
 
 ```ini
 font0 = font/jg.fnt
