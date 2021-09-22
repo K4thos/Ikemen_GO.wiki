@@ -778,7 +778,7 @@ TextRender controller is used for displaying text on screen.
 >Sets the layer to which the text will be drawn on. 0 is in front of the background, but behind the players. 1 is in front of the players, but behind the foreground. 2 is in front of the foreground. Defaults to 0.  
 >  
 >font = *[F]font_no* (int)  
->*font_no* specifies the number of the font to use for text rendering. The 'F' prefix is optional: if included, then the text is rendred using lifebar (fight.def) fonts. Otherwise font declared in character's DEF file is used. If specified font doesn't exist than the debug font is used. Defaults to debug font.  
+>*font_no* specifies the number of the font to use for text rendering. The 'F' prefix is optional: if included, then the text is rendred using lifebar (fight.def) fonts. Otherwise font [declared](Character-features#def_files_font) in character's DEF file is used. If specified font doesn't exist than the debug font is used. Defaults to debug font.  
 >  
 >bank = *bank_no* (int)  
 >Color bank of the font to use. Refer to the font for what color banks it has. Defaults to 0.  
