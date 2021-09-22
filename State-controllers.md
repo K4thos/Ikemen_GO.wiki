@@ -431,7 +431,7 @@ Plays back a music. Supported file formats: *mp3*, *ogg*, *wav*.
 >  
 >Optional parameters:  
 >loop = *loop_flag* (int)  
->Set *loop_flag* to a nonzero value to have the bgm loop over and over, or 0 to diable looping. Defaults to 1.
+>Set *loop_flag* to a nonzero value to have the bgm loop over and over, or 0 to disable looping. Defaults to 1.
 >  
 >volume = *volume_scale* (int)  
 >Adjust the volume. 100 is for 100%. Defaults to 100.  
