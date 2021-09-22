@@ -6,6 +6,7 @@
   * [[RemapPreset]](Character-features/#cns_remappreset)
 - [Character DEF](Character-features/#def)
   * [[Files]](Character-features/#def_files)
+    + [Font](Character-features/#def_files_font)
     + [Movelist](Character-features/#def_files_movelist)
   * [[Info]](Character-features/#def_info)
     + [LifebarName](Character-features/#def_info_lifebarname)
@@ -63,6 +64,16 @@ Notice the lack of whitespace between *src_spr_grp* and *src_spr_item*.
 # <a name="def">Character DEF</a>
 
 ## <a name="def_files">[Files]</a>
+
+### <a name="def_files_font">Font</a>
+
+Up to 10 fonts can be specified, the same way as it's done in motif definition files (*fight.def* and *system.def*). These font can be used with [TextRender](State-controllers/#new_textrender) controller. Fonts are search in directories in the following order: character's DEF file directory, motif directory, mugen program directory, *data/*, *font/*. Currently [AttachedChar](Stage-features#info_attachedchar) font loading is not supported.
+
+```ini
+font0 = font/jg.fnt
+font1 = font/num1.fnt
+font2 = font/name1.fnt
+```
 
 ### <a name="def_files_movelist">Movelist</a>
 
