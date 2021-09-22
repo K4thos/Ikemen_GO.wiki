@@ -37,6 +37,7 @@
   * [TargetScoreAdd](State-controllers/#new_targetscoreadd)
   * [TeamMapAdd](State-controllers/#new_teammapadd)
   * [TeamMapSet](State-controllers/#new_teammapset)
+  * [TextRender](State-controllers/#new_textrender)
 - [Changes to state controllers](State-controllers/#changed)
   * [All states](State-controllers/#changed_all)
     + [fightfx actions](State-controllers/#changed_all_fightfx)
@@ -759,6 +760,43 @@ Sets value to all team members maps.
 >  
 >value = *expr* (int or float)  
 >*expr* is the value to assign to the map.  
+
+## <a name="new_textrender">TextRender</a>
+
+*(until v0.98 is released, this feature is available only by manually compiling the engine)*
+
+TextRender controller is used for displaying text on screen.
+
+>Required parameters:  
+>none  
+>  
+>Optional parameters:  
+>removetime = *rem_time* (int)  
+>The text will be removed after having been displayed for *rem_time* number of game ticks. Defaults to 1.  
+>  
+>layerno = *layer_no* (int)  
+>Sets the layer to which the text will be drawn on. 0 is in front of the background, but behind the players. 1 is in front of the players, but behind the foreground. 2 is in front of the foreground. Defaults to 0.  
+>  
+>font = *[F]font_no* (int)  
+>*font_no* specifies the number of the font to use for text rendering. The 'F' prefix is optional: if included, then the text is rendred using lifebar (fight.def) fonts. Otherwise font declared in character's DEF file is used. If specified font doesn't exist than the debug font is used. Defaults to debug font.  
+>  
+>bank = *bank_no* (int)  
+>Color bank of the font to use. Refer to the font for what color banks it has. Defaults to 0.  
+>  
+>align = *alignment* (int)  
+>*alignment* is a number representing the text alignment. 1 is left, 0 means center, and -1 is for right-alignment. Defaults to 1.  
+>  
+>text = *"string"* (string)  
+>Text to be rendered.  
+>  
+>pos = *off_x, off_y* (int, int)  
+>Specify the offset at which to create the text (using screen coordinate space). The upper-left corner is 0,0 and the lower-right corner is ScreenWidth,ScreenHeight (refer to the triggers with these names). Defaults to 0,0.  
+>  
+>scale = *x_scale, y_scale* (float, float)  
+>Specify the scaling factors to apply to the text in the horizontal and vertical directions. Defaults to 1,1.  
+>  
+>color = *r, g, b* (int, int, int)  
+>Color adjustment values for the font. Defaults to 256,256,256 (no color adjustment).  
 
 # <a name="changed">Changes to state controllers</a>
 
