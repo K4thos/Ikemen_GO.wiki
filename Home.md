@@ -178,6 +178,7 @@ Features documentation
   * [[RemapPreset]](Character-features/#cns_remappreset)
 - [Character DEF](Character-features/#def)
   * [[Files]](Character-features/#def_files)
+    + [Font](Character-features/#def_files_font)
     + [Movelist](Character-features/#def_files_movelist)
   * [[Info]](Character-features/#def_info)
     + [LifebarName](Character-features/#def_info_lifebarname)
