@@ -21,6 +21,7 @@ Features documentation
   * [ModifyBGCtrl](State-controllers/#new_modifybgctrl)
   * [ParentMapAdd](State-controllers/#new_parentmapadd)
   * [ParentMapSet](State-controllers/#new_parentmapset)
+  * [PlayBgm](State-controllers/#new_playbgm)
   * [PrintToConsole](State-controllers/#new_printtoconsole)
   * [RankAdd](State-controllers/#new_rankadd)
   * [RedLifeAdd](State-controllers/#new_redlifeadd)
