@@ -114,7 +114,7 @@ Optional adjustments:
 * `bgmtrigger.alt`: 0 = music triggers in any round other then the first one, 1 = music limited to final round
 * `bgmloopstart.alt`
 * `bgmloopend.alt`
-* `bgmvalume.alt`
+* `bgmvolume.alt`
 
 ## <a name="music_bgmusiclife">bgmusic.life</a>
 
@@ -125,7 +125,7 @@ Optional adjustments:
 * `bgmtrigger.life`: 0 = music triggers only when character is at risk of being eliminated (there won't be next round when he/she lose), 1 = music triggers in all rounds
 * `bgmloopstart.life`
 * `bgmloopend.life`
-* `bgmvalume.life`
+* `bgmvolume.life`
 
 ## <a name="music_bgmusicvictory">bgmusic.victory</a>
 
@@ -134,7 +134,7 @@ Like bgmusic but refers to track that should trigger right after the final round
 Optional adjustments:
 * `bgmloopstart.victory`
 * `bgmloopend.victory`
-* `bgmvalume.victory`
+* `bgmvolume.victory`
 
 # <a name="playerinfo">[PlayerInfo]</a>
 
