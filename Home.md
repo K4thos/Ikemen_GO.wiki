@@ -42,7 +42,7 @@ Features documentation
   * [TargetScoreAdd](State-controllers/#new_targetscoreadd)
   * [TeamMapAdd](State-controllers/#new_teammapadd)
   * [TeamMapSet](State-controllers/#new_teammapset)
-  * [TextRender](State-controllers/#new_textrender)
+  * [Text](State-controllers/#new_textrender)
 - [Changes to state controllers](State-controllers/#changed)
   * [All states](State-controllers/#changed_all)
     + [fightfx actions](State-controllers/#changed_all_fightfx)
