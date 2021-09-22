@@ -793,7 +793,7 @@ Text controller is used for displaying text on screen.
 >*alignment* is a number representing the text alignment. 1 is left, 0 means center, and -1 is for right-alignment. Defaults to 1.  
 >  
 >pos = *off_x, off_y* (int, int)  
->Specify the offset at which to create the text (using screen coordinate space). The upper-left corner is 0,0 and the lower-right corner is ScreenWidth,ScreenHeight (refer to the triggers with these names). Defaults to 0,0.  
+>Specify the offset at which to create the text, using 240p coordinate space (the upper-left corner is 0,0 and the lower-right corner is 320,240). Defaults to 0,0.  
 >  
 >scale = *x_scale, y_scale* (float, float)  
 >Specify the scaling factors to apply to the text in the horizontal and vertical directions. Defaults to 1,1.  
