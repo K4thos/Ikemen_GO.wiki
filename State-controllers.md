@@ -431,13 +431,13 @@ Plays back a BGM. Supported file formats: *mp3*, *ogg*, *wav*.
 >loop = *loop_flag* (int)  
 >Set *loop_flag* to a nonzero value to have the bgm loop over and over, or 0 to diable looping. Defaults to 1.
 >  
->volume = *volume_scale* (int)
+>volume = *volume_scale* (int)  
 >Adjust the volume. 100 is for 100%. Defaults to 100.  
 >  
->loopstart = *volume_scale* (int)
+>loopstart = *volume_scale* (int)  
 >Loop start position sample number.  
 >  
->loopend = *volume_scale* (int)
+>loopend = *volume_scale* (int)  
 >Loop end position sample number.  
 
 ## <a name="new_printtoconsole">PrintToConsole</a>
