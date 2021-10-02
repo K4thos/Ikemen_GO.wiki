@@ -367,7 +367,7 @@ reload = 1, 1
 
 ## <a name="new_modifybgctrl">ModifyBGCtrl</a>
 
-(until v0.98 is released, this feature is available only by manually compiling the engine)
+*(until v0.98 is released, this feature is available only by manually compiling the engine)*
 
 Modifies the parameters of an existing stage [background controller](http://www.elecbyte.com/mugendocs/bgs.html#background-controllers).
 
