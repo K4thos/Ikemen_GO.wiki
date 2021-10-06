@@ -170,87 +170,134 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 ### <a name="arcs_functions_launchfight">launchFight</a>
 
 >Format:  
->launchFight{args}  
+>**launchFight{args}**  
 >  
 >Required arguments:  
->none  
+>**none**  
 >  
 >Return:  
->*bool*  
+>**bool**  
 >Returns *false* if further lua script execution should be stopped (based on function parameter and match result), otherwise *true*  
 >  
 >Optional arguments:  
->continue = *bool* (true or false)  
->Decides if character is allowed to continue and rematch lost or draw fight (default: true). If *false* the continue screen won't show up but the lua script execution continues (this can be useful for example for branching storyline on defeat)  
 >  
->quickcontinue = *bool* (true or false)  
->Decides if player is allowed to select new character after continue screen. If *false* the rematch is done with the same character (default: value heritage from options)  
+>**continue** = *bool* (true or false)  
+>Decides if character is allowed to continue and rematch lost or draw fight. If *false* the continue screen won't show up but the lua script execution continues. (this can be useful for example for branching storyline on defeat)  
+>- default arcade path: true  
+>- default story mode: true  
 >  
->order = *num* (int)  
->Random selection limited to characters with this order (default: 1)  
+>**quickcontinue** = *bool* (true or false)  
+>Decides if player is allowed to select new character after continue screen. If *false* the rematch is done with the same character.  
+>- default arcade path: value heritage from options  
+>- default story mode: true regardless of what is set (select screen is disabled in story mode)  
 >  
->p1char = {*list*} (table)  
->List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side (default: previously assigned chars). To overwrite a single slot you can also use *p1char[slotNum]* syntax.    
+>**order** = *num* (int)  
+>Random selection limited to characters with this order.  
+>- default arcade path: 1  
+>- default story mode: 1  
 >  
->p1numchars = *num* (int)  
->Forces particular team size (default: team size chosen during select screen in arcade, or *1* in story mode, but not less than p1char count).  
+>**p1char** = {*list*} (table)  
+>List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side. To overwrite a single slot you can also use *p1char[slotNum]* syntax.  
+>- default arcade path: characters chosen in select screen  
+>- default story mode: previously assigned chars  
 >  
->p1numratio = {*numlist*} (int)  
->List of ratio settings (1-4) to assign to p1 team side characters if turns team mode is selected (default: same as the ratio chosen during select screen in arcade, if selected, not assigned otherwise). Example for 3 players: *p1numratio = {1, 1, 2}*  
+>**p1numchars** = *num* (int)  
+>Forces particular team size.  
+>- default arcade path: team size chosen during select screen, but not less than p1char count  
+>- default story mode: at least 1, but not less than p1char count  
 >  
->p1teammode = "*mode*" (string)  
->Assigns p1 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
+>**p1numratio** = {*numlist*} (int)  
+>List of ratio settings (1-4) to assign to p1 team side characters if turns team mode is selected. Example for 3 players: *p1numratio = {1, 1, 2}*  
+>- default arcade path: same as the ratio chosen during select screen, not assigned otherwise  
+>- default story mode: not assigned  
 >  
->p1rounds = *num* (int)  
->Number of rounds p1 has to lose to be considered defeated (default: value heritage from options).  
+>**p1teammode** = "*mode*" (string)  
+>Assigns p1 team mode to `single`, `simul`, `tag` or `turns`.  
+>- default arcade path: team mode chosen during select screen  
+>- default story mode: single  
 >  
->p1orderselect = *bool* (true or false)  
->Decides if p1 is allowed to switch [team order](Miscellaneous-Info/#orderselect) (default: *true* for arcade paths, *false* in story mode)  
+>**p1rounds** = *num* (int)  
+>Number of rounds p1 has to lose to be considered defeated.  
+>- default arcade path: value heritage from options  
+>- default story mode: value heritage from options  
 >  
->p2char = {*list*} (table)  
->List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side (default: random characters with the particular order, up to the team size chosen in the select screen in arcade or at least 1 in story mode)    
+>**p1orderselect** = *bool* (true or false)  
+>Decides if p1 is allowed to switch [team order](Miscellaneous-Info/#orderselect).  
+>- default arcade path: true  
+>- default story mode: false  
 >  
->p2numchars = *num* (int)  
->Forces particular team size (default: team size chosen during select screen in arcade, or *1* in story mode, but not less than p2char count).  
+>**p2char** = {*list*} (table)  
+>List of characters (names/paths enclosed in quotation, separated by commas) to assign to p2 team side.  
+>- default arcade path: random characters with the particular *order*, up to the team size chosen in the select screen  
+>- default story mode: 1 random characters with the particular *order*  
 >  
->p2numratio = {*numlist*} (int)  
->List of ratio settings (1-4) to assign to p2 team side characters if turns team mode is selected (default: follows *arcade.ratiomatches* select.def settings in arcade, if selected, not assigned otherwise). Example for 3 players: *p2numratio = {1, 1, 2}*  
+>**p2numchars** = *num* (int)  
+>Forces particular team size.  
+>- default arcade path: team size chosen during select screen, but not less than p2char count  
+>- default story mode: at least 1, but not less than p2char count  
 >  
->p2teammode = "*mode*" (string)  
->Assigns p2 team mode to `single`, `simul`, `tag` or `turns` (default: team mode chosen during select screen in arcade, or *single* in story mode).  
+>**p2numratio** = {*numlist*} (int)  
+>List of ratio settings (1-4) to assign to p2 team side characters if turns team mode is selected. Example for 3 players: *p2numratio = {1, 1, 2}*  
+>- default arcade path: follows *arcade.ratiomatches* select.def settings in arcade, if selected, not assigned otherwise  
+>- default story mode: not assigned  
 >  
->p2rounds = *num* (int)  
->Number of rounds p2 has to lose to be considered defeated (default: assigned as character parameter or value heritage from options).  
+>**p2teammode** = "*mode*" (string)  
+>Assigns p2 team mode to `single`, `simul`, `tag` or `turns`.  
+>- default arcade path: team mode chosen during select screen  
+>- default story mode: single  
 >  
->p2orderselect = *bool* (true or false)  
->Decides if p2 is allowed to switch [team order](Miscellaneous-Info/#orderselect) (default: true for arcade paths, false in story mode)  
+>**p2rounds** = *num* (int)  
+>Number of rounds p2 has to lose to be considered defeated.  
+>- default arcade path: rounds assigned as select.def parameter or value heritage from options  
+>- default story mode: value heritage from options  
 >  
->exclude = {*list*} (table)  
->List of characters (names/paths enclosed in quotation, separated by commas) to exclude from random selection (affects only this match, characters are still available during next function call). Characters that we've already fight against in the current aracde run with this character are automatically excluded (default: empty list)  
+>**p2orderselect** = *bool* (true or false)  
+>Decides if p2 is allowed to switch [team order](Miscellaneous-Info/#orderselect).  
+>- default arcade path: true  
+>- default story mode: false  
 >  
->music = "*path*" (string)  
->Path to the music theme to be used in this match (default: music assigned as select.def parameter or default stage music)  
+>**exclude** = {*list*} (table)  
+>List of characters (names/paths enclosed in quotation, separated by commas) to exclude from random selection (affects only this match, characters are still available during next function call). Characters that we've already fight against in the current aracde run with this character are automatically excluded.  
+>- default arcade path: empty list  
+>- default story mode: empty list  
 >  
->stage = "*path*" (string)  
->Path to the stage to be used in this match (default: stage assigned as select.def parameter or randomized)  
+>**music** = "*path*" (string)  
+>Path to the music theme to be used in this match.  
+>- default arcade path: music assigned as select.def parameter or default stage music  
+>- default story mode: default stage music  
 >  
->ai = *ailevel* (int)  
->Set the value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings (default: following AI ramping settings in arcade or value heritage from options)  
+>**stage** = "*path*" (string)  
+>Path to the stage to be used in this match.  
+>- default arcade path: stage assigned as select.def parameter or randomized  
+>- default story mode: randomized  
 >  
->time = *num* (int)  
->Overwrites round time (in seconds) for this match (default: value heritage from options, adjusted by tag team size)  
+>**ai** = *ailevel* (int)  
+>Set the value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings.  
+>- default arcade path: ai assigned as select.def parameter or value following AI ramping settings  
+>- default story mode: value heritage from options  
 >  
->vsscreen = *bool* (true or false)  
->Decides if versus screen should be shown before fight (default: true)  
+>**time** = *num* (int)  
+>Overwrites round time (in seconds) for this match.  
+>- default arcade path: value heritage from options, adjusted by tag team size  
+>- default story mode: value heritage from options, adjusted by tag team size  
 >  
->victoryscreen = *bool* (true or false)  
->Decides if victory screen should be shown after fight (default: true)  
+>**vsscreen** = *bool* (true or false)  
+>Decides if versus screen should be shown before fight.  
+>- default arcade path: true  
+>- default story mode: false  
 >  
->rankdisplay = *bool* (true or false)  
->Decides if rank grading should be shown during roundstate = 4 (default: true)  
+>**victoryscreen** = *bool* (true or false)  
+>Decides if victory screen should be shown after fight.  
+>- default arcade path: true  
+>- default story mode: false  
 >  
->lua = "*code*" (string)  
->Lua code that will be executed each frame during match (e.g. call your custom function to store extra match data gathered via Lua version of CNS/ZSS style [triggers](Miscellaneous-Info/#lua_triggers))  
+>**rankdisplay** = *bool* (true or false)  
+>Decides if rank grading should be shown during roundstate = 4.  
+>- default arcade path: true  
+>- default story mode: false  
+>  
+>**lua** = "*code*" (string)  
+>Lua code that will be executed each frame during match. (e.g. call your custom function to store extra match data gathered via Lua version of CNS/ZSS style [triggers](Miscellaneous-Info/#lua_triggers))  
 
 ```ini
 launchFight{
