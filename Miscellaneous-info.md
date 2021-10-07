@@ -588,7 +588,7 @@ Ikemen GO engine is written in [golang](#https://golang.org/) programming langua
 
 Among others, Lua scripts are responsible for following tasks:
 - Logic behind everything that is displayed outside fight (including screenpack logic, which controls interface rendering)
-- Features expanding match functionality: Stuff like continue screen, pause menu etc. are all coded in Lua too)
+- Features expanding match functionality: Stuff like continue screen, pause menu etc.)
 - Game modes logic: The engine is responsible for actual fighting. Who will enter the match and what to do with the match result is handled by external Lua scripts.
 - Game configuration
 
