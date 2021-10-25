@@ -153,7 +153,7 @@ where:
 
 You can mix and move items into different submenus (including nested ones) without any limitations. Order in which menu items will show up on the screen depends on their order in screenpack DEF file. Submenus should be declared before parameters referring to items grouped inside those menus. For Main Menu, if there is only 1 valid option in submenu (*back* item doesn't count) then that option will be triggered, skipping the submenu display. Itemnames added via [external modules](Miscellaneous-Info/#lua_modules) also work with this system.
 
-Refer to default system.def file distributed with engine for example how to use submenus in your screenpack.
+Refer to *data/system.base.def* file distributed with engine for example how to use submenus in your screenpack.
 
 # <a name="select">select.def parameters and options</a>
 
