@@ -319,7 +319,26 @@ Returns the current game mode.
 trigger1 = GameMode = "arcade"
 ```
 
-Following game modes are detectable by default: *arcade*, *bonus*, *bossrush*, *demo*, *freebattle*, *netplaysurvivalcoop*, *netplayteamcoop*, *netplayversus*, *randomtest*, *scorechallenge*, *survival*, *survivalcoop*, *teamcoop*, *timeattack*, *timechallenge*, *training*, *versus*, *versuscoop*, *vs100kumite*, *watch*. The trigger can be also used to detect [story mode arcs](Miscellaneous-Info/#arcs) and modes added via [external modules](Miscellaneous-Info/#lua_modules).
+Following game modes are detectable by default:
+- arcade
+- bonus
+- bossrus
+- demo
+- freebattle
+- netplaysurvivalcoop
+- netplayteamcoop
+- netplayversus
+- randomtes
+- survival
+- survivalcoop
+- teamcoop
+- timeattack
+- training
+- versus
+- versuscoop
+- watch
+
+The trigger can be also used to detect [story mode arcs](Miscellaneous-Info/#arcs) and modes added via [external modules](Miscellaneous-Info/#lua_modules).
 
 ## <a name="new_getplayerid">GetPlayerID</a>
 
