@@ -15,7 +15,7 @@ Currently IkemenVersion affects following functionality:
 
 ## <a name="new_ikemenversion">IkemenVersion</a>
 
-Returns version of Ikemen GO character was made for. Refers to [IkemenVersion](Character-features/#def_info_ikemenversion) float number defined in character's DEF file.
+Returns version of Ikemen GO character was made for. Refers to [IkemenVersion](Character-features/#def_info_ikemenversion) number defined in character's DEF file.
 
 >Format:  
 >IkemenVersion  
