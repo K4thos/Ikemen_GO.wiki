@@ -15,7 +15,7 @@ Currently IkemenVersion affects following functionality:
 
 ## <a name="new_ikemenversion">IkemenVersion</a>
 
-Returns version of Ikemen GO character was made for. Returned float number is made of 2 first semantic versioning digits [defined](Character-features/#def_info_ikemenversion) in character's DEF file.
+Returns float number made of 2 first semantic versioning digits [defined](Character-features/#def_info_ikemenversion) in character's DEF file, representing version of Ikemen GO that this character was made for.
 
 >Format:  
 >IkemenVersion  
