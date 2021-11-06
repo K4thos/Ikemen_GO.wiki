@@ -86,7 +86,6 @@ Features documentation
   * [ModifyExplod parameters](State-controllers/#changed_modifyexplod)
     + [anim](State-controllers/#changed_modifyexplod_anim)
     + [ignorehitpause](State-controllers/#changed_modifyexplod_ignorehitpause)
-    + [ownpal](State-controllers/#changed_modifyexplod_ownpal)
     + [space](State-controllers/#changed_modifyexplod_space)
   * [Projectile parameters](State-controllers/#changed_projectile)
     + [Platform](State-controllers/#changed_projectile_platform)
