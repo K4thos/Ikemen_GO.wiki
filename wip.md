@@ -3,7 +3,9 @@
 
 ### <a name="def_info_ikemenversion">IkemenVersion</a>
 
-Similarly to how `mugenversion` works, this optional flag is used to enable engine functionality or change older behaviour, based on engine version, in order to maintain backward compatibility with legacy content. Currently having it defined affects following functionality:
+Similarly to how `mugenversion` works, this optional flag is used to enable engine functionality or change older behaviour, based on engine version, in order to maintain backward compatibility with legacy content. Defaults to 0.
+
+Currently having it defined affects following functionality:
 
 - DefenceMulSet: Contrary to what the docs state, in all version of MUGEN, the value parameter for DefenceMulSet does not multiply the player's defense, but rather scales the amount of damage taken by that amount. For example, a value of 2.0 will cause the player to receive double damage, not half. With ikemenversion > 0 the state controller works as advertised (defence is multiplied instead of divided)
 - ModifyExplod: Ikemen GO exclusive [ModifyExplod parameters](State-controllers/#changed_modifyexplod) (`anim`, `space`, `ignorehitpause`) works only for players with ikemenversion > 0
