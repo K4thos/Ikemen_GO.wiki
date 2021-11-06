@@ -25,5 +25,5 @@ Returns version of Ikemen GO character was made for. Refers to [IkemenVersion](C
 >float  
 
 ```ini
-trigger1 = IkemenVersion > 0.98
+trigger1 = IkemenVersion >= 0.98
 ```
