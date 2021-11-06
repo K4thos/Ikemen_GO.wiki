@@ -81,7 +81,6 @@
   * [ModifyExplod parameters](State-controllers/#changed_modifyexplod)
     + [anim](State-controllers/#changed_modifyexplod_anim)
     + [ignorehitpause](State-controllers/#changed_modifyexplod_ignorehitpause)
-    + [ownpal](State-controllers/#changed_modifyexplod_ownpal)
     + [space](State-controllers/#changed_modifyexplod_space)
   * [Projectile parameters](State-controllers/#changed_projectile)
     + [Platform](State-controllers/#changed_projectile_platform)
@@ -1011,10 +1010,6 @@ Modifies the `anim` parameter of an existing Explod.
 ### <a name="changed_modifyexplod_ignorehitpause">ignorehitpause</a>
 
 Modifies the `ignorehitpause` parameter of an existing Explod.
-
-### <a name="changed_modifyexplod_ownpal">ownpal</a>
-
-Modifies the `ownpal` parameter of an existing Explod.
 
 ### <a name="changed_modifyexplod_space">space</a>
 
