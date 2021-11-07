@@ -322,13 +322,13 @@ trigger1 = GameMode = "arcade"
 Following game modes are detectable by default:
 - arcade
 - bonus
-- bossrus
+- bossrush
 - demo
 - freebattle
 - netplaysurvivalcoop
 - netplayteamcoop
 - netplayversus
-- randomtes
+- randomtest
 - survival
 - survivalcoop
 - teamcoop
