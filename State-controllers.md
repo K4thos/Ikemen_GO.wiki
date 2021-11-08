@@ -947,7 +947,7 @@ Disables intro and victory pose skipping via button press
 
 ### <a name="changed_explod_under">under</a>
 
-If set to 1, the explod will be drawn under lifebar. This parameter is overwritten by `ontop` parameter, if also assigned. Defaults to 0.
+If set to 1, the explod will be drawn under lifebar and below character shadows layer. This parameter is overwritten by `ontop` parameter, if also assigned. Defaults to 0.
 
 ## <a name="changed_helper">Helper parameters</a>
 
