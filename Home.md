@@ -87,6 +87,7 @@ Features documentation
     + [anim](State-controllers/#changed_modifyexplod_anim)
     + [ignorehitpause](State-controllers/#changed_modifyexplod_ignorehitpause)
     + [space](State-controllers/#changed_modifyexplod_space)
+    + [under](State-controllers/#changed_modifyexplod_under)
   * [Projectile parameters](State-controllers/#changed_projectile)
     + [Platform](State-controllers/#changed_projectile_platform)
     + [PlatformWidth](State-controllers/#changed_projectile_platformwidth)
