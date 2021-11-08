@@ -82,6 +82,7 @@
     + [anim](State-controllers/#changed_modifyexplod_anim)
     + [ignorehitpause](State-controllers/#changed_modifyexplod_ignorehitpause)
     + [space](State-controllers/#changed_modifyexplod_space)
+    + [under](State-controllers/#changed_modifyexplod_under)
   * [Projectile parameters](State-controllers/#changed_projectile)
     + [Platform](State-controllers/#changed_projectile_platform)
     + [PlatformWidth](State-controllers/#changed_projectile_platformwidth)
@@ -1014,6 +1015,10 @@ Modifies the `ignorehitpause` parameter of an existing Explod.
 ### <a name="changed_modifyexplod_space">space</a>
 
 Modifies the `space` parameter of an existing Explod.
+
+### <a name="changed_modifyexplod_under">under</a>
+
+Modifies the `under` parameter of an existing Explod.
 
 ## <a name="changed_projectile">Projectile parameters</a>
 
