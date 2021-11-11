@@ -16,22 +16,22 @@ Currently IkemenVersion affects following functionality:
 
 launchFight
 >  
->**music** = {"*path*", volume, loopstart, loopend} (table)  
+>**music** = {"*path*", *volume*, *loopstart*, *loopend*} (table)  
 >Music that should be used at the start of round when facing this character. *volume*, *loopstart* and *loopend* values can optionally follow music *path* string, separated by spaces.  
 >- default arcade path: music assigned as select.def parameter or default stage music  
 >- default story mode: default stage music  
 >  
->**musicalt** = {"*path*", volume, loopstart, loopend} (table)  
+>**musicalt** = {"*path*", *volume*, *loopstart*, *loopend*} (table)  
 >Music that should be used after the first round (or during deciding or final round, depending on stage DEF file settings). *volume*, *loopstart* and *loopend* values can optionally follow music *path* string, separated by spaces.  
 >- default arcade path: music assigned as select.def parameter or default stage music  
 >- default story mode: default stage music  
 >  
->**musiclife** = {"*path*", volume, loopstart, loopend} (table)  
+>**musiclife** = {"*path*", *volume*, *loopstart*, *loopend*} (table)  
 >Music that should be used when player's controlled character has (by default) less then 30% life during deciding round. Further adjustments available via stage DEF file. *volume*, *loopstart* and *loopend* values can optionally follow music *path* string, separated by spaces.  
 >- default arcade path: music assigned as select.def parameter or default stage music  
 >- default story mode: default stage music  
 >  
->**musicvictory** = {"*path*", volume, loopstart, loopend} (table)  
+>**musicvictory** = {"*path*", *volume*, *loopstart*, *loopend*} (table)  
 >Music file that should start right after character scores final round K.O. and continue throughout the victory screen. *volume*, *loopstart* and *loopend* values can optionally follow music *path* string, separated by spaces.  
 >- default arcade path: music assigned as select.def parameter or default stage music  
 >- default story mode: default stage music  
