@@ -1083,8 +1083,6 @@ You can setup a [Hamachi LAN](https://www.vpn.net) which allows people in your H
 
 # <a name="orderselect">Order Select</a>
 
-*(until v0.98 is released, this feature is available only by manually compiling the engine)*
-
 Ikemen GO expands Mugen versus screen order switching system with a more advanced implementation inspired by commercial games, such as King of Fighters and Capcom vs SNK 2.
 
 To maintain backward compatibility with Mugen screenpacks, by default the new system visually doesn't differ from normal versus screen, with all action buttons being set to confirm currently selected order. To enable full order select functionality, appropriate parameters needs to be added into your screenpack *system.def* file. Refer to *data/system.base.def* `[VS Screen]` section for a full list of available order parameters.
@@ -1174,8 +1172,6 @@ By default the engine is also distributed with score.zss file, which contains gl
 The default score reward system is easy to edit (score.zss has self-explanatory code, thanks to the extensive use of dedicated triggers and named maps), follows score rewards known from classic Capcom fighting games (designed after Street Fighter Alpha 3, tracks everything that game gave score rewards for, using roughly the same values), and is tied to damage in order to give comparable results to all mugen characters.
 
 # <a name="tag">Tag Team mode</a>
-
-*this article refers to version of tag that will be available in v0.98 (not publicly released yet, requires manually compiling the engine from Github for now). The implementation differs from previous builds, which used tag system inspired by MvCI by default.*
 
 New team mode option meant to be used with CNS/ZSS code that implements Tag system. The engine is distributed with `data/tag.zss` file, containing global tag code that works for all characters without patching. Individual states from this file can be overridden by adding them to character's own code, and the negative states can be disabled on a per-character basis, by setting `Default.Enable.Tag` to 0 in character's CNS file under [[Constants]](Character-features/#cns_constants) section.
 
