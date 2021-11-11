@@ -17,17 +17,17 @@ Currently IkemenVersion affects following functionality:
 launchFight
 >  
 >**music** = {"*path*", *volume*, *loopstart*, *loopend*} (table)  
->Music that should be used at the start of round when facing this character. *path* string can be optionally followed by *volume*, *loopstart* and *loopend* values, separated by commas.  
+>Music that should be used at the start of round when facing this character. *path* string can be optionally followed by *volume*, *loopstart* and *loopend* values.  
 >- default arcade path: music assigned as select.def parameter or default stage music  
 >- default story mode: default stage music  
 >  
 >**musicalt** = {"*path*", *volume*, *loopstart*, *loopend*} (table)  
->Music that should be used after the first round (or during deciding or final round, depending on stage DEF file settings). *path* string can be optionally followed by *volume*, *loopstart* and *loopend* values, separated by commas.  
+>Music that should be used after the first round (or during deciding or final round, depending on stage DEF file settings). *path* string can be optionally followed by *volume*, *loopstart* and *loopend* values.  
 >- default arcade path: music assigned as select.def parameter or default stage music  
 >- default story mode: default stage music  
 >  
 >**musiclife** = {"*path*", *volume*, *loopstart*, *loopend*} (table)  
->Music that should be used when player's controlled character has (by default) less then 30% life during deciding round. Further adjustments available via stage DEF file. *path* string can be optionally followed by *volume*, *loopstart* and *loopend* values, separated by commas.  
+>Music that should be used when player's controlled character has (by default) less then 30% life during deciding round. Further adjustments available via stage DEF file. *path* string can be optionally followed by *volume*, *loopstart* and *loopend* values.  
 >- default arcade path: music assigned as select.def parameter or default stage music  
 >- default story mode: default stage music  
 >  
