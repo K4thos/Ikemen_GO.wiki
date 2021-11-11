@@ -11,3 +11,27 @@ Currently IkemenVersion affects following functionality:
 - Explod: Ikemen GO exclusive [under parameter](State-controllers/#changed_explod_under) works only for players with ikemenversion > 0
 - ModifyExplod: Ikemen GO exclusive [ModifyExplod parameters](State-controllers/#changed_modifyexplod) (`anim`, `space`, `ignorehitpause`, `under`) works only for players with ikemenversion > 0
 - Negative states: In MUGEN declaring negative StateDef in one file, prevents doing so in other files. For players with ikemenversion > 0 this limitation is lifted - if statedef declaration is found in multiple files, extra states will be appended on top of existing ones. Special case are files defined under [CommonStates](Miscellaneous-Info/#CommonStates) since they don't require ikemenversion declared to work like this.
+
+-----------------------------
+
+launchFight
+>  
+>**music** = {"*path*", volume, loopstart, loopend} (table)  
+>Music that should be used at the start of round when facing this character. *volume*, *loopstart* and *loopend* values can optionally follow music *path* string, separated by spaces.  
+>- default arcade path: music assigned as select.def parameter or default stage music  
+>- default story mode: default stage music  
+>  
+>**musicalt** = {"*path*", volume, loopstart, loopend} (table)  
+>Music that should be used after the first round (or during deciding or final round, depending on stage DEF file settings). *volume*, *loopstart* and *loopend* values can optionally follow music *path* string, separated by spaces.  
+>- default arcade path: music assigned as select.def parameter or default stage music  
+>- default story mode: default stage music  
+>  
+>**musiclife** = {"*path*", volume, loopstart, loopend} (table)  
+>Music that should be used when player's controlled character has (by default) less then 30% life during deciding round. Further adjustments available via stage DEF file. *volume*, *loopstart* and *loopend* values can optionally follow music *path* string, separated by spaces.  
+>- default arcade path: music assigned as select.def parameter or default stage music  
+>- default story mode: default stage music  
+>  
+>**musicvictory** = {"*path*", volume, loopstart, loopend} (table)  
+>Music file that should start right after character scores final round K.O. and continue throughout the victory screen. *volume*, *loopstart* and *loopend* values can optionally follow music *path* string, separated by spaces.  
+>- default arcade path: music assigned as select.def parameter or default stage music  
+>- default story mode: default stage music  
