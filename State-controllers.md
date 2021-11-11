@@ -367,8 +367,6 @@ reload = 1, 1
 
 ## <a name="new_modifybgctrl">ModifyBGCtrl</a>
 
-*(until v0.98 is released, this feature is available only by manually compiling the engine)*
-
 Modifies the parameters of an existing stage [background controller](http://www.elecbyte.com/mugendocs/bgs.html#background-controllers).
 
 >Required parameters:  
@@ -422,8 +420,6 @@ If the player is a helper, sets value to parent's map. If the player is not a he
 >*expr* is the value to assign to the map.  
 
 ## <a name="new_playbgm">PlayBgm</a>
-
-*(until v0.98 is released, this feature is available only by manually compiling the engine)*
 
 Plays back a music. Supported file formats: *mp3*, *ogg*, *wav*. 
 
@@ -788,8 +784,6 @@ Sets value to all team members maps.
 >*expr* is the value to assign to the map.  
 
 ## <a name="new_textrender">Text</a>
-
-*(until v0.98 is released, this feature is available only by manually compiling the engine)*
 
 Text controller is used for displaying text on screen.
 
