@@ -271,8 +271,8 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >- default arcade path: stage assigned as select.def parameter or randomized  
 >- default story mode: randomized  
 >  
->**ai** = *ailevel* (int)  
->Set the value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings.  
+>**ai** = *ailevel* (float)  
+>Set a float value between 1 and 8 to force AI Level regardless of difficulty and AI ramping settings.  
 >- default arcade path: ai assigned as select.def parameter or value following AI ramping settings  
 >- default story mode: value heritage from options  
 >  
