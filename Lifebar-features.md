@@ -275,6 +275,14 @@ spr / anim added like this replaces default *front* element, if power value is h
 * `pX.value.text`: element that adjusts the displayed string, accepts following variables:
 `%d` = power value, `%p` = percentage power value
 
+### Configurable lifebar power value rounding
+
+* `p#.counter.format.rounding` `int` `defaults: 1000`  
+Changes the rounding of `p#.counter.text`.
+
+* `p#.value.format.power.rounding` `int` `defaults: 1`  
+Changes the rounding of `p#.value.text`.
+
 ### <a name="existing_powerbar_levelbars">Separate bar for each power level</a>
 
 * `pX.levelbars`: 1 changes single bar design into separate bars for each power level (default: 0)
