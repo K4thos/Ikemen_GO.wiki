@@ -197,7 +197,7 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >- default story mode: 1  
 >  
 >**p1char** = {*list*} (table)  
->List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side. To overwrite a single slot you can also use *p1char[slotNum]* syntax.  
+>List of characters (names/paths enclosed in quotation, separated by commas) to assign to p1 team side.  
 >- default arcade path: characters chosen in select screen  
 >- default story mode: previously assigned chars  
 >  
