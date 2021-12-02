@@ -122,7 +122,7 @@ Like bgmusic but refers to track that should trigger when the character's life r
 
 Optional adjustments:
 * `bgmratio.life`: percentage of life that should trigger bgmusic.life track (30% by default)
-* `bgmtrigger.life`: 0 = music triggers only when character is at risk of being eliminated (there won't be next round when he/she lose), 1 = music triggers in all rounds
+* `bgmtrigger.life`: 0 = music triggers only when character is at risk of being eliminated (there won't be next round when he/she lose), 1 = music triggers in all rounds (default to 1)
 * `bgmloopstart.life`
 * `bgmloopend.life`
 * `bgmvolume.life`
