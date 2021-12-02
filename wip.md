@@ -16,8 +16,7 @@ Currently IkemenVersion affects following functionality:
 launchFight
 >  
 >**music\<roundno\>** = {"*path*", *volume*, *loopstart*, *loopend*} (table)  
->Music that should be used at the start of round. *path* string can be optionally followed by *volume*, *loopstart* and *loopend* values.  
->*\<roundno\>* (typed as number) portion of argument name is optional and decides round on which the music will be played (defaults to 1 if omitted)  
+>Music that should be used at the start of round. *path* string can be optionally followed by *volume*, *loopstart* and *loopend* values. *\<roundno\>* (typed as number) portion of argument name is optional and decides round on which the music will be played (defaults to 1 if omitted)  
 >- default arcade path: music assigned as select.def parameter or default stage music  
 >- default story mode: default stage music  
 >  
