@@ -18,7 +18,6 @@
   * [ParentMapSet](State-controllers/#new_parentmapset)
   * [PlayBgm](State-controllers/#new_playbgm)
   * [PrintToConsole](State-controllers/#new_printtoconsole)
-  * [RankAdd](State-controllers/#new_rankadd)
   * [RedLifeAdd](State-controllers/#new_redlifeadd)
   * [RedLifeSet](State-controllers/#new_redlifeset)
   * [RemapSprite](State-controllers/#new_remapsprite)
@@ -468,28 +467,6 @@ params = var(17):=1,var(17)/.230
 ;The value of var(17) is 1, which is 4.347826% of 23.
 ;	--Kiwi.
 ```
-
-## <a name="new_rankadd">RankAdd</a>
-
-State controller used during match to store rank data that results in match performance being graded at the end of each round (during RoundState = 4).
-
->Required parameters:  
->none  
->  
->Optional parameters:  
->type = "*rank_prefix*" (string)  
->Defines rank type (group). Points gathered within group are rendered as individual bars. If omitted rank points belong to general group (only used to display overall grade). Text typed here corresponds to screenpack parameters prefixed with this string (you don't have to use default prefixes)  
->  
->value = *add_amt* (float)  
->*add_amt* is the number to add to the player's rank points. Rank points are stored independently for each *rank_prefix*  
->  
->max = *max_amt* (float)  
->Sum of already stored rank points (of matching *rank_prefix* group, if specified) and points added by *add_amt* parameter, won't exceed this value.  
->  
->icon = "*icon_prefix*" (string)  
->Assigns icon for displaying during rank screen. Text typed here corresponds to screenpack parameters prefixed with this string (you don't have to use default prefixes)  
-
-How the rank screen will look like is controlled by `[Rank Info]` screenpack parameters (refer to system.def distributed with engine for a working example). If this screenpack group is missing, rank grade won't be displayed at all (`enabled` parameter defaults to 0). Refer to *data/rank.zss* file for example rank system state controller implementation. More information about default Ikemen GO rank system is available [here](Miscellaneous-Info/#rank).
 
 ## <a name="new_redlifeadd">RedLifeAdd</a>
 
