@@ -33,7 +33,6 @@
   * [Hamachi LAN](Miscellaneous-Info/#netplay_hamachi)
 - [Order Select](Miscellaneous-Info/#orderselect)
 - [Rankings](Miscellaneous-Info/#rankings)
-- [Rank system](Miscellaneous-Info/#rank)
 - [Ratio Team mode](Miscellaneous-Info/#ratio)
 - [Red Life mechanics](Miscellaneous-Info/#redlife)
 - [Save files](Miscellaneous-Info/#save)
@@ -291,11 +290,6 @@ If you experienced problems refer to [this article](Miscellaneous-Info/#lua_trou
 >- default arcade path: true  
 >- default story mode: false  
 >  
->**rankdisplay** = *bool* (true or false)  
->Decides if rank grading should be shown during roundstate = 4.  
->- default arcade path: true  
->- default story mode: false  
->  
 >**lua** = "*code*" (string)  
 >Lua code that will be executed each frame during match. (e.g. call your custom function to store extra match data gathered via Lua version of CNS/ZSS style [triggers](Miscellaneous-Info/#lua_triggers))  
 
@@ -423,7 +417,7 @@ Ikemen GO uses following common files, that works globally and are loaded from d
 
 * <a name="common.snd">`common.snd`</a>: common sounds (already existed in mugen, path is assigned via lifebar DEF file)
 
-* <a name="CommonStates">`CommonStates`</a>: cns/zss files referenced in *save/config.json* CommonStates array work globally for all characters without patching, similarly to *common1.cns*. Unlike mugen, in Ikemen GO [negative states](Miscellaneous-Info/#states) assignments can be present in more than one file at once. By default engine is distributed with following files containing global common states code: `action.zss`, `dizzy.zss`, `guardbreak.zss`, `rank.zss`, `score.zss`, `tag.zss`, `training.zss`.
+* <a name="CommonStates">`CommonStates`</a>: cns/zss files referenced in *save/config.json* CommonStates array work globally for all characters without patching, similarly to *common1.cns*. Unlike mugen, in Ikemen GO [negative states](Miscellaneous-Info/#states) assignments can be present in more than one file at once. By default engine is distributed with following files containing global common states code: `action.zss`, `dizzy.zss`, `guardbreak.zss`, `score.zss`, `tag.zss`, `training.zss`.
 
 * <a name="fightfx">`fightfx.sff` and `fightfx.air`</a>: common animations using common sprites (already existed in mugen, but here working [without limitations](State-controllers/#changed_all_fightfx))
 
@@ -534,7 +528,7 @@ Ikemen GO aims for full compatibility with characters, stages, storyboards, life
 
 Characters and stages can use any of the new Ikemen GO features, regardless of `mugenversion` parameter set in their DEF files.
 
-To maintain backward compatibility with mugen content, almost all Ikemen GO specific screenpack and lifebar features are disabled by default - after installing mugen motif you will get pretty much the same functionality as in vanilla mugen, with almost none of the Ikemen GO additions, such as [submenus](Screenpack-features/#submenus), new [game modes](Miscellaneous-Info/#modes), [tag](Miscellaneous-Info/#tag) and [ratio](Miscellaneous-Info/#ratio) team modes, [score](Miscellaneous-Info/#score), [rank](Miscellaneous-Info/#rank) systems, and many other features unique to Ikemen GO.
+To maintain backward compatibility with mugen content, almost all Ikemen GO specific screenpack and lifebar features are disabled by default - after installing mugen motif you will get pretty much the same functionality as in vanilla mugen, with almost none of the Ikemen GO additions, such as [submenus](Screenpack-features/#submenus), new [game modes](Miscellaneous-Info/#modes), [tag](Miscellaneous-Info/#tag) and [ratio](Miscellaneous-Info/#ratio) team modes, [score](Miscellaneous-Info/#score) system, and many other features unique to Ikemen GO.
 
 In order to update mugen motifs start by testing the engine, without replacing default screenpack and lifebar, to familiarize yourself with new functionalities. Ikemen GO comes with default motif files that can be used as a base for updating mugen screenpack and lifebars:
 - *data/select.def*: character roster and stage list with comments explaining all the new character and stage parameters, as well as basic modes settings
@@ -823,7 +817,6 @@ Redirection returns *true* if it successfully finds *n-th* player, or *false* ot
 - `projcontacttime(id)`
 - `projguardedtime(id)`
 - `projhittime(id)`
-- `rank()`
 - `ratiolevel()`
 - `receiveddamage()`
 - `receivedhits()`
@@ -1105,20 +1098,6 @@ Rankings are displayed in following situations:
 - in modes that can be "cleared" when there are no more matches left (either due to losing and not having any credits left, or finishing whole mode), after results screen
 - as part of the [attract mode](Miscellaneous-Info/#attract) loop
 - by pressing start button when any of the modes that produces rankings is higlighted in main menu (only if there is at least 1 rank data already logged)
-
-# <a name="rank">Rank system</a>
-
-Ikemen GO offers common solution for Rank mechanics, often found in commercial games. The core of it is [RankAdd](State-controllers/#new_rankadd) state controller used for gathering rank data during match. Default system distributed with engine has been adopted from add004 mechanics designed by Shiyo Kakuge (refer to *data/rank.zss* file for example rank system state controller implementation).
-
-Rank screen look is defined via screenpack `[Rank Info]` section (refer to system.def distributed with engine for a working example). If this screenpack group is missing, rank grade won't be displayed at all (enabled parameter defaults to 0).
-
-Different types of rank points (by default belonging to following groups: `tech`, `guard`, `attack`, `life`) can be displayed alongside overall grade as individual gauges showcasing ratio of points gathered in those groups. Rank screen can also display icons assigned by RankAdd sctrl and [score points](Miscellaneous-Info/#score) collected during match (score points are independent from rank points).
-
-Your overall performance during match is graded at the end of each round with one of 14 different rank grades (by default), calculated as follows:
-
-`Grade = RankScore / 8`
-
-RankScore is a sum of rank points gathered in different rank groups. Result value is floored and the corresponding grade art is displayed (as specified under screenpack `[Rank Info]` section). If you need to adjust this formula or other aspects of rank rendering that can't be changed by editing screenpack parameters, check out functions that starts with `f_rank` prefix in *external/script/start.lua* file.
 
 # <a name="ratio">Ratio Team mode</a>
 
