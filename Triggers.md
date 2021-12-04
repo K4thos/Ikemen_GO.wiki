@@ -34,7 +34,6 @@
   * [Physics](Triggers/#new_physics)
   * [PlayerNo](Triggers/#new_playerno)
   * [Rand (math)](Triggers/#new_rand)
-  * [Rank](Triggers/#new_rank)
   * [RatioLevel](Triggers/#new_ratiolevel)
   * [ReceivedHits](Triggers/#new_receivedhits)
   * [ReceivedDamage](Triggers/#new_receiveddamage)
@@ -721,23 +720,6 @@ Generates pseudo-random numbers uniformly distributed between given range (both 
 
 ```ini
 trigger1 = Rand(var(3), 666) > 100
-```
-
-## <a name="new_rank">Rank</a>
-
-Returns sum of rank points collected by team in the current round (rank points are granted via [RankAdd](State-controllers/#new_rankadd) state controller)
-
->Format:  
->Rank  
->  
->Arguments:  
->none  
->  
->Return type:  
->int  
-
-```ini
-trigger1 = Rank > 100
 ```
 
 ## <a name="new_ratiolevel">RatioLevel</a>
