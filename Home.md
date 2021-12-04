@@ -23,7 +23,6 @@ Features documentation
   * [ParentMapSet](State-controllers/#new_parentmapset)
   * [PlayBgm](State-controllers/#new_playbgm)
   * [PrintToConsole](State-controllers/#new_printtoconsole)
-  * [RankAdd](State-controllers/#new_rankadd)
   * [RedLifeAdd](State-controllers/#new_redlifeadd)
   * [RedLifeSet](State-controllers/#new_redlifeset)
   * [RemapSprite](State-controllers/#new_remapsprite)
