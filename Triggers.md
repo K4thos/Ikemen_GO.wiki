@@ -581,7 +581,7 @@ Returns character's team member position. Team leader is 1, partners recieve suc
 >int  
 
 ```ini
-trigger1 = MemberNo = 0
+trigger1 = MemberNo = 1
 ```
 
 ## <a name="new_min">Min (math)</a>
