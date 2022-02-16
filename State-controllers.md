@@ -418,15 +418,17 @@ If the player is a helper, sets value to parent's map. If the player is not a he
 Plays back a music. Supported file formats: *mp3*, *ogg*, *wav*. 
 
 >Required parameters:  
+>none  
+>  
+>Optional parameters:  
 >bgm = "*bgm_path*" (string)  
 >Path of the music file to play. Leave it blank if you want to stop current music. *bgm_path* file lookup starts relative to character's directory, followed by checking path relative to top ikemen directory, finally the file existance is checked in *sound* directory.  
 >  
->Optional parameters:  
 >loop = *loop_flag* (int)  
 >Set *loop_flag* to a nonzero value to have the bgm loop over and over, or 0 to disable looping. Defaults to 1.
 >  
 >volume = *volume_scale* (int)  
->Adjust the volume. 100 is for 100%. Defaults to 100.  
+>Adjust the volume. 100 is for 100%. Defaults to 100. If *bgm_path* is not specified, *volume_scale* alters volume for currently playing bgm.  
 >  
 >loopstart = *start_sample* (int)  
 >Loop start position sample number.  
