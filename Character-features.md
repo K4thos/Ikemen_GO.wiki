@@ -16,6 +16,16 @@
 
 # <a name="cns">Character CNS</a>
 
+[IkemenVersion](Character-features/#def_info_ikemenversion)
+
+### <a name="def_info_ikemenversion">IkemenVersion</a>
+
+Similarly to how `mugenVersion` works, this optional flag is used to enable engine functionality or change older behaviour, based on engine version, in order to maintain backward compatibility with legacy content. Defaults to 0.
+
+Currently IkemenVersion affects following functionality:
+- ModifyExplod: Ikemen GO exclusive [ModifyExplod parameters](State-controllers/#changed_modifyexplod) that also existed in MUGEN for Explod controller (`anim`, `space`, `ignorehitpause`) works only for players with ikemenversion > 0
+- Negative states: In MUGEN declaring negative StateDef in one file, prevents doing so in other files. For players with ikemenversion > 0 this limitation is lifted - if statedef declaration is found in multiple files, extra states will be appended on top of existing ones. Special case are files defined under [CommonStates](Miscellaneous-Info/#CommonStates) since they don't require ikemenversion declared to work like this.
+
 ## <a name="cns_constants">[Constants]</a>
 
 Ikemen GO allows to set unlimited amount of new float type constant variables that are detectable by [Const](Triggers/#changed_const) trigger. They can be declared in character's CNS (file referenced as `cns` in character's DEF file), under optional [Constants] section. Character's constant variables overwrite default constant variables assigned via `data/common.const` file. Constant variable names should not have spaces and brackets.
