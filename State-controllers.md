@@ -1001,7 +1001,8 @@ Specifies the angle to rotate the Projectile animation.
 Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
 
 ## DefenceMulSet
-
+Allows to scale the damage that the char receives or the defense stat of the character.
+### New Ikemen parameters
 - **mulType** `int` `limit: >=0, <=1` `default: 0`  
 If 0, it multiplies all damage by mulType. (Mugen default behaviour)  
 If 1, it multiplies the defence by mulType.  
