@@ -1000,7 +1000,7 @@ Specifies the angle to rotate the Projectile animation.
 
 Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
 
-### DefenceMulSet
+## DefenceMulSet
 
 - **mulType** `int` `limit: >=0, <=1` `default: 0`  
 If 0, it multiplies all damage by mulType. (Mugen default behaviour)  
