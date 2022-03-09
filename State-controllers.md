@@ -1002,6 +1002,8 @@ Change to the state of the character with the specified Player ID. If successful
 
 ## DefenceMulSet
 Allows to scale the damage that the char receives or the defense stat of the character.
+This scaling happens before fallDefense and superDefense buffs.
+
 ### New Ikemen parameters
 - **mulType** `int` `limit: >=0, <=1` `default: 0`  
 If 0, it multiplies all damage by mulType. (Mugen default behaviour)  
