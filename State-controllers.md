@@ -62,6 +62,9 @@
     + [NoTurnTarget](State-controllers/#changed_assertspecial_noturntarget)
     + [PostRoundInput](State-controllers/#changed_assertspecial_postroundinput)
     + [RoundNotSkip](State-controllers/#changed_assertspecial_roundnotskip)
+  * [DefenceMulSet parameters](State-controllers/#changed_defencemulset)
+    + [MulType](State-controllers/#changed_defencemulset_multype)
+    + [OnHit](State-controllers/#changed_defencemulset_onhit)
   * [Explod parameters](State-controllers/#changed_explod)
     + [under](State-controllers/#changed_explod_under)
   * [Helper parameters](State-controllers/#changed_helper)
@@ -911,6 +914,20 @@ While asserted, player's inputs are not disabled post-match (`RoundState>2 || Ro
 ### <a name="changed_assertspecial_roundnotskip">RoundNotSkip</a>
 
 Disables intro and victory pose skipping via button press
+
+## <a name="changed_defencemulset">DefenceMulSet Parameters</a>
+
+### <a name="changed_defencemulset_multype">MulType</a>
+
+If set to 1, the value of the sctrl will be applied without having to be hit by the opponent. Defaulted to 0. 
+
+**Note:** OnHit must be set to 0 for this to setting to be active.
+
+### <a name="changed_defencemulset_onhit">OnHit</a>
+
+If set to 1, the value of the sctrl will be applied on the next attack that hits as a combo. Defaulted to 1
+
+**Note:** MulType is ignored if this parameter is set to 1
 
 ## <a name="changed_explod">Explod parameters</a>
 
