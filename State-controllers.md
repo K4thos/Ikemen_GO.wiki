@@ -1006,4 +1006,4 @@ Change to the state of the character with the specified Player ID. If successful
 If 0, it multiplies all damage by mulType. (Mugen default behaviour)  
 If 1, it multiplies the defence by mulType.  
 - **onHit** `bool` `default: true`  
-If enabled, defenceMulSet is only active if the char is in `moveType = H`.
+If enabled, defenceMulSet effect is only active if the char is in `moveType = H`.
