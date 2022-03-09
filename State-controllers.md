@@ -915,20 +915,6 @@ While asserted, player's inputs are not disabled post-match (`RoundState>2 || Ro
 
 Disables intro and victory pose skipping via button press
 
-## <a name="changed_defencemulset">DefenceMulSet Parameters</a>
-
-### <a name="changed_defencemulset_multype">MulType</a>
-
-If set to 1, the value of the sctrl will be applied without having to be hit by the opponent. Defaulted to 0. 
-
-**Note:** OnHit must be set to 0 for this to setting to be active.
-
-### <a name="changed_defencemulset_onhit">OnHit</a>
-
-If set to 1, the value of the sctrl will be applied on the next attack that hits as a combo. Defaulted to 1
-
-**Note:** MulType is ignored if this parameter is set to 1
-
 ## <a name="changed_explod">Explod parameters</a>
 
 ### <a name="changed_explod_under">under</a>
@@ -1017,13 +1003,21 @@ Specifies the angle to rotate the Projectile animation.
 
 Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
 
-## DefenceMulSet
+## <a name="changed_defencemulset">DefenceMulSet Parameters</a>
 Allows to scale the damage that the char receives or the defense stat of the character.  
 This scaling happens before fallDefence and superDefence buffs.
 
 ### New Ikemen parameters
+### <a name="changed_defencemulset_multype">MulType</a>
 - **mulType** `int` `limit: >=0, <=1` `default: 0`  
 If 0, it multiplies all damage by mulType. (Mugen default behaviour)  
 If 1, it multiplies the defence by mulType.  
+
+**Note:** OnHit must be set to 0 for this to setting to be active.
+
+### <a name="changed_defencemulset_onhit">OnHit</a>
 - **onHit** `bool` `default: true`  
 If enabled, defenceMulSet effect is only active if the char is in `moveType = H`.
+
+**Note:** MulType is ignored if this parameter is set to 1
+
