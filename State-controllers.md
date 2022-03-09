@@ -999,3 +999,13 @@ Specifies the angle to rotate the Projectile animation.
 ### <a name="changed_selfstate_readplayerid">ReadPlayerID</a>
 
 Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
+
+### DefenceMulSet
+
+- mulType `int` `limit: 0>=X>=1`
+Determines how value works.
+If 0, it multiplies all damage by mulType.
+If 1, it multiplies the defence by mulType.
+
+- onHit `bool` `default: true`
+If enabled, defenceMulSet is only active if the char is in `moveType = H`.
