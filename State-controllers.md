@@ -1002,10 +1002,8 @@ Change to the state of the character with the specified Player ID. If successful
 
 ### DefenceMulSet
 
-- mulType `int` `limit: 0>=X>=1`
-Determines how value works.
-If 0, it multiplies all damage by mulType.
-If 1, it multiplies the defence by mulType.
-
-- onHit `bool` `default: true`
+- mulType `int` `limit: 0>=X>=1` `default: 0`  
+If 0, it multiplies all damage by mulType.  
+If 1, it multiplies the defence by mulType.  
+- onHit `bool` `default: true`  
 If enabled, defenceMulSet is only active if the char is in `moveType = H`.
