@@ -1001,7 +1001,7 @@ Specifies the angle to rotate the Projectile animation.
 Change to the state of the character with the specified Player ID. If successful, it would take the character with the specified PlayerID to the selected state.
 
 ## DefenceMulSet
-Allows to scale the damage that the char receives or the defense stat of the character.
+Allows to scale the damage that the char receives or the defense stat of the character.  
 This scaling happens before fallDefense and superDefense buffs.
 
 ### New Ikemen parameters
