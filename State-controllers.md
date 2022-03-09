@@ -1002,7 +1002,7 @@ Change to the state of the character with the specified Player ID. If successful
 
 ### DefenceMulSet
 
-- **mulType** `int` `limit: 0>=X>=1` `default: 0`  
+- **mulType** `int` `limit: >=0, <=1` `default: 0`  
 If 0, it multiplies all damage by mulType. (Mugen default behaviour)  
 If 1, it multiplies the defence by mulType.  
 - **onHit** `bool` `default: true`  
