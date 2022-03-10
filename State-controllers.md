@@ -1009,15 +1009,15 @@ This scaling happens before fallDefence and superDefence buffs.
 
 ### New Ikemen parameters
 ### <a name="changed_defencemulset_multype">MulType</a>
-- **mulType** `int` `limit: >=0, <=1` `default: 0`  
+- **mulType** `int` `limit: >=0, <=1` `default: depending on ikemenversion`  
 If 0, it multiplies all damage by mulType. (Mugen default behaviour)  
 If 1, it multiplies the defence by mulType.  
 
-**Note:** OnHit must be set to 0 for this to setting to be active.
+**Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default value of this parameter.
 
 ### <a name="changed_defencemulset_onhit">OnHit</a>
-- **onHit** `bool` `default: true`  
-If enabled, defenceMulSet effect is only active if the char is in `moveType = H`.
+- **onHit** `bool` `default: depending on ikemenversion`  
+If false, defenceMulSet works without delay (as is the case for attackMulSet).   
+If true, defenceMulSet effect is only active if the char is in `moveType = H` (typically from second hit onward). (Mugen default behaviour)  
 
-**Note:** MulType is ignored if this parameter is set to 1
-
+**Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default value of this parameter.
