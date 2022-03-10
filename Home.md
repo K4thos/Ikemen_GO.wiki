@@ -183,6 +183,7 @@ Features documentation
     + [Font](Character-features/#def_files_font)
     + [Movelist](Character-features/#def_files_movelist)
   * [[Info]](Character-features/#def_info)
+    + [IkemenVersion](Character-features/#def_info_ikemenversion)
     + [LifebarName](Character-features/#def_info_lifebarname)
     + [PortraitScale](Character-features/#def_info_portraitscale)
   * [[Map]](Character-features/#def_map)
