@@ -1,3 +1,20 @@
+- [Character CNS](Character-features/#cns)
+  * [[Constants]](Character-features/#cns_constants)
+  * [[Data]](Character-features/#cns_data)
+    + [dizzypoints](Character-features/#cns_data_dizzypoints)
+    + [guardpoints](Character-features/#cns_data_guardpoints)
+  * [[RemapPreset]](Character-features/#cns_remappreset)
+- [Character DEF](Character-features/#def)
+  * [[Files]](Character-features/#def_files)
+    + [Font](Character-features/#def_files_font)
+    + [Movelist](Character-features/#def_files_movelist)
+  * [[Info]](Character-features/#def_info)
+    + [IkemenVersion](Character-features/#def_info_ikemenversion)
+    + [LifebarName](Character-features/#def_info_lifebarname)
+    + [PortraitScale](Character-features/#def_info_portraitscale)
+  * [[Map]](Character-features/#def_map)
+- [SFF preloading](Character-features/#preload)
+
 # <a name="cns">Character CNS</a>
 
 ## <a name="cns_constants">[Constants]</a>
