@@ -1017,7 +1017,7 @@ If 1, it multiplies the defence by mulType.
 
 ### <a name="changed_defencemulset_onhit">OnHit</a>
 - **onHit** `bool` `default: depending on ikemenversion`  
-If false, defenceMulSet works without delay (as is the case for attackMulSet).   
-If true, defenceMulSet effect is only active if the char is in `moveType = H` (typically from second hit onward). (Mugen default behaviour)  
+If false, defenceMulSet works without delay.   
+If true, defenceMulSet effect is only active if the char is already in `moveType = H`. (Mugen default behaviour)  
 
 **Note:** [ikemenVersion](Character-features/#def_info_ikemenversion) changes default value of this parameter.
