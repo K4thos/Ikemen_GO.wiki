@@ -83,7 +83,7 @@ Ikemen GO Pause menu allows viewing [character's commands](Miscellaneous-Info/#m
 
 ## <a name="def_info">[Info]</a>
 
-### IkemenVersion
+### <a name="def_info_ikemenversion">IkemenVersion</a>
 
 Similarly to how `mugenVersion` works, this optional flag is used to enable engine functionality or change older behaviour, based on engine version, in order to maintain backward compatibility with legacy content. Defaults to 0.
 
